@@ -240,7 +240,7 @@ final class GameScene: SKScene {
             meter?.add(gap: gap, work: work)
             if let report = meter?.report {
                 meter = nil
-                onMeasured(report)
+                onMeasured(report + " calm=\(calm ? 1 : 0)")
             }
         }
     #endif
@@ -344,7 +344,8 @@ final class GameScene: SKScene {
         // Above the fish, or below it near the top edge.
         let fish = game.fish[id]
         let gap = fish.kind.halfHeight * 1.3 + 48
-        let y = fish.position.y + gap > Board.height ? fish.position.y - gap : fish.position.y + gap
+        // The hint covers the top edge.
+        let y = fish.position.y + gap > Board.height - 50 ? fish.position.y - gap : fish.position.y + gap
         let half = size.width / 2
         bubble.position = CGPoint(x: min(max(fish.position.x, half), Board.width - half), y: y)
         if calm {

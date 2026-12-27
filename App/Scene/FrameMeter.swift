@@ -15,15 +15,17 @@
             count += 1
         }
 
-        /// "frames=… fps=… p95=… worst=… update=… memory=…", times in ms and memory in MB.
+        /// "frames=… fps=… p95=… worst=… worstAt=… update95=… memory=…". Times are in ms,
+        /// memory in MB, and `worstAt` is the number of the slowest frame.
         var report: String? {
             guard count == gaps.count else { return nil }
             let sorted = gaps.sorted()
             let average = gaps.reduce(0, +) / Double(count)
             let slow = work.sorted()[count * 95 / 100]
+            let worst = gaps.firstIndex(of: sorted[count - 1]) ?? 0
             func ms(_ seconds: Double) -> String { String(format: "%.2f", seconds * 1000) }
             return "frames=\(count) fps=\(String(format: "%.1f", 1 / average)) p95=\(ms(sorted[count * 95 / 100])) "
-                + "worst=\(ms(sorted[count - 1])) update95=\(ms(slow)) memory=\(Self.memory)"
+                + "worst=\(ms(sorted[count - 1])) worstAt=\(worst) update95=\(ms(slow)) memory=\(Self.memory)"
         }
 
         private static var memory: Int {
