@@ -156,7 +156,8 @@ struct LevelsView: View {
         let isBeaten = model.progress.hard[level.id] != nil
         let stars = isHard ? 0 : model.progress.stars[level.id] ?? 0
         let isNext = !isHard && level.id == model.progress.nextLevel
-        let size = max(44, 92 * scale)
+        // 44 points is the least; rounding must not make it 43.99.
+        let size = max(45, 92 * scale)
         return Button {
             model.go(to: .game(Play(level: level.id, isHard: isHard)))
         } label: {

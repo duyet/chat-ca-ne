@@ -41,6 +41,8 @@ struct CookView: View {
     private func branch(_ branch: SkillBranch) -> some View {
         HStack(spacing: 6) {
             Text(tr("branch.\(branch.rawValue)")).rounded(.subheadline, .black).lineLimit(1).minimumScaleFactor(0.7)
+                // Only a lack of width may shrink it.
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(width: 76, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             ForEach(Skill.allCases.filter { $0.branch == branch }, id: \.self) { tile($0) }

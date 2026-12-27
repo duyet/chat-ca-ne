@@ -22,13 +22,17 @@ public enum Bubble {
     /// The widest line of text, in board units. Longer ones take two lines.
     public static let mostWidth = 440.0
 
-    /// What the bubble must stay off now.
-    static func covered(in game: Game, hint: Bool) -> [Box] {
+    /// What the bubble must stay off now. Of the fish that are cut, only the one
+    /// that says its last words and the last one on the board still lie there.
+    static func covered(in game: Game, hint: Bool, speaker: Int? = nil) -> [Box] {
         var boxes = hint ? [Self.hint] : []
+        let isDone = game.fish.allSatisfy(\.isCut)
         for fish in game.fish {
             let half = Vec(fish.kind.halfLength + 8, fish.kind.halfHeight * 1.3)
             switch fish.phase {
-            case .cut: continue
+            case .cut:
+                // The halves lie a little apart.
+                if isDone || fish.id == speaker { boxes.append(Box(fish.position, half: half + Vec(40, 0))) }
             case .entering(let from, _):
                 // Where it is going, not where it comes from.
                 boxes.append(Box(Vec(from.x < 0 ? 210 : 790, from.y), half: half))
@@ -49,7 +53,7 @@ public enum Bubble {
     public static func place(size: Vec, for id: Int, in game: Game, hint: Bool) -> Box? {
         guard let speaker = game.fish.first(where: { $0.id == id }) else { return nil }
         let half = size * 0.5
-        let taken = covered(in: game, hint: hint)
+        let taken = covered(in: game, hint: hint, speaker: id)
         var best: (box: Box, far: Double)?
         // A bubble may stick out over the edge of the board a little.
         for column in 0...16 {
