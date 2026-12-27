@@ -27,7 +27,7 @@ struct BookView: View {
         } label: {
             picture(tab)
                 .padding(6)
-                .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 74)
+                .frame(maxWidth: .infinity, minHeight: 45, maxHeight: 74)
                 .background(kind == tab ? Color.cream : Color.cream.opacity(0.65), in: .rect(cornerRadius: 14))
                 .overlay(
                     RoundedRectangle(cornerRadius: 14)
