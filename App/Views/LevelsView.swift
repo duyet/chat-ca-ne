@@ -73,7 +73,7 @@ struct LevelsView: View {
             .rounded(.headline, .black)
             .foregroundStyle(isHard ? Color.white : Color.ink)
             .padding(.horizontal, 12)
-            .frame(minHeight: 44)
+            .frame(minHeight: 45)
             .background(isHard ? Color.chili : Color.cream, in: .capsule)
             .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
         }

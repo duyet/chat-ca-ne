@@ -42,7 +42,7 @@ struct KnivesView: View {
             }
             .font(.system(size: 16, weight: .heavy))
             .foregroundStyle(Color.ink)
-            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 84)
+            .frame(maxWidth: .infinity, minHeight: 45, maxHeight: 84)
             .background(knife == tab ? Color.cream : Color.cream.opacity(0.65), in: .rect(cornerRadius: 14))
             .overlay(
                 RoundedRectangle(cornerRadius: 14)

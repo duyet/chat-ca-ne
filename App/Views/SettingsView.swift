@@ -62,7 +62,7 @@ struct SettingsView: View {
                 .minimumScaleFactor(0.6)
                 .foregroundStyle(isOn ? Color.white : Color.ink)
                 .padding(.horizontal, 5)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 45)
                 .background(isOn ? Color.chili : Color.white.opacity(0.6), in: .rect(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2))
         }

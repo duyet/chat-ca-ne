@@ -114,7 +114,7 @@ struct MenuView: View {
             .rounded(.subheadline, .heavy)
             .foregroundStyle(Color.ink)
             .padding(.horizontal, 12)
-            .frame(minHeight: 44)
+            .frame(minHeight: 45)
             .background(Color.cream, in: .capsule)
             .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 2.5))
         }
