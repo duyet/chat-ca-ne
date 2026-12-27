@@ -9,23 +9,33 @@
 //   node scripts/ci-signing.mjs setup     (sets the "profile" step output)
 //   node scripts/ci-signing.mjs cleanup
 //
-// Env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, APPLE_TEAM_ID, IOS_DIST_P12
-// (base64), IOS_DIST_P12_PASSWORD.
+// Env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the text of the .p8 file),
+// APPLE_TEAM_ID, IOS_DIST_P12 (base64), IOS_DIST_P12_PASSWORD. `setup` leaves
+// the key in a file and gives its path to the later steps as ASC_KEY_PATH.
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { appConfig } from "./app-config.mjs";
 import { ascClient, signAppStoreJwt } from "./asc-client.mjs";
 
-const PROFILE = "Chat Ca Ne App Store CI";
+const PROFILE = "Ca Loc Li Don App Store CI";
 const WWDR = "https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer";
 const TEMP = process.env.RUNNER_TEMP || "build";
 const KEYCHAIN = join(TEMP, "ci-sign.keychain-db");
+const API_KEY = join(TEMP, "asc.p8");
+const SECRETS = [
+  "ASC_KEY_ID",
+  "ASC_ISSUER_ID",
+  "ASC_KEY_P8",
+  "APPLE_TEAM_ID",
+  "IOS_DIST_P12",
+  "IOS_DIST_P12_PASSWORD",
+];
 
 const asc = ascClient(() =>
-  signAppStoreJwt(readFileSync(process.env.ASC_KEY_PATH, "utf8"), {
+  signAppStoreJwt(process.env.ASC_KEY_P8, {
     keyId: process.env.ASC_KEY_ID,
     issuer: process.env.ASC_ISSUER_ID,
   }),
@@ -116,6 +126,8 @@ const exportOptions = (teamId, bundleId) => `<?xml version="1.0" encoding="UTF-8
 `;
 
 async function setup() {
+  const missing = SECRETS.filter((name) => !process.env[name]);
+  if (missing.length) throw new Error(`Missing secrets: ${missing.join(", ")}. Nothing was sent to Apple.`);
   mkdirSync("build", { recursive: true });
   const { bundleId } = appConfig();
   const password = process.env.IOS_DIST_P12_PASSWORD;
@@ -158,10 +170,14 @@ async function setup() {
 
   writeFileSync("build/ExportOptions.plist", exportOptions(process.env.APPLE_TEAM_ID, bundleId));
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `profile=${PROFILE}\n`);
+  writeFileSync(API_KEY, process.env.ASC_KEY_P8, { mode: 0o600 });
+  if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, `ASC_KEY_PATH=${API_KEY}\n`);
   console.log(`Signing ${bundleId} with the profile "${PROFILE}".`);
 }
 
 function cleanup() {
+  rmSync(API_KEY, { force: true });
+  rmSync(join(TEMP, "ci-sign.p12"), { force: true });
   if (existsSync(KEYCHAIN)) sh("security", ["delete-keychain", KEYCHAIN]);
 }
 

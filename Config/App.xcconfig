@@ -1,4 +1,4 @@
-// The two names Duyet has not confirmed yet. Both are permanent once the app
-// exists in App Store Connect, and both live only here.
-APP_DISPLAY_NAME = Né Dao!
+// The app name and the bundle id live only here. The bundle id is registered
+// with Apple and is permanent. The name can change until the first release.
+APP_DISPLAY_NAME = Cá Lóc Lì Đòn
 APP_BUNDLE_ID = oneni.chatcane.app

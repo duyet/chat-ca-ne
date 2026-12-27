@@ -10,7 +10,7 @@ final class AppModel {
         case game(Int)
     }
 
-    /// The working title, from Config/App.xcconfig.
+    /// The app name, from Config/App.xcconfig.
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? ""
 
     var screen = Screen.menu

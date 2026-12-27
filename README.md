@@ -1,6 +1,6 @@
-# Chặt Cá Né
+# Cá Lóc Lì Đòn
 
-An iPhone game: a knife chops, the fish dodges. The working title is "Né Dao!".
+An iPhone game: a knife chops, the fish dodges.
 
 All art is drawn in code and all sounds are synthesised in code. The game has no
 ads, accounts, purchases or network use.
