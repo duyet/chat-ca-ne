@@ -1,37 +1,129 @@
 import Foundation
 
-public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
-    case thep, tre, vang
-
-    /// Levels to finish before this look unlocks. Looks change nothing in play.
-    public var levelsNeeded: Int {
-        switch self {
-        case .thep: 0
-        case .tre: 4
-        case .vang: 10
-        }
-    }
-}
-
 public struct Record: Codable, Equatable, Sendable {
     public var time: Double
     public var misses: Int
+    public var score: Int
+    /// The knife and the cook's level at that time.
+    public var knife: KnifeStyle?
+    public var cookLevel: Int?
+    /// From build 1, when a level had one fish. The next win replaces it.
+    public var isOld = false
 
-    public init(time: Double, misses: Int) {
+    public init(time: Double, misses: Int, score: Int = 0, knife: KnifeStyle? = nil, cookLevel: Int? = nil) {
         self.time = time
         self.misses = misses
+        self.score = score
+        self.knife = knife
+        self.cookLevel = cookLevel
+    }
+
+    public init(from decoder: Decoder) throws {
+        let file = try decoder.container(keyedBy: CodingKeys.self)
+        time = try file.decode(Double.self, forKey: .time)
+        misses = try file.decode(Int.self, forKey: .misses)
+        score = (try? file.decode(Int.self, forKey: .score)) ?? 0
+        knife = try? file.decode(KnifeStyle.self, forKey: .knife)
+        cookLevel = try? file.decode(Int.self, forKey: .cookLevel)
+        isOld = (try? file.decode(Bool.self, forKey: .isOld)) ?? false
+    }
+
+    /// More points win, and with the same points less time.
+    func beats(_ old: Record) -> Bool {
+        old.isOld || score > old.score || (score == old.score && time < old.time)
+    }
+
+    var isPossible: Bool { time.isFinite && time > 0 && misses >= 0 && score >= 0 }
+}
+
+/// How a try ended. `run` is a number for this try, so it pays only once.
+public struct Outcome: Sendable {
+    public var run: UInt64
+    public var level: Int
+    public var isHard = false
+    public var isWon = false
+    public var isSpared = false
+    public var record: Record
+    public var techniques: [Technique: Int] = [:]
+    public var chopped: [ToppingKind: Int] = [:]
+    public var worstStreak = 0
+
+    public init(run: UInt64, level: Int, record: Record) {
+        self.run = run
+        self.level = level
+        self.record = record
+    }
+
+    public init(_ game: Game, run: UInt64) {
+        self.init(
+            run: run, level: game.level.id, record: Record(time: game.elapsed, misses: game.misses, score: game.score))
+        isHard = game.isHard
+        isWon = game.isWon
+        isSpared = game.isSpared
+        techniques = game.techniques
+        chopped = game.chopped
+        worstStreak = game.worstStreak
     }
 }
 
+/// What a try earned.
+public struct Reward: Equatable, Sendable {
+    public var isBest = false
+    public var isFirstWin = false
+    public var stars = 0
+    public var xp = 0
+    public var scales = 0
+    public var cookLevel = 1
+    /// How many cook levels it brought.
+    public var levelsUp = 0
+    public var dish: Dish?
+    public var isNewDish = false
+
+    public init() {}
+}
+
+/// Silly numbers for the player to be ashamed of.
+public struct Tally: Codable, Equatable, Sendable {
+    public var tries = 0
+    public var losses = 0
+    public var wins = 0
+    public var misses = 0
+    /// Losses in a row, now and at worst.
+    public var losingStreak = 0
+    public var worstLosingStreak = 0
+    /// Misses in a row, at worst.
+    public var worstMissStreak = 0
+
+    public init() {}
+}
+
 public struct Progress: Codable, Equatable, Sendable {
-    /// The fastest run of each finished level, by level number.
+    /// 2 has twenty levels. Build 1 had ten and saved no version.
+    static let version = 2
+    /// Where the levels of build 1 are now.
+    static let oldLevels = [1: 1, 2: 2, 3: 5, 4: 6, 5: 9, 6: 10, 7: 13, 8: 14, 9: 17, 10: 20]
+
+    /// The best run of each finished level, by level number.
     public private(set) var best: [Int: Record] = [:]
+    /// The same for hard mode.
+    public private(set) var hard: [Int: Record] = [:]
     /// The most stars one run of each finished level earned, 1 to 3.
     public private(set) var stars: [Int: Int] = [:]
+    /// Losses since the last win, by level number.
+    public private(set) var losses: [Int: Int] = [:]
     public private(set) var knife = KnifeStyle.thep
+    public private(set) var cook = Cook()
+    public private(set) var dishes: Set<String> = []
+    /// Techniques that worked at least once.
+    public private(set) var techniques: Set<String> = []
+    public private(set) var tally = Tally()
+    private var lastRun: UInt64?
+    private var version = Progress.version
+    public var sass = Sass.cheeky
     public var soundOn = true
     public var musicOn = true
     public var hapticsOn = true
+    public var voicesOn = true
 
     public init() {}
 
@@ -42,35 +134,127 @@ public struct Progress: Codable, Equatable, Sendable {
         func read<Value: Decodable>(_ key: CodingKeys, or standard: Value) -> Value {
             (try? file.decode(Value.self, forKey: key)) ?? standard
         }
-        best = read(.best, or: [:]).filter { id, record in
-            Level.all.contains { $0.id == id } && record.time.isFinite && record.time > 0 && record.misses >= 0
+        func records(_ key: CodingKeys) -> [Int: Record] {
+            // One broken record must not take the others along.
+            read(key, or: [Int: Lenient<Record>]()).compactMapValues(\.value).filter { $1.isPossible }
         }
+        let known = Set(Level.all.map(\.id))
         let saved = read(.stars, or: [Int: Int]())
-        for (id, record) in best { stars[id] = min(3, max(saved[id] ?? 1, Self.count(record, on: id))) }
         soundOn = read(.soundOn, or: true)
         musicOn = read(.musicOn, or: true)
         hapticsOn = read(.hapticsOn, or: true)
+        voicesOn = read(.voicesOn, or: true)
+        sass = read(.sass, or: .cheeky)
+
+        if read(.version, or: 1) < 2 {
+            convert(records(.best), stars: saved)
+        } else {
+            best = records(.best).filter { known.contains($0.key) }
+            hard = records(.hard).filter { known.contains($0.key) }
+            for id in best.keys { stars[id] = min(3, max(1, saved[id] ?? 1)) }
+            losses = read(.losses, or: [:]).filter { known.contains($0.key) && $0.value > 0 }
+            cook = read(.cook, or: Cook())
+            dishes = Set(read(.dishes, or: [String]()).filter { Dish(id: $0) != nil })
+            techniques = Set(read(.techniques, or: [String]()).filter { Technique(rawValue: $0) != nil })
+            tally = read(.tally, or: Tally())
+            lastRun = read(.lastRun, or: nil)
+        }
         choose(read(.knife, or: .thep))
     }
 
-    public var levelsDone: Int { best.count }
-
-    /// Level 1 is open. Finishing a level opens the next one.
-    public func isUnlocked(level: Int) -> Bool { level == 1 || best[level - 1] != nil }
-
-    public func isUnlocked(_ knife: KnifeStyle) -> Bool { levelsDone >= knife.levelsNeeded }
-
-    /// Returns true when this is a new best time.
-    @discardableResult
-    public mutating func finish(level: Int, _ record: Record) -> Bool {
-        stars[level] = max(stars[level] ?? 1, Self.count(record, on: level))
-        if let old = best[level], old.time <= record.time { return false }
-        best[level] = record
-        return true
+    /// Build 1: the levels moved, and there was no cook level. The player keeps
+    /// the levels, the stars and the knives, and gets a fair start.
+    private mutating func convert(_ old: [Int: Record], stars saved: [Int: Int]) {
+        for (id, record) in old {
+            guard let new = Self.oldLevels[id] else { continue }
+            var record = record
+            record.isOld = true
+            best[new] = record
+            stars[new] = min(3, max(1, saved[id] ?? 1))
+        }
+        cook.learn(old.count * 90)
+        cook.earn(old.count * 12)
+        if old.count >= 4 { cook.gift(.tre) }
+        if old.count >= 10 { cook.gift(.vang) }
     }
 
-    private static func count(_ record: Record, on level: Int) -> Int {
-        Level.all.first { $0.id == level }?.stars(for: record).count { $0 } ?? 1
+    // MARK: Levels
+
+    public var levelsDone: Int { best.count }
+    private var highest: Int { best.keys.max() ?? 0 }
+    public var hasFinishedGame: Bool { best[Level.all.count] != nil }
+
+    /// Everything up to one after the highest finished level is open.
+    public func isUnlocked(level: Int) -> Bool { level <= highest + 1 }
+
+    /// The first open level that is not finished yet, or the last one.
+    public var nextLevel: Int { Level.all.first { best[$0.id] == nil }?.id ?? Level.all.count }
+
+    /// Books a finished try, once, and says what it earned.
+    @discardableResult
+    public mutating func finish(_ outcome: Outcome) -> Reward {
+        var reward = Reward()
+        reward.cookLevel = cook.level
+        guard outcome.run != lastRun, let level = Level.all.first(where: { $0.id == outcome.level }) else { return reward }
+        lastRun = outcome.run
+        count(outcome)
+        var record = outcome.record
+        record.knife = outcome.isHard ? nil : knife
+        record.cookLevel = cook.level
+        let kinds = outcome.techniques.keys.count
+        let perfects = outcome.techniques[.perfect] ?? 0
+        for technique in outcome.techniques.keys { techniques.insert(technique.rawValue) }
+
+        var xp = 0.0
+        if outcome.isWon {
+            losses[level.id] = nil
+            let old = outcome.isHard ? hard[level.id] : best[level.id]
+            reward.isFirstWin = old == nil || old!.isOld
+            reward.isBest = old.map(record.beats) ?? true
+            if reward.isBest { if outcome.isHard { hard[level.id] = record } else { best[level.id] = record } }
+            let earned = level.stars(for: record).count { $0 }
+            let before = outcome.isHard ? 0 : stars[level.id] ?? 0
+            if !outcome.isHard { stars[level.id] = max(before, earned) }
+            reward.stars = earned
+
+            // Playing the same level again teaches less.
+            let share = reward.isFirstWin ? 1 : 0.35
+            xp = Double(60 + 10 * level.id) * share + Double(20 * max(0, earned - before)) * (outcome.isHard ? 0 : 1)
+            xp += Double(kinds * 8 + min(perfects, 10) * 4) * share
+            if outcome.isHard { xp *= 1.5 }
+            reward.scales = Int(Double(10 + level.id / 2 + 4 * earned) * (reward.isFirstWin ? 1 : 0.5))
+            if !outcome.isSpared, let last = level.fish.last {
+                let dish = Dish.cooked(from: level.id == Level.all.count ? .ho : last.kind, with: outcome.chopped)
+                reward.dish = dish
+                reward.isNewDish = dishes.insert(dish.id).inserted
+                if reward.isNewDish { xp += 40 }
+            }
+        } else {
+            losses[level.id, default: 0] += 1
+            xp = Double(min(4 + kinds * 2, 14))
+            reward.scales = 1
+        }
+        reward.scales += 10 * (outcome.chopped[.golden] ?? 0)
+        reward.xp = Int((xp * (1 + 0.06 * Double(cook.rank(.scholar)))).rounded())
+        cook.learn(reward.xp)
+        cook.earn(reward.scales)
+        reward.levelsUp = cook.level - reward.cookLevel
+        reward.cookLevel = cook.level
+        return reward
+    }
+
+    private mutating func count(_ outcome: Outcome) {
+        tally.tries += 1
+        tally.misses += outcome.record.misses
+        tally.worstMissStreak = max(tally.worstMissStreak, outcome.worstStreak)
+        if outcome.isWon {
+            tally.wins += 1
+            tally.losingStreak = 0
+        } else {
+            tally.losses += 1
+            tally.losingStreak += 1
+            tally.worstLosingStreak = max(tally.worstLosingStreak, tally.losingStreak)
+        }
     }
 
     /// A species is in the fish book once a level with it is finished.
@@ -78,9 +262,27 @@ public struct Progress: Codable, Equatable, Sendable {
         Level.all.contains { best[$0.id] != nil && $0.fish.contains { $0.kind == kind } }
     }
 
+    // MARK: The cook
+
     public mutating func choose(_ knife: KnifeStyle) {
-        if isUnlocked(knife) { self.knife = knife }
+        if cook.owns(knife) { self.knife = knife }
     }
+
+    @discardableResult
+    public mutating func upgrade(_ knife: KnifeStyle) -> Bool { cook.upgrade(knife) }
+
+    @discardableResult
+    public mutating func train(_ skill: Skill) -> Bool { cook.train(skill) }
+
+    public mutating func forgetSkills() { cook.forgetSkills() }
+
+    public var kit: Kit { cook.kit(with: knife) }
+}
+
+/// Nil for a value that does not decode, instead of an error for all of them.
+private struct Lenient<Value: Decodable>: Decodable {
+    var value: Value?
+    init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
 }
 
 /// Keeps the progress in one small file on the device.
