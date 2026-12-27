@@ -54,9 +54,12 @@ final class AppModel {
         feedback.prepare()
     }
 
-    /// Changes the progress and saves it at once.
+    /// Changes the progress and saves it at once. The change works on a copy,
+    /// because it may read the progress too, and Swift stops the app for that.
     func update(_ change: (inout GameCore.Progress) -> Void) {
-        change(&progress)
+        var changed = progress
+        change(&changed)
+        progress = changed
         applySettings()
         do {
             try store.save(progress)
