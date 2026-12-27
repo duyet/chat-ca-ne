@@ -127,12 +127,24 @@ struct WonCard: View {
     @ViewBuilder private var techniques: some View {
         let used = session.scene.game.techniques
         if !used.isEmpty {
-            HStack(spacing: 6) {
-                ForEach(Technique.allCases.filter { used[$0] != nil }.prefix(4), id: \.self) { technique in
-                    Chip(
-                        icon: technique.icon, text: "\(technique.name) ×\(used[technique] ?? 0)",
-                        color: Color(UIColor(hex: 0xD8EFB4)))
+            let shown = Array(Technique.allCases.filter { used[$0] != nil }.prefix(4))
+            // Long names take two rows rather than lose their ends.
+            ViewThatFits(in: .horizontal) {
+                chips(shown, used)
+                VStack(spacing: 6) {
+                    chips(Array(shown.prefix(2)), used)
+                    chips(Array(shown.dropFirst(2)), used)
                 }
+            }
+        }
+    }
+
+    private func chips(_ techniques: [Technique], _ used: [Technique: Int]) -> some View {
+        HStack(spacing: 6) {
+            ForEach(techniques, id: \.self) { technique in
+                Chip(
+                    icon: technique.icon, text: "\(technique.name) ×\(used[technique] ?? 0)",
+                    color: Color(UIColor(hex: 0xD8EFB4)))
             }
         }
     }
@@ -251,7 +263,8 @@ struct LostCard: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
-        .frame(width: 330)
+        // The offer of a slower fish needs room for its button.
+        .frame(width: loss.offer == nil ? 330 : 390)
         .card()
     }
 }

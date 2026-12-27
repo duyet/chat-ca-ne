@@ -79,7 +79,7 @@ struct SettingsView: View {
                     model.feedback.play(.tap)
                 })
         ) {
-            Label(tr("settings.\(name)"), systemImage: icon).lineLimit(1).minimumScaleFactor(0.8)
+            Label(tr("settings.\(name)"), systemImage: icon).lineLimit(2).minimumScaleFactor(0.8)
         }
         .accessibilityIdentifier("switch-\(name)")
     }
