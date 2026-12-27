@@ -1,0 +1,12 @@
+.DS_Store
+.env*
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+build/
+.build/
+DerivedData/
+*.xcodeproj
+*.xcresult
+App/Info.plist
