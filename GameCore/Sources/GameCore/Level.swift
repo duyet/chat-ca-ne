@@ -45,6 +45,26 @@ public struct Level: Identifiable, Sendable {
         return min(Level.windowCap, window + Level.windowGrowth * Double(misses) + help)
     }
 
+    /// Misses allowed for the second star. Every hit costs one: the chop that
+    /// scares the fish.
+    public var missGoal: Int { fish.reduce(0) { $0 + $1.kind.hits } + 2 }
+
+    /// Seconds for the third star.
+    public var timeGoal: Double {
+        switch id {
+        case ...2: 6
+        case ...4: 7
+        case ...8: 8
+        case 9: 12
+        default: 16
+        }
+    }
+
+    /// What a run earned: winning, few misses, and speed.
+    public func stars(for record: Record) -> [Bool] {
+        [true, record.misses <= missGoal, record.time <= timeGoal]
+    }
+
     public func tolerance(for kind: FishKind) -> Double { kind.middleTolerance * aimHelp }
 
     init(

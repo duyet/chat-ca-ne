@@ -5,13 +5,15 @@ import SwiftUI
 struct ChunkyButton: ButtonStyle {
     var color = Color.chili
     var ink = Color.white
+    /// Narrower, for three buttons in a row.
+    var slim = false
 
     func makeBody(configuration: Configuration) -> some View {
         let down = configuration.isPressed ? 4.0 : 0
         configuration.label
             .font(.system(.title3, design: .rounded, weight: .heavy))
             .foregroundStyle(ink)
-            .padding(.horizontal, 22)
+            .padding(.horizontal, slim ? 13 : 22)
             .frame(minHeight: 48)
             .background(color, in: .capsule)
             .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
@@ -65,13 +67,7 @@ struct Page<Content: View>: View {
                 HStack {
                     RoundIcon(name: "chevron.left", label: "Quay lại") { model.go(to: .menu) }
                     Spacer()
-                    Text(title).rounded(.title2, .black)
-                        .padding(.horizontal, 24)
-                        .frame(minHeight: 48)
-                        .foregroundStyle(Color.ink)
-                        .background(Color.cream, in: .capsule)
-                        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
-                        .accessibilityAddTraits(.isHeader)
+                    PageTitle(title)
                     Spacer()
                     Color.clear.frame(width: 48, height: 48)
                 }
@@ -80,6 +76,22 @@ struct Page<Content: View>: View {
             .padding(.vertical, 12)
             .padding(.horizontal, 8)
         }
+    }
+}
+
+struct PageTitle: View {
+    let title: String
+
+    init(_ title: String) { self.title = title }
+
+    var body: some View {
+        Text(title).rounded(.title2, .black)
+            .padding(.horizontal, 24)
+            .frame(minHeight: 48)
+            .foregroundStyle(Color.ink)
+            .background(Color.cream, in: .capsule)
+            .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
+            .accessibilityAddTraits(.isHeader)
     }
 }
 

@@ -6,7 +6,7 @@ import Observation
 @MainActor @Observable
 final class AppModel {
     enum Screen: Equatable {
-        case menu, levels, knives, settings
+        case menu, levels, knives, book, settings
         case game(Int)
     }
 

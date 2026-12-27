@@ -170,7 +170,7 @@ private struct GameCards: View {
     private func won(_ record: Record, isBest: Bool) -> some View {
         let isLast = session.level.id == Level.all.count
         return panel {
-            HStack(spacing: 18) {
+            HStack(spacing: 20) {
                 Image("\(session.level.fish[0].kind.rawValue)-whole")
                     .resizable().scaledToFit().frame(width: 130, height: 92)
                     .accessibilityHidden(true)
@@ -189,6 +189,7 @@ private struct GameCards: View {
                     }
                 }
             }
+            StarRow(level: session.level, record: record)
             HStack(spacing: 12) {
                 if !isLast {
                     Button("Màn tiếp") { model.go(to: .game(session.level.id + 1)) }
@@ -205,11 +206,67 @@ private struct GameCards: View {
     private func panel(@ViewBuilder _ content: () -> some View) -> some View {
         ZStack {
             Color.black.opacity(0.4).ignoresSafeArea()
-            VStack(spacing: 18, content: content)
+            VStack(spacing: 14, content: content)
                 .padding(.horizontal, 28)
-                .padding(.vertical, 22)
+                .padding(.vertical, 18)
                 .card()
+                .background { if isRecord, !calm { StarBurst() } }
         }
+    }
+
+    private var isRecord: Bool {
+        if case .won(_, let isBest) = session.stage { isBest } else { false }
+    }
+}
+
+/// Three stars that drop in one by one, each with what it takes.
+private struct StarRow: View {
+    @Environment(\.accessibilityReduceMotion) private var calm
+    let level: Level
+    let record: Record
+    @State private var isShown = false
+
+    var body: some View {
+        let earned = level.stars(for: record)
+        let goals = ["Chặt trúng", "≤ \(level.missGoal) hụt", "≤ \(Int(level.timeGoal)) giây"]
+        HStack(spacing: 22) {
+            ForEach(0..<3, id: \.self) { i in
+                VStack(spacing: 2) {
+                    StarImage(isOn: earned[i])
+                        .frame(width: 42, height: 42)
+                        .scaleEffect(isShown ? 1 : 0.1)
+                        .rotationEffect(.degrees(isShown ? 0 : -120))
+                        .animation(calm ? nil : .spring(duration: 0.4, bounce: 0.5).delay(0.2 + Double(i) * 0.16), value: isShown)
+                    Text(goals[i]).rounded(.caption, .heavy).opacity(earned[i] ? 1 : 0.6)
+                }
+            }
+        }
+        .onAppear { isShown = true }
+        .accessibilityElement()
+        .accessibilityLabel("\(earned.count { $0 }) trên 3 sao")
+        .accessibilityIdentifier("stars")
+    }
+}
+
+/// Stars fly out from behind the card after a new record.
+private struct StarBurst: View {
+    @State private var isOut = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<16, id: \.self) { i in
+                let angle = Double(i) / 16 * 2 * .pi
+                Art.image("starYellow").resizable().scaledToFit()
+                    .frame(width: i % 2 == 0 ? 34 : 22)
+                    .rotationEffect(.degrees(isOut ? 220 : 0))
+                    .offset(x: isOut ? cos(angle) * 330 : 0, y: isOut ? sin(angle) * 190 : 0)
+                    .opacity(isOut ? 0 : 1)
+                    .animation(.easeOut(duration: 1.1).delay(Double(i % 4) * 0.08), value: isOut)
+            }
+        }
+        .onAppear { isOut = true }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 

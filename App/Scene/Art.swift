@@ -1,6 +1,6 @@
 import GameCore
 import SpriteKit
-import UIKit
+import SwiftUI
 
 /// Textures from the asset catalog, made by design/render.mjs.
 @MainActor
@@ -18,6 +18,9 @@ enum Art {
     static func sprite(_ name: String, width: CGFloat, height: CGFloat) -> SKSpriteNode {
         SKSpriteNode(texture: texture(name), size: CGSize(width: width, height: height))
     }
+
+    /// A small picture for a SwiftUI view.
+    static func image(_ name: String) -> Image { Image(decorative: texture(name).cgImage(), scale: 2) }
 
     /// Loads what every level uses, so the first chop does not stutter.
     static func preload() {
