@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { KINDS, body, defs, eye, head, rump, slice, tail } from "./fish.mjs";
+import { map } from "./map.mjs";
 import { PARTS, icon, knife } from "./parts.mjs";
 import { SCENES, oil } from "./scenes.mjs";
 
@@ -19,7 +20,7 @@ const info = { info: { author: "xcode", version: 1 } };
 function shoot(svg, view, width, height, file) {
   const page = join(temp, "page.html");
   writeFileSync(page, `<!doctype html><style>body{margin:0}svg{display:block}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" width="${width}" height="${height}">${svg}</svg>`);
-  execFileSync(chrome, ["--headless", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1", "--default-background-color=00000000", `--window-size=${width},${height}`, `--screenshot=${file}`, `file://${page}`], { stdio: "ignore", timeout: 60000 });
+  execFileSync(chrome, ["--headless", "--no-sandbox", "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1", "--default-background-color=00000000", `--window-size=${width},${height}`, `--screenshot=${file}`, `file://${page}`], { stdio: "ignore", timeout: 60000 });
 }
 
 /** `atlas` groups small pictures into one texture. */
@@ -48,14 +49,17 @@ const whole = (k) => {
 };
 for (const [k, { L, H }] of Object.entries(KINDS)) save(`${k}-whole`, null, whole(k), centred(2.5 * L, 3.5 * H), (2.5 * L * 480) / (2.5 * L), (3.5 * H * 480) / (2.5 * L));
 for (const [name, [w, h, svg]] of Object.entries(PARTS)) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
-for (const style of ["thep", "tre", "vang"]) save(`knife-${style}`, "Effects", knife(style), "0 0 72 350", 144, 700);
+for (const style of ["thep", "tre", "vang"]) save(`knife-${style}`, "Effects", knife(style), "0 0 132 350", 264, 700);
 for (const [name, scene] of Object.entries(SCENES)) {
   save(`${name}-back`, null, scene.backdrop(), "0 0 1600 738", 1920, 886);
   save(`${name}-board`, null, scene.board(), "-80 0 1440 600", 2592, 1080);
 }
+save("map", null, map(assets), "0 0 1600 738", 1920, 886);
 save("oil", null, oil(), "0 0 1000 460", 1500, 690);
 
 const loc = KINDS.loc, e = eye("loc");
 const hero = `${defs("loc")}<g transform="translate(${-0.62 * loc.L} 0) rotate(10)">${tail("loc")}</g>${body("loc")}<g transform="translate(${e.x + 5} ${e.y - 4}) scale(${e.r / 50})">${PARTS.pupil[2]}</g><path d="M${e.x - 18} ${e.y - 22}L${e.x + 14} ${e.y - 17}" stroke="#3B2116" stroke-width="7" stroke-linecap="round"/>`;
 if ("icon".includes(filter)) shoot(icon(hero), "0 0 1024 1024", 1024, 1024, join(assets, "AppIcon.appiconset/icon.png"));
+// The launch screen: the hero on its own, 260 by 160 points.
+save("launch-fish", null, `<g transform="rotate(-10)">${hero}</g>`, centred(325, 200), 780, 480);
 rmSync(temp, { recursive: true });

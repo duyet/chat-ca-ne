@@ -21,7 +21,7 @@ struct KnivesView: View {
             model.feedback.play(.chop)
         } label: {
             VStack(spacing: 8) {
-                Image(decorative: Art.texture("knife-\(knife.rawValue)").cgImage(), scale: 2)
+                Art.image("knife-\(knife.rawValue)")
                     .resizable()
                     .scaledToFit()
                     .rotationEffect(.degrees(35))

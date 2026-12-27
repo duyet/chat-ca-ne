@@ -49,9 +49,20 @@ final class GameUITests: XCTestCase {
         pause(0.5)
         keep("03-knives")
         app.buttons["Quay lại"].tap()
+        app.buttons["book"].tap()
+        XCTAssertTrue(app.buttons["fish-ho"].waitForExistence(timeout: 5))
+        app.buttons["fish-loc"].tap()
+        pause(0.6)
+        keep("03-book")
+        app.buttons["fish-ho"].tap()
+        XCTAssertTrue(app.staticTexts["???"].waitForExistence(timeout: 5))
+        pause(0.6)
+        keep("03-book-unknown")
+        app.buttons["Quay lại"].tap()
         app.buttons["Cài đặt"].tap()
         XCTAssertTrue(app.switches["Âm thanh"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.switches["Nhạc nền"].exists)
+        pause(0.4)
         keep("04-settings")
     }
 
@@ -256,7 +267,7 @@ final class GameUITests: XCTestCase {
         launch("-demoLevelsDone", "10")
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         try checkButtons("menu")
-        for page in ["levels", "knives", "Cài đặt"] {
+        for page in ["levels", "knives", "book", "Cài đặt"] {
             app.buttons[page].tap()
             XCTAssertTrue(app.buttons["Quay lại"].waitForExistence(timeout: 5))
             try checkButtons(page)

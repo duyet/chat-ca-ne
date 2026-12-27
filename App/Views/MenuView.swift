@@ -68,13 +68,14 @@ struct MenuView: View {
             Button("Chơi màn \(nextLevel)") { model.go(to: .game(nextLevel)) }
                 .buttonStyle(ChunkyButton())
                 .accessibilityIdentifier("play")
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 Button("Màn") { model.go(to: .levels) }.accessibilityIdentifier("levels")
                     .accessibilityLabel("Chọn màn")
                 Button("Dao") { model.go(to: .knives) }.accessibilityIdentifier("knives")
                     .accessibilityLabel("Chọn dao")
+                Button("Sổ cá") { model.go(to: .book) }.accessibilityIdentifier("book")
             }
-            .buttonStyle(ChunkyButton(color: .cream, ink: .ink))
+            .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
         }
     }
 }

@@ -4,19 +4,25 @@ import { flower } from "./scenes.mjs";
 
 const line = (d, w, c = INK, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 
-/** 72 x 350, the blade's centre is at 36,110. */
+/** 132 x 350, the blade's centre is at 66,110. */
 export function knife(style) {
-  const c = {
-    thep: { a: "#FFFFFF", b: "#C9D6DE", d: "#8499A6", h: "#8A4F2B", h2: "#5F3219", ring: "#E0AC48" },
-    tre: { a: "#F6FFF8", b: "#BFE3D0", d: "#6FA58C", h: "#DCC765", h2: "#A98F35", ring: "#7FA63B" },
-    vang: { a: "#FFF9D2", b: "#FFDD66", d: "#D9951B", h: "#C22A26", h2: "#7F1518", ring: "#FFE27A" },
-  }[style];
-  const blade = "M36 6Q50 16 50 46V214H22V46Q22 16 36 6Z";
-  const dots = style === "tre" ? [252, 284, 316].map((y) => line(`M21 ${y}H51`, 5, c.h2)).join("") : [250, 282, 314].map((y) => `<circle cx="36" cy="${y}" r="4.6" fill="${c.ring}" stroke="${INK}" stroke-width="2"/>`).join("");
-  return `<defs><linearGradient id="bl"><stop offset="0" stop-color="${c.b}"/><stop offset=".28" stop-color="${c.a}"/><stop offset=".5" stop-color="${c.b}"/><stop offset=".52" stop-color="${c.d}"/><stop offset="1" stop-color="${c.d}"/></linearGradient><linearGradient id="ha"><stop offset="0" stop-color="${c.h}"/><stop offset="1" stop-color="${c.h2}"/></linearGradient></defs>
-<path d="${blade}" fill="url(#bl)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${line("M29 52V190", 3.5, "#fff", 'opacity=".9"')}
-<rect x="19" y="224" width="34" height="118" rx="16" fill="url(#ha)" stroke="${INK}" stroke-width="5"/>${dots}
-<rect x="16" y="208" width="40" height="20" rx="7" fill="${c.ring}" stroke="${INK}" stroke-width="4.5"/>`;
+  const metal = (b, a, d) => `<linearGradient id="bl"><stop offset="0" stop-color="${b}"/><stop offset=".28" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset=".52" stop-color="${d}"/><stop offset="1" stop-color="${d}"/></linearGradient>`;
+  const wood = (a, b) => `<linearGradient id="ha"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const ring = (c, w = 40) => `<rect x="${66 - w / 2}" y="208" width="${w}" height="20" rx="7" fill="${c}" stroke="${INK}" stroke-width="4.5"/>`;
+  // The home knife: slim and pointed.
+  if (style === "thep") return `<defs>${metal("#C9D6DE", "#FFFFFF", "#8499A6")}${wood("#8A4F2B", "#5F3219")}</defs>
+<path d="M66 6Q80 16 80 46V214H52V46Q52 16 66 6Z" fill="url(#bl)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${line("M59 52V190", 3.5, "#fff", 'opacity=".9"')}
+<rect x="49" y="224" width="34" height="118" rx="16" fill="url(#ha)" stroke="${INK}" stroke-width="5"/>${[250, 282, 314].map((y) => `<circle cx="66" cy="${y}" r="4.6" fill="#E0AC48" stroke="${INK}" stroke-width="2"/>`).join("")}${ring("#E0AC48")}`;
+  // The market cleaver: a wide blade on a bamboo handle.
+  if (style === "tre") return `<defs><linearGradient id="bl"><stop offset="0" stop-color="#F4FBFF"/><stop offset=".16" stop-color="#F4FBFF"/><stop offset=".18" stop-color="#B7C6CD"/><stop offset=".8" stop-color="#92A4AD"/><stop offset="1" stop-color="#6E808A"/></linearGradient>${wood("#E6D06C", "#A3882F")}</defs>
+<path d="M36 26Q34 12 48 12L90 16Q102 17 102 30V190Q102 206 88 206H50Q38 206 38 192Z" fill="url(#bl)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="86" cy="36" r="7.5" fill="#5B4632" stroke="${INK}" stroke-width="3.5"/>${line("M60 60V180", 4, "#fff", 'opacity=".45"')}${line("M92 70V176", 3, "#5C6E78", 'opacity=".6"')}
+<rect x="48" y="222" width="36" height="120" rx="12" fill="url(#ha)" stroke="${INK}" stroke-width="5"/>${[252, 284, 316].map((y) => line(`M50 ${y}Q66 ${y + 7} 82 ${y}`, 5, "#8A7022")).join("")}<path d="M84 270q20 -14 26 4q-14 10 -26 2Z" fill="#7DB34A" stroke="${INK}" stroke-width="3.5"/>${ring("#7FA63B", 46)}`;
+  // The festival sabre: a gold curve with clouds, and a red tassel.
+  return `<defs>${metal("#FFDD66", "#FFF9D2", "#E0A222")}${wood("#D23A30", "#8B171B")}</defs>
+<path d="M66 316Q50 326 56 346M66 316Q66 330 66 349M66 316Q82 326 76 346" fill="none" stroke="#E4412B" stroke-width="6" stroke-linecap="round"/>
+<path d="M88 6Q60 22 54 62Q48 108 54 160L50 214H84Q90 160 84 112Q78 60 88 6Z" fill="url(#bl)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${line("M62 70Q57 120 61 188", 3.5, "#fff", 'opacity=".9"')}
+${[84, 128, 172].map((y) => line(`M70 ${y}q8 -9 9 1q-2 6 -8 3`, 3, "#A8690F")).join("")}
+<rect x="50" y="224" width="32" height="92" rx="13" fill="url(#ha)" stroke="${INK}" stroke-width="5"/>${line("M52 246L80 262M52 266L80 282M52 286L80 302", 4, "#FFD45A")}<path d="M34 214Q66 200 98 214Q94 232 66 230Q38 232 34 214Z" fill="#FFD45A" stroke="${INK}" stroke-width="4.5"/>`;
 }
 
 const spiral = (r) => { let d = "M0 0"; for (let i = 1; i <= 60; i++) { const t = i / 60, a = t * 4.6 * Math.PI; d += `L${(Math.cos(a) * r * t).toFixed(1)} ${(Math.sin(a) * r * t).toFixed(1)}`; } return d; };
@@ -52,6 +58,6 @@ ${Array.from({ length: 14 }, (_, i) => `<path d="M430 470L${430 + 1400 * Math.co
 <path d="M-40 790Q512 700 1064 790V1080H-40Z" fill="#9C6532"/><path d="M-40 750Q512 660 1064 750V985Q512 1010 -40 985Z" fill="url(#wd)" stroke="${INK}" stroke-width="16"/>
 ${line("M20 830Q320 780 560 802T1010 822M10 915Q360 875 640 905T1010 900", 9, "#C98A48", 'opacity=".8"')}
 <ellipse cx="400" cy="840" rx="300" ry="42" fill="${INK}" opacity=".3"/>
-<g transform="translate(890 330) rotate(10) scale(2.35)"><g transform="translate(-36 -110)">${knife("thep")}</g></g>
+<g transform="translate(890 330) rotate(10) scale(2.35)"><g transform="translate(-66 -110)">${knife("thep")}</g></g>
 <g transform="translate(400 520) rotate(-24) scale(3.3)">${fishSvg}</g>`;
 }

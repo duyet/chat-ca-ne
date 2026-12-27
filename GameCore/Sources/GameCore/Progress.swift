@@ -26,6 +26,8 @@ public struct Record: Codable, Equatable, Sendable {
 public struct Progress: Codable, Equatable, Sendable {
     /// The fastest run of each finished level, by level number.
     public private(set) var best: [Int: Record] = [:]
+    /// The most stars one run of each finished level earned, 1 to 3.
+    public private(set) var stars: [Int: Int] = [:]
     public private(set) var knife = KnifeStyle.thep
     public var soundOn = true
     public var musicOn = true
@@ -43,6 +45,8 @@ public struct Progress: Codable, Equatable, Sendable {
         best = read(.best, or: [:]).filter { id, record in
             Level.all.contains { $0.id == id } && record.time.isFinite && record.time > 0 && record.misses >= 0
         }
+        let saved = read(.stars, or: [Int: Int]())
+        for (id, record) in best { stars[id] = min(3, max(saved[id] ?? 1, Self.count(record, on: id))) }
         soundOn = read(.soundOn, or: true)
         musicOn = read(.musicOn, or: true)
         hapticsOn = read(.hapticsOn, or: true)
@@ -59,9 +63,19 @@ public struct Progress: Codable, Equatable, Sendable {
     /// Returns true when this is a new best time.
     @discardableResult
     public mutating func finish(level: Int, _ record: Record) -> Bool {
+        stars[level] = max(stars[level] ?? 1, Self.count(record, on: level))
         if let old = best[level], old.time <= record.time { return false }
         best[level] = record
         return true
+    }
+
+    private static func count(_ record: Record, on level: Int) -> Int {
+        Level.all.first { $0.id == level }?.stars(for: record).count { $0 } ?? 1
+    }
+
+    /// A species is in the fish book once a level with it is finished.
+    public func hasCaught(_ kind: FishKind) -> Bool {
+        Level.all.contains { best[$0.id] != nil && $0.fish.contains { $0.kind == kind } }
     }
 
     public mutating func choose(_ knife: KnifeStyle) {

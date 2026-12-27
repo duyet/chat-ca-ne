@@ -121,8 +121,8 @@ final class GameScene: SKScene {
         for text in Talk.teases + Talk.bossHits { _ = Art.bubble(text) }
         if level.steamy { addSmoke() }
 
-        let picture = Art.sprite("knife-\(style.rawValue)", width: 72, height: 350)
-        // The centre of the blade is at 36, 110 in the picture.
+        let picture = Art.sprite("knife-\(style.rawValue)", width: 132, height: 350)
+        // The centre of the blade is at 66, 110 in the picture.
         picture.anchorPoint = CGPoint(x: 0.5, y: 1 - 110.0 / 350)
         knife.addChild(picture)
         let aim = Art.sprite("aim", width: 40, height: 40)
