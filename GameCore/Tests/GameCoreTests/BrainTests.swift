@@ -208,6 +208,11 @@ import Testing
         }
         #expect(last.count == 3)
         #expect(deck.deal(.ro, .last) != nil)
+        // Polite fish stay polite.
+        var soft = TauntDeck(counts: ["loc.near": 3, "any.near": 3, "bold.near": 3, "soft.near": 1], seed: 1)
+        #expect(soft.deal(.loc, .near, sass: .polite) == "taunt.soft.near.0")
+        #expect(soft.deal(.loc, .near, sass: .polite) == nil)
+        #expect(soft.deal(.loc, .near, sass: .unbearable)?.hasPrefix("taunt.bold") == true)
         var empty = TauntDeck(counts: [:], seed: 1)
         #expect(empty.deal(.ro, .near) == nil)
     }
@@ -237,5 +242,21 @@ import Testing
         let outside: Set<TauntCause> = [.retry, .back, .help, .spared, .bowl, .spill]
         let missing = Set(TauntCause.allCases).subtracting(seen).subtracting(outside)
         #expect(missing.isEmpty)
+    }
+}
+
+@Suite struct DemoTests {
+    /// The UI tests rely on these games.
+    @Test(arguments: 1...20) func theDemoEndsAsWanted(id: Int) {
+        for winning in [true, false] where winning || id >= 5 {
+            let seed = AutoPlayer.demoSeed(winning: winning) { Game(level: Level.all[id - 1], seed: $0) }
+            var game = Game(level: Level.all[id - 1], seed: seed)
+            var player = AutoPlayer.demo(winning: winning)
+            while !game.isOver, game.elapsed < 120 {
+                player.act(on: &game)
+                _ = game.step(1.0 / 120)
+            }
+            #expect(game.isWon == winning && game.isLost != winning)
+        }
     }
 }

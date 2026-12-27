@@ -7,11 +7,6 @@ struct MenuView: View {
     @Environment(\.accessibilityReduceMotion) private var calm
     @State private var scene: GameScene?
 
-    /// The first level that is not finished yet, or the last one.
-    private var nextLevel: Int {
-        Level.all.first { model.progress.best[$0.id] == nil }?.id ?? Level.all.count
-    }
-
     var body: some View {
         GeometryReader { space in
             ZStack {
@@ -37,7 +32,7 @@ struct MenuView: View {
                 VStack {
                     HStack {
                         Spacer()
-                        RoundIcon(name: "gearshape.fill", label: "Cài đặt") { model.go(to: .settings) }
+                        RoundIcon(name: "gearshape.fill", label: tr("settings.title"), id: "settings") { model.go(to: .settings) }
                     }
                     Spacer()
                 }
@@ -46,9 +41,11 @@ struct MenuView: View {
             }
             .onAppear {
                 // Cá lóc, the hero, keeps slipping past the knife.
-                let scene = GameScene(
-                    level: Level.all[2], knife: model.progress.knife, calm: calm, seed: .random(in: 0...UInt64.max),
-                    role: .attract)
+                var setup = GameScene.Setup(level: Level.all[4])
+                setup.knife = model.progress.knife
+                setup.calm = calm
+                setup.role = .attract
+                let scene = GameScene(setup)
                 scene.insets = UIEdgeInsets(space.safeAreaInsets)
                 self.scene = scene
             }
@@ -57,23 +54,31 @@ struct MenuView: View {
     }
 
     private var controls: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let next = model.progress.nextLevel
+        return VStack(alignment: .leading, spacing: 9) {
             Text(AppModel.name)
-                .font(.system(size: 54, weight: .black, design: .rounded))
+                .font(.system(size: 50, weight: .black, design: .rounded))
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
                 .foregroundStyle(Color(UIColor(hex: 0xFFD94A)))
                 .shadow(color: .ink, radius: 0, x: 0, y: 4)
                 .accessibilityAddTraits(.isHeader)
-            Button("Chơi màn \(nextLevel)") { model.go(to: .game(nextLevel)) }
+            Text(tr("menu.subtitle"))
+                .rounded(.subheadline, .heavy)
+                .foregroundStyle(.white)
+                .shadow(color: .ink, radius: 0, x: 0, y: 2)
+            Chip(icon: "flame.fill", text: tr("cook.level", model.progress.cook.level, model.progress.cook.title))
+            Button(tr("menu.play", next)) { model.go(to: .game(Play(level: next))) }
                 .buttonStyle(ChunkyButton())
                 .accessibilityIdentifier("play")
             HStack(spacing: 8) {
-                Button("Màn") { model.go(to: .levels) }.accessibilityIdentifier("levels")
-                    .accessibilityLabel("Chọn màn")
-                Button("Dao") { model.go(to: .knives) }.accessibilityIdentifier("knives")
-                    .accessibilityLabel("Chọn dao")
-                Button("Sổ cá") { model.go(to: .book) }.accessibilityIdentifier("book")
+                Button(tr("menu.levels")) { model.go(to: .levels) }.accessibilityIdentifier("levels")
+                Button(tr("menu.practice")) { model.go(to: .practice) }.accessibilityIdentifier("practice")
+            }
+            .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
+            HStack(spacing: 8) {
+                Button(tr("menu.knives")) { model.go(to: .knives) }.accessibilityIdentifier("knives")
+                Button(tr("menu.book")) { model.go(to: .book) }.accessibilityIdentifier("book")
             }
             .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
         }

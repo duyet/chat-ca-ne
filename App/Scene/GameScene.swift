@@ -9,15 +9,32 @@ final class GameScene: SKScene {
         case attract
     }
 
+    /// Everything one try needs to know.
+    struct Setup {
+        var level: Level
+        var knife = KnifeStyle.thep
+        var kit = Kit()
+        var isHard = false
+        var isAssisted = false
+        var losses = 0
+        var calm = false
+        var seed = UInt64.random(in: 0...UInt64.max)
+        var role = Role.play
+    }
+
     var onEvent: (GameEvent) -> Void = { _ in }
     var onTick: (Game) -> Void = { _ in }
     var onFirstTouch: () -> Void = {}
+    /// A long press is ready to become a heavy chop.
+    var onCharged: () -> Void = {}
     /// The frame report of the performance test.
     var onMeasured: (String) -> Void = { _ in }
     /// The clock runs only while this is true.
     var isRunning = true
-    /// Shows a hand that taps at the right moment.
+    /// Shows a hand that does the right thing at the right moment.
     var showsHand = false
+    /// The hint is on the screen, and bubbles must keep off it.
+    var hasHint = false
     var insets = UIEdgeInsets.zero {
         didSet { if insets != oldValue { layOut() } }
     }
@@ -34,12 +51,21 @@ final class GameScene: SKScene {
     private let world = SKNode()
     private let knife = SKNode()
     private let knifeShadow: SKSpriteNode
+    private let charge: SKSpriteNode
     private let hand = SKNode()
-    private var fishNodes: [FishNode] = []
-    private var bubbles: [SKSpriteNode] = []
+    private var fishNodes: [Int: FishNode] = [:]
+    private var toppingNodes: [Int: SKSpriteNode] = [:]
+    private var pieceNodes: [Int: SKSpriteNode] = [:]
+    private var landings: [SKSpriteNode] = []
+    private var bubble: (fish: Int, node: SKNode, box: Box, left: Double)?
     private var marks: [SKSpriteNode] = []
     private var nextMark = 0
     private var sparks: [SKSpriteNode] = []
+    private var popups: [SKSpriteNode] = []
+    private var nextPopup = 0
+    private let juice: SKSpriteNode
+    private let spill: SKSpriteNode
+    private let edge: SKSpriteNode
     private var laidOutSize = CGSize.zero
 
     private var lastTime: TimeInterval?
@@ -47,26 +73,38 @@ final class GameScene: SKScene {
     private var clock = 0.0
     /// Seconds left of the short stop after a hit.
     private var hitStop = 0.0
+    /// Seconds left of the slow motion after a near miss.
+    private var slowLeft = 0.0
+    /// The blade shakes in the board until then.
+    private var stuckUntil = 0.0
     private var attractWait = 1.0
+    private var nextDance = 0.0
     private var finger: UITouch?
+    private var gesture: Gesture?
+    private var wasCharged = false
     #if DEBUG
         private var meter = LaunchOptions.current.measures ? FrameMeter() : nil
     #endif
 
     private static let step = 1.0 / 120
 
-    init(level: Level, knife style: KnifeStyle, calm: Bool, seed: UInt64, role: Role = .play) {
-        game = Game(level: level, seed: seed)
-        self.role = role
-        self.calm = calm
-        if role == .play, LaunchOptions.current.autoPlay { autoPlayer = AutoPlayer(seed: 7) }
-        let setting = level.setting.rawValue
-        backdrop = SKSpriteNode(texture: Art.texture("\(setting)-back"))
-        knifeShadow = Art.sprite("shadow", width: 60, height: 250)
+    init(_ setup: Setup) {
+        game = Game(
+            level: setup.level, seed: setup.seed, kit: setup.kit, hard: setup.isHard, assisted: setup.isAssisted,
+            losses: setup.losses)
+        role = setup.role
+        calm = setup.calm
+        if role == .play, LaunchOptions.current.autoPlay { autoPlayer = .demo(winning: !LaunchOptions.current.loses) }
+        backdrop = SKSpriteNode(texture: Art.texture("\(setup.level.setting.rawValue)-back"))
+        knifeShadow = Art.sprite("shadow", width: 56, height: 290)
+        charge = Art.sprite("ring", width: 150, height: 150)
+        juice = Art.sprite("splat", width: 330, height: 330)
+        spill = Art.sprite("spill", width: 960, height: 430)
+        edge = Art.sprite("edge", width: 100, height: 100)
         super.init(size: CGSize(width: 100, height: 100))
         scaleMode = .resizeFill
         backgroundColor = Palette.tile
-        build(style)
+        build(setup.knife)
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }
@@ -92,10 +130,21 @@ final class GameScene: SKScene {
             oil.zPosition = 1
             world.addChild(oil)
         }
+        spill.position = board.position
+        spill.zPosition = 1.5
+        spill.isHidden = true
+        world.addChild(spill)
+        juice.zPosition = 38
+        juice.isHidden = true
+        world.addChild(juice)
+        edge.zPosition = 60
+        edge.colorBlendFactor = 1
+        edge.isHidden = true
+        addChild(edge)
 
         // Everything a chop needs is made now and reused later.
-        for _ in 0..<20 {
-            let mark = Art.sprite("mark", width: 26, height: 118)
+        for _ in 0..<60 {
+            let mark = Art.sprite("mark", width: 20, height: 118)
             mark.zPosition = 2
             mark.isHidden = true
             world.addChild(mark)
@@ -108,17 +157,22 @@ final class GameScene: SKScene {
             world.addChild(spark)
             sparks.append(spark)
         }
-        for fish in game.fish {
-            let node = FishNode(kind: fish.kind)
-            world.addChild(node)
-            fishNodes.append(node)
-            let bubble = SKSpriteNode()
-            bubble.zPosition = 45
-            bubble.isHidden = true
-            world.addChild(bubble)
-            bubbles.append(bubble)
+        for _ in 0..<8 {
+            let popup = SKSpriteNode()
+            popup.zPosition = 48
+            popup.isHidden = true
+            world.addChild(popup)
+            popups.append(popup)
         }
-        for text in Talk.teases + Talk.bossHits { _ = Art.bubble(text) }
+        if game.kit.glimpse > 0 {
+            for _ in 0..<level.atOnce {
+                let ring = Art.sprite("ring", width: 74, height: 40)
+                ring.zPosition = 3
+                ring.isHidden = true
+                world.addChild(ring)
+                landings.append(ring)
+            }
+        }
         if level.steamy { addSmoke() }
 
         let picture = Art.sprite("knife-\(style.rawValue)", width: 132, height: 350)
@@ -132,24 +186,18 @@ final class GameScene: SKScene {
         world.addChild(knife)
         knifeShadow.zPosition = 9
         world.addChild(knifeShadow)
+        charge.zPosition = 41
+        charge.isHidden = true
+        world.addChild(charge)
 
         let picturedHand = Art.sprite("hand", width: 112, height: 140)
         // The finger tip.
         picturedHand.anchorPoint = CGPoint(x: 0.5, y: 0.9)
         hand.addChild(picturedHand)
-        let ring = Art.sprite("ring", width: 90, height: 90)
-        ring.zPosition = -0.1
-        hand.addChild(ring)
         hand.zPosition = 50
         hand.isHidden = true
         world.addChild(hand)
-        if !calm {
-            picturedHand.run(.repeatForever(.sequence([.scale(to: 1.16, duration: 0.32), .scale(to: 1, duration: 0.18), .wait(forDuration: 0.1)])))
-            ring.run(.repeatForever(.sequence([
-                .group([.scale(to: 0.4, duration: 0), .fadeAlpha(to: 0, duration: 0)]), .wait(forDuration: 0.5),
-                .group([.scale(to: 1, duration: 0.1), .fadeAlpha(to: 0.9, duration: 0.05)]),
-            ])))
-        }
+        syncToppings(isNew: false)
         drawFrame()
     }
 
@@ -198,6 +246,8 @@ final class GameScene: SKScene {
         let fill = max(size.width / 1600, size.height / 738)
         backdrop.size = CGSize(width: 1600 * fill, height: 738 * fill)
         backdrop.position = CGPoint(x: size.width / 2, y: size.height / 2)
+        edge.size = CGSize(width: size.width * 1.1, height: size.height * 1.15)
+        edge.position = backdrop.position
         if size != laidOutSize {
             laidOutSize = size
             Ambience.add(game.level.setting, to: ambience, size: size, board: board, calm: calm)
@@ -219,13 +269,17 @@ final class GameScene: SKScene {
             hitStop -= passed
             if hitStop <= 0 { world.speed = 1 }
         } else if isRunning {
-            leftover += passed * LaunchOptions.current.timeScale
+            // Slow motion slows the whole game, the fish as much as the knife.
+            let pace = slowLeft > 0 ? 0.3 : 1
+            slowLeft -= passed
+            leftover += passed * pace * LaunchOptions.current.timeScale
             while leftover >= Self.step {
                 leftover -= Self.step
                 autoPlayer?.act(on: &game)
                 if role == .attract { keepMissing() }
                 for event in game.step(Self.step) { show(event) }
             }
+            watchBubble(passed)
             onTick(game)
         }
         drawFrame()
@@ -248,74 +302,232 @@ final class GameScene: SKScene {
     /// The menu's knife chops at the fish now and then, always too early.
     private func keepMissing() {
         attractWait -= Self.step
-        guard attractWait <= 0, game.fish[0].phase == .alert else { return }
+        guard attractWait <= 0, let fish = game.fish.first, fish.phase == .alert else { return }
         attractWait = 2.1
-        game.chop(at: game.fish[0].position)
+        game.chop(at: fish.position)
     }
 
     private func drawFrame() {
-        for i in fishNodes.indices {
-            fishNodes[i].update(game.fish[i], clock: clock, calm: calm, showsLine: role == .play)
+        for (i, fish) in game.fish.enumerated() {
+            node(for: fish).update(fish, knife: game.knife.position, clock: clock, calm: calm, showsLine: role == .play)
+            if !landings.isEmpty, !fish.isCut { showLanding(landings[i % landings.count], fish) }
         }
-        let blade = game.knife.position
-        // 1 is up in the air and 0 is on the board.
-        let lift: CGFloat =
-            switch game.knife.state {
-            case .ready: 1
-            case .falling(let remaining): max(0, remaining / Knife.fallTime)
-            case .recovering(let remaining): 1 - remaining / Knife.recoverTime
-            }
-        knife.position = CGPoint(x: blade.x, y: blade.y + lift * 12)
-        knife.setScale(1 + lift * 0.16)
-        knife.alpha = lift == 1 ? 0.92 : 1
-        knifeShadow.position = CGPoint(x: blade.x + lift * 26, y: blade.y - 40 - lift * 14)
-        knifeShadow.alpha = 0.8 - lift * 0.4
+        for topping in game.toppings {
+            toppingNodes[topping.id]?.position = CGPoint(x: topping.position.x, y: topping.position.y)
+        }
+        drawKnife()
+        drawEffects()
+        gloat()
         moveHand()
     }
 
-    /// Points at the fish when a tap there is the right thing to do.
+    private func node(for fish: Fish) -> FishNode {
+        if let node = fishNodes[fish.id] { return node }
+        let node = FishNode(kind: fish.kind)
+        world.addChild(node)
+        fishNodes[fish.id] = node
+        return node
+    }
+
+    /// The skill "glimpse": a faint ring where the fish wants to land.
+    private func showLanding(_ ring: SKSpriteNode, _ fish: Fish) {
+        ring.isHidden = fish.phase != .alert || fish.fake != nil
+        ring.position = CGPoint(x: fish.plan.landing.x, y: fish.plan.landing.y)
+        ring.alpha = 0.6 * game.kit.glimpse
+    }
+
+    private func drawKnife() {
+        let state = game.knife.state
+        var blade = game.knife.position
+        // 1 is up in the air and 0 is on the board.
+        var lift: CGFloat = 1
+        var turn = 0.0
+        let chop = game.knife.chop
+        switch state {
+        case .ready: break
+        case .falling(let remaining, let total):
+            lift = max(0, remaining / total)
+            turn = chop?.angle ?? 0
+            if let chop, chop.force == .slice {
+                // Runs along the cut.
+                blade = chop.point + chop.reach * (1 - 2 * lift)
+                lift *= 0.4
+            }
+        case .recovering(let remaining, let total):
+            let up = 1 - remaining / total
+            lift = up
+            turn = (chop?.angle ?? 0) * (1 - up)
+            if let chop, chop.force == .slice { blade = blade + chop.reach * (1 - up) }
+        }
+        var sway = 0.0
+        if clock < stuckUntil, !calm {
+            // Stuck in the wood: it trembles while it comes out.
+            sway = sin(clock * 70) * 0.09 * (stuckUntil - clock) / 0.2
+            lift = 0
+        }
+        let held = gesture?.charge(at: CACurrentMediaTime()) ?? 0
+        let raise = lift + held * 0.7
+        knife.position = CGPoint(x: blade.x, y: blade.y + raise * 12)
+        knife.setScale(1 + raise * 0.16)
+        knife.alpha = state == .ready ? 0.92 : 1
+        knife.zRotation = -turn + sway
+        // Long, and it runs away from the blade as the knife goes up.
+        knifeShadow.position = CGPoint(x: blade.x + raise * 40, y: blade.y - 60 - raise * 22)
+        knifeShadow.zRotation = -turn - 0.12 * raise
+        knifeShadow.alpha = 0.8 - lift * 0.35
+
+        charge.isHidden = held <= 0
+        guard held > 0 else {
+            wasCharged = false
+            return
+        }
+        charge.position = knife.position
+        charge.setScale(1.7 - 0.9 * held)
+        charge.alpha = 0.35 + 0.65 * held
+        charge.color = held >= 1 ? UIColor(hex: 0xFFD83D) : .white
+        charge.colorBlendFactor = 1
+        if held >= 1, !wasCharged {
+            wasCharged = true
+            onCharged()
+        }
+    }
+
+    private func drawEffects() {
+        let effects = game.effects
+        func fade(_ left: Double) -> CGFloat { min(1, left / 0.5) }
+        spill.isHidden = effects.spill <= 0
+        spill.alpha = fade(effects.spill)
+        juice.isHidden = effects.juice <= 0
+        juice.alpha = 0.95 * fade(effects.juice)
+        juice.position = CGPoint(x: effects.juiceSpot.x, y: effects.juiceSpot.y)
+        let looks: [(Double, UInt32, CGFloat)] = [
+            (effects.wild, 0xFF3B1F, 0.75), (effects.cold, 0x8FE3FF, 0.85), (effects.tears, 0xD9F1FF, 1),
+        ]
+        guard role == .play, let (left, color, strength) = looks.first(where: { $0.0 > 0 }) else {
+            edge.isHidden = true
+            return
+        }
+        edge.isHidden = false
+        edge.color = UIColor(hex: color)
+        edge.alpha = strength * fade(left)
+        // Tears: the frame closes in, but the middle stays clear.
+        edge.setScale(effects.tears > 0 && !calm ? 0.94 + 0.04 * sin(clock * 3) : 1)
+    }
+
+    /// Shows what to do, when it is the right moment to do it.
     private func moveHand() {
-        guard showsHand, !game.isWon, finger == nil, let fish = game.fish.first(where: { !$0.isCut }) else {
+        guard showsHand, !game.isOver, finger == nil, let fish = game.fish.first(where: { !$0.isCut }) else {
             hand.isHidden = true
             return
         }
-        switch fish.phase {
-        case .alert, .dizzy:
-            hand.isHidden = false
-            hand.position = CGPoint(x: fish.position.x, y: fish.position.y)
+        let beat = (clock * 1.5).truncatingRemainder(dividingBy: 1)
+        let spot = CGPoint(x: fish.position.x, y: fish.position.y)
+        var place = spot
+        var press = calm ? 1 : 1 + 0.14 * max(0, sin(beat * 2 * .pi))
+        switch (fish.phase, game.level.teaches) {
+        case (.alert, .feint):
+            // Rushes at the fish and does not chop.
+            let side: CGFloat = spot.x > 500 ? -1 : 1
+            place.x += side * (320 - 260 * min(1, beat * 2.2))
+            press = 1
+        case (.alert, _): break
+        case (.dizzy, .angled), (.dizzy, .slice):
+            // A swipe across the body.
+            let reach: CGFloat = game.level.teaches == .slice ? 130 : 62
+            let along = (beat * 2 - 1) * reach
+            place.x += -sin(fish.angle) * along
+            place.y += cos(fish.angle) * along
+            press = 1
+        case (.dizzy, .heavy): press = 0.9
+        case (.dizzy, _), (.showingOff, _): break
         default:
             hand.isHidden = true
+            return
         }
+        hand.isHidden = false
+        hand.position = place
+        hand.setScale(press)
     }
 
     // MARK: Events
 
     private func show(_ event: GameEvent) {
         switch event {
-        case .chopStarted, .landed, .flipped, .won, .needsHelp:
+        case .chopStarted, .landed, .won, .needsHelp, .technique, .comboLost, .entered, .twoAtOnce, .touched, .cornered, .lost:
             break
-        case .dodged(let id, _):
-            fishNodes[id].stopDancing()
+        case .dodged(let id, _), .startled(let id): fishNodes[id]?.stopActing()
+        case .woke(let id): fishNodes[id]?.act(.mimic, clock: clock, calm: calm)
+        case .sneezed(let id): fishNodes[id]?.puff()
         case .missed(let point):
-            addMark(point)
-            shake(role == .play ? 4 : 2)
-        case .teased(let id, .bubble(let roll)):
-            say(Talk.teases[roll % Talk.teases.count], id)
-        case .teased(let id, .dance):
-            if calm { say(Talk.teases[0], id) } else { fishNodes[id].dance() }
-        case .bossHit(let id, let hitsLeft):
+            if let chop = game.knife.chop { addMark(chop, at: point) }
+            shake(role == .play ? 5 : 2)
+            if role == .play { stuckUntil = clock + 0.2 }
+        case .nearly(_, let nearly, let place): show(nearly, at: place)
+        case .scratched(let id, let offset, let side):
+            fishNodes[id]?.addScar(at: offset, side: side, lean: 0, isDeep: false)
+            shake(4)
+        case .teased(let id, _, let antic, _):
+            if let antic { fishNodes[id]?.act(antic, clock: clock, calm: calm) }
+        case .hit(let id, _, let cut):
             stop(0.08)
             shake(11)
-            splash(at: fishNodes[id].position, count: 10)
-            say(Talk.bossHits[hitsLeft == 2 ? 0 : 1], id)
-        case .cut(let id, let offset):
+            if let node = fishNodes[id] {
+                node.stopActing()
+                node.addScar(at: cut.offset, side: 0, lean: cut.lean, isDeep: true)
+                splash(at: node.position, count: 10)
+            }
+        case .cut(let id, let cut):
             stop(0.09)
             shake(9)
-            bubbles[id].isHidden = true
-            fishNodes[id].split(at: offset, heading: game.fish[id].heading, calm: calm)
-            splash(at: fishNodes[id].position, count: sparks.count)
+            guard let node = fishNodes[id], let fish = game.fish.first(where: { $0.id == id }) else { break }
+            node.split(at: cut.offset, heading: fish.heading, calm: calm)
+            if game.fish.count == game.level.fish.count, game.fish.allSatisfy(\.isCut) { node.stay() }
+            splash(at: node.position, count: sparks.count)
+        case .scored(let points, let combo, let place):
+            let text = combo > 1 ? "+\(points)  ×\(combo)" : "+\(points)"
+            pop(text, at: place + Vec(0, 70), size: combo > 1 ? 44 : 38, color: UIColor(hex: 0xFFE14D))
+        case .toppingCame: syncToppings(isNew: true)
+        case .toppingChopped(let topping):
+            syncToppings(isNew: true)
+            shake(4)
+            splash(at: CGPoint(x: topping.position.x, y: topping.position.y), count: topping.kind == .golden ? 14 : 5)
+        case .pieceGone, .ate, .toppingLeft, .toppingStolen: syncToppings(isNew: true)
+        case .broke(let topping):
+            syncToppings(isNew: true)
+            shake(9)
+            splash(at: CGPoint(x: topping.position.x, y: topping.position.y), count: 12)
+        case .blocked(let topping):
+            // It tips when the blade or a fish really hits it.
+            shake(6)
+            guard !calm, let node = toppingNodes[topping.id] else { break }
+            node.run(.sequence([.rotate(toAngle: 0.22, duration: 0.05), .rotate(toAngle: -0.14, duration: 0.08), .rotate(toAngle: 0, duration: 0.08)]))
+        case .bossPhase(let id, _):
+            syncToppings(isNew: true)
+            shake(16)
+            if let node = fishNodes[id] { splash(at: node.position, count: sparks.count) }
+        case .charging: break
+        case .interrupted(let id):
+            stop(0.1)
+            shake(10)
+            if let node = fishNodes[id] { splash(at: node.position, count: 12) }
+        case .quake:
+            syncToppings(isNew: true)
+            shake(22)
+        case .spared:
+            for node in fishNodes.values where !calm {
+                node.run(.sequence([.wait(forDuration: 0.4), .moveBy(x: 0, y: 700, duration: 0.7)]))
+            }
         }
         onEvent(event)
+    }
+
+    /// The true distance or time, and a breath of slow motion when it was
+    /// really close.
+    private func show(_ nearly: Nearly, at place: Vec) {
+        guard role == .play else { return }
+        let (text, isClose) = nearly.label
+        pop(text, at: place + Vec(0, 92), size: isClose ? 46 : 34, color: isClose ? UIColor(hex: 0xFF9C8A) : .white)
+        if isClose, !calm { slowLeft = 0.26 }
     }
 
     /// Everything holds still for a moment, so a hit feels heavy.
@@ -325,42 +537,140 @@ final class GameScene: SKScene {
         world.speed = 0
     }
 
-    private func addMark(_ point: Vec) {
+    private func addMark(_ chop: Chop, at point: Vec) {
         let mark = marks[nextMark]
         nextMark = (nextMark + 1) % marks.count
         mark.position = CGPoint(x: point.x, y: point.y)
+        mark.zRotation = -chop.angle
+        let length = chop.force == .slice ? 2 * chop.reach.length + 30 : 118
+        mark.size = CGSize(width: chop.force == .heavy ? 30 : 18, height: length)
         mark.isHidden = false
     }
 
-    private func say(_ text: String, _ id: Int) {
-        let bubble = bubbles[id]
-        let texture = Art.bubble(text)
-        let size = Art.bubbleSize(texture)
-        bubble.removeAllActions()
-        bubble.texture = texture
-        bubble.size = size
-        bubble.isHidden = false
-        bubble.alpha = 1
-        // Above the fish, or below it near the top edge.
-        let fish = game.fish[id]
-        let gap = fish.kind.halfHeight * 1.3 + 48
-        // The hint covers the top edge.
-        let y = fish.position.y + gap > Board.height - 50 ? fish.position.y - gap : fish.position.y + gap
-        let half = size.width / 2
-        bubble.position = CGPoint(x: min(max(fish.position.x, half), Board.width - half), y: y)
-        if calm {
-            bubble.setScale(1)
-        } else {
-            bubble.setScale(0.4)
-            bubble.run(.sequence([.scale(to: 1.1, duration: 0.09), .scale(to: 1, duration: 0.06)]))
+    // MARK: Toppings
+
+    /// Brings the pictures in line with the game.
+    private func syncToppings(isNew: Bool) {
+        let live = Set(game.toppings.map(\.id))
+        for (id, node) in toppingNodes where !live.contains(id) {
+            toppingNodes[id] = nil
+            node.removeFromParent()
         }
-        bubble.run(.sequence([.wait(forDuration: 0.85), .fadeOut(withDuration: 0.15), .hide()]))
+        for topping in game.toppings where toppingNodes[topping.id] == nil {
+            let node = Art.topping(topping.kind)
+            node.position = CGPoint(x: topping.position.x, y: topping.position.y)
+            node.zPosition = topping.kind.isSolid ? 8.5 : 8
+            world.addChild(node)
+            toppingNodes[topping.id] = node
+            if isNew, !calm {
+                node.setScale(0.1)
+                node.run(.sequence([.scale(to: 1.15, duration: 0.14), .scale(to: 1, duration: 0.08)]))
+            }
+            if topping.kind == .golden, !calm {
+                node.run(.repeatForever(.sequence([.rotate(toAngle: 0.25, duration: 0.3), .rotate(toAngle: -0.25, duration: 0.3)])))
+            }
+        }
+        let left = Set(game.pieces.map(\.id))
+        for (id, node) in pieceNodes where !left.contains(id) {
+            pieceNodes[id] = nil
+            node.removeFromParent()
+        }
+        for piece in game.pieces where pieceNodes[piece.id] == nil {
+            let node = Art.piece(piece)
+            node.position = CGPoint(x: piece.position.x, y: piece.position.y)
+            node.zPosition = 7 + CGFloat(piece.id % 90) * 0.01
+            world.addChild(node)
+            pieceNodes[piece.id] = node
+            guard !calm else { continue }
+            // Hops apart where the blade went in.
+            let away = piece.middle - (piece.face.0 + piece.face.1) * 0.5 - piece.position
+            let hop = away * (10 / max(away.length, 1))
+            node.position.x -= hop.x
+            node.position.y -= hop.y
+            node.run(.sequence([
+                .group([.moveBy(x: hop.x * 1.6, y: hop.y * 1.6 + 12, duration: 0.08), .scale(to: 1.1, duration: 0.08)]),
+                .group([.moveBy(x: -hop.x * 0.6, y: -hop.y * 0.6 - 12, duration: 0.09), .scale(to: 1, duration: 0.09)]),
+            ]))
+        }
+    }
+
+    // MARK: Words
+
+    /// Says a line in a free place. Returns false when there is none.
+    @discardableResult
+    func say(_ text: String, _ id: Int) -> Bool {
+        let words = Art.bubble(text)
+        let size = Vec(words.size.width, words.size.height)
+        guard let fish = game.fish.first(where: { $0.id == id }),
+            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint)
+        else { return false }
+        bubble?.node.removeFromParent()
+        let node = SKNode()
+        node.position = CGPoint(x: box.centre.x, y: box.centre.y)
+        node.zPosition = 45
+        node.addChild(words)
+        // The tip points at who speaks.
+        let away = fish.position - box.centre
+        let tip = Art.sprite("tip", width: 40, height: 36)
+        let isBelow = abs(away.y) * box.half.x > abs(away.x) * box.half.y
+        if isBelow {
+            let side: CGFloat = away.y < 0 ? -1 : 1
+            tip.position = CGPoint(x: min(max(away.x, 34 - box.half.x), box.half.x - 34), y: side * (box.half.y + 10))
+            tip.zRotation = side < 0 ? 0 : .pi
+        } else {
+            let side: CGFloat = away.x < 0 ? -1 : 1
+            tip.position = CGPoint(x: side * (box.half.x + 10), y: 0)
+            tip.zRotation = side < 0 ? -.pi / 2 : .pi / 2
+        }
+        tip.zPosition = 0.1
+        node.addChild(tip)
+        world.addChild(node)
+        if !calm {
+            node.setScale(0.4)
+            node.run(.sequence([.scale(to: 1.1, duration: 0.09), .scale(to: 1, duration: 0.06)]))
+        }
+        bubble = (id, node, box, min(2.2, 0.9 + 0.03 * Double(text.count)))
+        return true
+    }
+
+    /// A bubble goes when its time is up, or when a fish needs the place.
+    private func watchBubble(_ passed: Double) {
+        guard let (fish, node, box, left) = bubble else { return }
+        guard left > passed, Bubble.isClear(box, in: game, hint: hasHint) else {
+            node.run(.sequence([.fadeOut(withDuration: calm ? 0 : 0.07), .removeFromParent()]))
+            bubble = nil
+            return
+        }
+        bubble = (fish, node, box, left - passed)
+    }
+
+    /// Points and distances jump up and fade.
+    func pop(_ text: String, at place: Vec, size: CGFloat, color: UIColor) {
+        guard role == .play else { return }
+        let popup = popups[nextPopup]
+        nextPopup = (nextPopup + 1) % popups.count
+        let texture = Art.label(text, size: size, color: color)
+        popup.removeAllActions()
+        popup.texture = texture
+        popup.size = texture.size()
+        popup.setScale(1)
+        let half = popup.size.width / 2
+        popup.position = CGPoint(x: min(max(place.x, half), Board.width - half), y: min(place.y, Board.height - 20))
+        popup.alpha = 1
+        popup.isHidden = false
+        let leave = SKAction.sequence([.wait(forDuration: 0.55), .fadeOut(withDuration: 0.2), .hide()])
+        guard !calm else { return popup.run(leave) }
+        popup.setScale(0.5)
+        popup.run(.group([
+            .sequence([.scale(to: 1.15, duration: 0.08), .scale(to: 1, duration: 0.06)]),
+            .moveBy(x: 0, y: 34, duration: 0.7), leave,
+        ]))
     }
 
     /// Fish scales and stars fly out.
     private func splash(at point: CGPoint, count: Int) {
         guard !calm else { return }
-        for i in 0..<count {
+        for i in 0..<min(count, sparks.count) {
             let spark = sparks[i]
             spark.removeAllActions()
             spark.position = point
@@ -392,33 +702,86 @@ final class GameScene: SKScene {
             ]))
     }
 
+    /// The fish that is left celebrates behind the card.
+    private func gloat() {
+        guard game.isLost, !calm, clock >= nextDance, let winner = game.fish.first(where: { !$0.isCut }) else { return }
+        nextDance = clock + 1.1
+        fishNodes[winner.id]?.act(.dance, clock: clock, calm: false)
+    }
+
     // MARK: Touch
 
-    /// A tap chops there. A drag carries the knife, and lifting the finger chops.
+    /// A tap chops there. A drag carries the knife, and lifting the finger
+    /// chops. A long press is a heavy chop, a short swipe leans the blade, and
+    /// a long one cuts all along the way.
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard role == .play, isRunning, finger == nil, let touch = touches.first else { return }
         finger = touch
         if !game.hasStarted { onFirstTouch() }
-        game.moveKnife(to: spot(touch))
+        gesture = Gesture(at: point(touch), time: touch.timestamp)
+        game.touch(at: spot(touch))
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let finger, touches.contains(finger), isRunning else { return }
+        gesture?.move(to: point(finger))
         game.moveKnife(to: spot(finger))
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let finger, touches.contains(finger) else { return }
         self.finger = nil
-        if isRunning { game.chop(at: spot(finger)) }
+        defer { gesture = nil }
+        guard isRunning, let move = gesture?.end(at: point(finger), time: finger.timestamp), let start = gesture?.start else { return }
+        let end = spot(finger)
+        let from = board(start)
+        switch move {
+        case .tap, .drag: game.chop(at: end)
+        case .hold: game.chop(Chop(at: end, force: .heavy))
+        case .swipe: game.chop(.angled(from: from, to: end))
+        case .slice: game.chop(.slice(from: from, to: end))
+        }
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if let finger, touches.contains(finger) { self.finger = nil }
+        guard let finger, touches.contains(finger) else { return }
+        self.finger = nil
+        gesture = nil
     }
 
-    private func spot(_ touch: UITouch) -> Vec {
-        let point = touch.location(in: world)
+    /// Where the finger is, in points of the screen.
+    private func point(_ touch: UITouch) -> Vec {
+        let point = touch.location(in: self)
         return Vec(point.x, point.y)
+    }
+
+    /// The same place on the board.
+    private func board(_ point: Vec) -> Vec {
+        Vec((point.x - world.position.x) / world.xScale, (point.y - world.position.y) / world.yScale)
+    }
+
+    private func spot(_ touch: UITouch) -> Vec { board(point(touch)) }
+}
+
+extension Nearly {
+    /// "Hụt 2 mm", and whether that was a hair's breadth.
+    @MainActor fileprivate var label: (text: String, isClose: Bool) {
+        switch self {
+        case .gap(let units):
+            let gap = max(1, Int((units * Nearly.millimetres).rounded(.up)))
+            return (tr("near.gap", gap), gap <= 4)
+        case .off(let units):
+            let gap = max(1, Int((units * Nearly.millimetres).rounded(.up)))
+            return (tr("near.off", gap), gap <= 2)
+        case .late(let seconds): return (tr("near.late", seconds.hundredths), seconds <= 0.07)
+        case .early(let seconds): return (tr("near.early", seconds.hundredths), seconds <= 0.07)
+        }
+    }
+}
+
+extension Double {
+    /// "0,06"; never "0,00".
+    @MainActor fileprivate var hundredths: String {
+        max(self, 0.01).formatted(.number.precision(.fractionLength(2)).locale(Strings.shared.locale))
     }
 }

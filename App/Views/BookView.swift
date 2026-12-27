@@ -8,7 +8,7 @@ struct BookView: View {
     @State private var kind = FishKind.ro
 
     var body: some View {
-        Page(title: "Sổ cá", setting: .river) {
+        Page(title: tr("book.title"), setting: .river) {
             HStack(spacing: 14) {
                 VStack(spacing: 6) {
                     ForEach(FishKind.allCases, id: \.self) { tab($0) }
@@ -33,7 +33,7 @@ struct BookView: View {
                     RoundedRectangle(cornerRadius: 14)
                         .strokeBorder(kind == tab ? Color.chili : Color.ink, lineWidth: kind == tab ? 4 : 2.5))
         }
-        .accessibilityLabel(isCaught ? tab.name : "Cá chưa bắt được")
+        .accessibilityLabel(isCaught ? tab.name : tr("book.unknown"))
         .accessibilityAddTraits(kind == tab ? .isSelected : [])
         .accessibilityIdentifier("fish-\(tab.rawValue)")
     }
@@ -58,13 +58,13 @@ struct BookView: View {
             VStack(alignment: .leading, spacing: 7) {
                 Text(isCaught ? kind.name : "???").rounded(.title, .black).accessibilityAddTraits(.isHeader)
                 if isCaught {
-                    Text(kind.character).rounded(.subheadline)
-                    fact("Chiêu né", kind.dodge)
-                    fact("Mẹo", kind.tip)
+                    Text(tr("fish.\(kind.rawValue).who")).rounded(.subheadline)
+                    fact(tr("book.dodge"), tr("fish.\(kind.rawValue).dodge"))
+                    fact(tr("book.tip"), tr("fish.\(kind.rawValue).tip"))
                 } else {
-                    Text("Chặt trúng nó một lần để biết nó né kiểu gì.").rounded(.subheadline)
+                    Text(tr("book.locked")).rounded(.subheadline)
                 }
-                Text("Gặp ở màn \(levels.joined(separator: ", "))").rounded(.footnote).opacity(0.75)
+                Text(tr("book.levels", levels.joined(separator: ", "))).rounded(.footnote).opacity(0.75)
             }
             .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,47 +81,5 @@ struct BookView: View {
             Text(text).rounded(.subheadline, .heavy).fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-extension FishKind {
-    var name: String {
-        switch self {
-        case .ro: "Cá rô"
-        case .loc: "Cá lóc"
-        case .tre: "Cá trê"
-        case .chep: "Cá chép"
-        case .ho: "Trùm cá hô"
-        }
-    }
-
-    var character: String {
-        switch self {
-        case .ro: "Nhỏ mà lanh, không chịu đứng yên."
-        case .loc: "Lì đòn số một, dán băng cá nhân vẫn cười."
-        case .tre: "Tỉnh bơ, nhảy ra rồi lại nhảy về."
-        case .chep: "Điệu đà, thích bật cao cho mọi người ngắm."
-        case .ho: "To nhất chợ, đội nón lá, chiêu nào cũng biết."
-        }
-    }
-
-    var dodge: String {
-        switch self {
-        case .ro: "Nhảy phắt ra xa lưỡi dao."
-        case .loc: "Trượt một đường dài theo hướng đầu."
-        case .tre: "Nhảy ra, rồi nhảy về chỗ cũ."
-        case .chep: "Bật thẳng lên, rơi đúng chỗ cũ."
-        case .ho: "Đổi qua lại cả bốn chiêu, trúng đòn thì nhanh hơn."
-        }
-    }
-
-    var tip: String {
-        switch self {
-        case .ro: "Sát mép thớt, nó sẽ nhảy ngược qua dao."
-        case .loc: "Đầu cá chỉ đâu, đưa dao tới đó chờ sẵn."
-        case .tre: "Đừng đuổi theo. Giữ dao ở chỗ cũ."
-        case .chep: "Đừng vội. Đợi nó đáp xuống rồi mới chặt."
-        case .ho: "Nhìn mắt và thân để đoán chiêu tiếp theo."
-        }
     }
 }

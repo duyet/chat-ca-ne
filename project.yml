@@ -1,5 +1,6 @@
 name: ChatCaNe
 options:
+  developmentLanguage: en
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
@@ -28,8 +29,9 @@ targets:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDevelopmentRegion: vi
-        CFBundleLocalizations: [vi]
+        # The fallback for a phone in a language the game does not have.
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, vi]
         LSApplicationCategoryType: public.app-category.games
         UILaunchScreen:
           UIColorName: LaunchBackground

@@ -9,6 +9,7 @@ import { KINDS, body, defs, eye, head, rump, slice, tail } from "./fish.mjs";
 import { map } from "./map.mjs";
 import { PARTS, icon, knife } from "./parts.mjs";
 import { SCENES, oil } from "./scenes.mjs";
+import { EXTRAS, TOPPINGS, topping } from "./toppings.mjs";
 
 const chrome = process.env.CHROME;
 if (!chrome) throw new Error("Set CHROME to a Chrome or Chromium binary");
@@ -48,7 +49,12 @@ const whole = (k) => {
   return `${defs(k)}<g transform="translate(${-0.62 * KINDS[k].L} 0)">${tail(k)}</g>${body(k)}<g transform="translate(${e.x + e.r * 0.25} ${e.y}) scale(${e.r / 50})">${PARTS.pupil[2]}</g>`;
 };
 for (const [k, { L, H }] of Object.entries(KINDS)) save(`${k}-whole`, null, whole(k), centred(2.5 * L, 3.5 * H), (2.5 * L * 480) / (2.5 * L), (3.5 * H * 480) / (2.5 * L));
-for (const [name, [w, h, svg]] of Object.entries(PARTS)) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
+for (const kind of Object.keys(TOPPINGS)) {
+  // ToppingNode in GameScene.swift uses the same margin of 12.
+  const { width, height, svg } = topping(kind);
+  save(`top-${kind}`, "Toppings", svg, centred(width, height), width * 2.5, height * 2.5);
+}
+for (const [name, [w, h, svg]] of Object.entries({ ...PARTS, ...EXTRAS })) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
 for (const style of ["thep", "tre", "vang"]) save(`knife-${style}`, "Effects", knife(style), "0 0 132 350", 264, 700);
 for (const [name, scene] of Object.entries(SCENES)) {
   save(`${name}-back`, null, scene.backdrop(), "0 0 1600 738", 1920, 886);

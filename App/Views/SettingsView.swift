@@ -5,24 +5,68 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        Page(title: "Cài đặt", setting: .home) {
-            VStack(alignment: .leading, spacing: 14) {
-                toggle("Nhạc nền", "music.note", \.musicOn)
-                toggle("Âm thanh", "speaker.wave.2.fill", \.soundOn)
-                toggle("Rung", "iphone.radiowaves.left.and.right", \.hapticsOn)
-                Text("Kỷ lục chỉ lưu trên máy này. Game không cần mạng, không quảng cáo.")
-                    .rounded(.subheadline, .medium)
-                if model.saveFailed {
-                    Text("Chưa lưu được. Kiểm tra dung lượng trống của máy.")
-                        .rounded(.subheadline).foregroundStyle(Color.chili)
+        Page(title: tr("settings.title"), setting: .home) {
+            HStack(alignment: .top, spacing: 14) {
+                VStack(alignment: .leading, spacing: 12) {
+                    toggle("music", "music.note", \.musicOn)
+                    toggle("sound", "speaker.wave.2.fill", \.soundOn)
+                    toggle("voices", "bubble.left.fill", \.voicesOn)
+                    toggle("haptics", "iphone.radiowaves.left.and.right", \.hapticsOn)
+                    if model.saveFailed {
+                        Text(tr("settings.saveFailed")).rounded(.footnote).foregroundStyle(Color.chili)
+                    }
+                    Text(tr("settings.private")).rounded(.caption, .medium)
+                }
+                .padding(18)
+                .card()
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(tr("settings.language")).accessibilityAddTraits(.isHeader)
+                    languages
+                    Text(tr("settings.sass")).padding(.top, 4).accessibilityAddTraits(.isHeader)
+                    HStack(spacing: 6) {
+                        ForEach(Sass.allCases, id: \.self) { sass in
+                            choice(tr("sass.\(sass.rawValue)"), isOn: model.progress.sass == sass, id: "sass-\(sass.rawValue)") {
+                                model.update { $0.sass = sass }
+                            }
+                        }
+                    }
+                    Text(tr("sass.\(model.progress.sass.rawValue).about")).rounded(.caption, .medium)
+                }
+                .padding(18)
+                .card()
+            }
+            .rounded(.headline)
+            .tint(.lime)
+        }
+    }
+
+    private var languages: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 6)], spacing: 6) {
+            ForEach(Language.allCases) { language in
+                choice(language.name, isOn: Strings.shared.language == language, id: "language-\(language.rawValue)") {
+                    model.choose(language)
                 }
             }
-            .rounded(.title3)
-            .tint(.lime)
-            .padding(20)
-            .frame(maxWidth: 480)
-            .card()
         }
+    }
+
+    private func choice(_ name: String, isOn: Bool, id: String, _ action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            model.feedback.play(.tap)
+        } label: {
+            Text(name)
+                .rounded(.subheadline, .heavy)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(isOn ? Color.white : Color.ink)
+                .padding(.horizontal, 8)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(isOn ? Color.chili : Color.white.opacity(0.6), in: .rect(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2))
+        }
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityIdentifier(id)
     }
 
     private func toggle(_ name: String, _ icon: String, _ key: WritableKeyPath<GameCore.Progress, Bool>) -> some View {
@@ -34,7 +78,8 @@ struct SettingsView: View {
                     model.feedback.play(.tap)
                 })
         ) {
-            Label(name, systemImage: icon)
+            Label(tr("settings.\(name)"), systemImage: icon).lineLimit(1).minimumScaleFactor(0.8)
         }
+        .accessibilityIdentifier("switch-\(name)")
     }
 }

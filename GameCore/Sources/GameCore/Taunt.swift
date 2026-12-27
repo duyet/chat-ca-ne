@@ -1,5 +1,6 @@
 /// Why a fish says something. Each has its own lines in Strings/, under
-/// "taunt.<voice>.<cause>.<number>".
+/// "taunt.<pool>.<cause>.<number>". The pool is the kind of fish, or "any",
+/// "soft" for the polite setting, or "bold" for late levels and hard mode.
 public enum TauntCause: String, CaseIterable, Codable, Sendable {
     /// The blade came down close.
     case near
@@ -51,6 +52,9 @@ public enum TauntCause: String, CaseIterable, Codable, Sendable {
     case salad
     /// The player never chopped, and the fish leaves.
     case spared
+
+    /// The causes whose lines may show a number.
+    public var hasNumber: Bool { [.streak, .slow, .few, .lost, .retry].contains(self) }
 }
 
 /// How a fish makes fun of somebody without words.
@@ -74,6 +78,15 @@ public enum Antic: String, CaseIterable, Sendable {
 /// How bold the fish may be.
 public enum Sass: String, CaseIterable, Codable, Sendable {
     case polite, cheeky, unbearable
+
+    /// Where the lines come from, the best ones first.
+    func pools(_ voice: FishKind, isLate: Bool) -> [String] {
+        switch self {
+        case .polite: ["soft"]
+        case .cheeky: isLate ? [voice.rawValue, "bold", "any"] : [voice.rawValue, "any"]
+        case .unbearable: ["bold", voice.rawValue, "any"]
+        }
+    }
 }
 
 /// Deals lines without repeating one in a game, and rarely across games.
@@ -97,8 +110,8 @@ public struct TauntDeck: Sendable {
     private var dealt: Set<String> = []
 
     /// The key of a line this fish has not said, or nil when it said them all.
-    public mutating func deal(_ voice: FishKind, _ cause: TauntCause) -> String? {
-        for pool in ["\(voice.rawValue).\(cause.rawValue)", "any.\(cause.rawValue)"] {
+    public mutating func deal(_ voice: FishKind, _ cause: TauntCause, sass: Sass = .cheeky, isLate: Bool = false) -> String? {
+        for pool in sass.pools(voice, isLate: isLate).map({ "\($0).\(cause.rawValue)" }) {
             let count = counts[pool] ?? 0
             let fresh = (0..<count).filter { !dealt.contains("\(pool).\($0)") }
             guard !fresh.isEmpty else { continue }

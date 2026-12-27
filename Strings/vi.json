@@ -1,0 +1,775 @@
+{
+  "text": {
+    "back": "Quay lại",
+    "board.label": "Thớt cá. Chạm để chặt, kéo để di chuyển dao.",
+    "menu.subtitle": "Chặt được tui thì chặt!",
+    "menu.play": "Chơi màn %d",
+    "menu.levels": "Màn",
+    "menu.practice": "Thớt tập",
+    "menu.knives": "Dao",
+    "menu.book": "Sổ cá",
+    "levels.title": "Chọn màn",
+    "level.number": "Màn %d",
+    "level.locked": "chưa mở",
+    "hard.name": "Lì Đòn",
+    "hard.about": "Ít nhát, cá lanh hơn",
+    "stars.count": "%d trên %d sao",
+    "points.count": "%d điểm",
+    "misses.count": "%d nhát hụt",
+    "chops.left": "Còn %d nhát",
+    "scales.count": "%d vảy cá",
+    "seconds": "%@ giây",
+    "practice.title": "Thớt tập",
+    "practice.locked": "Mở ở màn %d",
+    "practice.done": "Trúng chiêu %d lần",
+    "pause.title": "Tạm dừng",
+    "button.resume": "Chơi tiếp",
+    "button.retry": "Chơi lại",
+    "button.menu": "Ra menu",
+    "button.next": "Màn tiếp",
+    "button.revenge": "Phục thù!",
+    "button.help": "Cá bơi chậm lại",
+    "button.share": "Chia sẻ",
+    "won.title": "Chặt trúng rồi!",
+    "won.record": "Kỷ lục mới!",
+    "won.last": "Đúng là đầu bếp!",
+    "won.spared": "Bạn đã tha cho cá!",
+    "won.newDish": "Món mới",
+    "won.levelUp": "Lên bếp cấp %d, thêm 1 điểm kỹ năng!",
+    "goal.win": "Chặt xong",
+    "goal.misses": "≤ %d hụt",
+    "goal.score": "≥ %d điểm",
+    "lost.close": "Còn đúng 1 nhát!",
+    "lost.missing": "Còn thiếu %d nhát!",
+    "lost.tally": "Tổng số nhát hụt: %d · Thua liền nhiều nhất: %d",
+    "share.won": "Xong màn %d, được %d điểm!",
+    "share.tally": "Tổng số nhát hụt: %d · Thua liền nhiều nhất: %d",
+    "near.gap": "hụt %d mm",
+    "near.off": "lệch %d mm",
+    "near.late": "trễ %@ giây",
+    "near.early": "sớm %@ giây",
+    "cook.level": "Bếp cấp %d · %@",
+    "cook.title.0": "Chân rửa chén",
+    "cook.title.1": "Phụ bếp",
+    "cook.title.2": "Thợ vẩy cá",
+    "cook.title.3": "Tay dao chợ nổi",
+    "cook.title.4": "Đầu bếp quán đêm",
+    "cook.title.5": "Cao thủ canh chua",
+    "cook.title.6": "Bếp trưởng",
+    "cook.title.7": "Tổng quản nhà bếp",
+    "cook.title.8": "Khắc tinh cá lóc",
+    "cook.title.9": "Trùm dao miền sông",
+    "knives.title": "Chọn dao",
+    "knives.chosen": "Đang dùng",
+    "knives.choose": "Chọn dao này",
+    "knives.locked": "Mở ở bếp cấp %d",
+    "knife.thep.name": "Dao thép",
+    "knife.thep.about": "Cân bằng, dễ chặt đẹp nhất.",
+    "knife.tre.name": "Dao cán tre",
+    "knife.tre.about": "Chậm mà nặng tay, chặt bể tô.",
+    "knife.vang.name": "Dao vàng",
+    "knife.vang.about": "Nhanh, mảnh, nhá được nhiều lần.",
+    "settings.title": "Cài đặt",
+    "settings.music": "Nhạc nền",
+    "settings.sound": "Âm thanh",
+    "settings.voices": "Giọng cá",
+    "settings.haptics": "Rung",
+    "settings.language": "Ngôn ngữ",
+    "settings.sass": "Cá nói chuyện kiểu gì?",
+    "settings.private": "Mọi thứ chỉ lưu trên máy này. Không cần mạng, không quảng cáo.",
+    "settings.saveFailed": "Chưa lưu được. Kiểm tra dung lượng trống của máy.",
+    "sass.polite": "Lịch sự",
+    "sass.polite.about": "Cá ngoan, chỉ nói lời hay.",
+    "sass.cheeky": "Cà khịa",
+    "sass.cheeky.about": "Cá thích chọc quê bạn.",
+    "sass.unbearable": "Mất dạy",
+    "sass.unbearable.about": "Đừng nói là tui không cảnh báo.",
+    "setting.home": "Bếp nhà",
+    "setting.river": "Chợ nổi",
+    "setting.stall": "Quán đêm",
+    "setting.tet": "Bếp Tết",
+    "setting.restaurant": "Nhà hàng",
+    "book.title": "Sổ cá",
+    "book.dodge": "Chiêu né",
+    "book.tip": "Mẹo",
+    "book.unknown": "Cá chưa bắt được",
+    "book.locked": "Chặt trúng nó một lần để biết nó né kiểu gì.",
+    "book.levels": "Gặp ở màn %@",
+    "fish.ro.name": "Cá rô",
+    "fish.ro.who": "Nhỏ mà lanh, không chịu đứng yên.",
+    "fish.ro.dodge": "Nhảy phắt ra xa lưỡi dao.",
+    "fish.ro.tip": "Sát mép thớt, nó sẽ nhảy ngược qua dao.",
+    "fish.loc.name": "Cá lóc",
+    "fish.loc.who": "Lì đòn số một, dán băng cá nhân vẫn cười.",
+    "fish.loc.dodge": "Trượt một đường dài theo hướng đầu.",
+    "fish.loc.tip": "Đầu cá chỉ đâu, đưa dao tới đó chờ sẵn.",
+    "fish.tre.name": "Cá trê",
+    "fish.tre.who": "Thầy đồ già, câu nào cũng thành bài giảng.",
+    "fish.tre.dodge": "Nhảy ra, rồi nhảy về chỗ cũ.",
+    "fish.tre.tip": "Đừng đuổi theo. Giữ dao ở chỗ cũ.",
+    "fish.chep.name": "Cá chép",
+    "fish.chep.who": "Điệu đà, thích bật cao cho mọi người ngắm.",
+    "fish.chep.dodge": "Bật thẳng lên, rơi đúng chỗ cũ.",
+    "fish.chep.tip": "Đừng vội. Đợi nó đáp xuống rồi mới chặt.",
+    "fish.ho.name": "Trùm cá hô",
+    "fish.ho.who": "To nhất chợ, đội nón lá, chiêu nào cũng biết.",
+    "fish.ho.dodge": "Đủ mọi chiêu, lấy đà rồi quật đuôi rung cả thớt.",
+    "fish.ho.tip": "Nó lấy đà thì chặt mạnh một nhát để chặn lại.",
+    "technique.feint.name": "Nhá dao",
+    "technique.feint.how": "Kéo dao lao tới cá mà đừng nhả tay!",
+    "technique.feint.call": "Lừa được cá!",
+    "technique.perfect.name": "Chặt đúng nhịp",
+    "technique.perfect.how": "Chặt ngay lúc cá vừa chạm thớt!",
+    "technique.perfect.call": "Chuẩn không cần chỉnh!",
+    "technique.angled.name": "Chặt xéo",
+    "technique.angled.how": "Cá nằm xéo thì vuốt ngắn ngang thân nó!",
+    "technique.angled.call": "Xéo mà ngọt!",
+    "technique.heavy.name": "Chặt mạnh",
+    "technique.heavy.how": "Giữ tay cho đủ vòng rồi thả, bể tô luôn!",
+    "technique.heavy.call": "Nặng đô!",
+    "technique.double.name": "Chặt đón",
+    "technique.double.how": "Nó nhảy hai lần: chặt ngay cú chạm giữa!",
+    "technique.double.call": "Đón trúng phóc!",
+    "technique.corner.name": "Dồn góc",
+    "technique.corner.how": "Dồn cá vào mép thớt, hết đường nhảy!",
+    "technique.corner.call": "Hết đường chạy!",
+    "technique.slice.name": "Chém lướt",
+    "technique.slice.how": "Vuốt dài qua hai con, hay qua rau rồi tới cá!",
+    "technique.slice.call": "Một đường lướt!",
+    "level.1.title": "Cá rô tập nhảy",
+    "level.1.hint": "Chờ cá choáng rồi chặt giữa thân!",
+    "level.2.title": "Cá rô nhanh chân",
+    "level.3.title": "Rau với cá",
+    "level.3.hint": "Đồ ăn kèm chặt được đó, có thưởng!",
+    "level.4.title": "Hai đứa cùng quậy",
+    "level.4.hint": "Hai con một lúc. Chặt từng đứa một!",
+    "level.5.title": "Cá lóc trượt dài",
+    "level.6.title": "Thớt đổ dầu",
+    "level.6.hint": "Trơn quá! Cá trượt xa hơn. Đừng chặt hũ nước chấm!",
+    "level.7.title": "Cá lóc núp tô",
+    "level.8.title": "Chợ đông",
+    "level.8.hint": "Con thì nhảy, con thì trượt. Nhìn cho kỹ!",
+    "level.9.title": "Cá trê nhảy đôi",
+    "level.10.title": "Quán mù khói",
+    "level.10.hint": "Nhìn bóng cá qua làn khói.",
+    "level.11.title": "Cá trê giả bộ",
+    "level.11.hint": "Coi chừng cá giả ngủ! Nó hé một mắt.",
+    "level.12.title": "Kẻ trộm rau",
+    "level.12.hint": "Cá biết ăn cắp đồ ăn kèm đó!",
+    "level.13.title": "Cá chép múa",
+    "level.14.title": "Cá chép gạt người",
+    "level.14.hint": "Nó nhìn một đằng, nhảy một nẻo.",
+    "level.15.title": "Hết đường chạy",
+    "level.16.title": "Tất niên náo nhiệt",
+    "level.16.hint": "Tô biết chạy, cá biết núp!",
+    "level.17.title": "Khai trương nhà hàng",
+    "level.18.title": "Giờ cao điểm",
+    "level.18.hint": "Khách đông, cá lanh. Bình tĩnh!",
+    "level.19.title": "Ba con một thớt",
+    "level.19.hint": "Ba con một lúc. Chọn con đang choáng!",
+    "level.20.title": "Trùm cá hô",
+    "level.20.hint": "Trùm lấy đà thì chặt mạnh để chặn!",
+    "dish.ro-plain": "Cá rô chiên giòn",
+    "dish.loc-plain": "Cá lóc nướng trui",
+    "dish.tre-plain": "Cá trê nướng",
+    "dish.chep-plain": "Cá chép chiên xù",
+    "dish.ho-plain": "Cá hô hấp cả con",
+    "dish.ro-hot": "Cá rô kho tiêu",
+    "dish.loc-hot": "Cá lóc nướng muối ớt",
+    "dish.tre-hot": "Cá trê chiên sả ớt",
+    "dish.chep-hot": "Cá chép kho riềng",
+    "dish.ho-hot": "Lẩu cá hô cay",
+    "dish.ro-sour": "Canh chua cá rô",
+    "dish.loc-sour": "Canh chua cá lóc",
+    "dish.tre-sour": "Canh chua cá trê",
+    "dish.chep-sour": "Cá chép om dưa",
+    "dish.ho-sour": "Lẩu chua cá hô",
+    "dish.ro-fresh": "Canh rau cải cá rô",
+    "dish.loc-fresh": "Cháo cá lóc rau đắng",
+    "dish.tre-fresh": "Gỏi cá trê",
+    "dish.chep-fresh": "Cháo cá chép thì là",
+    "dish.ho-fresh": "Cá hô hấp hành gừng",
+    "dish.ro-rich": "Cá rô kho tộ",
+    "dish.loc-rich": "Cá lóc kho tộ",
+    "dish.tre-rich": "Cá trê chiên mắm gừng",
+    "dish.chep-rich": "Cá chép kho tương",
+    "dish.ho-rich": "Cá hô kho nước dừa"
+  },
+  "taunts": {
+    "ro.near": [
+      "Hụt rồi, lêu lêu!",
+      "Gió mát ghê, quạt nữa đi!",
+      "Suýt trúng! Mà suýt thôi à!",
+      "Nhột nha!"
+    ],
+    "ro.miss": [
+      "Chém không khí hả? Có ngon không?",
+      "Tui ở đây nè, đây nè, đây nữa nè!",
+      "Dao đi đường dao, tui đi đường tui!"
+    ],
+    "ro.streak": [
+      "%d nhát rồi đó! Tui đếm giùm cho!",
+      "Hụt %d nhát mà vẫn tự tin, phục!"
+    ],
+    "ro.again": [
+      "Chiêu cũ! Tui thuộc bài rồi!",
+      "Lại nữa hả? Đổi món đi!"
+    ],
+    "ro.feint": [
+      "Nhát ma hả? Tui đâu có sợ!",
+      "Xì, giả bộ dở ẹc!"
+    ],
+    "ro.fooled": [
+      "Haha, tui giả bộ đó!",
+      "Mắc lừa rồi! Vui ghê!"
+    ],
+    "ro.bored": [
+      "Ngủ gật hả? Dậy chơi tiếp coi!",
+      "Chán quá, tui nhảy cho coi nè!"
+    ],
+    "ro.steal": [
+      "Cái này của tui, cảm ơn nha!",
+      "Nhanh tay thì có, chậm tay thì ngó!"
+    ],
+    "ro.retry": [
+      "Lần %d rồi! Chơi tới tối luôn hả?",
+      "Ủa, quay lại nữa hả? Lì ghê!"
+    ],
+    "ro.perfect": [
+      "Trời đất, sao nhanh dữ vậy!",
+      "Ơ, chưa kịp cười mà!"
+    ],
+    "ro.hurt": [
+      "Ui da! Mà còn khỏe re!",
+      "Đau à nha! Chơi kỳ!"
+    ],
+    "ro.last": [
+      "Tui bị trượt chân thôi!",
+      "Khoan, chưa chuẩn bị mà!"
+    ],
+    "ro.lost": [
+      "Tui thắng rồi! Tui thắng rồi!",
+      "Còn %d nhát nữa mà hết lượt, hihi!"
+    ],
+    "ro.close": [
+      "Còn có một nhát! Tiếc chưa tiếc chưa!"
+    ],
+    "loc.near": [
+      "Dao mát à nha, quạt tiếp đi ní!",
+      "Ní chặt cá hay phủi bụi cho cá vậy?",
+      "Sém trúng cũng là hụt nha ní!",
+      "Trời ơi hết hồn, tưởng biết chặt!"
+    ],
+    "loc.miss": [
+      "Thớt có lỗi gì đâu mà chém nó?",
+      "Ní đang vẽ lên thớt hả?",
+      "Chặt vậy ngoài chợ người ta cười!",
+      "Tui đứng im mà dao cũng né tui kìa!"
+    ],
+    "loc.streak": [
+      "%d nhát rồi ní, mỏi tay chưa?",
+      "Hụt %d nhát liền, đỉnh của chóp!",
+      "%d nhát! Thớt nó khóc rồi kìa!"
+    ],
+    "loc.again": [
+      "Bài này hôm qua tui giải rồi!",
+      "Có một chiêu xài hoài vậy ní?",
+      "Đoán trúng phóc! Ra chiêu khác coi!"
+    ],
+    "loc.feint": [
+      "Hù ai vậy? Tui lì có tiếng mà!",
+      "Giả bộ hoài, chặt thiệt coi nào!",
+      "Nhát ma tui hả? Xưa rồi ní ơi!"
+    ],
+    "loc.fooled": [
+      "Giả bộ thôi mà cũng tin!",
+      "Diễn vậy mà không cho tiền cát-xê!",
+      "Tin người quá là khổ nha ní!"
+    ],
+    "loc.bored": [
+      "Ní ơi, còn thở không đó?",
+      "Chờ ní chặt chắc tui thành khô cá!",
+      "Hay đợi tui tự nằm lên dĩa luôn?"
+    ],
+    "loc.bowl": [
+      "Bể tô ai đền? Tui không đền nha!",
+      "Tô úp chứ đâu phải trống mà gõ!"
+    ],
+    "loc.steal": [
+      "Cho xin miếng, trả sau ha!",
+      "Ăn chực là nghề của tui!"
+    ],
+    "loc.retry": [
+      "Lần thứ %d, ní lì hơn tui rồi đó!",
+      "Ní quay lại xin chữ ký hả?",
+      "Lại ní nữa! Nhớ tui dữ vậy?"
+    ],
+    "loc.perfect": [
+      "Ê ê, nhát này ai chỉ ní vậy?",
+      "Đẹp! Mà chắc hên thôi!"
+    ],
+    "loc.scratch": [
+      "Gãi ngứa hả? Qua trái chút!",
+      "Xước có tí, dán băng cá nhân là xong!"
+    ],
+    "loc.hurt": [
+      "Lì đòn số một, nhớ chưa?",
+      "Có nhiêu đó thôi hả ní?",
+      "Đau đó, mà tui không nói đâu!"
+    ],
+    "loc.last": [
+      "Rồi rồi, ní thắng, đừng đăng mạng!",
+      "Tại nay tui chưa ăn sáng!"
+    ],
+    "loc.lost": [
+      "Còn %d nhát nữa thôi mà bỏ cuộc hả?",
+      "Về mài dao đi, tui đợi!",
+      "Hẹn ní bữa khác, bữa nay tui thắng!"
+    ],
+    "loc.close": [
+      "Còn một nhát à ní! Đau lòng ghê!",
+      "Một nhát nữa thôi! Tối nay ngủ ngon ha!"
+    ],
+    "loc.salad": [
+      "Chém cà chua giỏi ghê, còn tui thì sao?",
+      "Ní mở quán chay hả?"
+    ],
+    "tre.near": [
+      "Lệch rồi. Qua dạy hoài không nhớ.",
+      "Gần đúng. Mà gần đúng là sai.",
+      "Ghi vào vở: chỗ đó không có cá."
+    ],
+    "tre.miss": [
+      "Bài một: cá nằm ở chỗ có cá.",
+      "Thớt rộng, cá ít, vậy mà trúng thớt.",
+      "Chậc chậc, học lại từ đầu đi."
+    ],
+    "tre.streak": [
+      "%d nhát hụt. Qua ghi sổ hết rồi nghe.",
+      "Sai %d câu liền, điểm liệt rồi!"
+    ],
+    "tre.again": [
+      "Lặp lại không phải là ôn bài đâu.",
+      "Chiêu này sách cũ in rồi bạn trẻ."
+    ],
+    "tre.feint": [
+      "Qua sống lâu, khỏi hù.",
+      "Diễn dở. Cho năm điểm khích lệ."
+    ],
+    "tre.fooled": [
+      "Bài học hôm nay: đừng tin cá.",
+      "Qua giả bộ mà cũng không nhận ra."
+    ],
+    "tre.bored": [
+      "Bạn trẻ nộp giấy trắng hả?",
+      "Hết giờ suy nghĩ rồi đó nghe.",
+      "Qua ngủ một giấc, chừng nào chặt thì kêu."
+    ],
+    "tre.slow": [
+      "%d giây rồi. Nồi cơm cũng chín rồi.",
+      "Qua giảng xong hai bài rồi đó."
+    ],
+    "tre.retry": [
+      "Học lại lần %d. Có tinh thần đó.",
+      "Lại vô lớp hả? Ngồi bàn đầu đi."
+    ],
+    "tre.perfect": [
+      "Ừm... được. Chép bài ai vậy?",
+      "Mười điểm. Qua chấm mà đau lòng."
+    ],
+    "tre.scratch": [
+      "Lệch tâm. Về ôn lại hình học.",
+      "Đường giữa, bạn trẻ. Đường giữa!"
+    ],
+    "tre.hurt": [
+      "Ui! Cái này không có trong giáo án!",
+      "Trúng rồi. Hên hay giỏi, thi lại mới biết."
+    ],
+    "tre.last": [
+      "Trò giỏi hơn thầy rồi...",
+      "Tan học! Tan học!"
+    ],
+    "tre.lost": [
+      "Thiếu %d nhát. Thi lại nghe.",
+      "Rớt. Hẹn gặp lại khóa sau."
+    ],
+    "tre.close": [
+      "Thiếu có một nhát. Tức hông? Tức hen!"
+    ],
+    "chep.near": [
+      "Cẩn thận, vảy ta mới đánh bóng đó.",
+      "Ôi, làm rối cả đuôi ta rồi!",
+      "Chụp hình thì được, chạm thì không."
+    ],
+    "chep.miss": [
+      "Ta đẹp quá nên run tay phải không?",
+      "Khán giả ngồi yên, đừng quăng dao.",
+      "Chưa mua vé mà đòi chạm vào ta?"
+    ],
+    "chep.streak": [
+      "%d nhát hụt, mà ta chưa rối cọng râu.",
+      "Hụt %d nhát để ngắm ta thêm hả?"
+    ],
+    "chep.again": [
+      "Lại chiêu đó? Kém sang quá!",
+      "Bộ sưu tập chỉ có một món thôi hả?"
+    ],
+    "chep.feint": [
+      "Hù ta à? Ta còn chưa chớp mắt.",
+      "Động tác thiếu duyên. Tập lại đi."
+    ],
+    "chep.fooled": [
+      "Diễn xuất đỉnh cao, vỗ tay đi!",
+      "Ta ngất cho đẹp thôi, cưng ơi!"
+    ],
+    "chep.bored": [
+      "Đang ngắm ta phải không? Cứ tự nhiên.",
+      "Để ta múa một bài cho đỡ buồn."
+    ],
+    "chep.steal": [
+      "Trang điểm chút, mượn miếng này nha."
+    ],
+    "chep.retry": [
+      "Fan cứng đây rồi, lần thứ %d!",
+      "Lại tới ngắm ta à? Biết ngay mà."
+    ],
+    "chep.perfect": [
+      "Nhát dao... có gu đấy.",
+      "Được. Nhát này mới xứng với ta."
+    ],
+    "chep.scratch": [
+      "Xước vảy ta rồi! Đánh bóng lại ngay!",
+      "Trời ơi, bộ cánh mới của ta!"
+    ],
+    "chep.hurt": [
+      "Á! Đừng đánh vào mặt!",
+      "Kiểu này ta kiện tiệm làm vảy mất!"
+    ],
+    "chep.last": [
+      "Bày ta ra dĩa cho đẹp nhé...",
+      "Nhớ chụp góc trái, góc đó ta xinh."
+    ],
+    "chep.lost": [
+      "Màn diễn kết thúc, mời về cho!",
+      "Thiếu %d nhát. Đẹp thì khó chạm mà."
+    ],
+    "chep.close": [
+      "Còn một nhát! Tiếc như rớt cây kem ha!"
+    ],
+    "ho.near": [
+      "Dao gì mà như tăm xỉa răng vậy?",
+      "Gió nhẹ đó. Trùm thích!",
+      "Trùm né bằng một nửa vây thôi đó!"
+    ],
+    "ho.miss": [
+      "Trùm to vầy mà cũng hụt cho được!",
+      "Mục tiêu to bằng cái bàn luôn đó!",
+      "Đàn em ơi, ra coi nè, vui lắm!"
+    ],
+    "ho.streak": [
+      "%d nhát hụt. Kỷ lục của chợ luôn!",
+      "Trùm đứng im chắc vẫn hụt %d nhát!"
+    ],
+    "ho.again": [
+      "Chiêu đó trùm bán lại cho cá con rồi!",
+      "Có chiêu nào mới không, trùm buồn ngủ!"
+    ],
+    "ho.feint": [
+      "Hù trùm? Trùm hù lại bây giờ!",
+      "Dao giả, diễn cũng giả. Trùm thấy hết!"
+    ],
+    "ho.fooled": [
+      "Trùm mà biết mệt hả? Mơ đi!",
+      "Cờ trắng là để lau mồ hôi thôi!"
+    ],
+    "ho.bored": [
+      "Sợ rồi hả? Trùm hiểu mà.",
+      "Trùm đếm tới ba. Một... hai... thôi lười."
+    ],
+    "ho.slow": [
+      "%d giây. Trùm chợp mắt được một giấc.",
+      "Lâu quá, bếp tắt lửa rồi kìa!"
+    ],
+    "ho.retry": [
+      "Lần %d! Trùm phát thẻ thành viên cho!",
+      "Lại nộp mạng... à nhầm, nộp dao hả?",
+      "Ghế cũ còn ấm nè, ngồi xuống đi!"
+    ],
+    "ho.perfect": [
+      "Khoan! Nhát đó ở đâu ra vậy?",
+      "Hừm. Trùm bắt đầu nhớ mặt rồi đó."
+    ],
+    "ho.scratch": [
+      "Massage hả? Mạnh tay lên chút!",
+      "Trầy tí vảy, trùm còn cả ký!"
+    ],
+    "ho.hurt": [
+      "Á! Ai cho chặt thiệt vậy?",
+      "Được lắm! Giờ trùm mới bắt đầu nè!",
+      "Hên thôi! Trùm nói hên là hên!"
+    ],
+    "ho.last": [
+      "Không thể nào... trùm mà cũng thua...",
+      "Đừng kể với đàn em nghe chưa..."
+    ],
+    "ho.few": [
+      "Còn %d nhát thôi. Để dành ăn tết hả?"
+    ],
+    "ho.lost": [
+      "Vô địch vẫn là trùm! Vỗ tay coi!",
+      "Còn thiếu %d nhát. Xa như ra biển đó!"
+    ],
+    "ho.close": [
+      "Một nhát nữa! Trùm run... vì mắc cười!",
+      "Trùm còn đúng một hơi thôi. Tức chưa!"
+    ],
+    "any.near": [
+      "Hụt mà cũng hụt cho đẹp ghê!",
+      "Lưỡi dao này sợ nước hả?"
+    ],
+    "any.miss": [
+      "Trúng cái thớt rồi, chúc mừng!",
+      "Chỗ đó không có ai hết trơn!"
+    ],
+    "any.streak": [
+      "%d nhát hụt. Ai giữ dao giùm đi!"
+    ],
+    "any.again": [
+      "Biết trước rồi nha!",
+      "Cùng một chiêu, cùng một kết quả!"
+    ],
+    "any.feint": [
+      "Không tin đâu nha!",
+      "Nhá hoài, chặt đi chớ!"
+    ],
+    "any.fooled": [
+      "Dễ dụ quá trời!",
+      "Ngủ thiệt mà mở một mắt hả?"
+    ],
+    "any.bored": [
+      "Alo, có ai cầm dao không?",
+      "Mời chặt. Đang giảm giá nè!"
+    ],
+    "any.bowl": [
+      "Cốc cốc! Không có ai ở nhà!",
+      "Tô cứng hơn dao rồi kìa!"
+    ],
+    "any.spill": [
+      "Trời ơi hũ nước mắm! Uổng quá!",
+      "Thơm phức! Mà cả thớt trơn luôn rồi!"
+    ],
+    "any.slow": [
+      "%d giây rồi đó, khách bỏ về hết!",
+      "Chặt lẹ đi, nước sôi cạn rồi!"
+    ],
+    "any.woke": [
+      "Đang choáng mà chặt hụt, cảm ơn nha!",
+      "Dậy rồi nè! Nhờ tiếng dao đó!",
+      "Vội chi vậy? Tỉnh luôn rồi!"
+    ],
+    "any.steal": [
+      "Ngon! Cho xin thêm miếng nữa!",
+      "Miếng này coi như tiền công né!"
+    ],
+    "any.retry": [
+      "Hiệp %d! Khởi động xong chưa?",
+      "Thua chưa đã hả?"
+    ],
+    "any.back": [
+      "Đi đâu về vậy? Trốn hả?",
+      "Tưởng bỏ chạy luôn rồi chớ!",
+      "Uống nước xong rồi hả? Vô tiếp!"
+    ],
+    "any.perfect": [
+      "Ơ... cái đó là chặt thiệt hả?",
+      "Khoan, coi lại quay chậm cái!"
+    ],
+    "any.scratch": [
+      "Trầy da thôi. Dỗi rồi nha!",
+      "Chặt sát rìa vậy ai chơi!"
+    ],
+    "any.hurt": [
+      "Ui! Tính là hên nha!",
+      "Đau thiệt đó trời!"
+    ],
+    "any.last": [
+      "Biết vậy đi làm cá cảnh cho khỏe...",
+      "Nhớ nêm vừa miệng nghen..."
+    ],
+    "any.few": [
+      "Còn %d nhát thôi, run chưa?",
+      "Đếm ngược nè: còn %d nhát!"
+    ],
+    "any.lost": [
+      "Hết lượt! Còn thiếu %d nhát lận!",
+      "Đi rửa thớt đi, xong phim rồi!"
+    ],
+    "any.close": [
+      "Thiếu đúng một nhát! Trời ơi là trời!",
+      "Một nhát nữa là xong rồi đó, hì hì!"
+    ],
+    "any.help": [
+      "Thôi để tui nhảy chậm lại cho, chịu hông?",
+      "Tội quá, bơi chậm cho đó, lấy hông?",
+      "Cần phao cứu sinh không? Free nè!"
+    ],
+    "any.finally": [
+      "Hả? Trúng thiệt hả? Ai chặt vậy?",
+      "Không... không thể nào... chặt lại coi!",
+      "..."
+    ],
+    "any.salad": [
+      "Tiệc rau hả? Cho xin miếng gỏi!",
+      "Cà chua có né đâu mà khoe!"
+    ],
+    "any.spared": [
+      "Không chặt thiệt hả? Vậy tui đi nha!",
+      "Người tốt ghê! Bữa nào bơi chung ha!"
+    ],
+    "bold.near": [
+      "Ngắm kỹ dữ vậy mà cũng hụt hả!",
+      "Tui né lúc đang ngáp đó!",
+      "Dao này hợp để bôi bơ hơn!"
+    ],
+    "bold.miss": [
+      "Bán dao đi, mua mì gói mà ăn!",
+      "Thớt ghi bàn rồi, cá vẫn dẫn trước!",
+      "Chặt kiểu này, rau cũng thoát!"
+    ],
+    "bold.streak": [
+      "%d nhát! Củi chẻ xong chưa đó?",
+      "%d nhát hụt. Đóng khung treo tường đi!",
+      "Nhát thứ %d mà vẫn dở đều tay!"
+    ],
+    "bold.again": [
+      "Hết chiêu rồi thì nói, đừng ngại!",
+      "Bấm lại nút cũ hả? Dễ thương ghê!"
+    ],
+    "bold.feint": [
+      "Diễn sâu ghê. Mà ai thèm coi!",
+      "Hù kiểu đó con tôm còn cười!"
+    ],
+    "bold.fooled": [
+      "Bẫy to vậy mà cũng nhảy vô!",
+      "Tin cá thì bán nhà nha!",
+      "Cá giả bộ, người bị lừa thiệt!"
+    ],
+    "bold.bored": [
+      "Dao nặng quá hả? Để tui cầm cho!",
+      "Tui quay lưng luôn đó. Vẫn hụt thôi!"
+    ],
+    "bold.bowl": [
+      "Đục tô tìm vàng hả?",
+      "Chặt tô giỏi hơn chặt cá!"
+    ],
+    "bold.spill": [
+      "Ướp thớt làm chi? Ướp tui nè!"
+    ],
+    "bold.slow": [
+      "%d giây! Tui đẻ trứng kịp luôn đó!",
+      "Khách đói quá đi ăn phở rồi!"
+    ],
+    "bold.woke": [
+      "Cơ hội dâng tận miệng mà cũng làm rớt!",
+      "Nằm sẵn cho chặt mà cũng hụt!"
+    ],
+    "bold.retry": [
+      "Lần %d. Cái thớt xin nghỉ phép kìa!",
+      "Vẫn tự tin y như lần trước, thương ghê!"
+    ],
+    "bold.few": [
+      "%d nhát cuối. Hụt nốt cho đủ bộ!"
+    ],
+    "bold.lost": [
+      "Thua cá mà không mắc cỡ hả?",
+      "Đầu bếp gì mà cá còn nấu cho ăn!",
+      "Thiếu %d nhát mà tưởng sắp thắng hả?"
+    ],
+    "bold.close": [
+      "Còn một nhát! Kể ai nghe ai tin!",
+      "Một nhát thôi! Tối nằm nhớ tui nha!"
+    ],
+    "bold.salad": [
+      "Rau nó hiền nên ăn hiếp nó hả?"
+    ],
+    "soft.near": [
+      "Gần trúng rồi!",
+      "Suýt nữa thôi!"
+    ],
+    "soft.miss": [
+      "Ở đây nè!",
+      "Thử lại nha!"
+    ],
+    "soft.streak": [
+      "Từ từ thôi, chờ tui đáp đã!"
+    ],
+    "soft.again": [
+      "Thử chiêu khác coi!"
+    ],
+    "soft.feint": [
+      "Chưa giật mình đâu!"
+    ],
+    "soft.fooled": [
+      "Tui giả bộ đó, hì hì!"
+    ],
+    "soft.bored": [
+      "Mời bạn chặt trước!"
+    ],
+    "soft.bowl": [
+      "Coi chừng cái tô!"
+    ],
+    "soft.spill": [
+      "Ôi, đổ nước chấm rồi!"
+    ],
+    "soft.slow": [
+      "Cứ thong thả nha!"
+    ],
+    "soft.woke": [
+      "Tui tỉnh rồi nè!"
+    ],
+    "soft.retry": [
+      "Chơi tiếp nha!",
+      "Lần này sẽ khá hơn!"
+    ],
+    "soft.back": [
+      "Mừng bạn quay lại!"
+    ],
+    "soft.perfect": [
+      "Tuyệt vời!",
+      "Đẹp quá!"
+    ],
+    "soft.scratch": [
+      "Nhắm giữa thân nha!"
+    ],
+    "soft.hurt": [
+      "Ui, trúng rồi!"
+    ],
+    "soft.last": [
+      "Bạn giỏi thiệt!"
+    ],
+    "soft.few": [
+      "Còn %d nhát thôi đó!"
+    ],
+    "soft.lost": [
+      "Còn %d nhát nữa là được rồi!"
+    ],
+    "soft.close": [
+      "Chỉ thiếu một nhát!"
+    ],
+    "soft.help": [
+      "Để tui bơi chậm lại chút nha?"
+    ],
+    "soft.finally": [
+      "Bạn làm được rồi!"
+    ],
+    "soft.salad": [
+      "Rau tươi ghê!"
+    ],
+    "soft.spared": [
+      "Cảm ơn bạn đã tha cho tui!"
+    ],
+    "soft.steal": [
+      "Tui xin miếng này nha!"
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import XCTest
 @MainActor
 final class GameUITests: XCTestCase {
     private let app = XCUIApplication()
+    private var language = "vi"
 
     override func setUp() async throws {
         continueAfterFailure = false
@@ -11,7 +12,14 @@ final class GameUITests: XCTestCase {
     }
 
     private func launch(_ arguments: String...) {
-        app.launchArguments = ["--demo-fresh"] + arguments
+        app.launchArguments = ["--demo-fresh", "-AppleLanguages", "(\(language))"] + arguments
+        app.launch()
+    }
+
+    /// Opens the app the way a player does, with what was saved.
+    private func relaunch() {
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(\(language))"]
         app.launch()
     }
 
@@ -43,12 +51,24 @@ final class GameUITests: XCTestCase {
         XCTAssertFalse(app.buttons["level-8"].isEnabled)
         pause(0.5)
         keep("02-levels")
-        app.buttons["Quay lại"].tap()
+        // Only levels that were won can be played the hard way.
+        app.buttons["hard"].tap()
+        XCTAssertTrue(app.buttons["level-6"].isEnabled)
+        XCTAssertFalse(app.buttons["level-7"].isEnabled)
+        pause(0.3)
+        keep("02-levels-hard")
+        back()
+        app.buttons["practice"].tap()
+        XCTAssertTrue(app.buttons["practice-feint"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["practice-slice"].isEnabled)
+        pause(0.4)
+        keep("03-practice")
+        back()
         app.buttons["knives"].tap()
-        XCTAssertTrue(app.buttons["Quay lại"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["knife-tre"].waitForExistence(timeout: 5))
         pause(0.5)
         keep("03-knives")
-        app.buttons["Quay lại"].tap()
+        back()
         app.buttons["book"].tap()
         XCTAssertTrue(app.buttons["fish-ho"].waitForExistence(timeout: 5))
         app.buttons["fish-loc"].tap()
@@ -58,12 +78,15 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["???"].waitForExistence(timeout: 5))
         pause(0.6)
         keep("03-book-unknown")
-        app.buttons["Quay lại"].tap()
-        app.buttons["Cài đặt"].tap()
-        XCTAssertTrue(app.switches["Âm thanh"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.switches["Nhạc nền"].exists)
+        back()
+        openSettings()
         pause(0.4)
         keep("04-settings")
+    }
+
+    private func back() {
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
     }
 
     /// Real touches: the first chop is dodged and counts as a miss.
@@ -84,7 +107,7 @@ final class GameUITests: XCTestCase {
             .press(forDuration: 0.1, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.35)))
         waitForMisses(2)
         app.buttons["pause"].tap()
-        XCTAssertTrue(app.buttons["Chơi tiếp"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
         pause(0.5)
         keep("07-pause")
     }
@@ -95,15 +118,69 @@ final class GameUITests: XCTestCase {
         pause(0.6)
         keep("08-result")
         // Saved at once: a new launch without demo data continues.
+        relaunch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        XCTAssertEqual(app.buttons["play"].label, "Chơi màn 2")
+    }
+
+    /// The card says how close it was, and the next try starts at once.
+    func testLosingAndTryingAgain() {
+        launch("-demoLevel", "9", "-demoLevelsDone", "8", "-demoLosses", "8", "--demo-lose")
+        XCTAssertTrue(element("lost").waitForExistence(timeout: 90))
+        XCTAssertTrue(app.buttons["help"].exists, "no help after many losses")
+        XCTAssertFalse(app.buttons["next"].exists)
+        pause(0.5)
+        keep("08-lost")
+        let began = Date()
+        app.buttons["retry"].tap()
+        XCTAssertTrue(app.buttons["retry"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["pause"].isHittable)
+        // Mostly the time XCTest itself takes.
+        XCTAssertLessThan(Date().timeIntervalSince(began), 4)
+    }
+
+    /// The practice board takes real gestures and never ends.
+    func testPracticeBoard() {
+        launch("-demoPractice", "heavy")
+        let board = element("board")
+        XCTAssertTrue(board.waitForExistence(timeout: 20))
+        pause(0.8)
+        keep("11-practice")
+        board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)).press(forDuration: 0.8)
+        pause(1)
+        XCTAssertTrue(app.buttons["pause"].isHittable)
+        XCTAssertTrue(element("practised").exists)
+    }
+
+    /// The words change at once, and stay after a new start.
+    func testLanguageSwitch() {
+        launch()
+        openSettings()
+        app.buttons["language-en"].tap()
+        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 5))
+        pause(0.3)
+        keep("04-settings-en")
+        back()
+        XCTAssertEqual(app.buttons["play"].label, "Play level 1")
+        keep("01-menu-en")
         app.terminate()
+        // Without the argument, which would win over the saved choice.
         app.launchArguments = []
         app.launch()
-        XCTAssertTrue(app.buttons["Chơi màn 2"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["play"].label.hasPrefix("Play level"))
+        openSettings()
+        app.buttons["language-vi"].tap()
+        XCTAssertTrue(app.staticTexts["Cài đặt"].waitForExistence(timeout: 5))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["play"].label.hasPrefix("Chơi màn"))
     }
 
     /// Slow motion catches the tell, the dodge and the dizzy window.
     func testScreenshotsInPlay() {
-        for level in [1, 3, 4, 5, 6, 7, 9, 10] {
+        for level in [2, 4, 6, 7, 9, 11, 13, 15, 17, 20] {
             launch("-demoLevel", "\(level)", "--demo-auto", "-demoTimeScale", "0.12")
             XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
             pause(1)
@@ -114,7 +191,7 @@ final class GameUITests: XCTestCase {
     }
 
     func testScreenshotsOfCutFish() {
-        for level in [1, 3, 5, 7, 10] {
+        for level in [1, 6, 10, 14, 20] {
             launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result")
             XCTAssertTrue(element("time").waitForExistence(timeout: 20))
             // The clock stops when the level is won.
@@ -132,7 +209,7 @@ final class GameUITests: XCTestCase {
 
     /// Simulator numbers. They say nothing certain about a real iPhone.
     func testFrameTimes() {
-        launch("-demoLevel", "9", "--demo-auto", "--demo-measure")
+        launch("-demoLevel", "19", "--demo-auto", "--demo-measure")
         let measured = element("measured")
         XCTAssertTrue(measured.waitForExistence(timeout: 120))
         let text = XCTAttachment(string: measured.label)
@@ -155,7 +232,7 @@ final class GameUITests: XCTestCase {
 
     /// CI turns Reduce Motion on in the simulator before it runs this one.
     func testBossWithReduceMotion() {
-        launch("-demoLevel", "10", "--demo-auto", "--demo-measure")
+        launch("-demoLevel", "20", "--demo-auto", "--demo-measure")
         XCTAssertTrue(app.buttons["retry"].waitForExistence(timeout: 90))
         XCTAssertTrue(element("measured").waitForExistence(timeout: 60))
         XCTAssertTrue(element("measured").label.contains("calm=1"), "the app did not see Reduce Motion")
@@ -163,7 +240,7 @@ final class GameUITests: XCTestCase {
     }
 
     func testBossIsTheLastLevel() {
-        launch("-demoLevel", "10", "--demo-auto")
+        launch("-demoLevel", "20", "--demo-auto")
         XCTAssertTrue(app.buttons["retry"].waitForExistence(timeout: 90))
         XCTAssertFalse(app.buttons["next"].exists)
         pause(0.6)
@@ -188,11 +265,11 @@ final class GameUITests: XCTestCase {
         board.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.8)).tap()
         waitForMisses(1)
         app.buttons["pause"].tap()
-        XCTAssertTrue(app.buttons["Chơi tiếp"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
         let stopped = element("time").label
         pause(1.5)
         XCTAssertEqual(element("time").label, stopped)
-        app.buttons["Chơi tiếp"].tap()
+        app.buttons["resume"].tap()
         pause(1.5)
         XCTAssertNotEqual(element("time").label, stopped)
         XCTAssertEqual(element("misses").label.prefix(2), "1 ")
@@ -207,7 +284,7 @@ final class GameUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         pause(2)
         app.activate()
-        XCTAssertTrue(app.buttons["Chơi tiếp"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 10))
         let stopped = element("time").label
         pause(1)
         XCTAssertEqual(element("time").label, stopped)
@@ -219,9 +296,7 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 60))
         app.buttons["next"].tap()
         XCTAssertTrue(element("board").waitForExistence(timeout: 5))
-        app.terminate()
-        app.launchArguments = []
-        app.launch()
+        relaunch()
         let play = app.buttons["play"]
         XCTAssertTrue(play.waitForExistence(timeout: 20))
         // The simulated player may have won level 2 before the kill.
@@ -230,7 +305,7 @@ final class GameUITests: XCTestCase {
 
     func testSwitchesStayAfterARelaunch() {
         launch()
-        let names = ["Nhạc nền", "Âm thanh", "Rung"]
+        let names = ["music", "sound", "voices", "haptics"].map { "switch-\($0)" }
         openSettings()
         for name in names {
             XCTAssertEqual(app.switches[name].value as? String, "1")
@@ -238,17 +313,15 @@ final class GameUITests: XCTestCase {
             app.switches[name].coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
             XCTAssertEqual(app.switches[name].value as? String, "0")
         }
-        app.terminate()
-        app.launchArguments = []
-        app.launch()
+        relaunch()
         openSettings()
         for name in names { XCTAssertEqual(app.switches[name].value as? String, "0", name) }
     }
 
     private func openSettings() {
-        XCTAssertTrue(app.buttons["Cài đặt"].waitForExistence(timeout: 20))
-        app.buttons["Cài đặt"].tap()
-        XCTAssertTrue(app.switches["Rung"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings"].waitForExistence(timeout: 20))
+        app.buttons["settings"].tap()
+        XCTAssertTrue(app.switches["switch-haptics"].waitForExistence(timeout: 5))
     }
 
     /// A second finger must not chop.
@@ -267,18 +340,18 @@ final class GameUITests: XCTestCase {
         launch("-demoLevelsDone", "10")
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         try checkButtons("menu")
-        for page in ["levels", "knives", "book", "Cài đặt"] {
+        for page in ["levels", "practice", "knives", "book", "settings"] {
             app.buttons[page].tap()
-            XCTAssertTrue(app.buttons["Quay lại"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
             try checkButtons(page)
-            app.buttons["Quay lại"].tap()
+            app.buttons["back"].tap()
             XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
         }
         app.buttons["play"].tap()
         XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 5))
         try checkButtons("game")
         app.buttons["pause"].tap()
-        XCTAssertTrue(app.buttons["Chơi tiếp"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
         try checkButtons("pause")
     }
 
@@ -297,9 +370,9 @@ final class GameUITests: XCTestCase {
     func testVideoTour() {
         launch()
         pause(4)
-        for level in [1, 3, 7] {
+        for level in [1, 8, 20] {
             launch("-demoLevel", "\(level)", "--demo-auto")
-            _ = app.buttons["next"].waitForExistence(timeout: 30)
+            _ = app.buttons["next"].waitForExistence(timeout: 40)
             pause(1.5)
         }
     }

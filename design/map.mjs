@@ -7,11 +7,11 @@ import { INK } from "./fish.mjs";
 export const ISLANDS = [
   ["home", 150, 400], ["river", 475, 340], ["stall", 800, 400], ["tet", 1125, 340], ["restaurant", 1450, 400],
 ];
-/** Two levels on each island, the second one a little higher. */
-const NODE = { x: 54, low: 88, high: 40 };
+/** Four levels on each island, two rows of two, from the bottom left. */
+const NODE = { x: 62, low: 126, high: 16 };
 
 const shore = (grow) => {
-  const w = 122 + grow, h = 158 + grow;
+  const w = 122 + grow, h = 182 + grow;
   return `M${-w} ${-h * 0.2}C${-w * 1.02} ${-h * 0.8} ${-w * 0.7} ${-h * 1.02} ${-w * 0.1} ${-h}S${w * 0.96} ${-h * 0.92} ${w} ${-h * 0.3}S${w * 0.98} ${h * 0.86} ${w * 0.4} ${h}S${-w * 0.98} ${h * 0.9} ${-w} ${-h * 0.2}Z`;
 };
 
@@ -28,7 +28,7 @@ export function map(assets) {
   for (let i = 0; i < 4; i++) {
     const [, x, y] = ISLANDS[i], [, X, Y] = ISLANDS[i + 1];
     const a = [x + NODE.x, y + NODE.high], b = [X - NODE.x, Y + NODE.low], sag = i % 2 ? -46 : 46;
-    for (let t = 0.3; t < 0.75; t += 0.13) {
+    for (let t = 0.36; t < 0.7; t += 0.15) {
       const px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t + sag * Math.sin(t * Math.PI);
       s += `<ellipse cx="${px}" cy="${py + 5}" rx="13" ry="9" fill="#0B4A58" opacity=".45"/><ellipse cx="${px}" cy="${py}" rx="13" ry="9" fill="#FFF3D9" stroke="${INK}" stroke-width="4"/>`;
     }
@@ -37,8 +37,8 @@ export function map(assets) {
     s += `<g transform="translate(${x} ${y})"><clipPath id="i-${name}"><path d="${shore(0)}"/></clipPath>
 <path d="${shore(6)}" transform="translate(0 16)" fill="#083B47" opacity=".5" filter="url(#b)"/>
 <path d="${shore(26)}" fill="#E9FBF8" opacity=".32"/><path d="${shore(13)}" transform="translate(0 7)" fill="#B98147" stroke="${INK}" stroke-width="5"/><path d="${shore(11)}" fill="#F3D59A" stroke="${INK}" stroke-width="5"/>
-<g clip-path="url(#i-${name})"><image href="${picture(`${name}-back`)}" x="-344" y="-170" width="738" height="340" preserveAspectRatio="xMidYMid slice"/></g>
+<g clip-path="url(#i-${name})"><image href="${picture(`${name}-back`)}" x="-404" y="-196" width="850" height="392" preserveAspectRatio="xMidYMid slice"/></g>
 <path d="${shore(0)}" fill="none" stroke="${INK}" stroke-width="4.5"/>
-<image href="${picture(`${name}-board`)}" x="-122" y="-142" width="244" height="102"/></g>`;
+<image href="${picture(`${name}-board`)}" x="-122" y="-158" width="244" height="102"/></g>`;
   return s;
 }

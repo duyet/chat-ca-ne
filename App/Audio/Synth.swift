@@ -1,8 +1,44 @@
 import Foundation
 import GameCore
 
-enum Sound: CaseIterable, Sendable {
-    case tap, swing, chop, hop, slide, doubleHop, leap, dizzy, flip, tease, cut, bossHit, win, record
+enum Sound: Hashable, Sendable {
+    case tap, swing, chop, cut, bossHit
+    /// The dodges.
+    case hop, slide, doubleHop, leap, spin, boing
+    case dizzy, scratch, near, snap
+    /// The toppings.
+    case veg, crunch, crisp, smash, clank, shine, sneeze, munch
+    /// The boss, and a long press that is ready.
+    case charge, quake, stopped, charged
+    case combo, comboLost, win, record, lose, levelUp, upgrade
+    case technique(Technique)
+    case voice(FishKind, Tone)
+
+    static let all: [Sound] =
+        [
+            .tap, .swing, .chop, .cut, .bossHit, .hop, .slide, .doubleHop, .leap, .spin, .boing, .dizzy, .scratch, .near, .snap,
+            .veg, .crunch, .crisp, .smash, .clank, .shine, .sneeze, .munch, .charge, .quake, .stopped, .charged, .combo, .comboLost,
+            .win, .record, .lose, .levelUp, .upgrade,
+        ] + Technique.allCases.map(Sound.technique)
+        + FishKind.allCases.flatMap { kind in Tone.allCases.map { .voice(kind, $0) } }
+
+    /// Keeps its pitch.
+    var isTune: Bool {
+        switch self {
+        case .win, .record, .lose, .levelUp, .upgrade, .tap, .shine, .combo, .technique: true
+        default: false
+        }
+    }
+}
+
+/// The mood of a voice.
+enum Tone: CaseIterable, Sendable {
+    /// Up and down, like a children's rhyme.
+    case tease
+    case laugh
+    case hurt
+    /// Lost for words.
+    case small
 }
 
 /// Makes every sound from sine waves and noise. There are no audio files.
@@ -47,17 +83,72 @@ enum Synth {
                 notes([1319, 1568, 1319], gap: 0.09, decay: 13, t) * (0.7 + 0.3 * sin(turn(11, t))) * 0.2
                     + sin(turn(110, t)) * exp(-t * 30) * 0.45
             }
-        case .flip:
-            render(0.28) { t in glide(from: 760, to: 240, over: 0.28, t) * swell(t, 0.28) * 0.35 }
-        case .tease:
-            // Two cheeky notes with a wobble: nyah, nyah.
-            render(0.34) { t in
-                let isSecond = t >= 0.15
-                let local = isSecond ? t - 0.15 : t
-                let base = isSecond ? 440.0 : 554.0
-                return (sin(turn(base, local) + 2.5 * sin(turn(13, local))) + 0.3 * sin(turn(base * 3, local)))
-                    * swell(local, 0.17) * 0.24
+        case .spin:
+            // A whirl: the pitch goes round.
+            render(0.4) { t in sin(turn(420, t) + 9 * sin(turn(9, t))) * swell(t, 0.4) * 0.28 }
+        case .boing:
+            render(0.42) { t in
+                sin(turn(150, t) + 5 * sin(turn(22, t)) * exp(-t * 6)) * exp(-t * 6) * min(1, t * 200) * 0.5
             }
+        case .scratch:
+            smooth(render(0.16) { t in noise() * swell(t, 0.16) * (0.6 + 0.4 * sin(turn(60, t))) * 0.7 }, by: 2)
+        case .near:
+            // Holds its breath: a tiny ring that hangs in the air.
+            render(0.5) { t in (sin(turn(2093, t)) + 0.5 * sin(turn(2111, t))) * exp(-t * 8) * min(1, t * 300) * 0.14 }
+        case .snap:
+            render(0.3) { t in sin(turn(300, t) + 3 * sin(turn(31, t))) * exp(-t * 14) * 0.4 + noise() * exp(-t * 200) * 0.3 }
+        case .veg:
+            // Juicy: a knock, then a wet squish.
+            zip(
+                render(0.24) { t in sin(turn(190 - 260 * t, t)) * exp(-t * 34) * 0.55 + noise() * exp(-t * 220) * 0.3 },
+                smooth(render(0.24) { t in t > 0.03 ? noise() * exp(-(t - 0.03) * 24) * 0.7 : 0 }, by: 7)
+            ).map { $0 + $1 }
+        case .crunch:
+            render(0.26) { t in
+                noise() * (exp(-t * 60) + 0.7 * bump(t, at: 0.05, 90) + 0.5 * bump(t, at: 0.1, 80)) * 0.42
+                    + sin(turn(2600, t)) * exp(-t * 60) * 0.16
+            }
+        case .crisp:
+            render(0.2) { t in
+                noise() * (exp(-t * 130) + 0.6 * bump(t, at: 0.035, 150) + 0.5 * bump(t, at: 0.07, 150)) * 0.4
+                    + sin(turn(230, t)) * exp(-t * 50) * 0.3
+            }
+        case .smash:
+            render(0.6) { t in
+                noise() * exp(-t * 28) * 0.4 + sin(turn(120, t)) * exp(-t * 26) * 0.4
+                    + notes([2637, 3520, 2960, 4186, 3136], gap: 0.045, decay: 18, t) * 0.13
+            }
+        case .clank:
+            render(0.4) { t in
+                (sin(turn(1240, t)) + 0.7 * sin(turn(1973, t)) + 0.5 * sin(turn(2890, t))) * exp(-t * 14) * 0.18
+                    + noise() * exp(-t * 260) * 0.35
+            }
+        case .shine:
+            render(0.9) { t in notes([1047, 1319, 1568, 2093, 2637], gap: 0.06, decay: 6, t) * 0.24 }
+        case .sneeze:
+            smooth(render(0.5) { t in noise() * (0.35 * swell(t, 0.2) + bump(t, at: 0.24, 16)) * 0.9 }, by: 4)
+        case .munch:
+            render(0.36) { t in
+                noise() * (bump(t, at: 0, 60) + bump(t, at: 0.12, 60) + bump(t, at: 0.24, 60)) * 0.24
+            }
+        case .charge:
+            render(1.1) { t in sin(turn(70 + 60 * t, t)) * min(1, t * 2) * (0.7 + 0.3 * sin(turn(9 + 12 * t, t))) * 0.5 }
+        case .quake:
+            render(0.8) { t in
+                sin(turn(58 - 20 * t, t)) * exp(-t * 5) * 0.8 + smoothNoise(t) * exp(-t * 7) * 0.3
+            }
+        case .stopped:
+            render(0.5) { t in notes([880, 659, 1175], gap: 0.07, decay: 9, t) * 0.34 + noise() * exp(-t * 120) * 0.3 }
+        case .charged:
+            render(0.16) { t in glide(from: 500, to: 900, over: 0.16, t) * swell(t, 0.16) * 0.25 }
+        case .combo:
+            render(0.16) { t in (sin(turn(784, t)) + 0.3 * sin(turn(1568, t))) * exp(-t * 24) * 0.24 }
+        case .comboLost:
+            render(0.3) { t in glide(from: 420, to: 190, over: 0.3, t) * swell(t, 0.3) * 0.2 }
+        case .technique(let technique):
+            technique.chime
+        case .voice(let kind, let tone):
+            voice(of: kind, tone)
         case .cut:
             render(0.6) { t in
                 sin(turn(150 - 120 * t, t)) * exp(-t * 24) * 0.6 + noise() * exp(-t * 110) * 0.4
@@ -70,6 +161,27 @@ enum Synth {
             }
         case .win:
             render(1.3) { t in notes([523, 659, 784, 1047, 784, 1047], gap: 0.12, decay: 7, t) * 0.32 }
+        case .lose:
+            // Three steps down and a wobble, as if somebody shrugs.
+            render(1.2) { t in
+                let step = min(3, Int(t / 0.22))
+                let local = t - Double(step) * 0.22
+                let base = [392.0, 370, 349, 330][step]
+                let wobble = step == 3 ? 4 * sin(turn(6, local)) : 0
+                return (sin(turn(base, local) + wobble) + 0.4 * sin(turn(base * 2, local) + 2 * wobble))
+                    * exp(-local * (step == 3 ? 3 : 6)) * min(1, local * 60) * 0.26
+            }
+        case .levelUp:
+            render(1.6) { t in
+                notes([523, 784, 659, 1047, 1319, 1568], gap: 0.1, decay: 4.5, t) * 0.27
+                    + notes([262, 330, 392], gap: 0.3, decay: 3, t) * 0.16
+            }
+        case .upgrade:
+            // Two strokes on a whetstone and a ring.
+            render(1.0) { t in
+                noise() * (swell(t, 0.16) + swell(t - 0.22, 0.16)) * 0.22
+                    + (t > 0.42 ? sin(turn(2349, t)) * exp(-(t - 0.42) * 6) * 0.22 : 0)
+            }
         case .record:
             render(1.9) { t in
                 notes([523, 659, 784, 1047, 1319, 1568, 1319, 1568, 2093], gap: 0.11, decay: 5, t) * 0.28
@@ -166,7 +278,7 @@ enum Synth {
 
     // MARK: Waves
 
-    private static func render(_ seconds: Double, _ wave: (Double) -> Double) -> [Float] {
+    fileprivate static func render(_ seconds: Double, _ wave: (Double) -> Double) -> [Float] {
         let count = Int(seconds * rate)
         return (0..<count).map { i in
             // The last 5 ms fade out, so nothing clicks.
@@ -185,12 +297,22 @@ enum Synth {
         }
     }
 
+    /// A short burst at one moment.
+    private static func bump(_ t: Double, at start: Double, _ decay: Double) -> Double {
+        t >= start ? exp(-(t - start) * decay) : 0
+    }
+
+    /// A low rumble without randomness.
+    private static func smoothNoise(_ t: Double) -> Double {
+        sin(turn(83, t) + 3 * sin(turn(37, t))) * sin(turn(29, t))
+    }
+
     private static func turn(_ frequency: Double, _ t: Double) -> Double { 2 * .pi * frequency * t }
 
     private static func noise() -> Double { .random(in: -1...1) }
 
     private static func swell(_ t: Double, _ length: Double) -> Double {
-        t < length ? sin(.pi * t / length) : 0
+        t > 0 && t < length ? sin(.pi * t / length) : 0
     }
 
     private static func glide(from: Double, to: Double, over length: Double, _ t: Double) -> Double {
@@ -198,7 +320,7 @@ enum Synth {
     }
 
     /// Plucked notes, one every `gap` seconds.
-    private static func notes(_ frequencies: [Double], gap: Double, decay: Double, _ t: Double) -> Double {
+    fileprivate static func notes(_ frequencies: [Double], gap: Double, decay: Double, _ t: Double) -> Double {
         var sum = 0.0
         for (i, frequency) in frequencies.enumerated() {
             let local = t - Double(i) * gap
@@ -206,5 +328,70 @@ enum Synth {
             sum += (sin(turn(frequency, local)) + 0.3 * sin(turn(frequency * 2, local))) * exp(-local * decay) * 0.6
         }
         return sum
+    }
+
+    // MARK: Voices
+
+    /// Nonsense syllables. A vowel is a buzz with two loud bands, so the voices
+    /// sound like somebody who talks, and no word can be heard.
+    private static func voice(of kind: FishKind, _ tone: Tone) -> [Float] {
+        // Pitch, seconds for a syllable, and how rough the voice is.
+        let (pitch, beat, rough): (Double, Double, Double) =
+            switch kind {
+            case .ro: (430, 0.085, 0.2)
+            // Street-smart, quick and nasal.
+            case .loc: (225, 0.105, 0.7)
+            // Slow: he lectures.
+            case .tre: (150, 0.16, 0.5)
+            // Posh: high, long and smooth.
+            case .chep: (330, 0.14, 0.05)
+            case .ho: (98, 0.17, 0.9)
+            }
+        let tune: [Double] =
+            switch tone {
+            case .tease: [1, 1.26, 1, 1.26, 0.94]
+            case .laugh: [1.5, 1.35, 1.5, 1.3, 1.45, 1.2]
+            case .hurt: [1.7, 1.1]
+            case .small: [0.9, 0.8]
+            }
+        let vowels: [(Double, Double)] = [(780, 1250), (420, 2100), (560, 900), (340, 780), (700, 1700)]
+        let length = beat * Double(tune.count)
+        let first = Int(pitch) % vowels.count
+        var phase = 0.0
+        return render(length + 0.02) { t in
+            let index = min(tune.count - 1, Int(t / beat))
+            let local = t - Double(index) * beat
+            let bend = tone == .hurt ? 1 - 0.45 * local / beat : 1 + 0.12 * sin(.pi * local / beat)
+            let base = pitch * tune[index] * bend * (1 + rough * 0.03 * sin(turn(43, t)))
+            phase += 2 * .pi * base / rate
+            let (low, high) = vowels[(first + index * 2) % vowels.count]
+            var sum = 0.0
+            for n in 1...14 {
+                let f = base * Double(n)
+                guard f < 4200 else { break }
+                let loud = exp(-pow((f - low) / 190, 2)) + 0.6 * exp(-pow((f - high) / 260, 2)) + 0.05
+                sum += sin(phase * Double(n)) * loud
+            }
+            // A gap between the syllables, short for a laugh.
+            let open = min(1, local * 90) * min(1, max(0, beat * 0.86 - local) * 70)
+            return sum * open * (tone == .small ? 0.12 : 0.24)
+        }
+    }
+}
+
+extension Technique {
+    /// Each technique has its own little tune.
+    fileprivate var chime: [Float] {
+        let (tones, gap, decay): ([Double], Double, Double) =
+            switch self {
+            case .feint: ([659, 587, 784], 0.07, 10)
+            case .perfect: ([1319, 1976], 0.06, 7)
+            case .angled: ([784, 1047, 880], 0.05, 10)
+            case .heavy: ([196, 147, 294], 0.06, 8)
+            case .double: ([880, 1109, 880, 1319], 0.05, 10)
+            case .corner: ([523, 392, 523], 0.08, 10)
+            case .slice: ([1047, 1175, 1319, 1568, 1760], 0.03, 9)
+            }
+        return Synth.render(Double(tones.count) * gap + 0.5) { t in Synth.notes(tones, gap: gap, decay: decay, t) * 0.3 }
     }
 }

@@ -204,3 +204,22 @@ public struct AutoPlayer: Sendable {
         return point
     }
 }
+
+extension AutoPlayer {
+    /// The players of the demo: a good one that wins, and a poor one that loses.
+    public static func demo(winning: Bool) -> AutoPlayer { AutoPlayer(seed: 7, skill: winning ? .expert : .beginner) }
+
+    /// A game that ends the wanted way when the demo plays it. The same seed
+    /// always gives the same game, so pictures do not depend on luck.
+    public static func demoSeed(winning: Bool, _ make: (UInt64) -> Game) -> UInt64 {
+        (1...400).first { seed in
+            var game = make(seed)
+            var player = demo(winning: winning)
+            while !game.isOver, game.elapsed < 120 {
+                player.act(on: &game)
+                _ = game.step(1.0 / 120)
+            }
+            return winning ? game.isWon : game.isLost
+        } ?? 1
+    }
+}

@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - "GameCore/**"
+      - "Strings/**"
+      - "App/**.swift"
       - ".github/workflows/core.yml"
 
 concurrency:
