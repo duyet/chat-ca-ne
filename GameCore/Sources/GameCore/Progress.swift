@@ -33,6 +33,22 @@ public struct Progress: Codable, Equatable, Sendable {
 
     public init() {}
 
+    /// Reads each part on its own. A file from another version of the app may
+    /// lack one, and that must not cost the player the rest.
+    public init(from decoder: Decoder) throws {
+        let file = try decoder.container(keyedBy: CodingKeys.self)
+        func read<Value: Decodable>(_ key: CodingKeys, or standard: Value) -> Value {
+            (try? file.decode(Value.self, forKey: key)) ?? standard
+        }
+        best = read(.best, or: [:]).filter { id, record in
+            Level.all.contains { $0.id == id } && record.time.isFinite && record.time > 0 && record.misses >= 0
+        }
+        soundOn = read(.soundOn, or: true)
+        musicOn = read(.musicOn, or: true)
+        hapticsOn = read(.hapticsOn, or: true)
+        choose(read(.knife, or: .thep))
+    }
+
     public var levelsDone: Int { best.count }
 
     /// Level 1 is open. Finishing a level opens the next one.
