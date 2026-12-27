@@ -56,10 +56,12 @@ public struct DodgePlan: Equatable, Sendable {
     }
 
     public var style: DodgeStyle
-    public var legs: [Leg]
+    public var first: Leg
+    /// Only a double hop has one. Not an array: this is worked out every step.
+    public var second: Leg?
 
-    public var landing: Vec { legs[legs.count - 1].to }
-    public var duration: Double { legs.reduce(0) { $0 + $1.duration } }
+    public var landing: Vec { (second ?? first).to }
+    public var duration: Double { first.duration + (second?.duration ?? 0) }
 }
 
 public enum FishPhase: Equatable, Sendable {
@@ -115,7 +117,7 @@ public struct Fish: Identifiable, Sendable {
         )
         self.heading = heading
         hitsLeft = kind.hits
-        plan = DodgePlan(style: .leap, legs: [.init(to: position, duration: 1, height: 0)])
+        plan = DodgePlan(style: .leap, first: .init(to: position, duration: 1, height: 0))
     }
 
     /// Room to move in a direction before the edge of the board.
@@ -154,14 +156,14 @@ public struct Fish: Identifiable, Sendable {
             heading = room(away) >= 150 ? away : -away
             let to = Vec(
                 xs.clamp(position.x + heading * distance), ys.reflect(position.y + 110 * rolls.drift))
-            plan = DodgePlan(style: .hopAway, legs: [.init(to: to, duration: 0.36 / rate, height: 70)])
+            plan = DodgePlan(style: .hopAway, first: .init(to: to, duration: 0.36 / rate, height: 70))
         case .slide:
             if room(heading) < 200 { heading = -heading }
             let distance = (300 + 60 * rolls.distance) * (oily ? 1.45 : 1)
             let to = Vec(
                 xs.clamp(position.x + heading * distance), ys.reflect(position.y + 50 * rolls.drift))
             plan = DodgePlan(
-                style: .slide, legs: [.init(to: to, duration: (oily ? 0.56 : 0.44) / rate, height: 0)])
+                style: .slide, first: .init(to: to, duration: (oily ? 0.56 : 0.44) / rate, height: 0))
         case .doubleHop:
             if room(heading) < 150 { heading = -heading }
             let out = Vec(
@@ -171,14 +173,12 @@ public struct Fish: Identifiable, Sendable {
             let back = Vec(xs.clamp(position.x + 30 * rolls.drift), position.y)
             plan = DodgePlan(
                 style: .doubleHop,
-                legs: [
-                    .init(to: out, duration: 0.28 / rate, height: 60),
-                    .init(to: back, duration: 0.28 / rate, height: 60),
-                ])
+                first: .init(to: out, duration: 0.28 / rate, height: 60),
+                second: .init(to: back, duration: 0.28 / rate, height: 60))
         case .leap:
             plan = DodgePlan(
                 style: .leap,
-                legs: [.init(to: position, duration: (0.6 + 0.35 * rolls.time) / rate, height: 170)])
+                first: .init(to: position, duration: (0.6 + 0.35 * rolls.time) / rate, height: 170))
         }
     }
 
@@ -196,26 +196,26 @@ public struct Fish: Identifiable, Sendable {
         guard case .dodging(let plan, let from, let before) = phase else { return false }
         let elapsed = before + dt
         phase = .dodging(plan: plan, from: from, elapsed: elapsed)
-        var start = from
-        var clock = elapsed
-        for leg in plan.legs {
-            if clock < leg.duration {
-                let p = clock / leg.duration
-                // A slide starts fast and slows down. A jump moves evenly.
-                let along = leg.height == 0 ? 1 - (1 - p) * (1 - p) : p
-                position = start + (leg.to - start) * along
-                height = 4 * leg.height * p * (1 - p)
-                if plan.style == .doubleHop, leg.to.x != start.x {
-                    heading = leg.to.x > start.x ? 1 : -1
-                }
-                return false
-            }
-            clock -= leg.duration
-            start = leg.to
+        if elapsed < plan.first.duration {
+            move(along: plan.first, from: from, clock: elapsed, turns: plan.style == .doubleHop)
+            return false
+        }
+        if let second = plan.second, elapsed < plan.duration {
+            move(along: second, from: plan.first.to, clock: elapsed - plan.first.duration, turns: true)
+            return false
         }
         position = plan.landing
         height = 0
         if plan.style == .slide { heading = -heading }
         return true
+    }
+
+    private mutating func move(along leg: DodgePlan.Leg, from start: Vec, clock: Double, turns: Bool) {
+        let p = clock / leg.duration
+        // A slide starts fast and slows down. A jump moves evenly.
+        let along = leg.height == 0 ? 1 - (1 - p) * (1 - p) : p
+        position = start + (leg.to - start) * along
+        height = 4 * leg.height * p * (1 - p)
+        if turns, leg.to.x != start.x { heading = leg.to.x > start.x ? 1 : -1 }
     }
 }

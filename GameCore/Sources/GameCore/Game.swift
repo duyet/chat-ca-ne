@@ -33,6 +33,8 @@ public enum GameEvent: Equatable, Sendable {
     /// `offset` is where the blade crossed the body: -1 is the tail and 1 the nose.
     case cut(fish: Int, offset: Double)
     case won
+    /// Several misses in this try. The window is wider now; show the hint again.
+    case needsHelp
 }
 
 /// One try at a level. The caller moves time with `step`.
@@ -40,7 +42,9 @@ public struct Game: Sendable {
     public let level: Level
     public private(set) var fish: [Fish]
     public private(set) var knife = Knife(position: Vec(Board.width / 2, Board.height / 2))
+    /// Seconds since the first touch.
     public private(set) var elapsed = 0.0
+    public private(set) var hasStarted = false
     public private(set) var misses = 0
     public private(set) var isWon = false
     private var rng: SeededRandom
@@ -62,19 +66,21 @@ public struct Game: Sendable {
     /// The finger moved. The knife follows it unless the blade is coming down.
     public mutating func moveKnife(to point: Vec) {
         guard !isWon else { return }
+        hasStarted = true
         if case .falling = knife.state { return }
         knife.position = Self.onBoard(point)
     }
 
     public mutating func chop(at point: Vec) {
         guard !isWon else { return }
+        hasStarted = true
         knife.queued = Self.onBoard(point)
     }
 
     public mutating func step(_ dt: Double) -> [GameEvent] {
         guard !isWon else { return [] }
         var events: [GameEvent] = []
-        elapsed += dt
+        if hasStarted { elapsed += dt }
         moveFish(dt, &events)
         if case .recovering(let remaining) = knife.state {
             knife.state = remaining > dt ? .recovering(remaining: remaining - dt) : .ready
@@ -154,7 +160,7 @@ public struct Game: Sendable {
             let along = blade.x - fish[i].position.x
             let off = abs(blade.y - fish[i].position.y)
             guard abs(along) <= kind.halfLength * 0.95, off <= kind.halfHeight + 12 else { continue }
-            guard off <= kind.middleTolerance else {
+            guard off <= level.tolerance(for: kind) else {
                 fish[i].phase = .flipping(remaining: Fish.flipTime)
                 events.append(.flipped(fish: fish[i].id))
                 continue
@@ -177,6 +183,7 @@ public struct Game: Sendable {
             misses += 1
             events.append(.missed(blade))
             tease(blade, &events)
+            if misses % Level.missesBeforeHelp == 0 { events.append(.needsHelp) }
         }
     }
 

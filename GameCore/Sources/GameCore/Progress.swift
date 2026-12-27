@@ -28,6 +28,7 @@ public struct Progress: Codable, Equatable, Sendable {
     public private(set) var best: [Int: Record] = [:]
     public private(set) var knife = KnifeStyle.thep
     public var soundOn = true
+    public var musicOn = true
     public var hapticsOn = true
 
     public init() {}

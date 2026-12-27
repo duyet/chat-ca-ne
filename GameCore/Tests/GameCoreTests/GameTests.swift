@@ -4,8 +4,12 @@ import Testing
 
 private let dt = 1.0 / 120
 
-private func level(_ kind: FishKind, at position: Vec = Vec(500, 230), oily: Bool = false) -> Level {
-    Level(id: 99, title: "", hint: "", fish: [.init(kind: kind, position: position)], oily: oily)
+private func level(
+    _ kind: FishKind, at position: Vec = Vec(500, 230), oily: Bool = false, aimHelp: Double = 1
+) -> Level {
+    Level(
+        id: 99, title: "", hint: "", setting: .home, fish: [.init(kind: kind, position: position)],
+        oily: oily, aimHelp: aimHelp)
 }
 
 extension Game {
@@ -80,7 +84,7 @@ extension Game {
         game.chop(at: Vec(500 + side, 230))
         game.runUntilDizzy()
         #expect((game.fish[0].position.x - 500) * side < 0)
-        #expect(abs(game.fish[0].position.x - 500) >= 180)
+        #expect(abs(game.fish[0].position.x - 500) >= 189)
     }
 
     @Test func corneredRoJumpsOverTheKnife() {
@@ -199,6 +203,24 @@ extension Game {
         }
     }
 
+    @Test func aimHelpWidensTheMiddleLine() {
+        for (help, cuts) in [(1.0, false), (1.4, true)] {
+            var game = Game(level: level(.ro, aimHelp: help), seed: 2)
+            game.scare()
+            _ = game.chopAndLand(game.fish[0].position + Vec(0, FishKind.ro.middleTolerance + 5))
+            #expect(game.isWon == cuts)
+        }
+    }
+
+    @Test func theClockStartsWithTheFirstTouch() {
+        var game = Game(level: Level.all[0], seed: 1)
+        for _ in 0..<240 { _ = game.step(dt) }
+        #expect(game.elapsed == 0)
+        game.moveKnife(to: Vec(100, 100))
+        for _ in 0..<120 { _ = game.step(dt) }
+        #expect(abs(game.elapsed - 1) < 0.001)
+    }
+
     @Test func chopBesideADizzyFishMisses() {
         var game = Game(level: level(.ro), seed: 2)
         game.scare()
@@ -259,6 +281,16 @@ extension Game {
         }
     }
 
+    @Test func fiveMissesBringHelp() {
+        var game = Game(level: level(.ro, at: Vec(800, 350)), seed: 1)
+        for miss in 1...5 {
+            let events = game.chopAndLand(Vec(100, 60))
+            #expect(events.contains(.needsHelp) == (miss == 5))
+        }
+        let level = Level.all[6]
+        #expect(level.dizzyWindow(misses: 5) - level.dizzyWindow(misses: 4) > 0.1)
+    }
+
     @Test func aDizzyFishStaysDizzyForTheWholeWindow() {
         var game = Game(level: level(.ro), seed: 4)
         game.scare()
@@ -317,6 +349,26 @@ extension Game {
         }
         #expect(game.isWon, "level \(id) seed \(seed) not won in 60 s")
         #expect(game.misses >= 1)
+    }
+
+    /// Slow hands and poor aim are enough for the levels that teach the game.
+    @Test(arguments: 1...3, 0..<40)
+    func aBeginnerClearsTheFirstLevels(id: Int, seed: Int) {
+        var game = Game(level: Level.all[id - 1], seed: UInt64(seed))
+        var player = AutoPlayer.beginner(seed: UInt64(seed) + 500)
+        while !game.isWon && game.elapsed < 45 {
+            player.act(on: &game)
+            _ = game.step(dt)
+        }
+        #expect(game.isWon, "level \(id) seed \(seed) not won in 45 s")
+        #expect(game.misses <= 12)
+    }
+
+    @Test func eachSettingHasTwoLevelsAndTheGameGetsHarder() {
+        #expect(Level.all.map(\.setting) == Setting.allCases.flatMap { [$0, $0] })
+        for (easy, hard) in zip(Level.all.prefix(8), Level.all.prefix(8).dropFirst()) {
+            #expect(easy.window >= hard.window)
+        }
     }
 
     @Test func twoFishMustBothBeCut() {

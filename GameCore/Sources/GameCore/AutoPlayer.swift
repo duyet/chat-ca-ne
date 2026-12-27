@@ -15,6 +15,11 @@ public struct AutoPlayer: Sendable {
         wait = .random(in: delay, using: &rng)
     }
 
+    /// Slow and imprecise, for the levels that teach the game.
+    public static func beginner(seed: UInt64) -> AutoPlayer {
+        AutoPlayer(seed: seed, aimError: 36, delay: 0.25...0.50)
+    }
+
     public mutating func act(on game: inout Game) {
         guard let target = game.fish.first(where: { !$0.isCut }), game.knife.state == .ready else { return }
         switch target.phase {
