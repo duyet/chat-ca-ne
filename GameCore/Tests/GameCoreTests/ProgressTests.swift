@@ -21,10 +21,13 @@ import Testing
 
     @Test func onlyAFasterRunReplacesTheBest() {
         var progress = Progress()
-        #expect(progress.finish(level: 1, Record(time: 9, misses: 3)))
-        #expect(!progress.finish(level: 1, Record(time: 10, misses: 1)))
+        let first = progress.finish(level: 1, Record(time: 9, misses: 3))
+        #expect(first)
+        let slower = progress.finish(level: 1, Record(time: 10, misses: 1))
+        #expect(!slower)
         #expect(progress.best[1] == Record(time: 9, misses: 3))
-        #expect(progress.finish(level: 1, Record(time: 4, misses: 5)))
+        let faster = progress.finish(level: 1, Record(time: 4, misses: 5))
+        #expect(faster)
         #expect(progress.best[1] == Record(time: 4, misses: 5))
     }
 
