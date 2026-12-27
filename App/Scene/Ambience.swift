@@ -10,7 +10,7 @@ enum Ambience {
         layer.removeAllChildren()
         switch setting {
         case .home: sunDust(layer, size, calm)
-        case .river: ripples(layer, size, board, calm)
+        case .river: ripples(layer, size, calm)
         case .stall: bulbs(layer, size, board, calm)
         case .tet: petals(layer, size, calm)
         case .restaurant: panSteam(layer, board, calm)
@@ -34,13 +34,17 @@ enum Ambience {
         }
     }
 
-    private static func ripples(_ layer: SKNode, _ size: CGSize, _ board: CGRect, _ calm: Bool) {
+    private static func ripples(_ layer: SKNode, _ size: CGSize, _ calm: Bool) {
+        // Only on the water at both ends of the backdrop, which is 1600 by 738.
+        let fill = max(size.width / 1600, size.height / 738)
         for i in 0..<10 {
             let ripple = Art.sprite("ripple", width: 54, height: 17)
             let isLeft = i % 2 == 0
             ripple.position = CGPoint(
-                x: isLeft ? board.minX * (0.25 + 0.12 * CGFloat(i % 5)) : size.width - board.minX * (0.25 + 0.12 * CGFloat(i % 5)),
+                x: size.width / 2 + (isLeft ? -780 + 18 * CGFloat(i % 5) : 672 + 18 * CGFloat(i % 5)) * fill,
                 y: size.height * (0.08 + 0.094 * CGFloat(i)))
+            // Under the board and everything that lies beside it.
+            ripple.zPosition = -12
             ripple.alpha = 0.6
             layer.addChild(ripple)
             guard !calm else { continue }

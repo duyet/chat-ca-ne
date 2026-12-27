@@ -65,8 +65,12 @@ struct Page<Content: View>: View {
                 HStack {
                     RoundIcon(name: "chevron.left", label: "Quay lại") { model.go(to: .menu) }
                     Spacer()
-                    Text(title).rounded(.title, .black).foregroundStyle(Color.cream)
-                        .shadow(color: .ink, radius: 0, x: 0, y: 3)
+                    Text(title).rounded(.title2, .black)
+                        .padding(.horizontal, 24)
+                        .frame(minHeight: 48)
+                        .foregroundStyle(Color.ink)
+                        .background(Color.cream, in: .capsule)
+                        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Color.clear.frame(width: 48, height: 48)
