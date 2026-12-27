@@ -13,6 +13,8 @@ struct ChunkyButton: ButtonStyle {
         configuration.label
             .font(.system(.title3, design: .rounded, weight: .heavy))
             .foregroundStyle(ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             .padding(.horizontal, slim ? 13 : 22)
             .frame(minHeight: 48)
             .background(color, in: .capsule)
@@ -58,6 +60,8 @@ struct Page<Content: View>: View {
     @Environment(AppModel.self) private var model
     let title: String
     let setting: Setting
+    /// Shows the scales in the corner.
+    var showsScales = false
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -65,11 +69,15 @@ struct Page<Content: View>: View {
             Scenery(setting: setting)
             VStack(spacing: 12) {
                 HStack {
-                    RoundIcon(name: "chevron.left", label: "Quay lại") { model.go(to: .menu) }
+                    RoundIcon(name: "chevron.left", label: tr("back"), id: "back") { model.go(to: .menu) }
                     Spacer()
                     PageTitle(title)
                     Spacer()
-                    Color.clear.frame(width: 48, height: 48)
+                    if showsScales {
+                        ScaleCount(count: model.progress.cook.scales)
+                    } else {
+                        Color.clear.frame(width: 48, height: 48)
+                    }
                 }
                 content.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -98,6 +106,7 @@ struct PageTitle: View {
 struct RoundIcon: View {
     let name: String
     let label: String
+    let id: String
     let action: () -> Void
 
     var body: some View {
@@ -110,22 +119,109 @@ struct RoundIcon: View {
                 .overlay(Circle().strokeBorder(Color.ink, lineWidth: 3))
         }
         .accessibilityLabel(label)
+        .accessibilityIdentifier(id)
     }
 }
 
-extension Double {
-    /// "12,3" with the Vietnamese decimal comma.
-    var tenths: String {
-        formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "vi_VN")))
+/// A few words in a small dark-edged capsule.
+struct Chip: View {
+    var icon: String?
+    let text: String
+    var color = Color.cream
+
+    var body: some View {
+        HStack(spacing: 5) {
+            if let icon { Image(systemName: icon) }
+            Text(text).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .rounded(.footnote, .heavy)
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 4)
+        .background(color, in: .capsule)
+        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 2))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Fish scales, the money of the game.
+struct ScaleCount: View {
+    let count: Int
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Art.image("scale").resizable().scaledToFit().frame(width: 22)
+            Text("\(count)").rounded(.headline, .heavy).monospacedDigit()
+        }
+        .padding(.horizontal, 12)
+        .frame(height: 40)
+        .foregroundStyle(Color.ink)
+        .background(Color.cream, in: .capsule)
+        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
+        .accessibilityElement()
+        .accessibilityLabel(tr("scales.count", count))
+        .accessibilityIdentifier("scales")
+    }
+}
+
+/// A thick bar that fills from the left. `share` is 0 to 1.
+struct Bar: View {
+    let share: Double
+    var next: Double?
+    var color = Color.lime
+
+    var body: some View {
+        GeometryReader { space in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.ink.opacity(0.18))
+                if let next {
+                    Capsule().fill(color.opacity(0.45)).frame(width: space.size.width * min(max(next, 0.06), 1))
+                }
+                Capsule().fill(color).frame(width: space.size.width * min(max(share, 0.06), 1))
+                Capsule().strokeBorder(Color.ink, lineWidth: 2)
+            }
+        }
+        .frame(height: 14)
+        .accessibilityHidden(true)
     }
 }
 
 extension KnifeStyle {
-    var name: String {
+    @MainActor var name: String { tr("knife.\(rawValue).name") }
+}
+
+extension FishKind {
+    @MainActor var name: String { tr("fish.\(rawValue).name") }
+}
+
+extension Technique {
+    @MainActor var name: String { tr("technique.\(rawValue).name") }
+
+    var icon: String {
         switch self {
-        case .thep: "Dao thép"
-        case .tre: "Dao cán tre"
-        case .vang: "Dao vàng"
+        case .feint: "hand.raised.fill"
+        case .perfect: "scope"
+        case .angled: "line.diagonal"
+        case .heavy: "hammer.fill"
+        case .double: "arrow.uturn.left"
+        case .corner: "rectangle.righthalf.inset.filled.arrow.right"
+        case .slice: "wind"
         }
     }
+
+    /// The level that shows it. The practice board opens with that level.
+    var level: Int { Level.all.first { $0.teaches == self }?.id ?? 1 }
+}
+
+extension Level {
+    @MainActor var title: String { tr("level.\(id).title") }
+}
+
+extension Dish {
+    @MainActor var name: String { tr("dish.\(id)") }
+}
+
+extension Cook {
+    /// Three levels share a title.
+    @MainActor var title: String { tr("cook.title.\((level - 1) / 3)") }
 }

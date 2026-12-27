@@ -5,7 +5,7 @@ struct KnivesView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        Page(title: "Chọn dao", setting: .stall) {
+        Page(title: tr("knives.title"), setting: .stall, showsScales: true) {
             HStack(spacing: 16) {
                 ForEach(KnifeStyle.allCases, id: \.self) { knife in tile(knife) }
             }
@@ -13,23 +13,25 @@ struct KnivesView: View {
     }
 
     private func tile(_ knife: KnifeStyle) -> some View {
-        let isOpen = model.progress.isUnlocked(knife)
+        let isOpen = model.progress.cook.owns(knife)
         let isChosen = model.progress.knife == knife
-        let note = isChosen ? "Đang dùng" : (isOpen ? "Chọn dao này" : "Xong \(knife.levelsNeeded) màn để mở")
+        let note = isChosen ? tr("knives.chosen") : (isOpen ? tr("knives.choose") : tr("knives.locked", knife.cookLevel))
         return Button {
             model.update { $0.choose(knife) }
             model.feedback.play(.chop)
         } label: {
-            VStack(spacing: 8) {
+            VStack(spacing: 6) {
                 Art.image("knife-\(knife.rawValue)")
                     .resizable()
                     .scaledToFit()
                     .rotationEffect(.degrees(35))
-                    .frame(maxHeight: 170)
+                    .frame(maxHeight: 150)
                     .opacity(isOpen ? 1 : 0.35)
                 Text(knife.name).rounded(.title3, .heavy)
-                Text(note).rounded(.subheadline)
+                Text(tr("knife.\(knife.rawValue).about")).rounded(.caption).multilineTextAlignment(.center)
+                Text(note).rounded(.subheadline, .heavy).foregroundStyle(Color.chili)
             }
+            .minimumScaleFactor(0.75)
             .padding(12)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .card()
@@ -40,5 +42,6 @@ struct KnivesView: View {
         .disabled(!isOpen)
         .accessibilityLabel("\(knife.name), \(note)")
         .accessibilityAddTraits(isChosen ? .isSelected : [])
+        .accessibilityIdentifier("knife-\(knife.rawValue)")
     }
 }

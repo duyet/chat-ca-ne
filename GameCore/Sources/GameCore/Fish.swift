@@ -1,4 +1,6 @@
-public enum FishKind: String, CaseIterable, Sendable {
+import Foundation
+
+public enum FishKind: String, CaseIterable, Codable, Sendable {
     case ro, loc, tre, chep, ho
 
     public var halfLength: Double {
@@ -32,163 +34,204 @@ public enum FishKind: String, CaseIterable, Sendable {
         }
     }
 
-    public var hits: Int { self == .ho ? 3 : 1 }
-}
-
-public enum DodgeStyle: CaseIterable, Sendable {
-    /// Cá rô: one hop away from the blade.
-    case hopAway
-    /// Cá lóc: a long slide the way the head points, then it turns around.
-    case slide
-    /// Cá trê: two hops, the second one back.
-    case doubleHop
-    /// Cá chép: straight up, down in the same place.
-    case leap
-}
-
-/// Where a dodge goes. The fish shows it (eyes and body) before it moves.
-public struct DodgePlan: Equatable, Sendable {
-    public struct Leg: Equatable, Sendable {
-        public var to: Vec
-        public var duration: Double
-        /// Top of the jump. 0 is a slide.
-        public var height: Double
+    /// The move it always knows.
+    public var signature: DodgeStyle {
+        switch self {
+        case .ro: .hop
+        case .loc: .slide
+        case .tre: .doubleHop
+        case .chep: .leap
+        case .ho: .surge
+        }
     }
 
-    public var style: DodgeStyle
-    public var first: Leg
-    /// Only a double hop has one. Not an array: this is worked out every step.
-    public var second: Leg?
+    /// The moves it can learn. A level says which ones are open.
+    var repertoire: [DodgeStyle] {
+        switch self {
+        case .ro: [.dive, .dart, .vault, .chain, .bounce, .grab]
+        case .loc: [.skid, .roll, .dive, .bounce, .hide, .vault]
+        case .tre: [.chain, .spin, .skid, .hide, .roll, .dart]
+        case .chep: [.vault, .spin, .dart, .dive, .roll, .grab]
+        case .ho: [.flop, .whirl]
+        }
+    }
+}
 
-    public var landing: Vec { (second ?? first).to }
-    public var duration: Double { first.duration + (second?.duration ?? 0) }
+public enum Mood: Equatable, Sendable {
+    case calm
+    /// The player keeps missing.
+    case cheeky
+    /// It was hit, or a perfect chop came close.
+    case scared
+    /// Too many dodges in a row: it jumps shorter, stays dizzy longer and
+    /// picks badly.
+    case tired
+}
+
+/// What a fish plays to get chopped at. Each has one small tell, seen all the
+/// time it lasts: one open eye that follows the knife.
+public enum Ruse: Int, CaseIterable, Sendable {
+    case dizzy, sleep, faint
+    /// Waves a white flag.
+    case surrender
+    /// Lies there as if it was cut in half.
+    case halves
 }
 
 public enum FishPhase: Equatable, Sendable {
+    /// Jumping onto the board.
+    case entering(from: Vec, elapsed: Double)
     /// Watching the knife. A chop nearby is always dodged.
     case alert
+    /// A fake opening. There is no glowing line, and a chop is dodged.
+    case pretending(Ruse, remaining: Double)
     case dodging(plan: DodgePlan, from: Vec, elapsed: Double)
     /// Just landed. It cannot dodge until this runs out.
     case dizzy(remaining: Double, total: Double)
-    /// Hit off the middle line: it turns over, then is alert again.
-    case flipping(remaining: Double)
-    /// The boss after a hit that did not finish it. It cannot be hit.
+    /// So busy making fun of the player that it cannot dodge.
+    case showingOff(remaining: Double, total: Double)
+    /// Scratched off the middle line. It turns its back, then is alert again.
+    case sulking(remaining: Double)
+    /// Hit, but not finished. It cannot be hit.
     case stunned(remaining: Double)
+    /// Only the boss: it glows before it shakes the board. A chop at the end
+    /// of the glow stops it.
+    case charging(remaining: Double, total: Double)
     case cut
 }
 
 public struct Fish: Identifiable, Sendable {
-    public static let flipTime = 0.4
+    public static let enterTime = 0.5
+    public static let sulkTime = 0.45
     public static let stunTime = 0.6
+    public static let pretendTime = 1.2
+    public static let showOffTime = 1.1
+    public static let chargeTime = 1.1
+    /// The last part of the glow, when a chop stops the boss.
+    public static let flashTime = 0.5
+    /// It needs a moment to see the blade move before it leaves the board.
+    static let reaction = 0.02
+    static let stamina = 5.0
+    /// Seconds a dizzy fish needs to come round after a blow beside it.
+    static let wakeTime = 0.12
 
     public let id: Int
     public let kind: FishKind
+    public let hits: Int
     public internal(set) var position: Vec
     /// Height above the board during a jump.
     public internal(set) var height = 0.0
     /// 1 when the head points right, -1 when it points left.
     public internal(set) var heading: Double
+    /// How far the body lies turned, counter-clockwise, in radians.
+    public internal(set) var angle = 0.0
     public internal(set) var phase = FishPhase.alert
     /// The next dodge. The eyes and the body show it while the fish is alert.
     public internal(set) var plan: DodgePlan
+    /// A wrong tell: the fish looks this way with one eye half closed. The true
+    /// tell comes after it.
+    public internal(set) var fake: Vec?
     public internal(set) var hitsLeft: Int
+    public internal(set) var scratches = 0
+    /// A stolen topping, worn on the head.
+    public internal(set) var loot: ToppingKind?
+    /// Pepper: the next landing makes it sneeze.
+    public internal(set) var isSneezy = false
+    public internal(set) var mood = Mood.calm
 
     /// Random choices for the next dodge, drawn when the fish becomes alert.
     struct Rolls: Sendable {
-        var style = DodgeStyle.hopAway
         var distance = 0.5
         var drift = 0.0
         var time = 0.5
+        var turn = 1.0
+        var noise: UInt64 = 0
     }
     var rolls = Rolls()
+    var stamina = Fish.stamina
+    var feintsSeen = 0
+    var showOffs = 0
+    /// Seconds since it became alert or was last chopped at.
+    var calmFor = 0.0
+    var thinkIn = 0.0
+    var fakeLeft = 0.0
+    var lastStyle: DodgeStyle?
+    /// A wasted chop hit the board while it was in the air: it lands awake.
+    var isWarned = false
+    /// This dodge began with a feint.
+    var wasFeinted = false
+    var isCornered = false
+    var chargeIn = 4.0
+    /// Seconds since it could last be hit, and where it lay then.
+    var closedFor = 9.0
+    var openSpot = Vec.zero
+    var openAngle = 0.0
+    var hasTricked = false
 
     public var isCut: Bool { phase == .cut }
-    public var hitsTaken: Int { kind.hits - hitsLeft }
+    public var hitsTaken: Int { hits - hitsLeft }
+    public var isTired: Bool { mood == .tired }
 
-    /// The boss gets faster after each hit.
-    var pace: Double { hitsTaken == 0 ? 1 : (hitsTaken == 1 ? 1.2 : 1.4) }
+    /// The boss has three phases, two hits each: 0, 1 and 2.
+    public var bossPhase: Int { kind == .ho ? min(2, hitsTaken * 3 / max(hits, 1)) : 0 }
 
-    init(id: Int, kind: FishKind, position: Vec, heading: Double) {
-        self.id = id
-        self.kind = kind
-        self.position = Vec(
-            Board.xRange(for: kind).clamp(position.x),
-            Board.yRange(for: kind).clamp(position.y)
-        )
-        self.heading = heading
-        hitsLeft = kind.hits
-        plan = DodgePlan(style: .leap, first: .init(to: position, duration: 1, height: 0))
-    }
+    var pace: Double { 1 + 0.12 * Double(bossPhase) }
 
-    /// Room to move in a direction before the edge of the board.
-    private func room(_ direction: Double) -> Double {
-        let range = Board.xRange(for: kind)
-        return direction > 0 ? range.upperBound - position.x : position.x - range.lowerBound
-    }
-
-    mutating func becomeAlert(rng: inout SeededRandom) {
-        let previous = rolls.style
-        phase = .alert
-        height = 0
-        rolls.style =
-            switch kind {
-            case .ro: .hopAway
-            case .loc: .slide
-            case .tre: .doubleHop
-            case .chep: .leap
-            case .ho: DodgeStyle.allCases.filter { $0 != previous }.randomElement(using: &rng)!
-            }
-        rolls.distance = .random(in: 0...1, using: &rng)
-        rolls.drift = .random(in: -1...1, using: &rng)
-        rolls.time = .random(in: 0...1, using: &rng)
-    }
-
-    /// Works out the next dodge, and turns the head to where it will go.
-    mutating func aim(knifeX: Double, oily: Bool, speed: Double) {
-        let xs = Board.xRange(for: kind)
-        let ys = Board.yRange(for: kind)
-        let rate = speed * pace
-        switch rolls.style {
-        case .hopAway:
-            let distance = 190 + 60 * rolls.distance
-            let away = position.x >= knifeX ? 1.0 : -1.0
-            // Cornered: it jumps over the knife instead.
-            heading = room(away) >= 150 ? away : -away
-            let to = Vec(
-                xs.clamp(position.x + heading * distance), ys.reflect(position.y + 110 * rolls.drift))
-            plan = DodgePlan(style: .hopAway, first: .init(to: to, duration: 0.36 / rate, height: 70))
-        case .slide:
-            if room(heading) < 200 { heading = -heading }
-            let distance = (300 + 60 * rolls.distance) * (oily ? 1.45 : 1)
-            let to = Vec(
-                xs.clamp(position.x + heading * distance), ys.reflect(position.y + 50 * rolls.drift))
-            plan = DodgePlan(
-                style: .slide, first: .init(to: to, duration: (oily ? 0.56 : 0.44) / rate, height: 0))
-        case .doubleHop:
-            if room(heading) < 150 { heading = -heading }
-            let out = Vec(
-                xs.clamp(position.x + heading * (160 + 50 * rolls.distance)),
-                ys.reflect(position.y + 80 * rolls.drift))
-            // Back to where it started, give or take a little.
-            let back = Vec(xs.clamp(position.x + 30 * rolls.drift), position.y)
-            plan = DodgePlan(
-                style: .doubleHop,
-                first: .init(to: out, duration: 0.28 / rate, height: 60),
-                second: .init(to: back, duration: 0.28 / rate, height: 60))
-        case .leap:
-            plan = DodgePlan(
-                style: .leap,
-                first: .init(to: position, duration: (0.6 + 0.35 * rolls.time) / rate, height: 170))
+    /// Can be hit now.
+    public var isOpen: Bool {
+        switch phase {
+        case .dizzy, .showingOff: true
+        default: false
         }
     }
 
-    func isThreatened(by blade: Vec) -> Bool {
-        abs(blade.x - position.x) <= kind.halfLength + 70
-            && abs(blade.y - position.y) <= kind.halfHeight + 80
+    /// Sees the knife and can still dodge.
+    var isWatching: Bool {
+        switch phase {
+        case .alert, .pretending: true
+        case .charging(let remaining, _): remaining > Fish.flashTime
+        default: false
+        }
+    }
+
+    init(id: Int, kind: FishKind, hits: Int = 1, position: Vec, heading: Double) {
+        self.id = id
+        self.kind = kind
+        self.hits = hits
+        self.position = Vec(
+            Board.xRange(for: kind).clamp(position.x),
+            Board.yRange(for: kind).clamp(position.y))
+        self.heading = heading
+        hitsLeft = hits
+        plan = DodgePlan(style: kind.signature, first: .init(to: position, duration: 1, height: 0))
+    }
+
+    func isThreatened(by chop: Chop) -> Bool {
+        switch chop.force {
+        case .plain, .angled:
+            return isNear(chop.point)
+        case .heavy:
+            // The whole board shakes.
+            return (chop.point - position).length < 300
+        case .slice:
+            let (a, b) = chop.ends
+            return position.distance(toLineFrom: a, to: b) <= kind.halfLength + 60
+        }
+    }
+
+    func isNear(_ point: Vec) -> Bool {
+        abs(point.x - position.x) <= kind.halfLength + 70 && abs(point.y - position.y) <= kind.halfHeight + 80
     }
 
     mutating func startDodge() {
-        phase = .dodging(plan: plan, from: position, elapsed: 0)
+        phase = .dodging(plan: plan, from: position, elapsed: -Fish.reaction)
+        fake = nil
+        isWarned = false
+        isCornered = false
+        calmFor = 0
+        lastStyle = plan.style
+        stamina -= plan.third != nil ? 1.6 : (plan.second != nil ? 1.3 : 1)
+        if stamina <= 0 { mood = .tired }
     }
 
     /// Moves along the dodge. Returns true when it has landed.
@@ -196,26 +239,87 @@ public struct Fish: Identifiable, Sendable {
         guard case .dodging(let plan, let from, let before) = phase else { return false }
         let elapsed = before + dt
         phase = .dodging(plan: plan, from: from, elapsed: elapsed)
-        if elapsed < plan.first.duration {
-            move(along: plan.first, from: from, clock: elapsed, turns: plan.style == .doubleHop)
-            return false
+        guard elapsed < plan.duration else {
+            position = plan.landing
+            angle = plan.angle
+            height = 0
+            if plan.style == .slide { heading = -heading }
+            return true
         }
-        if let second = plan.second, elapsed < plan.duration {
-            move(along: second, from: plan.first.to, clock: elapsed - plan.first.duration, turns: true)
-            return false
-        }
-        position = plan.landing
-        height = 0
-        if plan.style == .slide { heading = -heading }
-        return true
-    }
-
-    private mutating func move(along leg: DodgePlan.Leg, from start: Vec, clock: Double, turns: Bool) {
-        let p = clock / leg.duration
-        // A slide starts fast and slows down. A jump moves evenly.
-        let along = leg.height == 0 ? 1 - (1 - p) * (1 - p) : p
+        let (leg, start, p) = plan.leg(at: max(0, elapsed), from: from)
+        // A slide starts fast and slows down. So does a jump, a little: the fish
+        // is clear of the blade when it lands.
+        let left = 1 - p
+        let along = leg.height == 0 ? 1 - left * left : 0.5 * p + 0.5 * (1 - left * left)
         position = start + (leg.to - start) * along
         height = 4 * leg.height * p * (1 - p)
-        if turns, leg.to.x != start.x { heading = leg.to.x > start.x ? 1 : -1 }
+        angle = plan.angle * max(0, elapsed) / plan.duration
+        if plan.second != nil, abs(leg.to.x - start.x) > 1 { heading = leg.to.x > start.x ? 1 : -1 }
+        return false
+    }
+
+    /// The gap between a blade and the drawn outline, taken as an ellipse, or 0
+    /// when they touch.
+    func gap(to chop: Chop) -> Double {
+        let (a, b) = chop.ends
+        let along = Vec(cos(angle), sin(angle))
+        var least = Double.infinity
+        for i in 0...12 {
+            let away = a + (b - a) * (Double(i) / 12) - position
+            let inside = Vec(away.dot(along) / kind.halfLength, along.cross(away) / kind.halfHeight).length
+            // Along the line from the centre, the outline is at 1 / inside.
+            least = min(least, inside <= 1 ? 0 : away.length * (1 - 1 / inside))
+        }
+        return least
+    }
+
+    // MARK: Being hit
+
+    enum Contact: Equatable {
+        case none
+        /// Touched the body, `past` units outside the middle line.
+        case graze(offset: Double, side: Double, past: Double)
+        /// `offset` is where the blade crossed the body: -1 is the tail and 1
+        /// the nose. `lean` is the blade's lean seen from the body.
+        case hit(offset: Double, lean: Double, isMatched: Bool)
+    }
+
+    /// How a chop meets the body when it lies at `spot`.
+    func contact(with chop: Chop, tolerance: Double, at spot: Vec? = nil, angle turned: Double? = nil) -> Contact {
+        let angle = turned ?? self.angle
+        let axis = Vec(cos(angle), sin(angle))
+        let blade = chop.direction
+        /// 1 when the blade is square to the body.
+        let square = abs(axis.cross(blade))
+        let side = axis.cross(blade) < 0 ? -1.0 : 1.0
+        let lean = atan2(axis.dot(blade) * side, square) * heading
+        let place = spot ?? position
+        let reach = kind.halfLength * 0.95
+
+        if chop.force == .slice {
+            let (a, b) = chop.ends
+            let (from, to) = (a - place, b - place)
+            let (above, below) = (axis.cross(from), axis.cross(to))
+            guard above * below < 0, square >= 0.6 else {
+                let isClose = place.distance(toLineFrom: a, to: b) <= kind.halfHeight
+                return isClose ? .graze(offset: 0, side: 1, past: 0) : .none
+            }
+            let along = axis.dot(from + (to - from) * (above / (above - below)))
+            guard abs(along) <= reach else { return .none }
+            return .hit(offset: along * heading / kind.halfLength, lean: lean, isMatched: false)
+        }
+
+        let away = chop.point - place
+        let off = axis.cross(away)
+        let along = axis.dot(away)
+        guard abs(along) <= reach, abs(off) <= kind.halfHeight + 12 else { return .none }
+        // A blade that lies along the body slips off it.
+        var width = tolerance * (square >= 0.9 ? 1 : (square >= 0.64 ? 0.7 : 0.4))
+        let isMatched = chop.force == .angled && abs(angle) > 0.35 && square >= 0.93
+        if isMatched { width *= 1.35 }
+        if chop.force == .heavy { width *= 1.3 }
+        let offset = along * heading / kind.halfLength
+        guard abs(off) <= width else { return .graze(offset: offset, side: off < 0 ? -1 : 1, past: abs(off) - width) }
+        return .hit(offset: offset, lean: lean, isMatched: isMatched)
     }
 }

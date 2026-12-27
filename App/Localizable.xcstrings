@@ -1,0 +1,8289 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "back": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quay lại"
+     }
+    }
+   }
+  },
+  "board.label": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cutting board. Tap to chop, drag to move the knife."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt cá. Chạm để chặt, kéo để di chuyển dao."
+     }
+    }
+   }
+  },
+  "book.dodge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How it dodges"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiêu né"
+     }
+    }
+   }
+  },
+  "book.levels": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seen in levels %@"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gặp ở màn %@"
+     }
+    }
+   }
+  },
+  "book.locked": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Catch it once to learn how it dodges."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt trúng nó một lần để biết nó né kiểu gì."
+     }
+    }
+   }
+  },
+  "book.tip": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tip"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mẹo"
+     }
+    }
+   }
+  },
+  "book.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish book"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sổ cá"
+     }
+    }
+   }
+  },
+  "book.unknown": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not caught yet"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chưa bắt được"
+     }
+    }
+   }
+  },
+  "button.help": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Slower fish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá bơi chậm lại"
+     }
+    }
+   }
+  },
+  "button.menu": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menu"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ra menu"
+     }
+    }
+   }
+  },
+  "button.next": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Next level"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Màn tiếp"
+     }
+    }
+   }
+  },
+  "button.resume": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resume"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chơi tiếp"
+     }
+    }
+   }
+  },
+  "button.retry": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Play again"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chơi lại"
+     }
+    }
+   }
+  },
+  "button.revenge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenge!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phục thù!"
+     }
+    }
+   }
+  },
+  "button.share": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Share"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chia sẻ"
+     }
+    }
+   }
+  },
+  "chops.left": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d chop left"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d chops left"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát"
+     }
+    }
+   }
+  },
+  "cook.level": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cook %d · %@"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp cấp %d · %@"
+     }
+    }
+   }
+  },
+  "cook.title.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dishwasher"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chân rửa chén"
+     }
+    }
+   }
+  },
+  "cook.title.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kitchen helper"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phụ bếp"
+     }
+    }
+   }
+  },
+  "cook.title.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scale scraper"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thợ vẩy cá"
+     }
+    }
+   }
+  },
+  "cook.title.3": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Market chopper"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tay dao chợ nổi"
+     }
+    }
+   }
+  },
+  "cook.title.4": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Night stall cook"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đầu bếp quán đêm"
+     }
+    }
+   }
+  },
+  "cook.title.5": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sour soup master"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cao thủ canh chua"
+     }
+    }
+   }
+  },
+  "cook.title.6": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Head chef"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp trưởng"
+     }
+    }
+   }
+  },
+  "cook.title.7": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kitchen boss"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tổng quản nhà bếp"
+     }
+    }
+   }
+  },
+  "cook.title.8": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Snakehead's nightmare"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khắc tinh cá lóc"
+     }
+    }
+   }
+  },
+  "cook.title.9": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Legend of the river"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm dao miền sông"
+     }
+    }
+   }
+  },
+  "dish.chep-fresh": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carp and dill porridge"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cháo cá chép thì là"
+     }
+    }
+   }
+  },
+  "dish.chep-hot": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Galangal braised carp"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép kho riềng"
+     }
+    }
+   }
+  },
+  "dish.chep-plain": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Golden fried carp"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép chiên xù"
+     }
+    }
+   }
+  },
+  "dish.chep-rich": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carp in bean sauce"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép kho tương"
+     }
+    }
+   }
+  },
+  "dish.chep-sour": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carp with pickled greens"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép om dưa"
+     }
+    }
+   }
+  },
+  "dish.ho-fresh": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giant barb with ginger and onion"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá hô hấp hành gừng"
+     }
+    }
+   }
+  },
+  "dish.ho-hot": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spicy giant barb hotpot"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lẩu cá hô cay"
+     }
+    }
+   }
+  },
+  "dish.ho-plain": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Whole steamed giant barb"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá hô hấp cả con"
+     }
+    }
+   }
+  },
+  "dish.ho-rich": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coconut braised giant barb"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá hô kho nước dừa"
+     }
+    }
+   }
+  },
+  "dish.ho-sour": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sour giant barb hotpot"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lẩu chua cá hô"
+     }
+    }
+   }
+  },
+  "dish.loc-fresh": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Snakehead herb porridge"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cháo cá lóc rau đắng"
+     }
+    }
+   }
+  },
+  "dish.loc-hot": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chilli salt snakehead"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc nướng muối ớt"
+     }
+    }
+   }
+  },
+  "dish.loc-plain": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Straw-grilled snakehead"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc nướng trui"
+     }
+    }
+   }
+  },
+  "dish.loc-rich": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Claypot snakehead"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc kho tộ"
+     }
+    }
+   }
+  },
+  "dish.loc-sour": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sour snakehead soup"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canh chua cá lóc"
+     }
+    }
+   }
+  },
+  "dish.ro-fresh": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perch and greens soup"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canh rau cải cá rô"
+     }
+    }
+   }
+  },
+  "dish.ro-hot": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Peppery braised perch"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô kho tiêu"
+     }
+    }
+   }
+  },
+  "dish.ro-plain": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crispy perch"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô chiên giòn"
+     }
+    }
+   }
+  },
+  "dish.ro-rich": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Claypot perch"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô kho tộ"
+     }
+    }
+   }
+  },
+  "dish.ro-sour": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sour perch soup"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canh chua cá rô"
+     }
+    }
+   }
+  },
+  "dish.tre-fresh": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Catfish salad"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gỏi cá trê"
+     }
+    }
+   }
+  },
+  "dish.tre-hot": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lemongrass chilli catfish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá trê chiên sả ớt"
+     }
+    }
+   }
+  },
+  "dish.tre-plain": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grilled catfish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá trê nướng"
+     }
+    }
+   }
+  },
+  "dish.tre-rich": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Catfish with ginger fish sauce"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá trê chiên mắm gừng"
+     }
+    }
+   }
+  },
+  "dish.tre-sour": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sour catfish soup"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canh chua cá trê"
+     }
+    }
+   }
+  },
+  "fish.chep.dodge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leaps up and lands on the same spot."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bật thẳng lên, rơi đúng chỗ cũ."
+     }
+    }
+   }
+  },
+  "fish.chep.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carp"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép"
+     }
+    }
+   }
+  },
+  "fish.chep.tip": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No hurry. Chop after it lands."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng vội. Đợi nó đáp xuống rồi mới chặt."
+     }
+    }
+   }
+  },
+  "fish.chep.who": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A diva that leaps high to be admired."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Điệu đà, thích bật cao cho mọi người ngắm."
+     }
+    }
+   }
+  },
+  "fish.ho.dodge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Every trick, and a tail slam that shakes the board."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đủ mọi chiêu, lấy đà rồi quật đuôi rung cả thớt."
+     }
+    }
+   }
+  },
+  "fish.ho.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Big Boss Barb"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm cá hô"
+     }
+    }
+   }
+  },
+  "fish.ho.tip": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When it winds up, stop it with a heavy chop."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nó lấy đà thì chặt mạnh một nhát để chặn lại."
+     }
+    }
+   }
+  },
+  "fish.ho.who": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The market's biggest, in a palm-leaf hat."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "To nhất chợ, đội nón lá, chiêu nào cũng biết."
+     }
+    }
+   }
+  },
+  "fish.loc.dodge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Slides a long way, head first."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trượt một đường dài theo hướng đầu."
+     }
+    }
+   }
+  },
+  "fish.loc.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Snakehead"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc"
+     }
+    }
+   }
+  },
+  "fish.loc.tip": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wait with the knife where its head points."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đầu cá chỉ đâu, đưa dao tới đó chờ sẵn."
+     }
+    }
+   }
+  },
+  "fish.loc.who": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tough as nails. Smiles with a plaster on."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lì đòn số một, dán băng cá nhân vẫn cười."
+     }
+    }
+   }
+  },
+  "fish.ro.dodge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hops straight away from the blade."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhảy phắt ra xa lưỡi dao."
+     }
+    }
+   }
+  },
+  "fish.ro.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Climbing perch"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô"
+     }
+    }
+   }
+  },
+  "fish.ro.tip": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "At the edge it has to hop back past the knife."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sát mép thớt, nó sẽ nhảy ngược qua dao."
+     }
+    }
+   }
+  },
+  "fish.ro.who": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Small, quick, and never still."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhỏ mà lanh, không chịu đứng yên."
+     }
+    }
+   }
+  },
+  "fish.tre.dodge": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hops out, then hops right back."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhảy ra, rồi nhảy về chỗ cũ."
+     }
+    }
+   }
+  },
+  "fish.tre.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Catfish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá trê"
+     }
+    }
+   }
+  },
+  "fish.tre.tip": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Don't chase it. Stay where it was."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng đuổi theo. Giữ dao ở chỗ cũ."
+     }
+    }
+   }
+  },
+  "fish.tre.who": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "An old lecturer. Every word is a lesson."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thầy đồ già, câu nào cũng thành bài giảng."
+     }
+    }
+   }
+  },
+  "goal.misses": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "≤ %d miss"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "≤ %d misses"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "≤ %d hụt"
+     }
+    }
+   }
+  },
+  "goal.score": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "≥ %d points"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "≥ %d điểm"
+     }
+    }
+   }
+  },
+  "goal.win": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt xong"
+     }
+    }
+   }
+  },
+  "hard.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fewer chops, faster fish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ít nhát, cá lanh hơn"
+     }
+    }
+   }
+  },
+  "hard.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tough"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lì Đòn"
+     }
+    }
+   }
+  },
+  "knife.thep.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Balanced. Best for perfect chops."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cân bằng, dễ chặt đẹp nhất."
+     }
+    }
+   }
+  },
+  "knife.thep.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Steel knife"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao thép"
+     }
+    }
+   }
+  },
+  "knife.tre.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Slow and heavy. Smashes bowls."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chậm mà nặng tay, chặt bể tô."
+     }
+    }
+   }
+  },
+  "knife.tre.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bamboo cleaver"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao cán tre"
+     }
+    }
+   }
+  },
+  "knife.vang.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quick and slim. Fakes more often."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhanh, mảnh, nhá được nhiều lần."
+     }
+    }
+   }
+  },
+  "knife.vang.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Golden knife"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao vàng"
+     }
+    }
+   }
+  },
+  "knives.choose": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Use this one"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chọn dao này"
+     }
+    }
+   }
+  },
+  "knives.chosen": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In use"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đang dùng"
+     }
+    }
+   }
+  },
+  "knives.locked": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Opens at cook level %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mở ở bếp cấp %d"
+     }
+    }
+   }
+  },
+  "knives.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Knives"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chọn dao"
+     }
+    }
+   }
+  },
+  "level.1.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wait until it's dizzy, then chop the middle!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chờ cá choáng rồi chặt giữa thân!"
+     }
+    }
+   }
+  },
+  "level.1.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "First hops"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô tập nhảy"
+     }
+    }
+   }
+  },
+  "level.10.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Follow the shadow through the smoke."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhìn bóng cá qua làn khói."
+     }
+    }
+   }
+  },
+  "level.10.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Smoke and fins"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quán mù khói"
+     }
+    }
+   }
+  },
+  "level.11.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beware of fake naps! One eye is open."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coi chừng cá giả ngủ! Nó hé một mắt."
+     }
+    }
+   }
+  },
+  "level.11.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The great pretender"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá trê giả bộ"
+     }
+    }
+   }
+  },
+  "level.12.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Some fish steal your toppings!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá biết ăn cắp đồ ăn kèm đó!"
+     }
+    }
+   }
+  },
+  "level.12.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The veggie thief"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kẻ trộm rau"
+     }
+    }
+   }
+  },
+  "level.13.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The dancer"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép múa"
+     }
+    }
+   }
+  },
+  "level.14.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It looks one way and jumps the other."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nó nhìn một đằng, nhảy một nẻo."
+     }
+    }
+   }
+  },
+  "level.14.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The bluffer"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép gạt người"
+     }
+    }
+   }
+  },
+  "level.15.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No way out"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết đường chạy"
+     }
+    }
+   }
+  },
+  "level.16.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The bowl moves, and fish hide behind it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tô biết chạy, cá biết núp!"
+     }
+    }
+   }
+  },
+  "level.16.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "New Year's Eve"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tất niên náo nhiệt"
+     }
+    }
+   }
+  },
+  "level.17.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grand opening"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khai trương nhà hàng"
+     }
+    }
+   }
+  },
+  "level.18.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Busy night, clever fish. Stay calm!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khách đông, cá lanh. Bình tĩnh!"
+     }
+    }
+   }
+  },
+  "level.18.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dinner rush"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giờ cao điểm"
+     }
+    }
+   }
+  },
+  "level.19.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Three at once. Go for the dizzy one!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ba con một lúc. Chọn con đang choáng!"
+     }
+    }
+   }
+  },
+  "level.19.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Three's a crowd"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ba con một thớt"
+     }
+    }
+   }
+  },
+  "level.2.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quick little perch"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô nhanh chân"
+     }
+    }
+   }
+  },
+  "level.20.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When the boss winds up, chop hard!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm lấy đà thì chặt mạnh để chặn!"
+     }
+    }
+   }
+  },
+  "level.20.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The big boss"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm cá hô"
+     }
+    }
+   }
+  },
+  "level.3.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You can chop the veg too, for a bonus!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đồ ăn kèm chặt được đó, có thưởng!"
+     }
+    }
+   }
+  },
+  "level.3.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish and greens"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rau với cá"
+     }
+    }
+   }
+  },
+  "level.4.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Two at once. One at a time!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai con một lúc. Chặt từng đứa một!"
+     }
+    }
+   }
+  },
+  "level.4.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Double trouble"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai đứa cùng quậy"
+     }
+    }
+   }
+  },
+  "level.5.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The long slide"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc trượt dài"
+     }
+    }
+   }
+  },
+  "level.6.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Slippery! And don't chop the sauce jar!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trơn quá! Cá trượt xa hơn. Đừng chặt hũ nước chấm!"
+     }
+    }
+   }
+  },
+  "level.6.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oil spill"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt đổ dầu"
+     }
+    }
+   }
+  },
+  "level.7.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hide and sneak"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc núp tô"
+     }
+    }
+   }
+  },
+  "level.8.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hops, one slides. Watch closely!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con thì nhảy, con thì trượt. Nhìn cho kỹ!"
+     }
+    }
+   }
+  },
+  "level.8.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rush hour"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chợ đông"
+     }
+    }
+   }
+  },
+  "level.9.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hop, hop"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá trê nhảy đôi"
+     }
+    }
+   }
+  },
+  "level.locked": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "locked"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chưa mở"
+     }
+    }
+   }
+  },
+  "level.number": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Level %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Màn %d"
+     }
+    }
+   }
+  },
+  "levels.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Levels"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chọn màn"
+     }
+    }
+   }
+  },
+  "lost.close": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit short!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn đúng 1 nhát!"
+     }
+    }
+   }
+  },
+  "lost.missing": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d hits short!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn thiếu %d nhát!"
+     }
+    }
+   }
+  },
+  "lost.tally": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Misses so far: %d · Longest losing streak: %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tổng số nhát hụt: %d · Thua liền nhiều nhất: %d"
+     }
+    }
+   }
+  },
+  "menu.book": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish book"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sổ cá"
+     }
+    }
+   }
+  },
+  "menu.knives": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Knives"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao"
+     }
+    }
+   }
+  },
+  "menu.levels": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Levels"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Màn"
+     }
+    }
+   }
+  },
+  "menu.play": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Play level %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chơi màn %d"
+     }
+    }
+   }
+  },
+  "menu.practice": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Practice"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt tập"
+     }
+    }
+   }
+  },
+  "menu.subtitle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chop me if you can!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt được tui thì chặt!"
+     }
+    }
+   }
+  },
+  "misses.count": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d miss"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d misses"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát hụt"
+     }
+    }
+   }
+  },
+  "near.early": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ s early"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sớm %@ giây"
+     }
+    }
+   }
+  },
+  "near.gap": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "missed by %d mm"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "hụt %d mm"
+     }
+    }
+   }
+  },
+  "near.late": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ s late"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "trễ %@ giây"
+     }
+    }
+   }
+  },
+  "near.off": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d mm off centre"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "lệch %d mm"
+     }
+    }
+   }
+  },
+  "pause.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paused"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tạm dừng"
+     }
+    }
+   }
+  },
+  "points.count": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d point"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d points"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d điểm"
+     }
+    }
+   }
+  },
+  "practice.done": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Worked %d time"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Worked %d times"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trúng chiêu %d lần"
+     }
+    }
+   }
+  },
+  "practice.locked": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Opens at level %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mở ở màn %d"
+     }
+    }
+   }
+  },
+  "practice.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Practice board"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt tập"
+     }
+    }
+   }
+  },
+  "sass.cheeky": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cheeky"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cà khịa"
+     }
+    }
+   }
+  },
+  "sass.cheeky.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish that love to tease you."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá thích chọc quê bạn."
+     }
+    }
+   }
+  },
+  "sass.polite": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Polite"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lịch sự"
+     }
+    }
+   }
+  },
+  "sass.polite.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Well-behaved fish with kind words."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá ngoan, chỉ nói lời hay."
+     }
+    }
+   }
+  },
+  "sass.unbearable": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unbearable"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mất dạy"
+     }
+    }
+   }
+  },
+  "sass.unbearable.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Don't say we didn't warn you."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng nói là tui không cảnh báo."
+     }
+    }
+   }
+  },
+  "scales.count": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d scale"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d scales"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d vảy cá"
+     }
+    }
+   }
+  },
+  "seconds": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ seconds"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ giây"
+     }
+    }
+   }
+  },
+  "setting.home": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Home"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp nhà"
+     }
+    }
+   }
+  },
+  "setting.restaurant": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurant"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhà hàng"
+     }
+    }
+   }
+  },
+  "setting.river": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "River market"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chợ nổi"
+     }
+    }
+   }
+  },
+  "setting.stall": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Night stall"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quán đêm"
+     }
+    }
+   }
+  },
+  "setting.tet": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tết kitchen"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp Tết"
+     }
+    }
+   }
+  },
+  "settings.haptics": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haptics"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rung"
+     }
+    }
+   }
+  },
+  "settings.language": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Language"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ngôn ngữ"
+     }
+    }
+   }
+  },
+  "settings.music": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Music"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhạc nền"
+     }
+    }
+   }
+  },
+  "settings.private": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Everything stays on this device. No network, no ads."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mọi thứ chỉ lưu trên máy này. Không cần mạng, không quảng cáo."
+     }
+    }
+   }
+  },
+  "settings.sass": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How should fish talk?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá nói chuyện kiểu gì?"
+     }
+    }
+   }
+  },
+  "settings.saveFailed": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Could not save. Check the free space on your device."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chưa lưu được. Kiểm tra dung lượng trống của máy."
+     }
+    }
+   }
+  },
+  "settings.sound": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sound"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Âm thanh"
+     }
+    }
+   }
+  },
+  "settings.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settings"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cài đặt"
+     }
+    }
+   }
+  },
+  "settings.voices": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish voices"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giọng cá"
+     }
+    }
+   }
+  },
+  "share.tally": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Misses so far: %d · Longest losing streak: %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tổng số nhát hụt: %d · Thua liền nhiều nhất: %d"
+     }
+    }
+   }
+  },
+  "share.won": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beat level %d with %d points!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xong màn %d, được %d điểm!"
+     }
+    }
+   }
+  },
+  "stars.count": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d of %d stars"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d trên %d sao"
+     }
+    }
+   }
+  },
+  "taunt.any.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saw it coming!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Biết trước rồi nha!"
+     }
+    }
+   }
+  },
+  "taunt.any.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Same trick, same result!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cùng một chiêu, cùng một kết quả!"
+     }
+    }
+   }
+  },
+  "taunt.any.back.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where did you go? Hiding?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đi đâu về vậy? Trốn hả?"
+     }
+    }
+   }
+  },
+  "taunt.any.back.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I thought you ran away!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tưởng bỏ chạy luôn rồi chớ!"
+     }
+    }
+   }
+  },
+  "taunt.any.back.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Good break? Good. Now miss again!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uống nước xong rồi hả? Vô tiếp!"
+     }
+    }
+   }
+  },
+  "taunt.any.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anyone holding a knife out there?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alo, có ai cầm dao không?"
+     }
+    }
+   }
+  },
+  "taunt.any.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chop now! Special offer!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mời chặt. Đang giảm giá nè!"
+     }
+    }
+   }
+  },
+  "taunt.any.bowl.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clonk! Nobody home!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cốc cốc! Không có ai ở nhà!"
+     }
+    }
+   }
+  },
+  "taunt.any.bowl.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bowl one, knife nil!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tô cứng hơn dao rồi kìa!"
+     }
+    }
+   }
+  },
+  "taunt.any.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit short! Oh, the drama!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thiếu đúng một nhát! Trời ơi là trời!"
+     }
+    }
+   }
+  },
+  "taunt.any.close.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You were one hit away! Hee hee!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Một nhát nữa là xong rồi đó, hì hì!"
+     }
+    }
+   }
+  },
+  "taunt.any.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not buying it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Không tin đâu nha!"
+     }
+    }
+   }
+  },
+  "taunt.any.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All swing, no chop!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhá hoài, chặt đi chớ!"
+     }
+    }
+   }
+  },
+  "taunt.any.few.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chops left: %d. Nervous?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát thôi, run chưa?"
+     }
+    }
+   }
+  },
+  "taunt.any.few.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Countdown! Chops left: %d!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đếm ngược nè: còn %d nhát!"
+     }
+    }
+   }
+  },
+  "taunt.any.finally.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Huh? You hit me? Who did that?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hả? Trúng thiệt hả? Ai chặt vậy?"
+     }
+    }
+   }
+  },
+  "taunt.any.finally.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No... no way... do that again!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Không... không thể nào... chặt lại coi!"
+     }
+    }
+   }
+  },
+  "taunt.any.finally.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "..."
+     }
+    }
+   }
+  },
+  "taunt.any.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That was too easy!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dễ dụ quá trời!"
+     }
+    }
+   }
+  },
+  "taunt.any.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Who sleeps with one eye open? Me!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ngủ thiệt mà mở một mắt hả?"
+     }
+    }
+   }
+  },
+  "taunt.any.help.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Shall I swim a bit slower for you?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thôi để tui nhảy chậm lại cho, chịu hông?"
+     }
+    }
+   }
+  },
+  "taunt.any.help.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aw. Want me to go easy on you?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tội quá, bơi chậm cho đó, lấy hông?"
+     }
+    }
+   }
+  },
+  "taunt.any.help.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Need a lifebelt? It's free!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cần phao cứu sinh không? Free nè!"
+     }
+    }
+   }
+  },
+  "taunt.any.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ow! Lucky one!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ui! Tính là hên nha!"
+     }
+    }
+   }
+  },
+  "taunt.any.hurt.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That really hurt!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đau thiệt đó trời!"
+     }
+    }
+   }
+  },
+  "taunt.any.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I should have been an aquarium fish..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Biết vậy đi làm cá cảnh cho khỏe..."
+     }
+    }
+   }
+  },
+  "taunt.any.last.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Easy on the salt, please..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhớ nêm vừa miệng nghen..."
+     }
+    }
+   }
+  },
+  "taunt.any.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Out of chops! Still needed: %d!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết lượt! Còn thiếu %d nhát lận!"
+     }
+    }
+   }
+  },
+  "taunt.any.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Go wash the board. Show's over!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đi rửa thớt đi, xong phim rồi!"
+     }
+    }
+   }
+  },
+  "taunt.any.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Direct hit! On the board!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trúng cái thớt rồi, chúc mừng!"
+     }
+    }
+   }
+  },
+  "taunt.any.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nobody home over there!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chỗ đó không có ai hết trơn!"
+     }
+    }
+   }
+  },
+  "taunt.any.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Even your misses look pretty!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hụt mà cũng hụt cho đẹp ghê!"
+     }
+    }
+   }
+  },
+  "taunt.any.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Is that knife scared of water?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lưỡi dao này sợ nước hả?"
+     }
+    }
+   }
+  },
+  "taunt.any.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um... was that on purpose?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ơ... cái đó là chặt thiệt hả?"
+     }
+    }
+   }
+  },
+  "taunt.any.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hold on, show me that in slow motion!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khoan, coi lại quay chậm cái!"
+     }
+    }
+   }
+  },
+  "taunt.any.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Round %d! Warmed up yet?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hiệp %d! Khởi động xong chưa?"
+     }
+    }
+   }
+  },
+  "taunt.any.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haven't you lost enough?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thua chưa đã hả?"
+     }
+    }
+   }
+  },
+  "taunt.any.salad.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salad party? Save me a bowl!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiệc rau hả? Cho xin miếng gỏi!"
+     }
+    }
+   }
+  },
+  "taunt.any.salad.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomatoes don't dodge, you know!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cà chua có né đâu mà khoe!"
+     }
+    }
+   }
+  },
+  "taunt.any.scratch.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Just a scratch. Now I'm sulking!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trầy da thôi. Dỗi rồi nha!"
+     }
+    }
+   }
+  },
+  "taunt.any.scratch.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Right on the edge? Who does that!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt sát rìa vậy ai chơi!"
+     }
+    }
+   }
+  },
+  "taunt.any.slow.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d seconds. The guests went home!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d giây rồi đó, khách bỏ về hết!"
+     }
+    }
+   }
+  },
+  "taunt.any.slow.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hurry up, the water boiled away!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt lẹ đi, nước sôi cạn rồi!"
+     }
+    }
+   }
+  },
+  "taunt.any.spared.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not chopping? I'll be off, then!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Không chặt thiệt hả? Vậy tui đi nha!"
+     }
+    }
+   }
+  },
+  "taunt.any.spared.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You're a kind one! Let's swim sometime!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Người tốt ghê! Bữa nào bơi chung ha!"
+     }
+    }
+   }
+  },
+  "taunt.any.spill.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The good sauce! You monster!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trời ơi hũ nước mắm! Uổng quá!"
+     }
+    }
+   }
+  },
+  "taunt.any.spill.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Smells great! Now it's an ice rink!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thơm phức! Mà cả thớt trơn luôn rồi!"
+     }
+    }
+   }
+  },
+  "taunt.any.steal.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yum! Any more of that?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ngon! Cho xin thêm miếng nữa!"
+     }
+    }
+   }
+  },
+  "taunt.any.steal.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'll call this my dodging fee!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Miếng này coi như tiền công né!"
+     }
+    }
+   }
+  },
+  "taunt.any.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses. Please hold the knife safely."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát hụt. Ai giữ dao giùm đi!"
+     }
+    }
+   }
+  },
+  "taunt.any.woke.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I was dizzy and you missed. Thanks!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đang choáng mà chặt hụt, cảm ơn nha!"
+     }
+    }
+   }
+  },
+  "taunt.any.woke.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'm up! Loud knife you have there!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dậy rồi nè! Nhờ tiếng dao đó!"
+     }
+    }
+   }
+  },
+  "taunt.any.woke.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Too early! I'm awake now!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vội chi vậy? Tỉnh luôn rồi!"
+     }
+    }
+   }
+  },
+  "taunt.bold.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Out of ideas? You can say it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết chiêu rồi thì nói, đừng ngại!"
+     }
+    }
+   }
+  },
+  "taunt.bold.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pressing the same button? Adorable!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bấm lại nút cũ hả? Dễ thương ghê!"
+     }
+    }
+   }
+  },
+  "taunt.bold.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Knife too heavy? I'll hold it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao nặng quá hả? Để tui cầm cho!"
+     }
+    }
+   }
+  },
+  "taunt.bold.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'll turn around. You'll still miss!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui quay lưng luôn đó. Vẫn hụt thôi!"
+     }
+    }
+   }
+  },
+  "taunt.bold.bowl.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Digging for gold in there?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đục tô tìm vàng hả?"
+     }
+    }
+   }
+  },
+  "taunt.bold.bowl.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You're better at bowls than fish!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt tô giỏi hơn chặt cá!"
+     }
+    }
+   }
+  },
+  "taunt.bold.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit! Nobody will believe you!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn một nhát! Kể ai nghe ai tin!"
+     }
+    }
+   }
+  },
+  "taunt.bold.close.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit! Think of me tonight!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Một nhát thôi! Tối nằm nhớ tui nha!"
+     }
+    }
+   }
+  },
+  "taunt.bold.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Such drama. Such empty seats."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diễn sâu ghê. Mà ai thèm coi!"
+     }
+    }
+   }
+  },
+  "taunt.bold.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The shrimp are laughing at you!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hù kiểu đó con tôm còn cười!"
+     }
+    }
+   }
+  },
+  "taunt.bold.few.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chops left: %d. Miss the full set!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát cuối. Hụt nốt cho đủ bộ!"
+     }
+    }
+   }
+  },
+  "taunt.bold.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A trap that big, and in you hop!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bẫy to vậy mà cũng nhảy vô!"
+     }
+    }
+   }
+  },
+  "taunt.bold.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I have a bridge to sell you, too!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tin cá thì bán nhà nha!"
+     }
+    }
+   }
+  },
+  "taunt.bold.fooled.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fake nap, real sucker!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá giả bộ, người bị lừa thiệt!"
+     }
+    }
+   }
+  },
+  "taunt.bold.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beaten by lunch! How's that feel?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thua cá mà không mắc cỡ hả?"
+     }
+    }
+   }
+  },
+  "taunt.bold.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'd make a better chef than you!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đầu bếp gì mà cá còn nấu cho ăn!"
+     }
+    }
+   }
+  },
+  "taunt.bold.lost.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You needed %d more. Did you feel close?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thiếu %d nhát mà tưởng sắp thắng hả?"
+     }
+    }
+   }
+  },
+  "taunt.bold.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sell the knife. Buy noodles."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bán dao đi, mua mì gói mà ăn!"
+     }
+    }
+   }
+  },
+  "taunt.bold.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The board is losing, but so are you!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt ghi bàn rồi, cá vẫn dẫn trước!"
+     }
+    }
+   }
+  },
+  "taunt.bold.miss.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Even the salad would get away!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt kiểu này, rau cũng thoát!"
+     }
+    }
+   }
+  },
+  "taunt.bold.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All that aiming, for that?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ngắm kỹ dữ vậy mà cũng hụt hả!"
+     }
+    }
+   }
+  },
+  "taunt.bold.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I dodged that one mid-yawn!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui né lúc đang ngáp đó!"
+     }
+    }
+   }
+  },
+  "taunt.bold.near.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Use it to butter toast instead!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao này hợp để bôi bơ hơn!"
+     }
+    }
+   }
+  },
+  "taunt.bold.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Try %d. The board asked for a day off!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lần %d. Cái thớt xin nghỉ phép kìa!"
+     }
+    }
+   }
+  },
+  "taunt.bold.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Still this confident? I love it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vẫn tự tin y như lần trước, thương ghê!"
+     }
+    }
+   }
+  },
+  "taunt.bold.salad.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Picking on vegetables now?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rau nó hiền nên ăn hiếp nó hả?"
+     }
+    }
+   }
+  },
+  "taunt.bold.slow.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d seconds! I could have laid eggs!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d giây! Tui đẻ trứng kịp luôn đó!"
+     }
+    }
+   }
+  },
+  "taunt.bold.slow.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your guests are out for pizza!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khách đói quá đi ăn phở rồi!"
+     }
+    }
+   }
+  },
+  "taunt.bold.spill.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Why season the board? Season me!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ướp thớt làm chi? Ướp tui nè!"
+     }
+    }
+   }
+  },
+  "taunt.bold.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d! Is the firewood ready yet?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát! Củi chẻ xong chưa đó?"
+     }
+    }
+   }
+  },
+  "taunt.bold.streak.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses. Frame it, hang it up!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát hụt. Đóng khung treo tường đi!"
+     }
+    }
+   }
+  },
+  "taunt.bold.streak.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Miss %d, and just as bad as the first!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhát thứ %d mà vẫn dở đều tay!"
+     }
+    }
+   }
+  },
+  "taunt.bold.woke.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Served on a plate, and you dropped it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cơ hội dâng tận miệng mà cũng làm rớt!"
+     }
+    }
+   }
+  },
+  "taunt.bold.woke.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I was lying down! And you missed!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nằm sẵn cho chặt mà cũng hụt!"
+     }
+    }
+   }
+  },
+  "taunt.chep.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That move again? How last season."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lại chiêu đó? Kém sang quá!"
+     }
+    }
+   }
+  },
+  "taunt.chep.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A one-piece collection. Brave."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bộ sưu tập chỉ có một món thôi hả?"
+     }
+    }
+   }
+  },
+  "taunt.chep.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Staring is free, darling."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đang ngắm ta phải không? Cứ tự nhiên."
+     }
+    }
+   }
+  },
+  "taunt.chep.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Let me dance until you're ready."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Để ta múa một bài cho đỡ buồn."
+     }
+    }
+   }
+  },
+  "taunt.chep.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit! Like dropping your ice cream!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn một nhát! Tiếc như rớt cây kem ha!"
+     }
+    }
+   }
+  },
+  "taunt.chep.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was that a chop or a wave?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hù ta à? Ta còn chưa chớp mắt."
+     }
+    }
+   }
+  },
+  "taunt.chep.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No grace. Again, from the top."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Động tác thiếu duyên. Tập lại đi."
+     }
+    }
+   }
+  },
+  "taunt.chep.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "And scene! Applause, please."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diễn xuất đỉnh cao, vỗ tay đi!"
+     }
+    }
+   }
+  },
+  "taunt.chep.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I fainted beautifully, didn't I?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta ngất cho đẹp thôi, cưng ơi!"
+     }
+    }
+   }
+  },
+  "taunt.chep.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ah! Not the face!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Á! Đừng đánh vào mặt!"
+     }
+    }
+   }
+  },
+  "taunt.chep.hurt.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "My stylist will hear about this!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kiểu này ta kiện tiệm làm vảy mất!"
+     }
+    }
+   }
+  },
+  "taunt.chep.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plate me on something elegant..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bày ta ra dĩa cho đẹp nhé..."
+     }
+    }
+   }
+  },
+  "taunt.chep.last.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "My left side... is my best side..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhớ chụp góc trái, góc đó ta xinh."
+     }
+    }
+   }
+  },
+  "taunt.chep.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Curtain! You've been a lovely crowd."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Màn diễn kết thúc, mời về cho!"
+     }
+    }
+   }
+  },
+  "taunt.chep.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d hits short. Beauty is hard to touch."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thiếu %d nhát. Đẹp thì khó chạm mà."
+     }
+    }
+   }
+  },
+  "taunt.chep.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dazzled, are we? It happens."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta đẹp quá nên run tay phải không?"
+     }
+    }
+   }
+  },
+  "taunt.chep.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Please don't throw knives at the artist."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khán giả ngồi yên, đừng quăng dao."
+     }
+    }
+   }
+  },
+  "taunt.chep.miss.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Do you have a ticket for that chop?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chưa mua vé mà đòi chạm vào ta?"
+     }
+    }
+   }
+  },
+  "taunt.chep.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Careful! I just had these scales done."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cẩn thận, vảy ta mới đánh bóng đó."
+     }
+    }
+   }
+  },
+  "taunt.chep.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Darling, you're ruffling my tail."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ôi, làm rối cả đuôi ta rồi!"
+     }
+    }
+   }
+  },
+  "taunt.chep.near.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Photos, yes. Touching, no."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chụp hình thì được, chạm thì không."
+     }
+    }
+   }
+  },
+  "taunt.chep.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finally, a chop with taste."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhát dao... có gu đấy."
+     }
+    }
+   }
+  },
+  "taunt.chep.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Now that one was worthy of me."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Được. Nhát này mới xứng với ta."
+     }
+    }
+   }
+  },
+  "taunt.chep.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "My biggest fan, visit number %d!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fan cứng đây rồi, lần thứ %d!"
+     }
+    }
+   }
+  },
+  "taunt.chep.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back for the encore? Of course."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lại tới ngắm ta à? Biết ngay mà."
+     }
+    }
+   }
+  },
+  "taunt.chep.scratch.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "My scales! Fetch the polish!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xước vảy ta rồi! Đánh bóng lại ngay!"
+     }
+    }
+   }
+  },
+  "taunt.chep.scratch.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That was couture, you brute!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trời ơi, bộ cánh mới của ta!"
+     }
+    }
+   }
+  },
+  "taunt.chep.steal.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A little garnish for the star."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trang điểm chút, mượn miếng này nha."
+     }
+    }
+   }
+  },
+  "taunt.chep.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses and not a whisker out of place."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát hụt, mà ta chưa rối cọng râu."
+     }
+    }
+   }
+  },
+  "taunt.chep.streak.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses. You just want to keep looking."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hụt %d nhát để ngắm ta thêm hả?"
+     }
+    }
+   }
+  },
+  "taunt.ho.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I sold that trick to a sardine."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiêu đó trùm bán lại cho cá con rồi!"
+     }
+    }
+   }
+  },
+  "taunt.ho.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anything new? The champ is yawning."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Có chiêu nào mới không, trùm buồn ngủ!"
+     }
+    }
+   }
+  },
+  "taunt.ho.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scared? I would be too."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sợ rồi hả? Trùm hiểu mà."
+     }
+    }
+   }
+  },
+  "taunt.ho.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'll count to three. One... too lazy."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm đếm tới ba. Một... hai... thôi lười."
+     }
+    }
+   }
+  },
+  "taunt.ho.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit! I'm shaking... with laughter!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Một nhát nữa! Trùm run... vì mắc cười!"
+     }
+    }
+   }
+  },
+  "taunt.ho.close.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I had one breath left. Annoyed yet?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm còn đúng một hơi thôi. Tức chưa!"
+     }
+    }
+   }
+  },
+  "taunt.ho.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scare me? I scare the sea!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hù trùm? Trùm hù lại bây giờ!"
+     }
+    }
+   }
+  },
+  "taunt.ho.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fake knife, fake chef."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao giả, diễn cũng giả. Trùm thấy hết!"
+     }
+    }
+   }
+  },
+  "taunt.ho.few.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d chops left. Saving them for winter?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát thôi. Để dành ăn tết hả?"
+     }
+    }
+   }
+  },
+  "taunt.ho.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Me? Tired? Dream on!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm mà biết mệt hả? Mơ đi!"
+     }
+    }
+   }
+  },
+  "taunt.ho.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The white flag is my hanky!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cờ trắng là để lau mồ hôi thôi!"
+     }
+    }
+   }
+  },
+  "taunt.ho.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ow! Who said you could really chop?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Á! Ai cho chặt thiệt vậy?"
+     }
+    }
+   }
+  },
+  "taunt.ho.hurt.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Good! NOW the champ starts!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Được lắm! Giờ trùm mới bắt đầu nè!"
+     }
+    }
+   }
+  },
+  "taunt.ho.hurt.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Luck! I say it was luck!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hên thôi! Trùm nói hên là hên!"
+     }
+    }
+   }
+  },
+  "taunt.ho.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible... the champ... loses..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Không thể nào... trùm mà cũng thua..."
+     }
+    }
+   }
+  },
+  "taunt.ho.last.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Don't tell the boys about this..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng kể với đàn em nghe chưa..."
+     }
+    }
+   }
+  },
+  "taunt.ho.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Still the champ! Where's my applause?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vô địch vẫn là trùm! Vỗ tay coi!"
+     }
+    }
+   }
+  },
+  "taunt.ho.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d hits short. That's a whole ocean!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn thiếu %d nhát. Xa như ra biển đó!"
+     }
+    }
+   }
+  },
+  "taunt.ho.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'm the size of a table! A table!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm to vầy mà cũng hụt cho được!"
+     }
+    }
+   }
+  },
+  "taunt.ho.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How do you miss all of this?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mục tiêu to bằng cái bàn luôn đó!"
+     }
+    }
+   }
+  },
+  "taunt.ho.miss.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Boys, come look! It's happening again!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đàn em ơi, ra coi nè, vui lắm!"
+     }
+    }
+   }
+  },
+  "taunt.ho.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Is that a knife or a toothpick?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao gì mà như tăm xỉa răng vậy?"
+     }
+    }
+   }
+  },
+  "taunt.ho.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lovely breeze. The champ approves."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gió nhẹ đó. Trùm thích!"
+     }
+    }
+   }
+  },
+  "taunt.ho.near.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I dodged that with half a fin!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm né bằng một nửa vây thôi đó!"
+     }
+    }
+   }
+  },
+  "taunt.ho.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wait! Where did THAT come from?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khoan! Nhát đó ở đâu ra vậy?"
+     }
+    }
+   }
+  },
+  "taunt.ho.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hmph. The champ will remember you."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hừm. Trùm bắt đầu nhớ mặt rồi đó."
+     }
+    }
+   }
+  },
+  "taunt.ho.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Try %d! Here's your loyalty card!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lần %d! Trùm phát thẻ thành viên cho!"
+     }
+    }
+   }
+  },
+  "taunt.ho.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your seat's still warm. Sit!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lại nộp mạng... à nhầm, nộp dao hả?"
+     }
+    }
+   }
+  },
+  "taunt.ho.retry.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You brought me another knife! Sweet!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ghế cũ còn ấm nè, ngồi xuống đi!"
+     }
+    }
+   }
+  },
+  "taunt.ho.scratch.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A massage? Harder, please!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Massage hả? Mạnh tay lên chút!"
+     }
+    }
+   }
+  },
+  "taunt.ho.scratch.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Take a scale. I've got thousands."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trầy tí vảy, trùm còn cả ký!"
+     }
+    }
+   }
+  },
+  "taunt.ho.slow.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d seconds. I had a lovely nap."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d giây. Trùm chợp mắt được một giấc."
+     }
+    }
+   }
+  },
+  "taunt.ho.slow.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your stove just gave up on you!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lâu quá, bếp tắt lửa rồi kìa!"
+     }
+    }
+   }
+  },
+  "taunt.ho.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses. A new market record!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát hụt. Kỷ lục của chợ luôn!"
+     }
+    }
+   }
+  },
+  "taunt.ho.streak.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I could stand still for %d more."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm đứng im chắc vẫn hụt %d nhát!"
+     }
+    }
+   }
+  },
+  "taunt.loc.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Same trick? I bought the T-shirt."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bài này hôm qua tui giải rồi!"
+     }
+    }
+   }
+  },
+  "taunt.loc.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You got one move and I got your number."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Có một chiêu xài hoài vậy ní?"
+     }
+    }
+   }
+  },
+  "taunt.loc.again.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Called it. Try the other hand."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đoán trúng phóc! Ra chiêu khác coi!"
+     }
+    }
+   }
+  },
+  "taunt.loc.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Take your time. I'm only getting older."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ní ơi, còn thở không đó?"
+     }
+    }
+   }
+  },
+  "taunt.loc.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "At this rate I'll be a dried snack."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chờ ní chặt chắc tui thành khô cá!"
+     }
+    }
+   }
+  },
+  "taunt.loc.bored.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Want me to climb onto the plate?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hay đợi tui tự nằm lên dĩa luôn?"
+     }
+    }
+   }
+  },
+  "taunt.loc.bowl.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You break it, you buy it."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bể tô ai đền? Tui không đền nha!"
+     }
+    }
+   }
+  },
+  "taunt.loc.bowl.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Knock knock. It's a bowl."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tô úp chứ đâu phải trống mà gõ!"
+     }
+    }
+   }
+  },
+  "taunt.loc.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit short! Sleep well tonight!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn một nhát à ní! Đau lòng ghê!"
+     }
+    }
+   }
+  },
+  "taunt.loc.close.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One. More. Hit. Oof, that hurts."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Một nhát nữa thôi! Tối nay ngủ ngon ha!"
+     }
+    }
+   }
+  },
+  "taunt.loc.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Is that supposed to scare me?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hù ai vậy? Tui lì có tiếng mà!"
+     }
+    }
+   }
+  },
+  "taunt.loc.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I've seen scarier spoons."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giả bộ hoài, chặt thiệt coi nào!"
+     }
+    }
+   }
+  },
+  "taunt.loc.feint.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quit waving and start chopping."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhát ma tui hả? Xưa rồi ní ơi!"
+     }
+    }
+   }
+  },
+  "taunt.loc.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I should charge for that performance."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giả bộ thôi mà cũng tin!"
+     }
+    }
+   }
+  },
+  "taunt.loc.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You fell for it? You fell for it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diễn vậy mà không cho tiền cát-xê!"
+     }
+    }
+   }
+  },
+  "taunt.loc.fooled.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Never trust a fish, pal."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tin người quá là khổ nha ní!"
+     }
+    }
+   }
+  },
+  "taunt.loc.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That all you got?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lì đòn số một, nhớ chưa?"
+     }
+    }
+   }
+  },
+  "taunt.loc.hurt.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fine, that stung. Tell no one."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Có nhiêu đó thôi hả ní?"
+     }
+    }
+   }
+  },
+  "taunt.loc.hurt.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I collect those. Got any more?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đau đó, mà tui không nói đâu!"
+     }
+    }
+   }
+  },
+  "taunt.loc.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All right, you win. Don't post it."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rồi rồi, ní thắng, đừng đăng mạng!"
+     }
+    }
+   }
+  },
+  "taunt.loc.last.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I skipped breakfast, that's all."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tại nay tui chưa ăn sáng!"
+     }
+    }
+   }
+  },
+  "taunt.loc.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d hits short. Practically neighbours."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát nữa thôi mà bỏ cuộc hả?"
+     }
+    }
+   }
+  },
+  "taunt.loc.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Go sharpen that thing. I'll wait."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Về mài dao đi, tui đợi!"
+     }
+    }
+   }
+  },
+  "taunt.loc.lost.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "House wins. The house is me."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hẹn ní bữa khác, bữa nay tui thắng!"
+     }
+    }
+   }
+  },
+  "taunt.loc.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What did the board ever do to you?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt có lỗi gì đâu mà chém nó?"
+     }
+    }
+   }
+  },
+  "taunt.loc.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signing your name down there?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ní đang vẽ lên thớt hả?"
+     }
+    }
+   }
+  },
+  "taunt.loc.miss.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I stood still and you still missed me."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt vậy ngoài chợ người ta cười!"
+     }
+    }
+   }
+  },
+  "taunt.loc.miss.3": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bold move, chopping the floor."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui đứng im mà dao cũng né tui kìa!"
+     }
+    }
+   }
+  },
+  "taunt.loc.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nice fan, boss. Got a lower setting?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao mát à nha, quạt tiếp đi ní!"
+     }
+    }
+   }
+  },
+  "taunt.loc.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You chop like you're swatting flies."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ní chặt cá hay phủi bụi cho cá vậy?"
+     }
+    }
+   }
+  },
+  "taunt.loc.near.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Close only counts in horseshoes, pal."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sém trúng cũng là hụt nha ní!"
+     }
+    }
+   }
+  },
+  "taunt.loc.near.3": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Almost had me. Almost. Write that down."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trời ơi hết hồn, tưởng biết chặt!"
+     }
+    }
+   }
+  },
+  "taunt.loc.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hey, who taught you that one?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ê ê, nhát này ai chỉ ní vậy?"
+     }
+    }
+   }
+  },
+  "taunt.loc.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lucky. I'm saying lucky."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đẹp! Mà chắc hên thôi!"
+     }
+    }
+   }
+  },
+  "taunt.loc.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Try %d. You're tougher than me, pal."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lần thứ %d, ní lì hơn tui rồi đó!"
+     }
+    }
+   }
+  },
+  "taunt.loc.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back for an autograph?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ní quay lại xin chữ ký hả?"
+     }
+    }
+   }
+  },
+  "taunt.loc.retry.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You again! Missed me? Yes. Every time."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lại ní nữa! Nhớ tui dữ vậy?"
+     }
+    }
+   }
+  },
+  "taunt.loc.salad.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Great salad. Should I come back later?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chém cà chua giỏi ghê, còn tui thì sao?"
+     }
+    }
+   }
+  },
+  "taunt.loc.salad.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So you're the salad guy now?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ní mở quán chay hả?"
+     }
+    }
+   }
+  },
+  "taunt.loc.scratch.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ooh, a back scratch. Bit to the left."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gãi ngứa hả? Qua trái chút!"
+     }
+    }
+   }
+  },
+  "taunt.loc.scratch.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I've had worse from a bottle cap."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xước có tí, dán băng cá nhân là xong!"
+     }
+    }
+   }
+  },
+  "taunt.loc.steal.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Put it on my tab."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cho xin miếng, trả sau ha!"
+     }
+    }
+   }
+  },
+  "taunt.loc.steal.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I eat for free. House rules."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ăn chực là nghề của tui!"
+     }
+    }
+   }
+  },
+  "taunt.loc.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses. That's not bad luck, pal."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát rồi ní, mỏi tay chưa?"
+     }
+    }
+   }
+  },
+  "taunt.loc.streak.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d in a row! Somebody get a camera."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hụt %d nhát liền, đỉnh của chóp!"
+     }
+    }
+   }
+  },
+  "taunt.loc.streak.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That's %d. The board wants a lawyer."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát! Thớt nó khóc rồi kìa!"
+     }
+    }
+   }
+  },
+  "taunt.ro.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seen it! Next!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiêu cũ! Tui thuộc bài rồi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rerun! Boo!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lại nữa hả? Đổi món đi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hello? Are we still playing?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ngủ gật hả? Dậy chơi tiếp coi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'll do laps while you think!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chán quá, tui nhảy cho coi nè!"
+     }
+    }
+   }
+  },
+  "taunt.ro.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One hit left! One! Hee hee!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn có một nhát! Tiếc chưa tiếc chưa!"
+     }
+    }
+   }
+  },
+  "taunt.ro.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fake! Fakey fake!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhát ma hả? Tui đâu có sợ!"
+     }
+    }
+   }
+  },
+  "taunt.ro.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I didn't even blink. I can't!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xì, giả bộ dở ẹc!"
+     }
+    }
+   }
+  },
+  "taunt.ro.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gotcha! I was fine!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haha, tui giả bộ đó!"
+     }
+    }
+   }
+  },
+  "taunt.ro.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Best nap ever. Zero minutes!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mắc lừa rồi! Vui ghê!"
+     }
+    }
+   }
+  },
+  "taunt.ro.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ow! Rude!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ui da! Mà còn khỏe re!"
+     }
+    }
+   }
+  },
+  "taunt.ro.hurt.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Okay, ouch. Still winning!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đau à nha! Chơi kỳ!"
+     }
+    }
+   }
+  },
+  "taunt.ro.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I slipped! It doesn't count!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui bị trượt chân thôi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.last.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wait, best of three?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khoan, chưa chuẩn bị mà!"
+     }
+    }
+   }
+  },
+  "taunt.ro.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I won! I won! I won!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui thắng rồi! Tui thắng rồi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d more hits and it was yours!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát nữa mà hết lượt, hihi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'm here! Now here! Now here!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chém không khí hả? Có ngon không?"
+     }
+    }
+   }
+  },
+  "taunt.ro.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You showed that air who's boss!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui ở đây nè, đây nè, đây nữa nè!"
+     }
+    }
+   }
+  },
+  "taunt.ro.miss.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wrong spot! Try all the others!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao đi đường dao, tui đi đường tui!"
+     }
+    }
+   }
+  },
+  "taunt.ro.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nope! Too slow!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hụt rồi, lêu lêu!"
+     }
+    }
+   }
+  },
+  "taunt.ro.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hee hee, that tickled!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gió mát ghê, quạt nữa đi!"
+     }
+    }
+   }
+  },
+  "taunt.ro.near.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So close! So sad!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suýt trúng! Mà suýt thôi à!"
+     }
+    }
+   }
+  },
+  "taunt.ro.near.3": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ooh, a breeze!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhột nha!"
+     }
+    }
+   }
+  },
+  "taunt.ro.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Whoa! Do you have a third hand?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trời đất, sao nhanh dữ vậy!"
+     }
+    }
+   }
+  },
+  "taunt.ro.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hey! I wasn't done laughing!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ơ, chưa kịp cười mà!"
+     }
+    }
+   }
+  },
+  "taunt.ro.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Round %d! I warmed up already!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lần %d rồi! Chơi tới tối luôn hả?"
+     }
+    }
+   }
+  },
+  "taunt.ro.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You came back! Yay! Bad idea!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ủa, quay lại nữa hả? Lì ghê!"
+     }
+    }
+   }
+  },
+  "taunt.ro.steal.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Snack break! Yours now mine!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cái này của tui, cảm ơn nha!"
+     }
+    }
+   }
+  },
+  "taunt.ro.steal.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finders, eaters!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhanh tay thì có, chậm tay thì ngó!"
+     }
+    }
+   }
+  },
+  "taunt.ro.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That's %d! I can count higher, go on!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát rồi đó! Tui đếm giùm cho!"
+     }
+    }
+   }
+  },
+  "taunt.ro.streak.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses! Do I get a prize?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hụt %d nhát mà vẫn tự tin, phục!"
+     }
+    }
+   }
+  },
+  "taunt.soft.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Try another trick!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thử chiêu khác coi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.back.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Welcome back!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mừng bạn quay lại!"
+     }
+    }
+   }
+  },
+  "taunt.soft.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "After you!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mời bạn chặt trước!"
+     }
+    }
+   }
+  },
+  "taunt.soft.bowl.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mind the bowl!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coi chừng cái tô!"
+     }
+    }
+   }
+  },
+  "taunt.soft.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Just one hit short!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chỉ thiếu một nhát!"
+     }
+    }
+   }
+  },
+  "taunt.soft.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not scared yet!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chưa giật mình đâu!"
+     }
+    }
+   }
+  },
+  "taunt.soft.few.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chops left: %d!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát thôi đó!"
+     }
+    }
+   }
+  },
+  "taunt.soft.finally.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You did it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạn làm được rồi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I was only pretending!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui giả bộ đó, hì hì!"
+     }
+    }
+   }
+  },
+  "taunt.soft.help.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Shall I swim a little slower?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Để tui bơi chậm lại chút nha?"
+     }
+    }
+   }
+  },
+  "taunt.soft.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ow, you got me!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ui, trúng rồi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You're really good!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạn giỏi thiệt!"
+     }
+    }
+   }
+  },
+  "taunt.soft.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hits still needed: %d!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn %d nhát nữa là được rồi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Over here!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ở đây nè!"
+     }
+    }
+   }
+  },
+  "taunt.soft.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Try again!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thử lại nha!"
+     }
+    }
+   }
+  },
+  "taunt.soft.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nearly!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gần trúng rồi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So close!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suýt nữa thôi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wonderful!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tuyệt vời!"
+     }
+    }
+   }
+  },
+  "taunt.soft.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beautiful!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đẹp quá!"
+     }
+    }
+   }
+  },
+  "taunt.soft.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Let's go again!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chơi tiếp nha!"
+     }
+    }
+   }
+  },
+  "taunt.soft.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This time will be better!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lần này sẽ khá hơn!"
+     }
+    }
+   }
+  },
+  "taunt.soft.salad.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lovely vegetables!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rau tươi ghê!"
+     }
+    }
+   }
+  },
+  "taunt.soft.scratch.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aim for the middle!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhắm giữa thân nha!"
+     }
+    }
+   }
+  },
+  "taunt.soft.slow.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Take your time!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cứ thong thả nha!"
+     }
+    }
+   }
+  },
+  "taunt.soft.spared.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thank you for letting me go!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cảm ơn bạn đã tha cho tui!"
+     }
+    }
+   }
+  },
+  "taunt.soft.spill.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oops, there goes the sauce!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ôi, đổ nước chấm rồi!"
+     }
+    }
+   }
+  },
+  "taunt.soft.steal.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "May I have this piece?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui xin miếng này nha!"
+     }
+    }
+   }
+  },
+  "taunt.soft.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Easy now. Wait until I land!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Từ từ thôi, chờ tui đáp đã!"
+     }
+    }
+   }
+  },
+  "taunt.soft.woke.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'm awake again!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tui tỉnh rồi nè!"
+     }
+    }
+   }
+  },
+  "taunt.tre.again.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Repeating a mistake is not practice."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lặp lại không phải là ôn bài đâu."
+     }
+    }
+   }
+  },
+  "taunt.tre.again.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That trick is in the old edition."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiêu này sách cũ in rồi bạn trẻ."
+     }
+    }
+   }
+  },
+  "taunt.tre.bored.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Handing in a blank page, are we?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạn trẻ nộp giấy trắng hả?"
+     }
+    }
+   }
+  },
+  "taunt.tre.bored.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wake me when the exam starts."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết giờ suy nghĩ rồi đó nghe."
+     }
+    }
+   }
+  },
+  "taunt.tre.bored.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Any questions? Any chopping?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qua ngủ một giấc, chừng nào chặt thì kêu."
+     }
+    }
+   }
+  },
+  "taunt.tre.close.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One point off a pass. How educational."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thiếu có một nhát. Tức hông? Tức hen!"
+     }
+    }
+   }
+  },
+  "taunt.tre.feint.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I have tenure. I don't flinch."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qua sống lâu, khỏi hù."
+     }
+    }
+   }
+  },
+  "taunt.tre.feint.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Half marks for the acting."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diễn dở. Cho năm điểm khích lệ."
+     }
+    }
+   }
+  },
+  "taunt.tre.fooled.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Today's topic: never trust a fish."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bài học hôm nay: đừng tin cá."
+     }
+    }
+   }
+  },
+  "taunt.tre.fooled.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That was a pop quiz. You popped."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qua giả bộ mà cũng không nhận ra."
+     }
+    }
+   }
+  },
+  "taunt.tre.hurt.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ow! That was not on the syllabus!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ui! Cái này không có trong giáo án!"
+     }
+    }
+   }
+  },
+  "taunt.tre.hurt.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Correct. Now show your working."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trúng rồi. Hên hay giỏi, thi lại mới biết."
+     }
+    }
+   }
+  },
+  "taunt.tre.last.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The student becomes... rude..."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trò giỏi hơn thầy rồi..."
+     }
+    }
+   }
+  },
+  "taunt.tre.last.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Class dismissed!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tan học! Tan học!"
+     }
+    }
+   }
+  },
+  "taunt.tre.lost.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d points short. See you in summer school."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thiếu %d nhát. Thi lại nghe."
+     }
+    }
+   }
+  },
+  "taunt.tre.lost.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Failed. The library opens at nine."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rớt. Hẹn gặp lại khóa sau."
+     }
+    }
+   }
+  },
+  "taunt.tre.miss.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lesson one: chop where the fish is."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bài một: cá nằm ở chỗ có cá."
+     }
+    }
+   }
+  },
+  "taunt.tre.miss.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interesting theory. Wrong, but interesting."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt rộng, cá ít, vậy mà trúng thớt."
+     }
+    }
+   }
+  },
+  "taunt.tre.miss.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Did you skip the reading again?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chậc chậc, học lại từ đầu đi."
+     }
+    }
+   }
+  },
+  "taunt.tre.near.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Close is the polite word for wrong."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lệch rồi. Qua dạy hoài không nhớ."
+     }
+    }
+   }
+  },
+  "taunt.tre.near.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your aim needs a footnote."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gần đúng. Mà gần đúng là sai."
+     }
+    }
+   }
+  },
+  "taunt.tre.near.2": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Note for the class: no fish there."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ghi vào vở: chỗ đó không có cá."
+     }
+    }
+   }
+  },
+  "taunt.tre.perfect.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hm. Correct. Who did you copy?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ừm... được. Chép bài ai vậy?"
+     }
+    }
+   }
+  },
+  "taunt.tre.perfect.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Full marks. It pains me to say it."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mười điểm. Qua chấm mà đau lòng."
+     }
+    }
+   }
+  },
+  "taunt.tre.retry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attempt %d. I admire the paperwork."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Học lại lần %d. Có tinh thần đó."
+     }
+    }
+   }
+  },
+  "taunt.tre.retry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back to class. Front row, please."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lại vô lớp hả? Ngồi bàn đầu đi."
+     }
+    }
+   }
+  },
+  "taunt.tre.scratch.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Off centre. Revise your geometry."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lệch tâm. Về ôn lại hình học."
+     }
+    }
+   }
+  },
+  "taunt.tre.scratch.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The middle line. It's in the middle."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đường giữa, bạn trẻ. Đường giữa!"
+     }
+    }
+   }
+  },
+  "taunt.tre.slow.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d seconds. The rice is done."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d giây rồi. Nồi cơm cũng chín rồi."
+     }
+    }
+   }
+  },
+  "taunt.tre.slow.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d seconds. I've retired twice."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qua giảng xong hai bài rồi đó."
+     }
+    }
+   }
+  },
+  "taunt.tre.streak.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d wrong answers. There were two options."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d nhát hụt. Qua ghi sổ hết rồi nghe."
+     }
+    }
+   }
+  },
+  "taunt.tre.streak.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d misses. I grade on a curve. A steep one."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sai %d câu liền, điểm liệt rồi!"
+     }
+    }
+   }
+  },
+  "technique.angled.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nice angle!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xéo mà ngọt!"
+     }
+    }
+   }
+  },
+  "technique.angled.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish at a slant? Swipe across its body!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá nằm xéo thì vuốt ngắn ngang thân nó!"
+     }
+    }
+   }
+  },
+  "technique.angled.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Angled chop"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt xéo"
+     }
+    }
+   }
+  },
+  "technique.corner.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nowhere to go!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết đường chạy!"
+     }
+    }
+   }
+  },
+  "technique.corner.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Drive the fish to the edge. No way out!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dồn cá vào mép thớt, hết đường nhảy!"
+     }
+    }
+   }
+  },
+  "technique.corner.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cornered"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dồn góc"
+     }
+    }
+   }
+  },
+  "technique.double.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Caught mid-bounce!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đón trúng phóc!"
+     }
+    }
+   }
+  },
+  "technique.double.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It hops twice: chop at the touch between!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nó nhảy hai lần: chặt ngay cú chạm giữa!"
+     }
+    }
+   }
+  },
+  "technique.double.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Catch the bounce"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt đón"
+     }
+    }
+   }
+  },
+  "technique.feint.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faked it out!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lừa được cá!"
+     }
+    }
+   }
+  },
+  "technique.feint.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rush the knife at the fish, but don't let go!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kéo dao lao tới cá mà đừng nhả tay!"
+     }
+    }
+   }
+  },
+  "technique.feint.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fake-out"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhá dao"
+     }
+    }
+   }
+  },
+  "technique.heavy.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heavy hit!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nặng đô!"
+     }
+    }
+   }
+  },
+  "technique.heavy.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hold until the ring closes, then let go!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giữ tay cho đủ vòng rồi thả, bể tô luôn!"
+     }
+    }
+   }
+  },
+  "technique.heavy.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heavy chop"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt mạnh"
+     }
+    }
+   }
+  },
+  "technique.perfect.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perfect!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chuẩn không cần chỉnh!"
+     }
+    }
+   }
+  },
+  "technique.perfect.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chop the moment the fish lands!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt ngay lúc cá vừa chạm thớt!"
+     }
+    }
+   }
+  },
+  "technique.perfect.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perfect chop"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt đúng nhịp"
+     }
+    }
+   }
+  },
+  "technique.slice.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Smooth slice!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Một đường lướt!"
+     }
+    }
+   }
+  },
+  "technique.slice.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Swipe long through two fish, or veg and fish!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuốt dài qua hai con, hay qua rau rồi tới cá!"
+     }
+    }
+   }
+  },
+  "technique.slice.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Long slice"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chém lướt"
+     }
+    }
+   }
+  },
+  "won.last": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A real chef!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đúng là đầu bếp!"
+     }
+    }
+   }
+  },
+  "won.levelUp": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cook level %d: 1 more skill point!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lên bếp cấp %d, thêm 1 điểm kỹ năng!"
+     }
+    }
+   }
+  },
+  "won.newDish": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "New dish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Món mới"
+     }
+    }
+   }
+  },
+  "won.record": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "New record!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kỷ lục mới!"
+     }
+    }
+   }
+  },
+  "won.spared": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You let the fish go!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạn đã tha cho cá!"
+     }
+    }
+   }
+  },
+  "won.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Got it!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt trúng rồi!"
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

@@ -15,62 +15,162 @@ enum Art {
         return texture
     }
 
+    private static var pictures: [String: CGImage] = [:]
+
+    /// The pixels, to paint with. Reading them back from a texture can stop the
+    /// game for a moment, so that is the last resort, and they are kept.
+    static func picture(_ name: String) -> CGImage {
+        if let picture = pictures[name] { return picture }
+        let texture = texture(name)
+        var picture = UIImage(named: name)?.cgImage
+        // An atlas may trim the clear edges, and then the drawing would move.
+        if let size = picture.map({ CGSize(width: $0.width, height: $0.height) }),
+            abs(size.width - texture.size().width) > 1 || abs(size.height - texture.size().height) > 1
+        { picture = nil }
+        let kept = picture ?? texture.cgImage()
+        pictures[name] = kept
+        return kept
+    }
+
     static func sprite(_ name: String, width: CGFloat, height: CGFloat) -> SKSpriteNode {
         SKSpriteNode(texture: texture(name), size: CGSize(width: width, height: height))
     }
 
     /// A small picture for a SwiftUI view.
-    static func image(_ name: String) -> Image { Image(decorative: texture(name).cgImage(), scale: 2) }
+    static func image(_ name: String) -> Image { Image(decorative: picture(name), scale: 2) }
 
     /// Loads what every level uses, so the first chop does not stutter.
     static func preload() {
         let parts = FishKind.allCases.flatMap { kind in
             ["body", "tail", "head", "rump", "slice"].map { "\(kind.rawValue)-\($0)" }
         }
-        let effects = ["pupil", "eyeDizzy", "line", "starYellow", "shadow", "mark", "scale", "aim", "hand", "ring", "smoke", "glow"]
-        SKTexture.preload((parts + effects).map(texture)) {}
+        let effects = [
+            "pupil", "eyeDizzy", "lid", "tongue", "sweat", "zed", "flag", "line", "starYellow", "shadow", "mark", "scale", "aim",
+            "hand", "ring", "smoke", "glow", "edge", "splat", "spill", "tip",
+        ]
+        let toppings = ToppingKind.allCases.map { "top-\($0.rawValue)" }
+        SKTexture.preload((parts + effects + toppings).map(texture)) {}
     }
 
-    // MARK: Speech bubbles
+    // MARK: Toppings
 
-    private static let bubbleScale: CGFloat = 2
+    /// The margin around a topping in its picture, as in design/toppings.mjs.
+    private static let margin: CGFloat = 12
 
-    /// A speech bubble in board units, drawn once for each text.
-    static func bubble(_ text: String) -> SKTexture {
-        if let texture = cache[text] { return texture }
-        let base = UIFont.systemFont(ofSize: 34 * bubbleScale, weight: .heavy)
-        let font = base.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? base
-        let words = NSAttributedString(string: text, attributes: [.font: font, .foregroundColor: Palette.ink])
-        let size = words.size()
-        let box = CGSize(width: size.width + 52 * bubbleScale, height: 66 * bubbleScale)
+    static func topping(_ kind: ToppingKind) -> SKSpriteNode {
+        sprite(
+            "top-\(kind.rawValue)", width: 2 * (CGFloat(kind.halfWidth) + margin),
+            height: 2 * (CGFloat(kind.halfHeight) + margin))
+    }
+
+    /// The part of a topping inside the piece's outline, with a pale face where
+    /// a blade went through. Its centre is the centre of the whole topping.
+    static func piece(_ piece: Piece) -> SKSpriteNode {
+        let kind = piece.kind
+        let whole = CGSize(width: 2 * (kind.halfWidth + margin), height: 2 * (kind.halfHeight + margin))
+        let picture = UIImage(cgImage: picture("top-\(kind.rawValue)"))
+        // The picture's y goes down.
+        let points = piece.outline.map { CGPoint(x: whole.width / 2 + $0.x, y: whole.height / 2 - $0.y) }
+        let image = UIGraphicsImageRenderer(size: whole, format: .init(for: .init(displayScale: 2))).image { context in
+            let shape = UIBezierPath()
+            for (i, point) in points.enumerated() { i == 0 ? shape.move(to: point) : shape.addLine(to: point) }
+            shape.close()
+            shape.addClip()
+            picture.draw(in: CGRect(origin: .zero, size: whole))
+            for i in points.indices {
+                let (a, b) = (piece.outline[i], piece.outline[(i + 1) % points.count])
+                // The skin of the topping is an ellipse; an edge inside it is a cut.
+                let middle = (a + b) * 0.5
+                let x = middle.x / kind.halfWidth, y = middle.y / kind.halfHeight
+                guard x * x + y * y < 0.94 else { continue }
+                let face = UIBezierPath()
+                face.move(to: points[i])
+                face.addLine(to: points[(i + 1) % points.count])
+                for (width, color) in [(22.0, kind.flesh), (12.0, kind.flesh.lighter), (4.5, Palette.ink)] {
+                    color.setStroke()
+                    face.lineWidth = width
+                    face.stroke()
+                }
+            }
+        }
+        return SKSpriteNode(texture: SKTexture(image: image), size: whole)
+    }
+
+    // MARK: Words
+
+    private static let scale: CGFloat = 2
+
+    static func font(_ size: CGFloat) -> UIFont {
+        let base = UIFont.systemFont(ofSize: size, weight: .heavy)
+        return base.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? base
+    }
+
+    /// A speech bubble in board units, one or two lines.
+    static func bubble(_ text: String) -> SKSpriteNode {
+        let style = NSMutableParagraphStyle()
+        style.alignment = .center
+        style.lineSpacing = -2
+        let words = NSAttributedString(
+            string: text, attributes: [.font: font(34), .foregroundColor: Palette.ink, .paragraphStyle: style])
+        let limit = CGSize(width: Bubble.mostWidth, height: 200)
+        var size = words.boundingRect(with: limit, options: [.usesLineFragmentOrigin], context: nil).size
+        if size.height > 50 {
+            // Two lines of about the same length look better than one and a bit.
+            let narrow = CGSize(width: max(size.width * 0.62, words.size().width * 0.56), height: 200)
+            let other = words.boundingRect(with: narrow, options: [.usesLineFragmentOrigin], context: nil).size
+            if other.height <= size.height { size = other }
+        }
+        let box = CGSize(width: ceil(size.width) + 44, height: ceil(size.height) + 22)
         let image = UIGraphicsImageRenderer(
-            size: CGSize(width: box.width + 8, height: box.height + 8), format: .init(for: .init(displayScale: 1))
+            size: CGSize(width: box.width + 6, height: box.height + 6), format: .init(for: .init(displayScale: scale))
         ).image { _ in
             let shape = UIBezierPath(
-                roundedRect: CGRect(origin: CGPoint(x: 4, y: 4), size: box), cornerRadius: box.height / 2)
+                roundedRect: CGRect(origin: CGPoint(x: 3, y: 3), size: box), cornerRadius: min(box.height / 2, 32))
             UIColor.white.setFill()
             shape.fill()
             Palette.ink.setStroke()
-            shape.lineWidth = 4 * bubbleScale
+            shape.lineWidth = 4
             shape.stroke()
-            words.draw(at: CGPoint(x: 4 + (box.width - size.width) / 2, y: 4 + (box.height - size.height) / 2))
+            words.draw(
+                with: CGRect(x: 3 + (box.width - size.width) / 2, y: 3 + (box.height - size.height) / 2, width: size.width + 1, height: size.height),
+                options: [.usesLineFragmentOrigin], context: nil)
         }
-        let texture = SKTexture(image: image)
-        cache[text] = texture
-        return texture
+        return SKSpriteNode(texture: SKTexture(image: image), size: CGSize(width: box.width + 6, height: box.height + 6))
     }
 
-    static func bubbleSize(_ texture: SKTexture) -> CGSize {
-        let size = texture.size()
-        return CGSize(width: size.width / bubbleScale, height: size.height / bubbleScale)
+    /// Short words with a dark edge, such as points.
+    static func label(_ text: String, size: CGFloat, color: UIColor) -> SKTexture {
+        let words = NSAttributedString(
+            string: text,
+            attributes: [.font: font(size), .foregroundColor: color, .strokeColor: Palette.ink, .strokeWidth: -7])
+        let box = words.size()
+        let image = UIGraphicsImageRenderer(
+            size: CGSize(width: ceil(box.width) + 8, height: ceil(box.height) + 4), format: .init(for: .init(displayScale: scale))
+        ).image { _ in words.draw(at: CGPoint(x: 4, y: 2)) }
+        return SKTexture(image: image)
     }
 }
 
-/// Words the fish say.
-enum Talk {
-    static let teases = [
-        "Lêu lêu!", "Hụt rồi nha!", "Dao cùn hả?", "Tui ở đây nè!", "Suýt nữa thôi!", "Né đẹp chưa?",
-        "Còn lâu nhé!", "Chặt cái thớt hả?", "Chậm xíu rồi!", "Lì đòn lắm nha!", "Hihi, trượt!", "Gãi ngứa hả?",
-    ]
-    static let bossHits = ["Ui da! Giỏi đó!", "Tui giận rồi nha!"]
+extension ToppingKind {
+    /// What it looks like inside.
+    fileprivate var flesh: UIColor {
+        switch self {
+        case .tomato: UIColor(hex: 0xF7705A)
+        case .chilli: UIColor(hex: 0xFFC46B)
+        case .lime: UIColor(hex: 0xC9E67A)
+        case .ice: UIColor(hex: 0xD6F4FF)
+        case .onion: UIColor(hex: 0xF3D3E6)
+        case .herbs: UIColor(hex: 0xA9DB83)
+        case .pepper: UIColor(hex: 0xC8B39A)
+        default: UIColor(hex: 0xFFE3B0)
+        }
+    }
+}
+
+extension UIColor {
+    fileprivate var lighter: UIColor {
+        var (r, g, b, a): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        getRed(&r, green: &g, blue: &b, alpha: &a)
+        return UIColor(red: (r + 1) / 2, green: (g + 1) / 2, blue: (b + 1) / 2, alpha: a)
+    }
 }

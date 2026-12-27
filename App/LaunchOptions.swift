@@ -1,11 +1,16 @@
 import Foundation
+import GameCore
 
 /// Launch arguments for the UI tests. A release build ignores them.
 struct LaunchOptions {
     /// Opens this level at once.
     var level: Int?
-    /// The simulated player from GameCore plays.
+    var isHard = false
+    /// Opens the practice board for this technique.
+    var practice: Technique?
+    /// The simulated player from GameCore plays, and wins or loses.
     var autoPlay = false
+    var loses = false
     /// Slows the game down so a screenshot can catch a moment.
     var timeScale = 1.0
     /// Leaves the cut fish on screen without the result card.
@@ -16,6 +21,8 @@ struct LaunchOptions {
     var fresh = false
     /// Starts with this many levels finished, not saved.
     var levelsDone = 0
+    /// Starts with this many losses in a row on the opened level.
+    var losses = 0
 
     static let current: LaunchOptions = {
         var options = LaunchOptions()
@@ -24,10 +31,14 @@ struct LaunchOptions {
             let arguments = ProcessInfo.processInfo.arguments
             let level = defaults.integer(forKey: "demoLevel")
             options.level = level > 0 ? level : nil
+            options.practice = defaults.string(forKey: "demoPractice").flatMap(Technique.init)
             let scale = defaults.double(forKey: "demoTimeScale")
             options.timeScale = scale > 0 ? scale : 1
             options.levelsDone = defaults.integer(forKey: "demoLevelsDone")
-            options.autoPlay = arguments.contains("--demo-auto")
+            options.losses = defaults.integer(forKey: "demoLosses")
+            options.isHard = arguments.contains("--demo-hard")
+            options.loses = arguments.contains("--demo-lose")
+            options.autoPlay = options.loses || arguments.contains("--demo-auto")
             options.hidesResult = arguments.contains("--demo-hide-result")
             options.measures = arguments.contains("--demo-measure")
             options.fresh = arguments.contains("--demo-fresh")

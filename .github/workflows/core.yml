@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - "GameCore/**"
+      - "Strings/**"
+      - "App/**.swift"
       - ".github/workflows/core.yml"
 
 concurrency:
@@ -22,4 +24,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: swift test --package-path GameCore
+      # Thousands of simulated games: quick only when optimised.
+      - run: swift test --package-path GameCore -c release -Xswiftc -enable-testing

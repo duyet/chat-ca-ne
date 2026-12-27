@@ -8,6 +8,7 @@ on:
       - "App/**"
       - "Config/**"
       - "GameCore/Sources/**"
+      - "Strings/**"
       - "UITests/**"
       - "project.yml"
       - "scripts/**"
@@ -30,6 +31,7 @@ jobs:
       - name: Generate the project
         run: |
           xcodebuild -version
+          node scripts/strings.mjs --check
           PATH="$(scripts/install-xcodegen.sh):$PATH"
           xcodegen generate
           mkdir -p build/screenshots build/video
@@ -45,6 +47,8 @@ jobs:
           plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName'
           test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
           du -sh "$app"
+          # Every language made it into the app.
+          for file in Strings/*.json; do test -f "$app/$(basename "$file" .json).lproj/Localizable.strings"; done
           # The launch arguments of the UI tests must do nothing in a release.
           if grep -q "demo-hide-result" "$app/ChatCaNe"; then echo "::error::test hooks are in the release build"; exit 1; fi
 
@@ -93,6 +97,8 @@ jobs:
             -only-testing:UITests/GameUITests/testMenuPages \
             -only-testing:UITests/GameUITests/testChoppingByHand \
             -only-testing:UITests/GameUITests/testWinningSavesAndOpensTheNextLevel \
+            -only-testing:UITests/GameUITests/testLosingAndTryingAgain \
+            -only-testing:UITests/GameUITests/testScreenshotsInPlay \
             -only-testing:UITests/GameUITests/testButtonsAreNamedAndReachable \
             -resultBundlePath build/small.xcresult
 

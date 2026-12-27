@@ -1,0 +1,793 @@
+{
+  "text": {
+    "back": "Back",
+    "board.label": "Cutting board. Tap to chop, drag to move the knife.",
+    "menu.subtitle": "Chop me if you can!",
+    "menu.play": "Play level %d",
+    "menu.levels": "Levels",
+    "menu.practice": "Practice",
+    "menu.knives": "Knives",
+    "menu.book": "Fish book",
+    "levels.title": "Levels",
+    "level.number": "Level %d",
+    "level.locked": "locked",
+    "hard.name": "Tough",
+    "hard.about": "Fewer chops, faster fish",
+    "stars.count": "%d of %d stars",
+    "points.count": {
+      "one": "%d point",
+      "other": "%d points"
+    },
+    "misses.count": {
+      "one": "%d miss",
+      "other": "%d misses"
+    },
+    "chops.left": {
+      "one": "%d chop left",
+      "other": "%d chops left"
+    },
+    "scales.count": {
+      "one": "%d scale",
+      "other": "%d scales"
+    },
+    "seconds": "%@ seconds",
+    "practice.title": "Practice board",
+    "practice.locked": "Opens at level %d",
+    "practice.done": {
+      "one": "Worked %d time",
+      "other": "Worked %d times"
+    },
+    "pause.title": "Paused",
+    "button.resume": "Resume",
+    "button.retry": "Play again",
+    "button.menu": "Menu",
+    "button.next": "Next level",
+    "button.revenge": "Revenge!",
+    "button.help": "Slower fish",
+    "button.share": "Share",
+    "won.title": "Got it!",
+    "won.record": "New record!",
+    "won.last": "A real chef!",
+    "won.spared": "You let the fish go!",
+    "won.newDish": "New dish",
+    "won.levelUp": "Cook level %d: 1 more skill point!",
+    "goal.win": "Finish",
+    "goal.misses": {
+      "one": "≤ %d miss",
+      "other": "≤ %d misses"
+    },
+    "goal.score": "≥ %d points",
+    "lost.close": "One hit short!",
+    "lost.missing": "%d hits short!",
+    "lost.tally": "Misses so far: %d · Longest losing streak: %d",
+    "share.won": "Beat level %d with %d points!",
+    "share.tally": "Misses so far: %d · Longest losing streak: %d",
+    "near.gap": "missed by %d mm",
+    "near.off": "%d mm off centre",
+    "near.late": "%@ s late",
+    "near.early": "%@ s early",
+    "cook.level": "Cook %d · %@",
+    "cook.title.0": "Dishwasher",
+    "cook.title.1": "Kitchen helper",
+    "cook.title.2": "Scale scraper",
+    "cook.title.3": "Market chopper",
+    "cook.title.4": "Night stall cook",
+    "cook.title.5": "Sour soup master",
+    "cook.title.6": "Head chef",
+    "cook.title.7": "Kitchen boss",
+    "cook.title.8": "Snakehead's nightmare",
+    "cook.title.9": "Legend of the river",
+    "knives.title": "Knives",
+    "knives.chosen": "In use",
+    "knives.choose": "Use this one",
+    "knives.locked": "Opens at cook level %d",
+    "knife.thep.name": "Steel knife",
+    "knife.thep.about": "Balanced. Best for perfect chops.",
+    "knife.tre.name": "Bamboo cleaver",
+    "knife.tre.about": "Slow and heavy. Smashes bowls.",
+    "knife.vang.name": "Golden knife",
+    "knife.vang.about": "Quick and slim. Fakes more often.",
+    "settings.title": "Settings",
+    "settings.music": "Music",
+    "settings.sound": "Sound",
+    "settings.voices": "Fish voices",
+    "settings.haptics": "Haptics",
+    "settings.language": "Language",
+    "settings.sass": "How should fish talk?",
+    "settings.private": "Everything stays on this device. No network, no ads.",
+    "settings.saveFailed": "Could not save. Check the free space on your device.",
+    "sass.polite": "Polite",
+    "sass.polite.about": "Well-behaved fish with kind words.",
+    "sass.cheeky": "Cheeky",
+    "sass.cheeky.about": "Fish that love to tease you.",
+    "sass.unbearable": "Unbearable",
+    "sass.unbearable.about": "Don't say we didn't warn you.",
+    "setting.home": "Home",
+    "setting.river": "River market",
+    "setting.stall": "Night stall",
+    "setting.tet": "Tết kitchen",
+    "setting.restaurant": "Restaurant",
+    "book.title": "Fish book",
+    "book.dodge": "How it dodges",
+    "book.tip": "Tip",
+    "book.unknown": "Not caught yet",
+    "book.locked": "Catch it once to learn how it dodges.",
+    "book.levels": "Seen in levels %@",
+    "fish.ro.name": "Climbing perch",
+    "fish.ro.who": "Small, quick, and never still.",
+    "fish.ro.dodge": "Hops straight away from the blade.",
+    "fish.ro.tip": "At the edge it has to hop back past the knife.",
+    "fish.loc.name": "Snakehead",
+    "fish.loc.who": "Tough as nails. Smiles with a plaster on.",
+    "fish.loc.dodge": "Slides a long way, head first.",
+    "fish.loc.tip": "Wait with the knife where its head points.",
+    "fish.tre.name": "Catfish",
+    "fish.tre.who": "An old lecturer. Every word is a lesson.",
+    "fish.tre.dodge": "Hops out, then hops right back.",
+    "fish.tre.tip": "Don't chase it. Stay where it was.",
+    "fish.chep.name": "Carp",
+    "fish.chep.who": "A diva that leaps high to be admired.",
+    "fish.chep.dodge": "Leaps up and lands on the same spot.",
+    "fish.chep.tip": "No hurry. Chop after it lands.",
+    "fish.ho.name": "Big Boss Barb",
+    "fish.ho.who": "The market's biggest, in a palm-leaf hat.",
+    "fish.ho.dodge": "Every trick, and a tail slam that shakes the board.",
+    "fish.ho.tip": "When it winds up, stop it with a heavy chop.",
+    "technique.feint.name": "Fake-out",
+    "technique.feint.how": "Rush the knife at the fish, but don't let go!",
+    "technique.feint.call": "Faked it out!",
+    "technique.perfect.name": "Perfect chop",
+    "technique.perfect.how": "Chop the moment the fish lands!",
+    "technique.perfect.call": "Perfect!",
+    "technique.angled.name": "Angled chop",
+    "technique.angled.how": "Fish at a slant? Swipe across its body!",
+    "technique.angled.call": "Nice angle!",
+    "technique.heavy.name": "Heavy chop",
+    "technique.heavy.how": "Hold until the ring closes, then let go!",
+    "technique.heavy.call": "Heavy hit!",
+    "technique.double.name": "Catch the bounce",
+    "technique.double.how": "It hops twice: chop at the touch between!",
+    "technique.double.call": "Caught mid-bounce!",
+    "technique.corner.name": "Cornered",
+    "technique.corner.how": "Drive the fish to the edge. No way out!",
+    "technique.corner.call": "Nowhere to go!",
+    "technique.slice.name": "Long slice",
+    "technique.slice.how": "Swipe long through two fish, or veg and fish!",
+    "technique.slice.call": "Smooth slice!",
+    "level.1.title": "First hops",
+    "level.1.hint": "Wait until it's dizzy, then chop the middle!",
+    "level.2.title": "Quick little perch",
+    "level.3.title": "Fish and greens",
+    "level.3.hint": "You can chop the veg too, for a bonus!",
+    "level.4.title": "Double trouble",
+    "level.4.hint": "Two at once. One at a time!",
+    "level.5.title": "The long slide",
+    "level.6.title": "Oil spill",
+    "level.6.hint": "Slippery! And don't chop the sauce jar!",
+    "level.7.title": "Hide and sneak",
+    "level.8.title": "Rush hour",
+    "level.8.hint": "One hops, one slides. Watch closely!",
+    "level.9.title": "Hop, hop",
+    "level.10.title": "Smoke and fins",
+    "level.10.hint": "Follow the shadow through the smoke.",
+    "level.11.title": "The great pretender",
+    "level.11.hint": "Beware of fake naps! One eye is open.",
+    "level.12.title": "The veggie thief",
+    "level.12.hint": "Some fish steal your toppings!",
+    "level.13.title": "The dancer",
+    "level.14.title": "The bluffer",
+    "level.14.hint": "It looks one way and jumps the other.",
+    "level.15.title": "No way out",
+    "level.16.title": "New Year's Eve",
+    "level.16.hint": "The bowl moves, and fish hide behind it!",
+    "level.17.title": "Grand opening",
+    "level.18.title": "Dinner rush",
+    "level.18.hint": "Busy night, clever fish. Stay calm!",
+    "level.19.title": "Three's a crowd",
+    "level.19.hint": "Three at once. Go for the dizzy one!",
+    "level.20.title": "The big boss",
+    "level.20.hint": "When the boss winds up, chop hard!",
+    "dish.ro-plain": "Crispy perch",
+    "dish.loc-plain": "Straw-grilled snakehead",
+    "dish.tre-plain": "Grilled catfish",
+    "dish.chep-plain": "Golden fried carp",
+    "dish.ho-plain": "Whole steamed giant barb",
+    "dish.ro-hot": "Peppery braised perch",
+    "dish.loc-hot": "Chilli salt snakehead",
+    "dish.tre-hot": "Lemongrass chilli catfish",
+    "dish.chep-hot": "Galangal braised carp",
+    "dish.ho-hot": "Spicy giant barb hotpot",
+    "dish.ro-sour": "Sour perch soup",
+    "dish.loc-sour": "Sour snakehead soup",
+    "dish.tre-sour": "Sour catfish soup",
+    "dish.chep-sour": "Carp with pickled greens",
+    "dish.ho-sour": "Sour giant barb hotpot",
+    "dish.ro-fresh": "Perch and greens soup",
+    "dish.loc-fresh": "Snakehead herb porridge",
+    "dish.tre-fresh": "Catfish salad",
+    "dish.chep-fresh": "Carp and dill porridge",
+    "dish.ho-fresh": "Giant barb with ginger and onion",
+    "dish.ro-rich": "Claypot perch",
+    "dish.loc-rich": "Claypot snakehead",
+    "dish.tre-rich": "Catfish with ginger fish sauce",
+    "dish.chep-rich": "Carp in bean sauce",
+    "dish.ho-rich": "Coconut braised giant barb"
+  },
+  "taunts": {
+    "ro.near": [
+      "Nope! Too slow!",
+      "Hee hee, that tickled!",
+      "So close! So sad!",
+      "Ooh, a breeze!"
+    ],
+    "ro.miss": [
+      "I'm here! Now here! Now here!",
+      "You showed that air who's boss!",
+      "Wrong spot! Try all the others!"
+    ],
+    "ro.streak": [
+      "That's %d! I can count higher, go on!",
+      "%d misses! Do I get a prize?"
+    ],
+    "ro.again": [
+      "Seen it! Next!",
+      "Rerun! Boo!"
+    ],
+    "ro.feint": [
+      "Fake! Fakey fake!",
+      "I didn't even blink. I can't!"
+    ],
+    "ro.fooled": [
+      "Gotcha! I was fine!",
+      "Best nap ever. Zero minutes!"
+    ],
+    "ro.bored": [
+      "Hello? Are we still playing?",
+      "I'll do laps while you think!"
+    ],
+    "ro.steal": [
+      "Snack break! Yours now mine!",
+      "Finders, eaters!"
+    ],
+    "ro.retry": [
+      "Round %d! I warmed up already!",
+      "You came back! Yay! Bad idea!"
+    ],
+    "ro.perfect": [
+      "Whoa! Do you have a third hand?",
+      "Hey! I wasn't done laughing!"
+    ],
+    "ro.hurt": [
+      "Ow! Rude!",
+      "Okay, ouch. Still winning!"
+    ],
+    "ro.last": [
+      "I slipped! It doesn't count!",
+      "Wait, best of three?"
+    ],
+    "ro.lost": [
+      "I won! I won! I won!",
+      "%d more hits and it was yours!"
+    ],
+    "ro.close": [
+      "One hit left! One! Hee hee!"
+    ],
+    "loc.near": [
+      "Nice fan, boss. Got a lower setting?",
+      "You chop like you're swatting flies.",
+      "Close only counts in horseshoes, pal.",
+      "Almost had me. Almost. Write that down."
+    ],
+    "loc.miss": [
+      "What did the board ever do to you?",
+      "Signing your name down there?",
+      "I stood still and you still missed me.",
+      "Bold move, chopping the floor."
+    ],
+    "loc.streak": [
+      "%d misses. That's not bad luck, pal.",
+      "%d in a row! Somebody get a camera.",
+      "That's %d. The board wants a lawyer."
+    ],
+    "loc.again": [
+      "Same trick? I bought the T-shirt.",
+      "You got one move and I got your number.",
+      "Called it. Try the other hand."
+    ],
+    "loc.feint": [
+      "Is that supposed to scare me?",
+      "I've seen scarier spoons.",
+      "Quit waving and start chopping."
+    ],
+    "loc.fooled": [
+      "I should charge for that performance.",
+      "You fell for it? You fell for it!",
+      "Never trust a fish, pal."
+    ],
+    "loc.bored": [
+      "Take your time. I'm only getting older.",
+      "At this rate I'll be a dried snack.",
+      "Want me to climb onto the plate?"
+    ],
+    "loc.bowl": [
+      "You break it, you buy it.",
+      "Knock knock. It's a bowl."
+    ],
+    "loc.steal": [
+      "Put it on my tab.",
+      "I eat for free. House rules."
+    ],
+    "loc.retry": [
+      "Try %d. You're tougher than me, pal.",
+      "Back for an autograph?",
+      "You again! Missed me? Yes. Every time."
+    ],
+    "loc.perfect": [
+      "Hey, who taught you that one?",
+      "Lucky. I'm saying lucky."
+    ],
+    "loc.scratch": [
+      "Ooh, a back scratch. Bit to the left.",
+      "I've had worse from a bottle cap."
+    ],
+    "loc.hurt": [
+      "That all you got?",
+      "Fine, that stung. Tell no one.",
+      "I collect those. Got any more?"
+    ],
+    "loc.last": [
+      "All right, you win. Don't post it.",
+      "I skipped breakfast, that's all."
+    ],
+    "loc.lost": [
+      "%d hits short. Practically neighbours.",
+      "Go sharpen that thing. I'll wait.",
+      "House wins. The house is me."
+    ],
+    "loc.close": [
+      "One hit short! Sleep well tonight!",
+      "One. More. Hit. Oof, that hurts."
+    ],
+    "loc.salad": [
+      "Great salad. Should I come back later?",
+      "So you're the salad guy now?"
+    ],
+    "tre.near": [
+      "Close is the polite word for wrong.",
+      "Your aim needs a footnote.",
+      "Note for the class: no fish there."
+    ],
+    "tre.miss": [
+      "Lesson one: chop where the fish is.",
+      "Interesting theory. Wrong, but interesting.",
+      "Did you skip the reading again?"
+    ],
+    "tre.streak": [
+      "%d wrong answers. There were two options.",
+      "%d misses. I grade on a curve. A steep one."
+    ],
+    "tre.again": [
+      "Repeating a mistake is not practice.",
+      "That trick is in the old edition."
+    ],
+    "tre.feint": [
+      "I have tenure. I don't flinch.",
+      "Half marks for the acting."
+    ],
+    "tre.fooled": [
+      "Today's topic: never trust a fish.",
+      "That was a pop quiz. You popped."
+    ],
+    "tre.bored": [
+      "Handing in a blank page, are we?",
+      "Wake me when the exam starts.",
+      "Any questions? Any chopping?"
+    ],
+    "tre.slow": [
+      "%d seconds. The rice is done.",
+      "%d seconds. I've retired twice."
+    ],
+    "tre.retry": [
+      "Attempt %d. I admire the paperwork.",
+      "Back to class. Front row, please."
+    ],
+    "tre.perfect": [
+      "Hm. Correct. Who did you copy?",
+      "Full marks. It pains me to say it."
+    ],
+    "tre.scratch": [
+      "Off centre. Revise your geometry.",
+      "The middle line. It's in the middle."
+    ],
+    "tre.hurt": [
+      "Ow! That was not on the syllabus!",
+      "Correct. Now show your working."
+    ],
+    "tre.last": [
+      "The student becomes... rude...",
+      "Class dismissed!"
+    ],
+    "tre.lost": [
+      "%d points short. See you in summer school.",
+      "Failed. The library opens at nine."
+    ],
+    "tre.close": [
+      "One point off a pass. How educational."
+    ],
+    "chep.near": [
+      "Careful! I just had these scales done.",
+      "Darling, you're ruffling my tail.",
+      "Photos, yes. Touching, no."
+    ],
+    "chep.miss": [
+      "Dazzled, are we? It happens.",
+      "Please don't throw knives at the artist.",
+      "Do you have a ticket for that chop?"
+    ],
+    "chep.streak": [
+      "%d misses and not a whisker out of place.",
+      "%d misses. You just want to keep looking."
+    ],
+    "chep.again": [
+      "That move again? How last season.",
+      "A one-piece collection. Brave."
+    ],
+    "chep.feint": [
+      "Was that a chop or a wave?",
+      "No grace. Again, from the top."
+    ],
+    "chep.fooled": [
+      "And scene! Applause, please.",
+      "I fainted beautifully, didn't I?"
+    ],
+    "chep.bored": [
+      "Staring is free, darling.",
+      "Let me dance until you're ready."
+    ],
+    "chep.steal": [
+      "A little garnish for the star."
+    ],
+    "chep.retry": [
+      "My biggest fan, visit number %d!",
+      "Back for the encore? Of course."
+    ],
+    "chep.perfect": [
+      "Finally, a chop with taste.",
+      "Now that one was worthy of me."
+    ],
+    "chep.scratch": [
+      "My scales! Fetch the polish!",
+      "That was couture, you brute!"
+    ],
+    "chep.hurt": [
+      "Ah! Not the face!",
+      "My stylist will hear about this!"
+    ],
+    "chep.last": [
+      "Plate me on something elegant...",
+      "My left side... is my best side..."
+    ],
+    "chep.lost": [
+      "Curtain! You've been a lovely crowd.",
+      "%d hits short. Beauty is hard to touch."
+    ],
+    "chep.close": [
+      "One hit! Like dropping your ice cream!"
+    ],
+    "ho.near": [
+      "Is that a knife or a toothpick?",
+      "Lovely breeze. The champ approves.",
+      "I dodged that with half a fin!"
+    ],
+    "ho.miss": [
+      "I'm the size of a table! A table!",
+      "How do you miss all of this?",
+      "Boys, come look! It's happening again!"
+    ],
+    "ho.streak": [
+      "%d misses. A new market record!",
+      "I could stand still for %d more."
+    ],
+    "ho.again": [
+      "I sold that trick to a sardine.",
+      "Anything new? The champ is yawning."
+    ],
+    "ho.feint": [
+      "Scare me? I scare the sea!",
+      "Fake knife, fake chef."
+    ],
+    "ho.fooled": [
+      "Me? Tired? Dream on!",
+      "The white flag is my hanky!"
+    ],
+    "ho.bored": [
+      "Scared? I would be too.",
+      "I'll count to three. One... too lazy."
+    ],
+    "ho.slow": [
+      "%d seconds. I had a lovely nap.",
+      "Your stove just gave up on you!"
+    ],
+    "ho.retry": [
+      "Try %d! Here's your loyalty card!",
+      "Your seat's still warm. Sit!",
+      "You brought me another knife! Sweet!"
+    ],
+    "ho.perfect": [
+      "Wait! Where did THAT come from?",
+      "Hmph. The champ will remember you."
+    ],
+    "ho.scratch": [
+      "A massage? Harder, please!",
+      "Take a scale. I've got thousands."
+    ],
+    "ho.hurt": [
+      "Ow! Who said you could really chop?",
+      "Good! NOW the champ starts!",
+      "Luck! I say it was luck!"
+    ],
+    "ho.last": [
+      "Impossible... the champ... loses...",
+      "Don't tell the boys about this..."
+    ],
+    "ho.few": [
+      "%d chops left. Saving them for winter?"
+    ],
+    "ho.lost": [
+      "Still the champ! Where's my applause?",
+      "%d hits short. That's a whole ocean!"
+    ],
+    "ho.close": [
+      "One hit! I'm shaking... with laughter!",
+      "I had one breath left. Annoyed yet?"
+    ],
+    "any.near": [
+      "Even your misses look pretty!",
+      "Is that knife scared of water?"
+    ],
+    "any.miss": [
+      "Direct hit! On the board!",
+      "Nobody home over there!"
+    ],
+    "any.streak": [
+      "%d misses. Please hold the knife safely."
+    ],
+    "any.again": [
+      "Saw it coming!",
+      "Same trick, same result!"
+    ],
+    "any.feint": [
+      "Not buying it!",
+      "All swing, no chop!"
+    ],
+    "any.fooled": [
+      "That was too easy!",
+      "Who sleeps with one eye open? Me!"
+    ],
+    "any.bored": [
+      "Anyone holding a knife out there?",
+      "Chop now! Special offer!"
+    ],
+    "any.bowl": [
+      "Clonk! Nobody home!",
+      "Bowl one, knife nil!"
+    ],
+    "any.spill": [
+      "The good sauce! You monster!",
+      "Smells great! Now it's an ice rink!"
+    ],
+    "any.slow": [
+      "%d seconds. The guests went home!",
+      "Hurry up, the water boiled away!"
+    ],
+    "any.woke": [
+      "I was dizzy and you missed. Thanks!",
+      "I'm up! Loud knife you have there!",
+      "Too early! I'm awake now!"
+    ],
+    "any.steal": [
+      "Yum! Any more of that?",
+      "I'll call this my dodging fee!"
+    ],
+    "any.retry": [
+      "Round %d! Warmed up yet?",
+      "Haven't you lost enough?"
+    ],
+    "any.back": [
+      "Where did you go? Hiding?",
+      "I thought you ran away!",
+      "Good break? Good. Now miss again!"
+    ],
+    "any.perfect": [
+      "Um... was that on purpose?",
+      "Hold on, show me that in slow motion!"
+    ],
+    "any.scratch": [
+      "Just a scratch. Now I'm sulking!",
+      "Right on the edge? Who does that!"
+    ],
+    "any.hurt": [
+      "Ow! Lucky one!",
+      "That really hurt!"
+    ],
+    "any.last": [
+      "I should have been an aquarium fish...",
+      "Easy on the salt, please..."
+    ],
+    "any.few": [
+      "Chops left: %d. Nervous?",
+      "Countdown! Chops left: %d!"
+    ],
+    "any.lost": [
+      "Out of chops! Still needed: %d!",
+      "Go wash the board. Show's over!"
+    ],
+    "any.close": [
+      "One hit short! Oh, the drama!",
+      "You were one hit away! Hee hee!"
+    ],
+    "any.help": [
+      "Shall I swim a bit slower for you?",
+      "Aw. Want me to go easy on you?",
+      "Need a lifebelt? It's free!"
+    ],
+    "any.finally": [
+      "Huh? You hit me? Who did that?",
+      "No... no way... do that again!",
+      "..."
+    ],
+    "any.salad": [
+      "Salad party? Save me a bowl!",
+      "Tomatoes don't dodge, you know!"
+    ],
+    "any.spared": [
+      "Not chopping? I'll be off, then!",
+      "You're a kind one! Let's swim sometime!"
+    ],
+    "bold.near": [
+      "All that aiming, for that?",
+      "I dodged that one mid-yawn!",
+      "Use it to butter toast instead!"
+    ],
+    "bold.miss": [
+      "Sell the knife. Buy noodles.",
+      "The board is losing, but so are you!",
+      "Even the salad would get away!"
+    ],
+    "bold.streak": [
+      "%d! Is the firewood ready yet?",
+      "%d misses. Frame it, hang it up!",
+      "Miss %d, and just as bad as the first!"
+    ],
+    "bold.again": [
+      "Out of ideas? You can say it!",
+      "Pressing the same button? Adorable!"
+    ],
+    "bold.feint": [
+      "Such drama. Such empty seats.",
+      "The shrimp are laughing at you!"
+    ],
+    "bold.fooled": [
+      "A trap that big, and in you hop!",
+      "I have a bridge to sell you, too!",
+      "Fake nap, real sucker!"
+    ],
+    "bold.bored": [
+      "Knife too heavy? I'll hold it!",
+      "I'll turn around. You'll still miss!"
+    ],
+    "bold.bowl": [
+      "Digging for gold in there?",
+      "You're better at bowls than fish!"
+    ],
+    "bold.spill": [
+      "Why season the board? Season me!"
+    ],
+    "bold.slow": [
+      "%d seconds! I could have laid eggs!",
+      "Your guests are out for pizza!"
+    ],
+    "bold.woke": [
+      "Served on a plate, and you dropped it!",
+      "I was lying down! And you missed!"
+    ],
+    "bold.retry": [
+      "Try %d. The board asked for a day off!",
+      "Still this confident? I love it!"
+    ],
+    "bold.few": [
+      "Chops left: %d. Miss the full set!"
+    ],
+    "bold.lost": [
+      "Beaten by lunch! How's that feel?",
+      "I'd make a better chef than you!",
+      "You needed %d more. Did you feel close?"
+    ],
+    "bold.close": [
+      "One hit! Nobody will believe you!",
+      "One hit! Think of me tonight!"
+    ],
+    "bold.salad": [
+      "Picking on vegetables now?"
+    ],
+    "soft.near": [
+      "Nearly!",
+      "So close!"
+    ],
+    "soft.miss": [
+      "Over here!",
+      "Try again!"
+    ],
+    "soft.streak": [
+      "Easy now. Wait until I land!"
+    ],
+    "soft.again": [
+      "Try another trick!"
+    ],
+    "soft.feint": [
+      "Not scared yet!"
+    ],
+    "soft.fooled": [
+      "I was only pretending!"
+    ],
+    "soft.bored": [
+      "After you!"
+    ],
+    "soft.bowl": [
+      "Mind the bowl!"
+    ],
+    "soft.spill": [
+      "Oops, there goes the sauce!"
+    ],
+    "soft.slow": [
+      "Take your time!"
+    ],
+    "soft.woke": [
+      "I'm awake again!"
+    ],
+    "soft.retry": [
+      "Let's go again!",
+      "This time will be better!"
+    ],
+    "soft.back": [
+      "Welcome back!"
+    ],
+    "soft.perfect": [
+      "Wonderful!",
+      "Beautiful!"
+    ],
+    "soft.scratch": [
+      "Aim for the middle!"
+    ],
+    "soft.hurt": [
+      "Ow, you got me!"
+    ],
+    "soft.last": [
+      "You're really good!"
+    ],
+    "soft.few": [
+      "Chops left: %d!"
+    ],
+    "soft.lost": [
+      "Hits still needed: %d!"
+    ],
+    "soft.close": [
+      "Just one hit short!"
+    ],
+    "soft.help": [
+      "Shall I swim a little slower?"
+    ],
+    "soft.finally": [
+      "You did it!"
+    ],
+    "soft.salad": [
+      "Lovely vegetables!"
+    ],
+    "soft.spared": [
+      "Thank you for letting me go!"
+    ],
+    "soft.steal": [
+      "May I have this piece?"
+    ]
+  }
+}

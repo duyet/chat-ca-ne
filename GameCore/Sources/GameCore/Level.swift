@@ -1,4 +1,4 @@
-/// Where the cutting board is. Two levels each.
+/// Where the cutting board is. Four levels each.
 public enum Setting: String, CaseIterable, Sendable {
     /// A home kitchen in the morning.
     case home
@@ -11,112 +11,306 @@ public enum Setting: String, CaseIterable, Sendable {
     case restaurant
 }
 
+/// The names and hints are in Strings/, under "level.<id>".
 public struct Level: Identifiable, Sendable {
     public struct Spawn: Sendable {
         public let kind: FishKind
-        public let position: Vec
-    }
+        public let hits: Int
 
-    public let id: Int
-    public let title: String
-    public let hint: String
-    public let setting: Setting
-    public let fish: [Spawn]
-    /// Slides go further.
-    public let oily: Bool
-    /// Steam drifts over the board. It only hides things.
-    public let steamy: Bool
-    /// How fast the fish move. 1 is normal.
-    public let speed: Double
-    /// Seconds a fish stays dizzy after it lands, before any miss.
-    public let window: Double
-    /// Makes the middle line easier to hit. 1 is normal.
-    public let aimHelp: Double
-
-    static let windowGrowth = 0.025
-    static let windowCap = 1.0
-    static let missesBeforeHelp = 5
-    static let helpBonus = 0.15
-
-    /// The dizzy window grows a little with each miss, and once more when the
-    /// player is stuck, up to a cap.
-    public func dizzyWindow(misses: Int) -> Double {
-        let help = misses >= Level.missesBeforeHelp ? Level.helpBonus : 0
-        return min(Level.windowCap, window + Level.windowGrowth * Double(misses) + help)
-    }
-
-    /// Misses allowed for the second star. Every hit costs one: the chop that
-    /// scares the fish.
-    public var missGoal: Int { fish.reduce(0) { $0 + $1.kind.hits } + 2 }
-
-    /// Seconds for the third star.
-    public var timeGoal: Double {
-        switch id {
-        case ...2: 6
-        case ...4: 7
-        case ...8: 8
-        case 9: 12
-        default: 16
+        init(_ kind: FishKind, hits: Int = 1) {
+            self.kind = kind
+            self.hits = hits
         }
     }
 
-    /// What a run earned: winning, few misses, and speed.
+    public let id: Int
+    public let setting: Setting
+    /// All fish of the level, in the order they come.
+    public let fish: [Spawn]
+    /// How many are on the board together.
+    public var atOnce = 1
+    /// Seconds a fish stays dizzy after it lands, before any help.
+    public var window = 0.5
+    /// Makes the middle line easier to hit. 1 is normal.
+    public var aimHelp = 1.0
+    /// How clever the fish are, from 0 to 1.
+    public var smart = 0.0
+    /// The moves open to the fish beside each one's own.
+    public var moves: Set<DodgeStyle> = []
+    /// How often a fish starts with a wrong tell.
+    public var bluff = 0.0
+    /// How often a fish plays dizzy.
+    public var lure = 0.0
+    public var toppings: [ToppingKind] = []
+    /// Bowls slide to and fro.
+    public var movingBowl = false
+    /// Slides go further.
+    public var oily = false
+    /// Steam drifts over the board. It only hides things.
+    public var steamy = false
+    /// How fast the fish move. 1 is normal.
+    public var speed = 1.0
+    /// The technique this level shows.
+    public var teaches: Technique?
+    /// Never ends: the practice board.
+    public var isPractice = false
+    /// Misses allowed for the second star.
+    public var missGoal = 0
+    /// Points for the third star.
+    public var scoreGoal = 0
+    /// Chops allowed. 0 is no limit: the first two levels only teach.
+    public var chopLimit = 0
+    /// Chops allowed in hard mode.
+    public var hardLimit = 0
+
+    public var totalHits: Int { fish.reduce(0) { $0 + $1.hits } }
+
+    /// After this many misses without a hit, the window grows step by step.
+    static let missesBeforeHelp = 4
+    static let helpStep = 0.02
+    static let mostHelp = 0.16
+    /// Hard mode: the windows are shorter and never grow.
+    static let hardWindow = 0.8
+    /// The quiet help a player may take after many losses.
+    static let assistWindow = 0.10
+    static let assistChops = 1.4
+    /// Losses in a row on one level before that help is offered.
+    public static let lossesBeforeAssist = 8
+
+    /// `streak` is the number of misses since the last hit.
+    public func dizzyWindow(streak: Int, isHard: Bool = false) -> Double {
+        if isHard { return window * Level.hardWindow }
+        return window + min(Level.mostHelp, Level.helpStep * Double(max(0, streak - Level.missesBeforeHelp + 1)))
+    }
+
+    /// What a run earned: winning, few misses, and points.
     public func stars(for record: Record) -> [Bool] {
-        [true, record.misses <= missGoal, record.time <= timeGoal]
+        [true, record.misses <= missGoal, record.score >= scoreGoal]
     }
 
     public func tolerance(for kind: FishKind) -> Double { kind.middleTolerance * aimHelp }
 
-    init(
-        id: Int, title: String, hint: String, setting: Setting, fish: [Spawn], oily: Bool = false, steamy: Bool = false,
-        speed: Double = 1, window: Double = 0.40, aimHelp: Double = 1
-    ) {
+    /// `fish` is a line such as "r l2": a cá rô, then a cá lóc that takes two hits.
+    init(_ id: Int, _ setting: Setting, _ fish: String, _ change: (inout Level) -> Void = { _ in }) {
+        let kinds: [Character: FishKind] = ["r": .ro, "l": .loc, "t": .tre, "c": .chep, "h": .ho]
+        self.init(
+            id, setting,
+            fish.split(separator: " ").map { Spawn(kinds[$0.first!]!, hits: Int($0.dropFirst()) ?? 1) }, change)
+    }
+
+    init(_ id: Int, _ setting: Setting, _ fish: [Spawn], _ change: (inout Level) -> Void = { _ in }) {
         self.id = id
-        self.title = title
-        self.hint = hint
         self.setting = setting
         self.fish = fish
-        self.oily = oily
-        self.steamy = steamy
-        self.speed = speed
-        self.window = window
-        self.aimHelp = aimHelp
+        change(&self)
+    }
+
+    /// A board to try a technique on. Fish keep coming and nothing is counted.
+    public static func practice(_ technique: Technique) -> Level {
+        let kind: FishKind =
+            switch technique {
+            case .double: .tre
+            case .feint: .loc
+            case .angled: .chep
+            default: .ro
+            }
+        return Level(0, .home, Array(repeating: Spawn(kind, hits: technique == .heavy ? 2 : 1), count: 200)) {
+            $0.window = 0.75
+            $0.aimHelp = 1.2
+            $0.isPractice = true
+            $0.teaches = technique
+            $0.atOnce = technique == .slice ? 3 : 1
+            if technique == .angled {
+                $0.moves = [.spin, .roll]
+                $0.smart = 0.6
+            }
+            if technique == .heavy { $0.toppings = [.bowl] }
+            if technique == .slice { $0.toppings = [.tomato, .herbs] }
+        }
     }
 
     public static let all: [Level] = [
-        Level(
-            id: 1, title: "Cá rô tập nhảy", hint: "Chờ cá choáng rồi chặt giữa thân!", setting: .home,
-            fish: [.init(kind: .ro, position: Vec(500, 230))], window: 0.80, aimHelp: 1.5),
-        Level(
-            id: 2, title: "Cá rô nhanh chân", hint: "Cá rô luôn nhảy ra xa lưỡi dao.", setting: .home,
-            fish: [.init(kind: .ro, position: Vec(650, 180))], window: 0.70, aimHelp: 1.4),
-        Level(
-            id: 3, title: "Cá lóc trượt dài", hint: "Đầu cá chỉ đâu, nó trượt tới đó.", setting: .river,
-            fish: [.init(kind: .loc, position: Vec(300, 230))], window: 0.70, aimHelp: 1.7),
-        Level(
-            id: 4, title: "Thớt đổ dầu", hint: "Dính dầu, cá trượt xa hơn nhiều.", setting: .river,
-            fish: [.init(kind: .loc, position: Vec(700, 260))], oily: true, window: 0.58, aimHelp: 1.3),
-        Level(
-            id: 5, title: "Cá trê nhảy đôi", hint: "Nó nhảy ra rồi nhảy về chỗ cũ.", setting: .stall,
-            fish: [.init(kind: .tre, position: Vec(420, 200))], window: 0.55, aimHelp: 1.2),
-        Level(
-            id: 6, title: "Quán mù khói", hint: "Nhìn bóng cá qua làn khói.", setting: .stall,
-            fish: [.init(kind: .tre, position: Vec(560, 270))], steamy: true, speed: 1.08, window: 0.50,
-            aimHelp: 1.1),
-        Level(
-            id: 7, title: "Cá chép bật cao", hint: "Nó rơi đúng chỗ cũ. Đừng vội!", setting: .tet,
-            fish: [.init(kind: .chep, position: Vec(500, 230))], window: 0.47),
-        Level(
-            id: 8, title: "Cá chép ướp dầu", hint: "Nhanh hơn rồi! Canh lúc nó đáp.", setting: .tet,
-            fish: [.init(kind: .chep, position: Vec(360, 210))], oily: true, speed: 1.15, window: 0.42),
-        Level(
-            id: 9, title: "Hai đứa hợp sức", hint: "Chặt từng đứa một!", setting: .restaurant,
-            fish: [
-                .init(kind: .ro, position: Vec(320, 330)),
-                .init(kind: .loc, position: Vec(660, 120)),
-            ], speed: 1.1, window: 0.44),
-        Level(
-            id: 10, title: "Trùm cá hô", hint: "Đủ mọi chiêu. Chặt trúng ba nhát!", setting: .restaurant,
-            fish: [.init(kind: .ho, position: Vec(500, 230))], window: 0.42),
+        // Home: how to chop. Cá rô.
+        Level(1, .home, "r r") {
+            $0.window = 0.90
+            $0.aimHelp = 1.5
+        },
+        Level(2, .home, "r r r") {
+            $0.window = 0.80
+            $0.aimHelp = 1.4
+            $0.teaches = .perfect
+        },
+        Level(3, .home, "r r r r2") {
+            $0.window = 0.68
+            $0.aimHelp = 1.2
+            $0.smart = 0.2
+            $0.moves = [.dive, .dart]
+            $0.toppings = [.tomato, .herbs]
+        },
+        Level(4, .home, "r r r r r2 r") {
+            $0.atOnce = 2
+            $0.window = 0.62
+            $0.aimHelp = 1.1
+            $0.smart = 0.3
+            $0.moves = [.dive, .dart, .vault]
+            $0.toppings = [.tomato, .herbs]
+        },
+        // River: cá lóc slides.
+        Level(5, .river, "l l l l") {
+            $0.window = 0.62
+            $0.aimHelp = 1.25
+            $0.smart = 0.3
+            $0.moves = [.dive]
+            $0.teaches = .feint
+        },
+        Level(6, .river, "l l l2 l l") {
+            $0.window = 0.58
+            $0.aimHelp = 1.15
+            $0.smart = 0.35
+            $0.moves = [.dive, .skid]
+            $0.oily = true
+            $0.toppings = [.tomato, .herbs, .sauce]
+        },
+        Level(7, .river, "l l2 l l2 l") {
+            $0.window = 0.56
+            $0.aimHelp = 1.1
+            $0.smart = 0.4
+            $0.moves = [.skid, .hide]
+            $0.toppings = [.tomato, .bowl]
+            $0.teaches = .heavy
+        },
+        Level(8, .river, "l r l2 r l r l2 r") {
+            $0.atOnce = 2
+            $0.window = 0.54
+            $0.aimHelp = 1.1
+            $0.smart = 0.45
+            $0.moves = [.skid, .hide, .bounce, .dive]
+            $0.toppings = [.tomato, .bowl, .herbs, .sauce]
+        },
+        // Stall: cá trê hops twice.
+        Level(9, .stall, "t t t t2 t") {
+            $0.window = 0.48
+            $0.aimHelp = 1.1
+            $0.smart = 0.45
+            $0.moves = [.chain]
+            $0.teaches = .double
+        },
+        Level(10, .stall, "t t t2 t t t2") {
+            $0.window = 0.48
+            $0.smart = 0.5
+            $0.moves = [.chain, .skid]
+            $0.steamy = true
+            $0.toppings = [.tomato, .pepper]
+        },
+        Level(11, .stall, "t t2 t t t2 t") {
+            $0.window = 0.48
+            $0.smart = 0.55
+            $0.moves = [.chain, .skid, .dart]
+            $0.lure = 0.4
+            $0.toppings = [.tomato, .chilli]
+        },
+        Level(12, .stall, "t r t2 r t r2 t r t") {
+            $0.atOnce = 2
+            $0.window = 0.48
+            $0.smart = 0.6
+            $0.moves = [.chain, .dart, .dive, .grab]
+            $0.lure = 0.15
+            $0.toppings = [.tomato, .lime, .pepper, .chilli]
+        },
+        // Tết: cá chép shows off and lies at a slant.
+        Level(13, .tet, "c c c2 c c c") {
+            $0.window = 0.48
+            $0.smart = 0.55
+            $0.moves = [.spin]
+            $0.teaches = .angled
+        },
+        Level(14, .tet, "c c2 c c c2 c c") {
+            $0.window = 0.46
+            $0.smart = 0.65
+            $0.moves = [.spin, .vault]
+            $0.bluff = 0.45
+            $0.toppings = [.tomato, .ice]
+        },
+        Level(15, .tet, "c c2 c c2 c c2 c") {
+            $0.aimHelp = 0.95
+            $0.window = 0.45
+            $0.smart = 0.7
+            $0.moves = [.spin, .vault, .roll, .dart]
+            $0.bluff = 0.2
+            $0.toppings = [.tomato, .chopsticks, .ice]
+            $0.teaches = .corner
+        },
+        Level(16, .tet, "c l c l2 c l c2 l c") {
+            $0.atOnce = 2
+            $0.aimHelp = 0.95
+            $0.window = 0.44
+            $0.smart = 0.75
+            $0.moves = [.spin, .roll, .dart, .skid, .hide, .dive]
+            $0.bluff = 0.2
+            $0.lure = 0.1
+            $0.toppings = [.tomato, .bowl, .ice, .pepper]
+            $0.movingBowl = true
+        },
+        // Restaurant: everybody, and the boss.
+        Level(17, .restaurant, "r l r2 l r l2 r l r l") {
+            $0.atOnce = 2
+            $0.aimHelp = 0.95
+            $0.window = 0.43
+            $0.smart = 0.8
+            $0.moves = [.dive, .dart, .vault, .chain, .bounce, .skid, .roll]
+            $0.bluff = 0.2
+            $0.lure = 0.1
+            $0.toppings = [.tomato, .onion, .sauce, .herbs]
+            $0.speed = 1.05
+            $0.teaches = .slice
+        },
+        Level(18, .restaurant, "c t c t2 c2 t c t c2 t") {
+            $0.atOnce = 2
+            $0.aimHelp = 0.92
+            $0.window = 0.42
+            $0.smart = 0.85
+            $0.moves = [.spin, .roll, .chain, .vault, .hide, .dart, .grab]
+            $0.bluff = 0.2
+            $0.lure = 0.2
+            $0.toppings = [.tomato, .bowl, .pepper, .lime, .chilli]
+            $0.speed = 1.05
+        },
+        Level(19, .restaurant, "r t l c r t2 l c2 r l t c") {
+            $0.atOnce = 3
+            $0.aimHelp = 0.92
+            $0.window = 0.42
+            $0.smart = 0.9
+            $0.moves = [.dive, .dart, .vault, .spin, .roll, .chain, .skid, .bounce, .grab]
+            $0.bluff = 0.2
+            $0.lure = 0.15
+            $0.toppings = [.tomato, .chilli, .onion, .ice, .sauce, .herbs]
+            $0.speed = 1.05
+        },
+        Level(20, .restaurant, "h6 r r l r t r l") {
+            $0.aimHelp = 0.95
+            $0.atOnce = 2
+            $0.moves = [.dive, .dart, .vault, .skid, .chain]
+            $0.window = 0.44
+            $0.smart = 0.95
+            $0.toppings = [.tomato, .herbs, .bowl, .chilli, .pepper]
+            $0.bluff = 0.15
+        },
+    ].map { level in
+        var level = level
+        let goals = goals[level.id - 1]
+        level.missGoal = goals.misses
+        level.scoreGoal = goals.score
+        level.chopLimit = goals.chops
+        level.hardLimit = goals.hard
+        return level
+    }
+
+    /// Set from the simulated players in BalanceTests.
+    private static let goals: [(misses: Int, score: Int, chops: Int, hard: Int)] = [
+        (3, 380, 0, 4), (3, 600, 0, 5), (4, 1000, 20, 6), (5, 1700, 18, 8),
+        (3, 850, 12, 6), (4, 1450, 12, 9), (4, 1450, 12, 9), (6, 2400, 15, 13),
+        (5, 1300, 11, 10), (6, 1800, 13, 13), (8, 1800, 15, 14), (8, 3000, 19, 15),
+        (6, 1700, 13, 10), (7, 2200, 14, 11), (8, 2300, 16, 13), (10, 2700, 20, 15),
+        (11, 3000, 23, 17), (12, 3200, 25, 18), (13, 3800, 27, 19), (12, 3600, 24, 20),
     ]
 }

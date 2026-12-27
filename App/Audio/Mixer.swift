@@ -45,7 +45,7 @@ final class Mixer: @unchecked Sendable {
         _ = start()
         // Making the sounds is heavy work, so it gives way to everything else.
         let studio = DispatchQueue(label: "studio", qos: .utility)
-        for sound in Sound.allCases {
+        for sound in Sound.all {
             studio.async { [self] in
                 let samples = Synth.samples(for: sound)
                 queue.async { [self] in buffers[sound] = Self.buffer(samples, format) }

@@ -2,43 +2,103 @@ import GameCore
 import Observation
 import UIKit
 
-/// One try at a level: the scene, the clock and what covers them.
+/// One try at a level: the scene, the numbers above it and what covers them.
 @MainActor @Observable
 final class GameSession {
     enum Stage: Equatable {
         case playing, paused
-        /// The fish is cut and the card is about to come.
+        /// It is over and the card is about to come.
         case finishing
-        case won(Record, isBest: Bool)
+        case won(Record, Reward)
+        case lost(Loss)
     }
 
+    struct Loss: Equatable {
+        /// Hits that were still needed.
+        var missing: Int
+        var kind: FishKind
+        /// Where the winner dances. The card stays off it.
+        var isFishLeft: Bool
+        var line: String?
+        /// Many losses in a row: offers quiet help.
+        var offer: String?
+    }
+
+    let play: Play
     let level: Level
     let scene: GameScene
+    let isAssisted: Bool
     private(set) var stage = Stage.playing
     /// Tenths of a second, so the clock redraws ten times a second and no more.
     private(set) var tenths = 0
     private(set) var misses = 0
+    private(set) var score = 0
+    private(set) var combo = 0
+    private(set) var chopsLeft: Int?
+    /// How often the technique of the practice board worked.
+    private(set) var practised = 0
     private(set) var showsHint = true
+    /// The name of the technique that just worked.
+    private(set) var praise: Technique?
     private(set) var measured: String?
     @ObservationIgnored private let model: AppModel
+    @ObservationIgnored private let losses: Int
     @ObservationIgnored private var hintTask: Task<Void, Never>?
+    @ObservationIgnored private var praiseTask: Task<Void, Never>?
+    @ObservationIgnored private var lastWords: String?
+    @ObservationIgnored private var lastSaid = -9.0
 
-    init(number: Int, model: AppModel, calm: Bool) {
-        level = Level.all[number - 1]
+    init(_ play: Play, model: AppModel, calm: Bool, isAssisted: Bool = false) {
+        self.play = play
         self.model = model
-        scene = GameScene(level: level, knife: model.progress.knife, calm: calm, seed: .random(in: 0...UInt64.max))
-        // The first level teaches by showing, until it has been won once.
-        scene.showsHand = number == 1 && model.progress.best[1] == nil
+        self.isAssisted = isAssisted
+        level = play.practice.map(Level.practice) ?? Level.all[play.level - 1]
+        losses = play.practice == nil ? model.progress.losses[play.level] ?? 0 : 0
+        var setup = GameScene.Setup(level: level)
+        setup.knife = model.progress.knife
+        setup.kit = model.progress.kit
+        setup.isHard = play.isHard
+        setup.isAssisted = isAssisted
+        setup.losses = losses
+        setup.calm = calm
+        #if DEBUG
+            if LaunchOptions.current.autoPlay {
+                let copy = setup
+                setup.seed = AutoPlayer.demoSeed(winning: !LaunchOptions.current.loses) { seed in
+                    Game(
+                        level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
+                        losses: copy.losses)
+                }
+            }
+        #endif
+        scene = GameScene(setup)
+        chopsLeft = scene.game.chopsLeft
+        model.shuffleTaunts()
+        let isNew = model.progress.best[play.level] == nil && !play.isHard
+        // The hand shows how, until the level has been won once.
+        scene.showsHand = play.practice != nil || (isNew && (play.level == 1 || (level.teaches != nil && losses != 1)))
+        scene.hasHint = true
         scene.onEvent = { [weak self] in self?.handle($0) }
         scene.onTick = { [weak self] in self?.tick($0) }
-        scene.onFirstTouch = { [weak self] in self?.hideHint(after: 1.2) }
+        scene.onFirstTouch = { [weak self] in self?.start() }
+        scene.onCharged = { [weak self] in self?.model.feedback.play(.charged) }
         scene.onMeasured = { [weak self] in self?.measured = $0 }
     }
+
+    /// What this level wants to teach.
+    var hint: String {
+        if let technique = level.teaches { return tr("technique.\(technique.rawValue).how") }
+        return tr("level.\(level.id).hint")
+    }
+
+    /// Late levels and hard mode have bolder fish.
+    private var isLate: Bool { play.isHard || level.id >= 13 }
 
     func resume() {
         guard stage == .paused else { return }
         stage = .playing
         scene.isRunning = true
+        if scene.game.hasStarted, let fish = scene.game.fish.first(where: { !$0.isCut }) { say(fish.id, .back, number: 0) }
     }
 
     func pause() {
@@ -47,59 +107,185 @@ final class GameSession {
         scene.isRunning = false
     }
 
+    private func start() {
+        hideHint(after: level.teaches == nil ? 1.2 : 2.6)
+        guard losses > 0, let fish = scene.game.fish.first else { return }
+        say(fish.id, .retry, number: losses + 1)
+    }
+
     private func tick(_ game: Game) {
         let now = Int(game.elapsed * 10)
         if now != tenths { tenths = now }
         if game.misses != misses { misses = game.misses }
+        if game.score != score { score = game.score }
+        if game.combo != combo { combo = game.combo }
+        if game.chopsLeft != chopsLeft { chopsLeft = game.chopsLeft }
     }
 
     private func hideHint(after seconds: Double) {
         hintTask?.cancel()
         hintTask = Task {
             try? await Task.sleep(for: .seconds(seconds))
-            if !Task.isCancelled { showsHint = false }
+            guard !Task.isCancelled else { return }
+            showsHint = false
+            scene.hasHint = praise != nil
         }
     }
+
+    // MARK: Events
 
     private func handle(_ event: GameEvent) {
         let feedback = model.feedback
         switch event {
         case .chopStarted: feedback.play(.swing)
-        case .dodged(_, let style):
-            switch style {
-            case .hopAway: feedback.play(.hop)
-            case .slide: feedback.play(.slide)
-            case .doubleHop: feedback.play(.doubleHop)
-            case .leap: feedback.play(.leap)
-            }
+        case .dodged(_, let style): feedback.play(style.sound)
+        case .touched: feedback.play(.hop, pitch: 1.3)
         case .landed: feedback.play(.dizzy)
+        case .cornered: feedback.play(.boing)
+        case .sneezed: feedback.play(.sneeze)
         case .missed: feedback.play(.chop)
-        case .flipped: feedback.play(.flip)
-        case .teased: feedback.play(.tease)
-        case .bossHit: feedback.play(.bossHit)
+        case .nearly: feedback.play(.near)
+        case .scratched: feedback.play(.scratch)
+        case .teased(let fish, let cause, _, let number): say(fish, cause, number: number)
+        case .hit: feedback.play(.bossHit)
         case .cut: feedback.play(.cut)
+        case .technique(let technique): praise(technique)
+        case .scored(_, let combo, _): if combo > 1 { feedback.play(.combo, pitch: Float(1 + 0.12 * Double(min(combo, 8)))) }
+        case .comboLost: feedback.play(.comboLost)
+        case .bossPhase, .quake: feedback.play(.quake)
+        case .charging: feedback.play(.charge)
+        case .interrupted: feedback.play(.stopped)
+        case .toppingChopped(let topping): feedback.play(topping.kind.sound)
+        case .pieceGone(_, let parts): if !parts.isEmpty { feedback.play(.veg, pitch: 1.25) }
+        case .ate: feedback.play(.munch)
+        case .toppingStolen: feedback.play(.snap)
+        case .toppingCame, .toppingLeft: break
+        case .blocked: feedback.play(.clank)
+        case .broke: feedback.play(.smash)
         case .needsHelp:
             scene.showsHand = true
             showsHint = true
+            scene.hasHint = true
             hideHint(after: 3.5)
         case .won: finish()
+        case .lost: lose()
+        case .startled, .woke, .twoAtOnce, .entered, .spared: break
         }
     }
 
-    private func finish() {
+    /// Lets a fish say a line. The body language is up to the scene.
+    private func say(_ id: Int, _ cause: TauntCause, number: Int) {
+        guard let fish = scene.game.fish.first(where: { $0.id == id }) else { return }
+        // The card shows the last word of a lost game.
+        let isEnd = cause == .lost || cause == .close
+        // Not on top of the line before, unless something really happened.
+        let isSmall = [.near, .miss, .bored, .salad, .woke, .feint].contains(cause)
+        guard !isSmall || scene.game.elapsed - lastSaid > 1.3 else { return }
+        guard let text = model.taunt(fish.kind, cause, number: number, isLate: isLate) else { return }
+        if isEnd {
+            lastWords = text
+        } else {
+            guard scene.say(text, id) else { return }
+            lastSaid = scene.game.elapsed
+        }
+        model.feedback.speak(fish.kind, cause.tone)
+    }
+
+    private func praise(_ technique: Technique) {
+        if technique == play.practice { practised += 1 }
+        model.feedback.play(.technique(technique))
+        praise = technique
+        scene.hasHint = true
+        praiseTask?.cancel()
+        praiseTask = Task {
+            try? await Task.sleep(for: .seconds(1.1))
+            guard !Task.isCancelled else { return }
+            praise = nil
+            scene.hasHint = showsHint
+        }
+    }
+
+    // MARK: The end
+
+    /// Books the try. Saved now, not when the card shows: the app may be closed
+    /// at any time.
+    private func book() -> Reward {
         tick(scene.game)
         stage = .finishing
         showsHint = false
-        let record = Record(time: scene.game.elapsed, misses: scene.game.misses)
-        let isFirst = model.progress.best[level.id] == nil
-        var isBest = false
-        // Saved now, not when the card shows: the app may be closed at any time.
-        model.update { isBest = $0.finish(level: level.id, record) }
+        scene.showsHand = false
+        var reward = Reward()
+        let outcome = Outcome(scene.game, run: .random(in: 1...UInt64.max))
+        model.update { reward = $0.finish(outcome) }
+        return reward
+    }
+
+    private func finish() {
+        let reward = book()
+        let game = scene.game
         guard !LaunchOptions.current.hidesResult else { return }
         Task {
             try? await Task.sleep(for: .seconds(0.95))
-            model.feedback.play(isBest && !isFirst ? .record : .win)
-            stage = .won(record, isBest: isBest && !isFirst)
+            model.feedback.play(reward.levelsUp > 0 ? .levelUp : (reward.isBest && !reward.isFirstWin ? .record : .win))
+            stage = .won(Record(time: game.elapsed, misses: game.misses, score: game.score), reward)
+        }
+    }
+
+    private func lose() {
+        _ = book()
+        let game = scene.game
+        let winner = game.fish.first { !$0.isCut }
+        let kind = winner?.kind ?? .loc
+        var loss = Loss(
+            missing: game.hitsMissing, kind: kind, isFishLeft: (winner?.position.x ?? 0) < Board.width / 2, line: lastWords)
+        if !play.isHard, !isAssisted, model.progress.losses[play.level] ?? 0 >= Level.lossesBeforeAssist {
+            loss.offer = model.taunt(kind, .help, number: 0, isLate: isLate) ?? tr("button.help")
+        }
+        guard !LaunchOptions.current.hidesResult else { return }
+        Task {
+            // Just long enough to see the last blade miss.
+            try? await Task.sleep(for: .seconds(0.4))
+            model.feedback.play(.lose)
+            // The card says the last words.
+            scene.hush()
+            stage = .lost(loss)
+        }
+    }
+}
+
+extension DodgeStyle {
+    fileprivate var sound: Sound {
+        switch self {
+        case .hop, .dive, .dart, .grab: .hop
+        case .slide, .skid, .surge, .hide: .slide
+        case .doubleHop, .chain: .doubleHop
+        case .leap, .vault, .flop: .leap
+        case .spin, .roll, .whirl: .spin
+        case .bounce: .boing
+        }
+    }
+}
+
+extension ToppingKind {
+    fileprivate var sound: Sound {
+        switch self {
+        case .tomato, .lime, .onion: .veg
+        case .ice: .crunch
+        case .chilli, .herbs, .pepper: .crisp
+        case .sauce, .bowl: .smash
+        case .chopsticks: .snap
+        case .golden: .shine
+        }
+    }
+}
+
+extension TauntCause {
+    fileprivate var tone: Tone {
+        switch self {
+        case .hurt, .scratch, .spill: .hurt
+        case .perfect, .last, .finally, .spared: .small
+        case .streak, .lost, .close, .fooled, .bowl: .laugh
+        default: .tease
         }
     }
 }
