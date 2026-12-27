@@ -63,7 +63,7 @@ import Testing
         #expect(store.load() == Progress())
     }
 
-    private func load(_ text: String) throws -> Progress {
+    private func load(_ text: String) throws -> GameCore.Progress {
         let (store, file) = temporaryStore()
         try store.save(Progress())
         defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
@@ -101,9 +101,11 @@ import Testing
         for level in 1...10 { progress.finish(level: level, Record(time: 5.25, misses: level)) }
         let text = String(decoding: try JSONEncoder().encode(progress), as: UTF8.self)
         for length in stride(from: 0, to: text.count, by: 7) {
-            #expect(try load(String(text.prefix(length))) == Progress())
+            let cut = try load(String(text.prefix(length)))
+            #expect(cut == Progress())
         }
-        #expect(try load(text) == progress)
+        let whole = try load(text)
+        #expect(whole == progress)
     }
 
     @Test func recordsOnlyGetFasterOverManyRuns() {

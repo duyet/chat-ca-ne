@@ -17,20 +17,20 @@ struct Casting: Sendable, CustomTestStringConvertible {
 extension Game {
     fileprivate func isDizzy(_ i: Int) -> Bool { if case .dizzy = fish[i].phase { true } else { false } }
 
-    /// Steps until `done`. False after ten seconds.
-    fileprivate mutating func wait(_ done: (Game) -> Bool) -> Bool {
+    /// Steps until `done`, or fails the test after ten seconds.
+    fileprivate mutating func wait(_ done: (Game) -> Bool) {
         for _ in 0..<1200 {
-            if done(self) { return true }
+            if done(self) { return }
             _ = step(dt)
         }
-        return false
+        Issue.record("nothing happened in ten seconds")
     }
 
     /// Scares one fish, waits until it is dizzy and the blade is ready again.
-    fileprivate mutating func daze(_ i: Int) -> Bool {
+    fileprivate mutating func daze(_ i: Int) {
         chop(at: fish[i].position)
-        guard wait({ $0.isDizzy(i) }) else { return false }
-        return wait { $0.knife.state == .ready }
+        wait { $0.isDizzy(i) }
+        wait { $0.knife.state == .ready }
     }
 
     /// Chops and steps until the blade has landed.
@@ -52,7 +52,7 @@ extension Game {
     @Test(arguments: Casting.all, [-0.94, -0.5, 0.0, 0.5, 0.94])
     func theWholeBodyCanBeCut(cast: Casting, along: Double) {
         var game = Game(level: cast.level, seed: 11)
-        #expect(game.daze(cast.fish))
+        game.daze(cast.fish)
         let fish = game.fish[cast.fish]
         _ = game.land(fish.position + Vec(along * cast.kind.halfLength * fish.heading, 0))
         #expect(game.fish[cast.fish].hitsLeft == cast.kind.hits - 1)
@@ -61,7 +61,7 @@ extension Game {
     @Test(arguments: Casting.all, [-1.0, 1.0])
     func justPastTheNoseOrTailIsAMiss(cast: Casting, side: Double) {
         var game = Game(level: cast.level, seed: 11)
-        #expect(game.daze(cast.fish))
+        game.daze(cast.fish)
         let events = game.land(game.fish[cast.fish].position + Vec(side * cast.kind.halfLength * 0.97, 0))
         #expect(game.fish[cast.fish].hitsLeft == cast.kind.hits)
         #expect(!events.contains(.flipped(fish: cast.fish)))
@@ -73,7 +73,7 @@ extension Game {
         let tolerance = cast.level.tolerance(for: cast.kind)
         for (off, cuts) in [(tolerance - 0.5, true), (tolerance + 0.5, false)] {
             var game = Game(level: cast.level, seed: 11)
-            #expect(game.daze(cast.fish))
+            game.daze(cast.fish)
             let events = game.land(game.fish[cast.fish].position + Vec(0, side * off))
             #expect((game.fish[cast.fish].hitsLeft < cast.kind.hits) == cuts)
             #expect(events.contains(.flipped(fish: cast.fish)) == !cuts)
@@ -129,7 +129,8 @@ extension Game {
         var game = Game(level: Level.all[0], seed: 1)
         game.moveKnife(to: finger)
         #expect(game.knife.position == knife)
-        #expect(game.land(finger).contains(.missed(knife)))
+        let events = game.land(finger)
+        #expect(events.contains(.missed(knife)))
     }
 
     /// Steam only hides things.
@@ -145,15 +146,17 @@ extension Game {
                 a.chop(at: a.fish[0].position)
                 b.chop(at: b.fish[0].position)
             }
-            #expect(a.step(dt) == b.step(dt))
+            let (one, other) = (a.step(dt), b.step(dt))
+            #expect(one == other)
         }
         #expect(a.fish[0].position == b.fish[0].position)
     }
 
     @Test func aCutFishIsLeftAloneWhileTheOtherPlaysOn() {
         var game = Game(level: Level.all[8], seed: 3)
-        #expect(game.daze(0))
-        #expect(game.land(game.fish[0].position).contains { if case .cut(fish: 0, _) = $0 { true } else { false } })
+        game.daze(0)
+        let events = game.land(game.fish[0].position)
+        #expect(events.contains { if case .cut(fish: 0, _) = $0 { true } else { false } })
         #expect(!game.isWon)
         let place = game.fish[0].position
         for _ in 0..<10 {
@@ -172,9 +175,9 @@ extension Game {
         for hits in 0..<3 {
             // The shortest dodge of each kind it can do at this pace.
             for _ in 0..<40 {
-                #expect(game.wait { $0.fish[0].phase == .alert })
+                game.wait { $0.fish[0].phase == .alert }
                 if game.fish[0].plan.style == .slide { leaps[hits] = game.fish[0].plan.duration }
-                #expect(game.daze(0))
+                game.daze(0)
             }
             _ = game.land(game.fish[0].position)
             #expect(game.fish[0].hitsTaken == hits + 1)
@@ -189,20 +192,24 @@ extension Game {
         for _ in 0..<40 {
             if game.land(Vec(0, 0)).contains(.needsHelp) { helped.append(game.misses) }
             #expect(game.level.dizzyWindow(misses: game.misses) <= Level.windowCap)
-            #expect(game.wait { $0.knife.state == .ready })
+            game.wait { $0.knife.state == .ready }
         }
         #expect(helped == [5, 10, 15, 20, 25, 30, 35, 40])
     }
 
     @Test func nothingHappensAfterTheWin() {
         var game = Game(level: Level.all[0], seed: 1)
-        #expect(game.daze(0))
-        #expect(game.land(game.fish[0].position).last == .won)
+        game.daze(0)
+        let events = game.land(game.fish[0].position)
+        #expect(events.last == .won)
         let time = game.elapsed
         let misses = game.misses
         game.chop(at: Vec(10, 10))
         game.moveKnife(to: Vec(10, 10))
-        for _ in 0..<240 { #expect(game.step(dt).isEmpty) }
+        for _ in 0..<240 {
+            let later = game.step(dt)
+            #expect(later.isEmpty)
+        }
         #expect(game.elapsed == time && game.misses == misses)
     }
 }
