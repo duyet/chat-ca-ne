@@ -43,9 +43,13 @@ final class Mixer: @unchecked Sendable {
         engine.connect(musicPlayer, to: engine.mainMixerNode, format: musicFormat)
         musicPlayer.volume = 0.3
         _ = start()
-        // One by one, so a sound asked for in between does not wait for all.
+        // Making the sounds is heavy work, so it gives way to everything else.
+        let studio = DispatchQueue(label: "studio", qos: .utility)
         for sound in Sound.allCases {
-            queue.async { [self] in buffers[sound] = Self.buffer(Synth.samples(for: sound), format) }
+            studio.async { [self] in
+                let samples = Synth.samples(for: sound)
+                queue.async { [self] in buffers[sound] = Self.buffer(samples, format) }
+            }
         }
     }
 
