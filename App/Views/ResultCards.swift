@@ -116,6 +116,7 @@ struct WonCard: View {
                 }
                 .accessibilityElement()
                 .accessibilityLabel(tr("scales.count", reward.scales))
+                .accessibilityAddTraits(.isStaticText)
             }
             if reward.levelsUp > 0 {
                 Chip(icon: "flame.fill", text: tr("won.levelUp", reward.cookLevel), color: Color(UIColor(hex: 0xFFE27A)))
@@ -195,6 +196,7 @@ private struct StarRow: View {
         .onAppear { isShown = true }
         .accessibilityElement()
         .accessibilityLabel(tr("stars.count", earned.count { $0 }, 3))
+        .accessibilityAddTraits(.isStaticText)
         .accessibilityIdentifier("stars")
     }
 }
