@@ -78,6 +78,7 @@ struct KnivesView: View {
                     }
                     .accessibilityElement()
                     .accessibilityLabel(tr("knives.upgrades", count, KnifeStyle.mostUpgrades))
+                    .accessibilityAddTraits(.isStaticText)
                 }
                 Text(tr("knife.\(knife.rawValue).about")).rounded(.subheadline)
                 ForEach(KnifeBar.allCases, id: \.self) { bar($0, count) }
