@@ -88,9 +88,11 @@ extension Game {
             let wasDizzy = game.isDizzy(cast.fish)
             let before = game.fish[cast.fish].hitsLeft
             if !wasDizzy { game.chop(at: game.fish[cast.fish].position) }
-            _ = game.step(dt)
-            // It may only be hit in the step after it was dizzy.
-            if game.fish[cast.fish].hitsLeft < before { #expect(wasDizzy) }
+            let events = game.step(dt)
+            guard game.fish[cast.fish].hitsLeft < before else { continue }
+            // A hit needs a fish on the board: it landed before, or at the
+            // latest in this step and ahead of the blade.
+            #expect(wasDizzy || events.first == .landed(fish: cast.fish))
         }
     }
 
@@ -226,6 +228,17 @@ extension Game {
         }
     }
 
+    private func name(_ phase: FishPhase) -> String {
+        switch phase {
+        case .alert: "alert"
+        case .dodging: "dodging"
+        case .dizzy: "dizzy"
+        case .flipping: "flipping"
+        case .stunned: "stunned"
+        case .cut: "cut"
+        }
+    }
+
     /// Plays 12 seconds. Returns what went wrong. It does not use `#expect` on
     /// every step, because that would take minutes.
     private func play(_ level: Level, seed: UInt64) -> String? {
@@ -235,6 +248,7 @@ extension Game {
         var misses = 0
         var wins = 0
         var busy = [Double](repeating: 0, count: level.fish.count)
+        var phases = [String](repeating: "", count: level.fish.count)
         while time < 12 {
             // Frames are not always even.
             let dt = Double.random(in: 0.002...0.05, using: &rng)
@@ -268,9 +282,11 @@ extension Game {
                 guard (0...fish.kind.hits).contains(fish.hitsLeft), fish.isCut == (fish.hitsLeft == 0) else {
                     return "hits \(fish.hitsLeft)"
                 }
-                busy[i] = fish.phase == .alert || fish.isCut ? 0 : busy[i] + dt
-                // A dodge and the longest window together take less than this.
-                guard busy[i] < 3.5 else { return "stuck in \(fish.phase)" }
+                let phase = name(fish.phase)
+                busy[i] = phase == phases[i] && phase != "alert" && phase != "cut" ? busy[i] + dt : 0
+                phases[i] = phase
+                // The longest dodge is 0.95 s and the longest window is 1 s.
+                guard busy[i] < 1.1 else { return "stuck in \(fish.phase)" }
             }
             guard game.isWon == game.fish.allSatisfy(\.isCut), wins == (game.isWon ? 1 : 0) else { return "wrong win" }
             if game.isWon {

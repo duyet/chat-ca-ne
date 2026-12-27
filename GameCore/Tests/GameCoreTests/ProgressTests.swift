@@ -73,7 +73,7 @@ import Testing
 
     /// Build 0 had no music switch.
     @Test func aFileFromAnOlderVersionKeepsItsRecords() throws {
-        let progress = try load(#"{"best":[1,{"time":5.5,"misses":2}],"knife":"thep","soundOn":false,"hapticsOn":true}"#)
+        let progress = try load(#"{"best":{"1":{"time":5.5,"misses":2}},"knife":"thep","soundOn":false,"hapticsOn":true}"#)
         #expect(progress.best == [1: Record(time: 5.5, misses: 2)])
         #expect(!progress.soundOn)
         #expect(progress.musicOn)
@@ -81,7 +81,7 @@ import Testing
 
     @Test func aFileFromANewerVersionKeepsWhatIsKnown() throws {
         let progress = try load(
-            #"{"best":[1,{"time":5.5,"misses":2,"stars":3}],"knife":"laser","musicOn":false,"coins":7}"#)
+            #"{"best":{"1":{"time":5.5,"misses":2,"stars":3}},"knife":"laser","musicOn":false,"coins":7}"#)
         #expect(progress.best[1] == Record(time: 5.5, misses: 2))
         #expect(progress.knife == .thep)
         #expect(!progress.musicOn)
@@ -89,7 +89,7 @@ import Testing
 
     @Test func impossibleRecordsAndLockedKnivesAreDropped() throws {
         let progress = try load(
-            #"{"best":[1,{"time":-4,"misses":2},2,{"time":6,"misses":-1},3,{"time":6,"misses":1},77,{"time":1,"misses":1}],"knife":"vang"}"#)
+            #"{"best":{"1":{"time":-4,"misses":2},"2":{"time":6,"misses":-1},"3":{"time":6,"misses":1},"77":{"time":1,"misses":1}},"knife":"vang"}"#)
         #expect(progress.best == [3: Record(time: 6, misses: 1)])
         #expect(progress.knife == .thep)
     }
