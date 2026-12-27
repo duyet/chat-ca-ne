@@ -1,0 +1,886 @@
+{
+  "text": {
+    "back": "戻る",
+    "board.label": "まな板。タップで切る、ドラッグで包丁を動かす。",
+    "menu.subtitle": "切れるもんなら切ってみな！",
+    "menu.play": "レベル%dを遊ぶ",
+    "menu.levels": "レベル",
+    "menu.practice": "練習",
+    "menu.knives": "工房",
+    "menu.book": "魚図鑑",
+    "levels.title": "レベル",
+    "level.number": "レベル%d",
+    "level.locked": "ロック中",
+    "hard.name": "激ムズ",
+    "hard.about": "切れる回数は少なめ、魚は速め",
+    "stars.count": "星 %d/%d",
+    "points.count": "%dポイント",
+    "misses.count": "ミス%d回",
+    "chops.left": "あと%d回",
+    "scales.count": "うろこ%d枚",
+    "seconds": "%@秒",
+    "practice.title": "練習まな板",
+    "practice.locked": "レベル%dで解放",
+    "practice.done": "%d回練習した",
+    "pause.title": "一時停止",
+    "button.resume": "再開",
+    "button.retry": "もう一回",
+    "button.menu": "メニュー",
+    "button.next": "次のレベル",
+    "button.revenge": "リベンジ！",
+    "button.help": "魚をゆっくり",
+    "button.share": "シェア",
+    "won.title": "やった！",
+    "won.record": "新記録！",
+    "won.last": "本物の料理人！",
+    "won.spared": "魚を逃がしたね！",
+    "won.newDish": "新しい料理",
+    "won.levelUp": "料理人Lv%d：スキルポイント+1！",
+    "goal.win": "クリア",
+    "goal.misses": "ミス%d回まで",
+    "goal.score": "%dポイント以上",
+    "lost.close": "あと一撃！",
+    "lost.missing": "あと%d撃！",
+    "lost.tally": "ミス合計：%d · 最長連敗：%d",
+    "share.won": "レベル%dを%dポイントでクリア！",
+    "share.tally": "ミス合計：%d · 最長連敗：%d",
+    "near.gap": "%dmmはずれ",
+    "near.off": "中心から%dmmずれ",
+    "near.late": "%@秒遅い",
+    "near.early": "%@秒早い",
+    "cook.level": "料理人Lv%d · %@",
+    "cook.title.0": "皿洗い",
+    "cook.title.1": "見習い",
+    "cook.title.2": "うろこ取り",
+    "cook.title.3": "市場の切り手",
+    "cook.title.4": "夜店の料理人",
+    "cook.title.5": "酸っぱスープの達人",
+    "cook.title.6": "料理長",
+    "cook.title.7": "厨房のボス",
+    "cook.title.8": "雷魚の悪夢",
+    "cook.title.9": "川の伝説",
+    "knives.title": "包丁工房",
+    "knives.chosen": "使用中",
+    "knives.choose": "これにする",
+    "knives.locked": "料理人Lv%dで解放",
+    "knife.thep.name": "鋼の包丁",
+    "knife.thep.about": "バランス型。完璧な一撃向き。",
+    "knife.tre.name": "竹柄の鉈",
+    "knife.tre.about": "遅くて重い。お椀を割る。",
+    "knife.vang.name": "金の包丁",
+    "knife.vang.about": "速くて細身。フェイントが増える。",
+    "settings.title": "設定",
+    "settings.music": "音楽",
+    "settings.sound": "効果音",
+    "settings.voices": "魚の声",
+    "settings.haptics": "振動",
+    "settings.language": "言語",
+    "settings.sass": "魚のしゃべり方は？",
+    "settings.private": "すべてこの端末内。通信なし、広告なし。",
+    "settings.saveFailed": "保存できません。端末の空き容量を確認してね。",
+    "sass.polite": "お行儀よく",
+    "sass.polite.about": "いい子の魚。優しい言葉だけ。",
+    "sass.cheeky": "生意気",
+    "sass.cheeky.about": "からかい好きな魚たち。",
+    "sass.unbearable": "耐えられない",
+    "sass.unbearable.about": "警告したからね。",
+    "setting.home": "おうち",
+    "setting.river": "川の市場",
+    "setting.stall": "夜の屋台",
+    "setting.tet": "Tếtの台所",
+    "setting.restaurant": "レストラン",
+    "book.title": "魚図鑑",
+    "book.dodge": "よけ方",
+    "book.tip": "コツ",
+    "book.unknown": "まだ釣ってない",
+    "book.locked": "一度釣ると、よけ方がわかる。",
+    "book.levels": "レベル%@に登場",
+    "fish.ro.name": "キノボリウオ",
+    "fish.ro.who": "小さくて速くて、じっとしない。",
+    "fish.ro.dodge": "刃からまっすぐ跳ねて逃げる。",
+    "fish.ro.tip": "端まで来たら、包丁の脇を跳んで戻るしかない。",
+    "fish.loc.name": "雷魚",
+    "fish.loc.who": "釘みたいに頑丈。絆創膏で笑ってる。",
+    "fish.loc.dodge": "頭から遠くまで滑る。",
+    "fish.loc.tip": "頭が向いてる先で包丁を構えて待つ。",
+    "fish.tre.name": "ナマズ",
+    "fish.tre.who": "老講師。ひと言ひと言がお説教。",
+    "fish.tre.dodge": "跳び出して、すぐ跳び戻る。",
+    "fish.tre.tip": "追わない。元いた場所で待つ。",
+    "fish.chep.name": "コイ",
+    "fish.chep.who": "見られたくて高く跳ぶ女王様。",
+    "fish.chep.dodge": "高く跳んで、同じ場所に降りる。",
+    "fish.chep.tip": "急がない。着地してから切る。",
+    "fish.ho.name": "川の大親分",
+    "fish.ho.who": "市場いちばんの大物。ヤシの葉の帽子つき。",
+    "fish.ho.dodge": "何でもあり。しかも尾の一撃でまな板が揺れる。",
+    "fish.ho.tip": "力をためたら、強い一撃で止める。",
+    "technique.feint.name": "フェイント",
+    "technique.feint.how": "魚に包丁を突っ込む…けど離さない！",
+    "technique.feint.call": "だました！",
+    "technique.perfect.name": "完璧な一撃",
+    "technique.perfect.how": "魚が着地した瞬間に切る！",
+    "technique.perfect.call": "パーフェクト！",
+    "technique.angled.name": "斜め切り",
+    "technique.angled.how": "魚が斜め？体を横切ってスワイプ！",
+    "technique.angled.call": "いい角度！",
+    "technique.heavy.name": "強打",
+    "technique.heavy.how": "輪が閉じるまで押さえて、離す！",
+    "technique.heavy.call": "強烈！",
+    "technique.double.name": "はずみ取り",
+    "technique.double.how": "2回跳ぶ。その間のタッチで切る！",
+    "technique.double.call": "跳ぶ途中でキャッチ！",
+    "technique.corner.name": "追い詰め",
+    "technique.corner.how": "魚を端へ追い込め。逃げ場なし！",
+    "technique.corner.call": "逃げ場なし！",
+    "technique.slice.name": "ロングスライス",
+    "technique.slice.how": "魚2匹、または野菜と魚を長くスワイプ！",
+    "technique.slice.call": "なめらか！",
+    "level.1.title": "はじめの一跳び",
+    "level.1.hint": "目を回したら、真ん中を切れ！",
+    "level.2.title": "すばしこい小魚",
+    "level.3.title": "魚と青菜",
+    "level.3.hint": "野菜も切れる。ボーナスだよ！",
+    "level.4.title": "二匹でトラブル",
+    "level.4.hint": "同時に2匹。1匹ずつ！",
+    "level.5.title": "ロングスライド",
+    "level.6.title": "油こぼれ",
+    "level.6.hint": "つるつる！ソース瓶は切らないで！",
+    "level.7.title": "かくれんぼ",
+    "level.8.title": "ラッシュ",
+    "level.8.hint": "片方は跳ね、片方は滑る。よく見て！",
+    "level.9.title": "ぴょんぴょん",
+    "level.10.title": "煙とひれ",
+    "level.10.hint": "煙の中の影を追え。",
+    "level.11.title": "大芝居",
+    "level.11.hint": "狸寝入りに注意！片目は開いてる。",
+    "level.12.title": "野菜どろぼう",
+    "level.12.hint": "トッピングを盗む魚がいる！",
+    "level.13.title": "踊り子",
+    "level.14.title": "はったり屋",
+    "level.14.hint": "こっちを見て、あっちへ跳ぶ。",
+    "level.15.title": "袋のネズミ",
+    "level.16.title": "大みそか",
+    "level.16.hint": "お椀が動いて、魚が裏に隠れる！",
+    "level.17.title": "開店初日",
+    "level.18.title": "ディナーラッシュ",
+    "level.18.hint": "忙しい夜、賢い魚。落ち着いて！",
+    "level.19.title": "三匹は多すぎ",
+    "level.19.hint": "3匹同時。目を回した子を狙え！",
+    "level.20.title": "大ボス",
+    "level.20.hint": "ボスが力をためたら、強く切れ！",
+    "dish.ro-plain": "キノボリウオの唐揚げ",
+    "dish.loc-plain": "雷魚のわら焼き",
+    "dish.tre-plain": "ナマズの炭火焼き",
+    "dish.chep-plain": "コイの黄金揚げ",
+    "dish.ho-plain": "大親分丸ごと蒸し",
+    "dish.ro-hot": "キノボリウオの胡椒煮",
+    "dish.loc-hot": "雷魚のチリ塩焼き",
+    "dish.tre-hot": "ナマズのレモングラス辛炒め",
+    "dish.chep-hot": "コイのガランガル煮",
+    "dish.ho-hot": "大親分の辛口鍋",
+    "dish.ro-sour": "キノボリウオの酸っぱスープ",
+    "dish.loc-sour": "雷魚の酸っぱスープ",
+    "dish.tre-sour": "ナマズの酸っぱスープ",
+    "dish.chep-sour": "コイと高菜",
+    "dish.ho-sour": "大親分の酸っぱ鍋",
+    "dish.ro-fresh": "キノボリウオと青菜のスープ",
+    "dish.loc-fresh": "雷魚のハーブ粥",
+    "dish.tre-fresh": "ナマズのサラダ",
+    "dish.chep-fresh": "コイとディルの粥",
+    "dish.ho-fresh": "大親分のねぎ生姜蒸し",
+    "dish.ro-rich": "キノボリウオの土鍋煮",
+    "dish.loc-rich": "雷魚の土鍋煮",
+    "dish.tre-rich": "ナマズの生姜魚醤",
+    "dish.chep-rich": "コイの味噌煮",
+    "dish.ho-rich": "大親分のココナッツ煮",
+    "knives.upgrades": "強化 %d/%d",
+    "knives.upgrade": "強化",
+    "knives.best": "これ以上ない！",
+    "knives.speed": "速さ",
+    "knives.aim": "狙い",
+    "knives.power": "力",
+    "knives.trick": "フェイント",
+    "percent": "%dパーセント",
+    "cook.page": "料理人",
+    "skill.points": "%dポイント",
+    "skill.rank": "ランク %d/%d",
+    "skill.train": "習得",
+    "skill.forget": "やり直す",
+    "branch.hands": "手",
+    "branch.eyes": "目",
+    "branch.kitchen": "厨房",
+    "skill.quick.name": "速攻",
+    "skill.quick.about": "ランクごとに刃が2%速く落ちる。",
+    "skill.steady.name": "安定",
+    "skill.steady.about": "ランクごとに中央線が3%広がる。",
+    "skill.strong.name": "剛力",
+    "skill.strong.about": "強打が速く落ちる。",
+    "skill.nimble.name": "身軽",
+    "skill.nimble.about": "ランクごとに刃を4%速く引ける。",
+    "skill.spare.name": "予備の一撃",
+    "skill.spare.about": "ランクごとに1レベル1回ぶん増える。",
+    "skill.focus.name": "集中",
+    "skill.focus.about": "完璧な一撃の猶予が少し増える。",
+    "skill.patience.name": "忍耐",
+    "skill.patience.about": "コンボが長持ちする。",
+    "skill.stagger.name": "ふらふら",
+    "skill.stagger.about": "追い詰めた魚が長く目を回す。",
+    "skill.trickster.name": "ペテン師",
+    "skill.trickster.about": "ランクごとに魚がフェイントにもう1回だまされる。",
+    "skill.glimpse.name": "ひと目",
+    "skill.glimpse.about": "魚の着地点がうっすら見える。",
+    "skill.flavour.name": "風味",
+    "skill.flavour.about": "ランクごとにポイントが4%増える。",
+    "skill.saver.name": "値切り",
+    "skill.saver.about": "ランクごとに強化が6%安くなる。",
+    "skill.scholar.name": "勉強家",
+    "skill.scholar.about": "ランクごとに経験値が6%増える。",
+    "skill.luck.name": "ツイてる",
+    "skill.luck.about": "金のうろこがよく出る。",
+    "skill.charm.name": "やり返し",
+    "skill.charm.about": "魚の見せびらかしが長引き、当てやすい。",
+    "level.101.title": "真夜中の厨房",
+    "level.101.hint": "真っ暗！明かりは包丁についてくる。",
+    "level.102.title": "二大ボスの宴",
+    "level.102.hint": "ボスが2匹、まな板は1枚。がんばれ！",
+    "knife.kho.name": "干物の包丁",
+    "knife.kho.about": "魚で魚を切る。笑いすぎて魚もよけられない。",
+    "find.duck": "アヒルのおもちゃ",
+    "find.bottle": "手紙入りのびん",
+    "book.fish": "魚",
+    "book.dishes": "料理",
+    "book.dishes.count": "料理 %d/%d 品",
+    "book.dish.unknown": "まだ作ってない",
+    "book.secrets": "？？？のページ",
+    "book.secrets.count": "ひみつ %d/%d 個",
+    "secret.found": "ひみつ：%@",
+    "secret.reward": "+%d XP、うろこ+%d",
+    "won.mercy": "ボスがお辞儀でお礼",
+    "secret.golden.name": "金のキノボリウオ",
+    "secret.golden.riddle": "ミスなしの手には、あの魚が会いに来る。",
+    "secret.ghost.name": "幽霊ナマズ",
+    "secret.ghost.riddle": "夜の屋台で負けて負けて、情けがやって来る。",
+    "secret.pearl.name": "真珠のコイ",
+    "secret.pearl.riddle": "完璧な一撃を4回。次の勝負でお嬢様が現れる。",
+    "secret.punk.name": "パンクな雷魚",
+    "secret.punk.riddle": "川の市場の反逆者は、激ムズにしか現れない。",
+    "secret.mercy.name": "黄金の心",
+    "secret.mercy.riddle": "包丁がずっと、じーっと動かなかったら？",
+    "secret.bossMercy.name": "もうひとつの結末",
+    "secret.bossMercy.riddle": "ボスにも心がある。本当に切る？",
+    "secret.midnight.name": "真夜中の厨房",
+    "secret.midnight.riddle": "ひみつを8個集めると、暗い厨房が開く。",
+    "secret.feast.name": "二大ボスの宴",
+    "secret.feast.riddle": "激ムズでボスを倒せば、宴が待っている。",
+    "secret.driedFish.name": "干物の包丁",
+    "secret.driedFish.riddle": "魚に3口食べさせてから勝て。魚は覚えてる。",
+    "secret.hotSour.name": "酸っぱスープの秘伝",
+    "secret.hotSour.riddle": "トマト、ライム、唐辛子。1つ欠けてもスープじゃない。",
+    "secret.dipping.name": "家伝のたれ",
+    "secret.dipping.riddle": "禁断の瓶、ねぎ少々、ハーブ少々。おいしい！",
+    "secret.salad.name": "サラダの料理人",
+    "secret.salad.riddle": "野菜を6つ切った魚料理人を、何と呼ぶ？",
+    "secret.lumberjack.name": "きこり",
+    "secret.lumberjack.riddle": "8連続で木だけ切った。それでも勝った！",
+    "secret.lastChop.name": "ラストの一撃",
+    "secret.lastChop.riddle": "残り0回で勝て。心臓に悪い！",
+    "secret.flawless.name": "神の手",
+    "secret.flawless.riddle": "レベル10から、ミスしない人なんている？",
+    "secret.lightning.name": "稲妻",
+    "secret.lightning.riddle": "レベル9から、9秒以内に終わらせろ。",
+    "secret.showman.name": "ショーマン",
+    "secret.showman.riddle": "1ゲームで5種類の技。拍手！",
+    "secret.spiller.name": "ソースこぼし",
+    "secret.spiller.riddle": "瓶は「やめて」と言う。3つも切るのは誰？",
+    "secret.lefty.name": "左チーム",
+    "secret.lefty.riddle": "まな板の右半分なんて、いらないよね。",
+    "secret.monk.name": "禅の達人",
+    "secret.monk.riddle": "30秒、深呼吸。それから最初の一撃。",
+    "secret.comeback.name": "魚より不屈",
+    "secret.comeback.riddle": "同じレベルに10連敗して、そして勝て。",
+    "secret.duck.name": "アヒルの友",
+    "secret.duck.riddle": "地図のそばを漂う誰か。誰もつつかない。",
+    "secret.bottle.name": "川からの手紙",
+    "secret.bottle.riddle": "川から手紙が届いた。もう開けた？",
+    "secret.tickle.name": "魚くすぐり",
+    "secret.tickle.riddle": "メニューの魚は、くすぐったがりなんだ。",
+    "secret.knock.name": "ボスの扉をノック",
+    "secret.knock.riddle": "図鑑で、いちばん大きな影を10回ノック。"
+  },
+  "taunts": {
+    "ro.near": [
+      "へへ、はずれー！",
+      "くすぐったーい！",
+      "おしい！かなしい！",
+      "わっ、風だ！"
+    ],
+    "ro.miss": [
+      "ここだよ！ここ！ここ！",
+      "空気に勝ったね！",
+      "場所ちがーう！全部試して！"
+    ],
+    "ro.streak": [
+      "%d回！もっと数えて！",
+      "ミス%d回！賞品は？"
+    ],
+    "ro.again": [
+      "見たー！次！",
+      "再放送！ぶー！"
+    ],
+    "ro.feint": [
+      "ニセ！ニセニセ！",
+      "まばたきしてないよ！"
+    ],
+    "ro.fooled": [
+      "ひっかかったー！",
+      "ねてない！ゼロ分睡眠！"
+    ],
+    "ro.bored": [
+      "もしもーし、まだやる？",
+      "考えてる間に走ってくる！"
+    ],
+    "ro.steal": [
+      "おやつタイム！もう僕の！",
+      "見つけたら食べる！"
+    ],
+    "ro.retry": [
+      "%d回目！もう準備運動した！",
+      "また来た！うれしい！やばい！"
+    ],
+    "ro.perfect": [
+      "わっ！手が3本ある？",
+      "まだ笑ってたのに！"
+    ],
+    "ro.hurt": [
+      "いたっ！ひどい！",
+      "いたいけど、まだ勝ってる！"
+    ],
+    "ro.last": [
+      "すべった！ノーカン！",
+      "待って、3回勝負にしよ？"
+    ],
+    "ro.lost": [
+      "勝ったー勝ったー勝ったー！",
+      "あと%d撃でそっちの勝ちだったよ！"
+    ],
+    "ro.close": [
+      "あと一撃！一撃！へへっ！"
+    ],
+    "loc.near": [
+      "いい風だ。弱もあるか？",
+      "ハエ叩きの腕前だな。",
+      "近いな。惜しいとは言わん。"
+    ],
+    "loc.miss": [
+      "まな板に恨みでも？",
+      "床に署名の練習か？",
+      "力は入ってる。木にだけな。"
+    ],
+    "loc.streak": [
+      "%d回。運のせいじゃないぞ。",
+      "%d連続か。カメラ持ってこい。",
+      "%d回…見てて疲れてきた。"
+    ],
+    "loc.again": [
+      "同じ技か。もう見飽きた。",
+      "一手しかないな。覚えたぞ。",
+      "古い手に古い結果だ。"
+    ],
+    "loc.feint": [
+      "それで脅してるのか？",
+      "もっと怖いスプーンを見たぞ。",
+      "演技は上手い。観客はゼロだが。"
+    ],
+    "loc.fooled": [
+      "今の芝居、料金取るぞ。",
+      "ひっかかったな。",
+      "拍手はどうした？"
+    ],
+    "loc.bored": [
+      "ゆっくりでいい。俺は干物になる。",
+      "このペースだと干物だな。",
+      "先に昼寝していいか？"
+    ],
+    "loc.bowl": [
+      "割ったら弁償だぞ。",
+      "コンコン。お椀だ。"
+    ],
+    "loc.steal": [
+      "ツケといてくれ。",
+      "タダ飯が俺の流儀。"
+    ],
+    "loc.retry": [
+      "%d回目。俺より頑固だな。",
+      "サインでももらいに来たか？",
+      "%d回目、常連だな。"
+    ],
+    "loc.perfect": [
+      "おい、誰に習った？",
+      "まぐれだ。まぐれと言え。"
+    ],
+    "loc.scratch": [
+      "背中かゆい。もう少し左。",
+      "瓶のふたの方が深く切る。"
+    ],
+    "loc.hurt": [
+      "それが全力か？",
+      "ふん、効いた。内緒だぞ。",
+      "やるな。ここから本気だ。"
+    ],
+    "loc.last": [
+      "いいだろう、勝ちだ。載せるなよ。",
+      "朝飯抜きだっただけだ。"
+    ],
+    "loc.lost": [
+      "あと%d撃。ほぼお隣さんだ。",
+      "刃を研いでこい。待っててやる。",
+      "%d撃足りん。惜しいと思うな。"
+    ],
+    "loc.close": [
+      "あと一撃！今夜はよく眠れる！",
+      "あと。一。撃。ぐぬぬ。"
+    ],
+    "loc.salad": [
+      "いいサラダだ。出直そうか？",
+      "今はサラダ係か？"
+    ],
+    "tre.near": [
+      "「惜しい」は「ハズレ」の丁寧語だ。",
+      "君の狙いには脚注が要る。",
+      "ミリの差が、人生の差だ。"
+    ],
+    "tre.miss": [
+      "第一課。魚のいる所を切る。",
+      "面白い説だ。間違いだが面白い。",
+      "答えは、まな板ではない。"
+    ],
+    "tre.streak": [
+      "%d問不正解。選択肢は2つだった。",
+      "%d回。採点は相対評価だ。急カーブの。"
+    ],
+    "tre.again": [
+      "同じ間違いは練習と呼ばん。",
+      "その技は旧版の教科書だ。"
+    ],
+    "tre.feint": [
+      "私は終身在職だ。瞬きはせん。",
+      "演技は半分だけ点をやろう。"
+    ],
+    "tre.fooled": [
+      "本日の課題。魚を信じるな。",
+      "抜き打ちテストだ。落ちたな。"
+    ],
+    "tre.bored": [
+      "白紙で提出かね？",
+      "試験が始まったら起こしてくれ。",
+      "先生は少々休憩する。"
+    ],
+    "tre.slow": [
+      "%d秒。ご飯が炊けたぞ。",
+      "%d秒。私は二度定年した。"
+    ],
+    "tre.retry": [
+      "%d回目。書類の山に感服する。",
+      "教室へ戻りたまえ。前の席だ。"
+    ],
+    "tre.perfect": [
+      "ふむ。正解だ。誰を写した？",
+      "満点だ。言うのも辛い。"
+    ],
+    "tre.scratch": [
+      "中心がずれた。幾何を復習せよ。",
+      "中央線は、中央にある。"
+    ],
+    "tre.hurt": [
+      "いたっ！授業範囲外だぞ！",
+      "正解だ。途中式を書きなさい。"
+    ],
+    "tre.last": [
+      "生徒が…無礼に…なる…",
+      "本日は、これまで！"
+    ],
+    "tre.lost": [
+      "%d撃不足。夏期講習で会おう。",
+      "不合格。図書館は9時開館だ。"
+    ],
+    "tre.close": [
+      "合格まであと一撃。勉強になったな。"
+    ],
+    "chep.near": [
+      "気をつけて！うろこ新調したの！",
+      "あなた、尾が乱れるわ。",
+      "その距離は、敬意の表れ？"
+    ],
+    "chep.miss": [
+      "見とれちゃった？よくあるわ。",
+      "芸術家に刃物はやめて。",
+      "客席はあちらよ、ダーリン。"
+    ],
+    "chep.streak": [
+      "%d回ミス。ひげ一本乱れない。",
+      "ミス%d回。私を見ていたいのね。"
+    ],
+    "chep.again": [
+      "またその技？去年の流行ね。",
+      "1着だけのコレクション。勇気あるわ。"
+    ],
+    "chep.feint": [
+      "切ったの？手を振ったの？",
+      "優雅さゼロ。最初から。"
+    ],
+    "chep.fooled": [
+      "はい、幕！拍手を。",
+      "美しく気絶したでしょ？"
+    ],
+    "chep.bored": [
+      "見るだけならタダよ。",
+      "支度ができるまで踊るわ。"
+    ],
+    "chep.steal": [
+      "スターに飾りをひとつ。"
+    ],
+    "chep.retry": [
+      "ファン%d回目の来場ね！",
+      "アンコールに来たの？当然よね。"
+    ],
+    "chep.perfect": [
+      "やっと品のある一撃ね。",
+      "今のは私にふさわしいわ。"
+    ],
+    "chep.scratch": [
+      "私のうろこ！磨き粉を！",
+      "オートクチュールなのよ、粗忽者！"
+    ],
+    "chep.hurt": [
+      "きゃっ！顔はやめて！",
+      "スタイリストに言いつけるわ！"
+    ],
+    "chep.last": [
+      "上品なお皿に盛って…",
+      "左側が…いちばん綺麗なの…"
+    ],
+    "chep.lost": [
+      "幕よ！いい観客だったわ。",
+      "あと%d撃。美は触れにくいの。"
+    ],
+    "chep.close": [
+      "あと一撃！アイスを落とす気分ね！"
+    ],
+    "ho.near": [
+      "包丁か？つま楊枝か？",
+      "いい風だ。王者も満足！",
+      "風を切ったな。王者が拍手だ！"
+    ],
+    "ho.miss": [
+      "俺はテーブル並みだぞ！テーブル！",
+      "これだけ大きくて外すか？",
+      "王者はここだ、どこ切ってる！"
+    ],
+    "ho.streak": [
+      "%d回ミス。市場の新記録だ！",
+      "あと%d回は動かず立てるぞ！"
+    ],
+    "ho.again": [
+      "その技はイワシに売った。",
+      "新ネタは？王者があくびだ。"
+    ],
+    "ho.feint": [
+      "俺を脅す？俺は海を脅す！",
+      "偽の包丁、偽の料理人。"
+    ],
+    "ho.fooled": [
+      "俺が？疲れた？夢見るな！",
+      "白旗は俺のハンカチだ！"
+    ],
+    "ho.bored": [
+      "怖いか？俺でも怖い。",
+      "3つ数える。1…めんどい。"
+    ],
+    "ho.slow": [
+      "%d秒。いい昼寝だった。",
+      "%d秒。コンロもあきらめたぞ！"
+    ],
+    "ho.retry": [
+      "%d回目！会員カードをやる！",
+      "席はまだ温かい。座れ！",
+      "%d回目！王者がお待ちかね！"
+    ],
+    "ho.perfect": [
+      "待て！今のはどこから出た？",
+      "ふん。王者は覚えておくぞ。"
+    ],
+    "ho.scratch": [
+      "マッサージか？もっと強く！",
+      "うろこ一枚持ってけ。何千枚もある。"
+    ],
+    "ho.hurt": [
+      "いてっ！本気で切れとは言ってない！",
+      "よし！ここから王者の本番だ！",
+      "そうこなくては！"
+    ],
+    "ho.last": [
+      "ありえん…王者が…負ける…",
+      "子分には内緒だぞ…"
+    ],
+    "ho.few": [
+      "あと%d回。冬まで取っておくのか？"
+    ],
+    "ho.lost": [
+      "王者は王者のまま！拍手は？",
+      "あと%d撃。海ひとつぶんだ！"
+    ],
+    "ho.close": [
+      "一撃！笑いで震えてるぞ！",
+      "息が一つ残ってた。悔しいか？"
+    ],
+    "any.near": [
+      "ミスまで絵になるね！",
+      "その包丁、水がこわいの？"
+    ],
+    "any.miss": [
+      "命中！まな板に！",
+      "そっちは誰もいないよ！"
+    ],
+    "any.streak": [
+      "ミス%d回。包丁は安全に持ってね。"
+    ],
+    "any.again": [
+      "読めてた！",
+      "同じ技、同じ結果！"
+    ],
+    "any.feint": [
+      "買わないよ！",
+      "振るだけで切らない！"
+    ],
+    "any.fooled": [
+      "かんたんすぎ！",
+      "片目で寝るのは誰？僕！"
+    ],
+    "any.bored": [
+      "そこに包丁持ってる人ー？",
+      "今なら切れ味サービス！"
+    ],
+    "any.bowl": [
+      "ゴン！誰もいないよ！",
+      "お椀の勝ち、包丁ゼロ！"
+    ],
+    "any.spill": [
+      "いいソースが！この悪者！",
+      "いい匂い！でも今はスケート場！"
+    ],
+    "any.slow": [
+      "%d秒。お客さん帰ったよ！",
+      "急いで、お湯がなくなる！"
+    ],
+    "any.woke": [
+      "目が回ってたのに外した！ありがと！",
+      "起きた！うるさい包丁だね！",
+      "ぐっすり寝た、次は僕の番！"
+    ],
+    "any.steal": [
+      "うま！もっとある？",
+      "これ、よけ賃だよ！"
+    ],
+    "any.retry": [
+      "%d戦目！あったまった？",
+      "まだ負け足りない？"
+    ],
+    "any.back": [
+      "どこ行ってたの？隠れてた？",
+      "逃げたかと思った！",
+      "休憩は十分？"
+    ],
+    "any.perfect": [
+      "えっと…わざと？",
+      "待って、スローで見せて！"
+    ],
+    "any.scratch": [
+      "かすり傷！すねちゃうよ！",
+      "ふちギリギリ？誰が切るの！"
+    ],
+    "any.hurt": [
+      "いてっ！まぐれだ！",
+      "今のは効いた！"
+    ],
+    "any.last": [
+      "観賞魚にしておけば…",
+      "塩は控えめに…"
+    ],
+    "any.few": [
+      "あと%d回。ドキドキ？",
+      "カウントダウン！あと%d回！"
+    ],
+    "any.lost": [
+      "回数切れ！あと%d撃足りない！",
+      "まな板を洗って。おしまい！"
+    ],
+    "any.close": [
+      "あと一撃！ドラマだね！",
+      "あと一撃だったね！へへっ！"
+    ],
+    "any.help": [
+      "もう少しゆっくり泳ごうか？",
+      "あーあ。手加減してほしい？",
+      "ちょっとハンデあげよっか？"
+    ],
+    "any.finally": [
+      "え？当たった？誰がやったの？",
+      "うそ…ありえない…もう一回！",
+      "やっと！こっちがハラハラしたよ！"
+    ],
+    "any.salad": [
+      "サラダパーティ？僕の分も！",
+      "トマトはよけないよ、知ってる？"
+    ],
+    "any.spared": [
+      "切らないの？じゃあ行くね！",
+      "やさしい子！今度いっしょに泳ごう！"
+    ],
+    "bold.near": [
+      "あれだけ狙って、それ？",
+      "あくびしながらよけたよ！",
+      "近いけど、遠い。"
+    ],
+    "bold.miss": [
+      "包丁を売って、麺を買え。",
+      "まな板も負け、君も負け！",
+      "狙うのは魚だよ、机じゃなくて！"
+    ],
+    "bold.streak": [
+      "%d回！薪は用意した？",
+      "ミス%d回。額に入れて飾ろう！",
+      "%d回。ミスの練習かな？"
+    ],
+    "bold.again": [
+      "ネタ切れ？言っていいよ！",
+      "同じボタン連打？かわいい！"
+    ],
+    "bold.feint": [
+      "大芝居、客席ガラガラ。",
+      "エビも君を笑ってるよ！"
+    ],
+    "bold.fooled": [
+      "そんな見え見えの罠に飛び込む！",
+      "橋も売ってあげようか！",
+      "自分から跳んだね！"
+    ],
+    "bold.bored": [
+      "包丁が重い？持ってあげる！",
+      "後ろ向いても、君は外すよ！"
+    ],
+    "bold.bowl": [
+      "お椀で金探し？",
+      "魚よりお椀が得意だね！"
+    ],
+    "bold.spill": [
+      "まな板に味付け？僕にして！"
+    ],
+    "bold.slow": [
+      "%d秒！卵を産めたよ！",
+      "%d秒！お客はピザ屋だ！"
+    ],
+    "bold.woke": [
+      "お皿に乗せたのに落とした！",
+      "寝てたのに！それでも外した！"
+    ],
+    "bold.retry": [
+      "%d回目。まな板が休みたいって！",
+      "まだ強気？好きだよ！"
+    ],
+    "bold.few": [
+      "あと%d回。フルセットが恋しいね！"
+    ],
+    "bold.lost": [
+      "お昼に負けた！どんな気分？",
+      "僕の方がいい料理人だね！",
+      "あと%d撃。見てて恥ずかしいよ。"
+    ],
+    "bold.close": [
+      "一撃！誰も信じないよ！",
+      "一撃！今夜は僕を思い出してね！"
+    ],
+    "bold.salad": [
+      "今度は野菜いじめ？"
+    ],
+    "soft.near": [
+      "おしい！",
+      "もう少し！"
+    ],
+    "soft.miss": [
+      "こっちだよ！",
+      "もう一回！"
+    ],
+    "soft.streak": [
+      "ゆっくりでいいよ。着地を待って！"
+    ],
+    "soft.again": [
+      "別の技もどうぞ！"
+    ],
+    "soft.feint": [
+      "まだこわくないよ！"
+    ],
+    "soft.fooled": [
+      "ふりをしてただけ！"
+    ],
+    "soft.bored": [
+      "お先にどうぞ！"
+    ],
+    "soft.bowl": [
+      "お椀に気をつけてね！"
+    ],
+    "soft.spill": [
+      "あらら、ソースが！"
+    ],
+    "soft.slow": [
+      "ゆっくりでいいよ！"
+    ],
+    "soft.woke": [
+      "また目が覚めたよ！"
+    ],
+    "soft.retry": [
+      "もう一回やろう！",
+      "次はきっとうまくいく！"
+    ],
+    "soft.back": [
+      "おかえり！"
+    ],
+    "soft.perfect": [
+      "すばらしい！",
+      "きれい！"
+    ],
+    "soft.scratch": [
+      "真ん中を狙ってね！"
+    ],
+    "soft.hurt": [
+      "いたた、当たったよ！"
+    ],
+    "soft.last": [
+      "本当に上手だね！"
+    ],
+    "soft.few": [
+      "あと%d回だよ！"
+    ],
+    "soft.lost": [
+      "あと%d撃だよ！"
+    ],
+    "soft.close": [
+      "あと一撃だったね！"
+    ],
+    "soft.help": [
+      "ちょっとゆっくり泳ごうか？"
+    ],
+    "soft.finally": [
+      "やったね！"
+    ],
+    "soft.salad": [
+      "きれいな野菜だね！"
+    ],
+    "soft.spared": [
+      "逃がしてくれてありがとう！"
+    ],
+    "soft.steal": [
+      "これ、もらってもいい？"
+    ]
+  }
+}

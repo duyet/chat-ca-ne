@@ -1,0 +1,885 @@
+{
+  "text": {
+    "back": "뒤로",
+    "board.label": "도마. 탭하면 내려치고, 드래그하면 칼이 움직여요.",
+    "menu.subtitle": "잡을 수 있으면 잡아봐!",
+    "menu.play": "%d단계 시작",
+    "menu.levels": "단계",
+    "menu.practice": "연습",
+    "menu.knives": "칼 공방",
+    "menu.book": "물고기 도감",
+    "levels.title": "단계",
+    "level.number": "%d단계",
+    "level.locked": "잠김",
+    "hard.name": "매운맛",
+    "hard.about": "칼질은 적게, 물고기는 빠르게",
+    "stars.count": "별 %d/%d",
+    "points.count": "%d점",
+    "misses.count": "헛칼 %d번",
+    "chops.left": "칼질 %d번 남음",
+    "scales.count": "비늘 %d개",
+    "seconds": "%@초",
+    "practice.title": "연습 도마",
+    "practice.locked": "%d단계에서 열려요",
+    "practice.done": "%d번 연습함",
+    "pause.title": "잠깐 멈춤",
+    "button.resume": "계속",
+    "button.retry": "다시 하기",
+    "button.menu": "메뉴",
+    "button.next": "다음 단계",
+    "button.revenge": "복수!",
+    "button.help": "느린 물고기",
+    "button.share": "공유",
+    "won.title": "잡았다!",
+    "won.record": "신기록!",
+    "won.last": "진짜 요리사!",
+    "won.spared": "물고기를 놓아줬어요!",
+    "won.newDish": "새 요리",
+    "won.levelUp": "요리 레벨 %d: 스킬 포인트 +1!",
+    "goal.win": "끝내기",
+    "goal.misses": "헛칼 %d번 이하",
+    "goal.score": "%d점 이상",
+    "lost.close": "딱 한 방 모자라!",
+    "lost.missing": "%d방 모자라!",
+    "lost.tally": "헛칼 합계: %d · 최장 연패: %d",
+    "share.won": "%d단계를 %d점으로 깼어요!",
+    "share.tally": "헛칼 합계: %d · 최장 연패: %d",
+    "near.gap": "%dmm 빗나감",
+    "near.off": "중심에서 %dmm",
+    "near.late": "%@초 늦음",
+    "near.early": "%@초 빠름",
+    "cook.level": "요리 %d · %@",
+    "cook.title.0": "설거지 담당",
+    "cook.title.1": "주방 보조",
+    "cook.title.2": "비늘 긁개",
+    "cook.title.3": "시장 칼잡이",
+    "cook.title.4": "야시장 요리사",
+    "cook.title.5": "새콤탕 달인",
+    "cook.title.6": "주방장",
+    "cook.title.7": "주방 대장",
+    "cook.title.8": "가물치의 악몽",
+    "cook.title.9": "강의 전설",
+    "knives.title": "칼 공방",
+    "knives.chosen": "사용 중",
+    "knives.choose": "이걸로 할래",
+    "knives.locked": "요리 레벨 %d에서 열려요",
+    "knife.thep.name": "강철 칼",
+    "knife.thep.about": "균형이 좋아요. 완벽한 칼질용.",
+    "knife.tre.name": "대나무 도끼칼",
+    "knife.tre.about": "느리고 묵직해요. 그릇도 박살.",
+    "knife.vang.name": "황금 칼",
+    "knife.vang.about": "빠르고 날씬해요. 속임수에 강해요.",
+    "settings.title": "설정",
+    "settings.music": "음악",
+    "settings.sound": "효과음",
+    "settings.voices": "물고기 목소리",
+    "settings.haptics": "진동",
+    "settings.language": "언어",
+    "settings.sass": "물고기 말투는?",
+    "settings.private": "모든 정보는 이 기기에만 있어요. 네트워크도, 광고도 없어요.",
+    "settings.saveFailed": "저장하지 못했어요. 기기 저장 공간을 확인해 주세요.",
+    "sass.polite": "공손",
+    "sass.polite.about": "예의 바른 물고기, 고운 말씨.",
+    "sass.cheeky": "능청",
+    "sass.cheeky.about": "놀리기 좋아하는 물고기.",
+    "sass.unbearable": "못 참아",
+    "sass.unbearable.about": "경고했다고 안 했다고 하지 마요.",
+    "setting.home": "우리 집",
+    "setting.river": "강가 시장",
+    "setting.stall": "야시장 포차",
+    "setting.tet": "Tết 주방",
+    "setting.restaurant": "식당",
+    "book.title": "물고기 도감",
+    "book.dodge": "피하는 법",
+    "book.tip": "팁",
+    "book.unknown": "아직 못 잡음",
+    "book.locked": "한 번 잡으면 피하는 법이 열려요.",
+    "book.levels": "%@단계에 등장",
+    "fish.ro.name": "아나바스",
+    "fish.ro.who": "작고 빠르고 가만있질 못해요.",
+    "fish.ro.dodge": "칼 반대쪽으로 곧장 뛰어요.",
+    "fish.ro.tip": "가장자리에선 칼을 지나 되돌아 뛰어야 해요.",
+    "fish.loc.name": "가물치",
+    "fish.loc.who": "억세요. 반창고 붙이고도 웃어요.",
+    "fish.loc.dodge": "머리부터 길게 미끄러져요.",
+    "fish.loc.tip": "머리가 향한 곳에 칼을 두고 기다려요.",
+    "fish.tre.name": "메기",
+    "fish.tre.who": "나이 든 교수님. 말마다 가르침이에요.",
+    "fish.tre.dodge": "튀어나갔다가 바로 되돌아와요.",
+    "fish.tre.tip": "쫓지 마요. 있던 자리를 지켜요.",
+    "fish.chep.name": "잉어",
+    "fish.chep.who": "보여주려고 높이 뛰는 공주님.",
+    "fish.chep.dodge": "높이 뛰어 같은 자리에 내려앉아요.",
+    "fish.chep.tip": "서두르지 말고 내려앉은 뒤에 쳐요.",
+    "fish.ho.name": "왕누치 두목",
+    "fish.ho.who": "삿갓 쓴 시장 최대 어르신.",
+    "fish.ho.dodge": "온갖 기술에 도마를 흔드는 꼬리치기까지.",
+    "fish.ho.tip": "기를 모으면 묵직한 칼질로 막아요.",
+    "technique.feint.name": "속임수",
+    "technique.feint.how": "칼을 확 들이대되, 놓지 마요!",
+    "technique.feint.call": "속였다!",
+    "technique.perfect.name": "완벽한 칼질",
+    "technique.perfect.how": "물고기가 내려앉는 순간 쳐요!",
+    "technique.perfect.call": "완벽!",
+    "technique.angled.name": "비스듬 칼질",
+    "technique.angled.how": "물고기가 기울었나요? 몸을 가로질러 긋기!",
+    "technique.angled.call": "각도 좋다!",
+    "technique.heavy.name": "묵직한 칼질",
+    "technique.heavy.how": "링이 닫힐 때까지 누르고 놓아요!",
+    "technique.heavy.call": "묵직한 한 방!",
+    "technique.double.name": "튕김 잡기",
+    "technique.double.how": "두 번 뛰어요. 그 사이 닿을 때 쳐요!",
+    "technique.double.call": "튕기는 중에 잡았다!",
+    "technique.corner.name": "구석 몰기",
+    "technique.corner.how": "물고기를 가장자리로 몰아요. 갈 데 없게!",
+    "technique.corner.call": "갈 곳이 없다!",
+    "technique.slice.name": "길게 썰기",
+    "technique.slice.how": "물고기 둘, 또는 채소와 물고기를 길게 그어요!",
+    "technique.slice.call": "매끈한 썰기!",
+    "level.1.title": "첫 깡충",
+    "level.1.hint": "어지러워할 때 가운데를 쳐요!",
+    "level.2.title": "날쌘 꼬마 아나바스",
+    "level.3.title": "생선과 채소",
+    "level.3.hint": "채소도 썰면 보너스예요!",
+    "level.4.title": "두 배로 골치",
+    "level.4.hint": "동시에 둘. 하나씩 하나씩!",
+    "level.5.title": "기나긴 미끄럼",
+    "level.6.title": "기름 폭탄",
+    "level.6.hint": "미끌미끌! 소스 병은 건드리지 마요!",
+    "level.7.title": "숨바꼭질",
+    "level.8.title": "러시아워",
+    "level.8.hint": "하나는 뛰고 하나는 미끄러져요. 잘 봐요!",
+    "level.9.title": "깡충깡충",
+    "level.10.title": "연기와 지느러미",
+    "level.10.hint": "연기 속 그림자를 따라가요.",
+    "level.11.title": "연기의 달인",
+    "level.11.hint": "가짜 낮잠 조심! 한쪽 눈은 떠 있어요.",
+    "level.12.title": "채소 도둑",
+    "level.12.hint": "고명을 훔쳐 먹는 물고기가 있어요!",
+    "level.13.title": "춤꾼",
+    "level.14.title": "허풍쟁이",
+    "level.14.hint": "한쪽을 보고 반대쪽으로 뛰어요.",
+    "level.15.title": "막다른 길",
+    "level.16.title": "섣달그믐",
+    "level.16.hint": "그릇이 움직이고 물고기가 뒤에 숨어요!",
+    "level.17.title": "개업식",
+    "level.18.title": "저녁 러시",
+    "level.18.hint": "바쁜 밤, 영리한 물고기. 침착하게!",
+    "level.19.title": "셋이면 북적",
+    "level.19.hint": "동시에 셋. 어지러운 놈부터!",
+    "level.20.title": "대왕 두목",
+    "level.20.hint": "두목이 기를 모으면 세게 쳐요!",
+    "dish.ro-plain": "바삭 아나바스 튀김",
+    "dish.loc-plain": "짚불 가물치구이",
+    "dish.tre-plain": "메기구이",
+    "dish.chep-plain": "황금 잉어튀김",
+    "dish.ho-plain": "왕누치 통찜",
+    "dish.ro-hot": "후추 아나바스조림",
+    "dish.loc-hot": "고추소금 가물치",
+    "dish.tre-hot": "레몬그라스 매운 메기",
+    "dish.chep-hot": "양강근 잉어조림",
+    "dish.ho-hot": "얼큰 왕누치 전골",
+    "dish.ro-sour": "새콤 아나바스탕",
+    "dish.loc-sour": "새콤 가물치탕",
+    "dish.tre-sour": "새콤 메기탕",
+    "dish.chep-sour": "절임 채소 잉어찜",
+    "dish.ho-sour": "새콤 왕누치 전골",
+    "dish.ro-fresh": "아나바스 채소국",
+    "dish.loc-fresh": "가물치 허브죽",
+    "dish.tre-fresh": "메기 샐러드",
+    "dish.chep-fresh": "잉어 딜 죽",
+    "dish.ho-fresh": "생강 파 왕누치",
+    "dish.ro-rich": "뚝배기 아나바스",
+    "dish.loc-rich": "뚝배기 가물치",
+    "dish.tre-rich": "생강 액젓 메기",
+    "dish.chep-rich": "된장 잉어조림",
+    "dish.ho-rich": "코코넛 왕누치조림",
+    "knives.upgrades": "강화 %d/%d",
+    "knives.upgrade": "강화",
+    "knives.best": "더 못 올려요!",
+    "knives.speed": "속도",
+    "knives.aim": "조준",
+    "knives.power": "힘",
+    "knives.trick": "속임수",
+    "percent": "%d퍼센트",
+    "cook.page": "요리",
+    "skill.points": "%d점",
+    "skill.rank": "%d/%d 랭크",
+    "skill.train": "배우기",
+    "skill.forget": "처음부터",
+    "branch.hands": "손",
+    "branch.eyes": "눈",
+    "branch.kitchen": "주방",
+    "skill.quick.name": "재빠름",
+    "skill.quick.about": "랭크마다 칼이 2% 빨리 떨어져요.",
+    "skill.steady.name": "듬직함",
+    "skill.steady.about": "랭크마다 가운데 선이 3% 넓어져요.",
+    "skill.strong.name": "센 팔",
+    "skill.strong.about": "묵직한 칼질이 더 빨리 내려와요.",
+    "skill.nimble.name": "날랜 손",
+    "skill.nimble.about": "랭크마다 칼을 4% 빨리 빼요.",
+    "skill.spare.name": "여분 칼질",
+    "skill.spare.about": "랭크마다 단계당 칼질 1번 추가.",
+    "skill.focus.name": "집중",
+    "skill.focus.about": "완벽한 칼질 시간이 조금 늘어요.",
+    "skill.patience.name": "인내",
+    "skill.patience.about": "콤보가 더 오래가요.",
+    "skill.stagger.name": "휘청",
+    "skill.stagger.about": "구석에 몰린 물고기가 더 오래 어지러워요.",
+    "skill.trickster.name": "사기꾼",
+    "skill.trickster.about": "랭크마다 물고기가 속임수에 1번 더 속아요.",
+    "skill.glimpse.name": "엿보기",
+    "skill.glimpse.about": "물고기가 내릴 곳이 희미하게 보여요.",
+    "skill.flavour.name": "감칠맛",
+    "skill.flavour.about": "랭크마다 점수 4% 증가.",
+    "skill.saver.name": "흥정",
+    "skill.saver.about": "랭크마다 강화비가 6% 줄어요.",
+    "skill.scholar.name": "수재",
+    "skill.scholar.about": "랭크마다 경험치 6% 증가.",
+    "skill.luck.name": "행운",
+    "skill.luck.about": "황금 비늘이 더 자주 나와요.",
+    "skill.charm.name": "맞놀림",
+    "skill.charm.about": "물고기가 더 오래 뽐내서 맞히기 쉬워요.",
+    "level.101.title": "한밤의 주방",
+    "level.101.hint": "깜깜해요! 불빛이 칼을 따라와요.",
+    "level.102.title": "두목 둘의 잔치",
+    "level.102.hint": "두목 둘, 도마 하나. 행운을 빌어요!",
+    "knife.kho.name": "건어물 칼",
+    "knife.kho.about": "생선으로 생선 썰기. 웃느라 못 피해요.",
+    "find.duck": "고무 오리",
+    "find.bottle": "편지가 든 병",
+    "book.fish": "물고기",
+    "book.dishes": "요리",
+    "book.dishes.count": "요리 %d/%d개 완성",
+    "book.dish.unknown": "아직 못 만듦",
+    "book.secrets": "??? 페이지",
+    "book.secrets.count": "비밀 %d/%d개 발견",
+    "secret.found": "비밀: %@",
+    "secret.reward": "경험치 +%d, 비늘 +%d",
+    "won.mercy": "두목이 고개 숙여 고마워해요",
+    "secret.golden.name": "황금 아나바스",
+    "secret.golden.riddle": "헛칼이 한 번도 없다고? 아나바스를 만나러 가요.",
+    "secret.ghost.name": "유령 메기",
+    "secret.ghost.riddle": "야시장에서 지고 또 지면 동정이 찾아와요.",
+    "secret.pearl.name": "진주 잉어",
+    "secret.pearl.riddle": "완벽한 칼질 4번, 그럼 다음 판에 그분이 나타나요.",
+    "secret.punk.name": "펑크 가물치",
+    "secret.punk.riddle": "강가 시장의 반항아는 매운맛에만 나와요.",
+    "secret.mercy.name": "황금빛 마음",
+    "secret.mercy.riddle": "칼이 아주 오래 가만히 누워 있으면 어떨까요?",
+    "secret.bossMercy.name": "또 다른 결말",
+    "secret.bossMercy.riddle": "두목도 마음이 있어요. 꼭 쳐야 할까요?",
+    "secret.midnight.name": "한밤의 주방",
+    "secret.midnight.riddle": "비밀 8개를 모으면 어두운 주방이 열려요.",
+    "secret.feast.name": "두목 둘의 잔치",
+    "secret.feast.riddle": "매운맛으로 두목을 이기면 잔치가 열려요.",
+    "secret.driedFish.name": "건어물 칼",
+    "secret.driedFish.riddle": "물고기가 3입 먹게 두고 이겨요. 걔들이 기억해요.",
+    "secret.hotSour.name": "새콤탕 비법",
+    "secret.hotSour.riddle": "토마토, 라임, 고추: 하나라도 빠지면 탕이 아니죠.",
+    "secret.dipping.name": "집안 소스",
+    "secret.dipping.riddle": "금지된 병, 파 조금, 허브 조금. 맛있다!",
+    "secret.salad.name": "샐러드 셰프",
+    "secret.salad.riddle": "채소 6개를 썬 생선 요리사를 뭐라 부를까요?",
+    "secret.lumberjack.name": "나무꾼",
+    "secret.lumberjack.riddle": "8번 연속 나무만 쳤는데도 이겼다고요?",
+    "secret.lastChop.name": "마지막 칼질",
+    "secret.lastChop.riddle": "칼질을 다 쓰고 이겨요. 심장 쫄깃!",
+    "secret.flawless.name": "신의 손",
+    "secret.flawless.riddle": "10단계부터 헛칼이 0번인 사람이 있을까요?",
+    "secret.lightning.name": "번개",
+    "secret.lightning.riddle": "9단계부터 9초 안에 끝내요.",
+    "secret.showman.name": "쇼맨",
+    "secret.showman.riddle": "한 판에 서로 다른 기술 5가지. 박수!",
+    "secret.spiller.name": "소스 엎는 사람",
+    "secret.spiller.riddle": "병이 안 된대요. 3개나 칠 사람 누구?",
+    "secret.lefty.name": "왼쪽 팀",
+    "secret.lefty.riddle": "도마 오른쪽이 왜 필요해요? 필요 없죠.",
+    "secret.monk.name": "참선 고수",
+    "secret.monk.riddle": "30초 숨 쉬어요. 그다음 첫 칼질.",
+    "secret.comeback.name": "물고기보다 독한",
+    "secret.comeback.riddle": "한 단계를 10번 연속 지고, 이기기.",
+    "secret.duck.name": "오리의 친구",
+    "secret.duck.riddle": "누가 지도 옆을 떠다녀요. 아무도 안 건드려요.",
+    "secret.bottle.name": "강에서 온 편지",
+    "secret.bottle.riddle": "강이 편지를 보냈어요. 열어봤나요?",
+    "secret.tickle.name": "물고기 간지럼쟁이",
+    "secret.tickle.riddle": "메뉴에 오른 물고기는 간지럼을 타요.",
+    "secret.knock.name": "두목 집 문 두드리기",
+    "secret.knock.riddle": "도감에서 가장 큰 그림자를 10번 두드려요."
+  },
+  "taunts": {
+    "ro.near": [
+      "못 맞혔지롱!",
+      "간지러워 히히!",
+      "아까비~ 아까비~"
+    ],
+    "ro.miss": [
+      "나 여기! 아니 여기!",
+      "허공이랑 한판 했네!",
+      "땡! 그 옆 옆 옆!"
+    ],
+    "ro.streak": [
+      "헛칼 %d번째! 상 줘야 돼!",
+      "%d번! 더 세어 줄까?"
+    ],
+    "ro.again": [
+      "그거 봤어! 다음!",
+      "재방송이다 우~"
+    ],
+    "ro.feint": [
+      "속임수래요~ 낚일 사람?",
+      "눈 한 번 안 깜빡! 못 깜빡!"
+    ],
+    "ro.fooled": [
+      "낚였다! 난 멀쩡해!",
+      "0분짜리 낮잠 끝!"
+    ],
+    "ro.bored": [
+      "여보세요? 안 해?",
+      "생각하는 동안 달리기할게!"
+    ],
+    "ro.steal": [
+      "간식 타임! 이제 내 거!",
+      "먹는 놈이 임자!"
+    ],
+    "ro.retry": [
+      "%d판째! 난 준비운동 끝!",
+      "또 왔네! 신난다! 큰일났네!"
+    ],
+    "ro.perfect": [
+      "우와! 손이 세 개야?",
+      "야! 나 아직 웃는 중이었어!"
+    ],
+    "ro.hurt": [
+      "아야! 너무해!",
+      "아파! 그래도 내가 이겨!"
+    ],
+    "ro.last": [
+      "미끄러진 거야! 무효!",
+      "잠깐, 삼판양승 하자!"
+    ],
+    "ro.lost": [
+      "내가 이겼다! 만세!",
+      "%d번만 더 맞았으면 네 거였는데!"
+    ],
+    "ro.close": [
+      "한 번 남았었는데! 한 번! 히히!"
+    ],
+    "loc.near": [
+      "부채질 시원하네. 약풍은 없어?",
+      "파리 쫓는 줄 알았네.",
+      "아깝다는 말은 위로용이지."
+    ],
+    "loc.miss": [
+      "도마가 너한테 뭘 잘못했는데?",
+      "도마에 서명하는 중이야?",
+      "가만있었는데 못 맞히네."
+    ],
+    "loc.streak": [
+      "%d번. 운 탓은 아니지.",
+      "연속 %d번! 카메라 좀 가져와.",
+      "%d번째. 도마가 변호사 부른대."
+    ],
+    "loc.again": [
+      "같은 수? 그 티셔츠 있어.",
+      "기술이 하나뿐이네. 다 읽었어.",
+      "그럴 줄 알았지. 다른 손으로 해봐."
+    ],
+    "loc.feint": [
+      "그게 겁주는 거냐?",
+      "더 무서운 숟가락도 봤다.",
+      "흔들지 말고 내려쳐."
+    ],
+    "loc.fooled": [
+      "공연료 받아야겠는데.",
+      "속았네? 진짜 속았네!",
+      "물고기 말은 믿지 마."
+    ],
+    "loc.bored": [
+      "천천히 해. 나만 늙을 뿐이지.",
+      "이러다 나 건어물 되겠다.",
+      "내가 접시에 올라갈까?"
+    ],
+    "loc.bowl": [
+      "깨면 물어내는 거야.",
+      "똑똑. 그릇이야."
+    ],
+    "loc.steal": [
+      "외상으로 달아 놔.",
+      "난 공짜로 먹어. 가게 규칙."
+    ],
+    "loc.retry": [
+      "%d번째. 나보다 독하네.",
+      "사인받으러 왔어?",
+      "또 왔네. 보고 싶었다. 매번."
+    ],
+    "loc.perfect": [
+      "야, 그건 누구한테 배웠어?",
+      "운이야. 운이라고 해두자."
+    ],
+    "loc.scratch": [
+      "오, 등 긁어주네. 조금 왼쪽.",
+      "병뚜껑이 더 아팠어."
+    ],
+    "loc.hurt": [
+      "그게 전부냐?",
+      "좀 따갑네. 비밀이다.",
+      "그런 거 모으는데. 더 있어?"
+    ],
+    "loc.last": [
+      "졌다 졌어. 올리진 마.",
+      "아침을 걸러서 그래."
+    ],
+    "loc.lost": [
+      "%d번 모자라. 거의 이웃이네.",
+      "칼이나 갈고 와. 기다려줄게.",
+      "판은 내가 먹었다. 내가 판이야."
+    ],
+    "loc.close": [
+      "한 번 모자라! 오늘 잘 자라.",
+      "딱. 한 번. 아, 아프겠다."
+    ],
+    "loc.salad": [
+      "샐러드 훌륭하네. 나중에 올까?",
+      "이제 샐러드 담당이야?"
+    ],
+    "tre.near": [
+      "아깝다는 건 틀렸다의 예의일세.",
+      "자네 조준엔 각주가 필요하군.",
+      "학급 공지: 거기 물고기 없음."
+    ],
+    "tre.miss": [
+      "1과: 물고기 있는 곳을 치게.",
+      "흥미로운 이론이군. 틀렸지만.",
+      "또 예습을 건너뛰었나?"
+    ],
+    "tre.streak": [
+      "%d번 오답. 보기는 둘이었네.",
+      "%d번 헛침. 곡선 채점일세. 가파른."
+    ],
+    "tre.again": [
+      "실수 반복은 연습이 아닐세.",
+      "그 수는 구판에나 있네."
+    ],
+    "tre.feint": [
+      "난 종신교수일세. 안 놀라네.",
+      "연기 점수만 반만 주지."
+    ],
+    "tre.fooled": [
+      "오늘 주제: 물고기를 믿지 말라.",
+      "쪽지시험이었네. 자넨 쪽박."
+    ],
+    "tre.bored": [
+      "백지를 내는 건가?",
+      "시험 시작하면 깨워주게.",
+      "질문 있나? 칼질은?"
+    ],
+    "tre.slow": [
+      "%d초. 밥이 다 됐네.",
+      "%d초라. 난 두 번 퇴직했네."
+    ],
+    "tre.retry": [
+      "%d번째 응시. 서류가 대단하군.",
+      "수업에 복귀하게. 앞줄로."
+    ],
+    "tre.perfect": [
+      "흠. 정답이네. 누구 거 봤나?",
+      "만점일세. 말하기 괴롭군."
+    ],
+    "tre.scratch": [
+      "중심에서 벗어났네. 기하부터.",
+      "중앙선은 중앙에 있네."
+    ],
+    "tre.hurt": [
+      "아야! 교과과정에 없네!",
+      "정답이네. 풀이 과정도 쓰게."
+    ],
+    "tre.last": [
+      "제자가... 건방지게...",
+      "이상, 수업 끝일세!"
+    ],
+    "tre.lost": [
+      "%d점 부족. 여름학기에 보세.",
+      "불합격. 도서관은 아홉 시 개관일세."
+    ],
+    "tre.close": [
+      "합격점에 한 점 모자라네. 교훈적이군."
+    ],
+    "chep.near": [
+      "조심해요! 비늘 방금 했다고요!",
+      "자기, 꼬리 헝클어지잖아.",
+      "사진은 OK, 손대는 건 NO."
+    ],
+    "chep.miss": [
+      "눈부시죠? 그럴 수 있어요.",
+      "아티스트한테 칼 던지지 마요.",
+      "그 칼질, 입장권은 샀나요?"
+    ],
+    "chep.streak": [
+      "%d번 헛쳤는데 수염 하나 안 흐트러졌네.",
+      "%d번 헛칼. 계속 보고 싶은 거죠?"
+    ],
+    "chep.again": [
+      "또 그 동작? 지난 시즌 거네요.",
+      "컬렉션이 한 벌뿐이라니. 용감해라."
+    ],
+    "chep.feint": [
+      "칼질이에요, 손 인사예요?",
+      "우아함 제로. 처음부터 다시."
+    ],
+    "chep.fooled": [
+      "컷! 박수 부탁해요.",
+      "나 기절 연기 예쁘지 않았어요?"
+    ],
+    "chep.bored": [
+      "구경은 공짜예요, 자기.",
+      "준비될 때까지 춤추고 있을게요."
+    ],
+    "chep.steal": [
+      "스타에게 고명 하나쯤은."
+    ],
+    "chep.retry": [
+      "팬 %d번째 방문 환영해요!",
+      "앙코르 보러 왔나요? 당연하죠."
+    ],
+    "chep.perfect": [
+      "드디어 취향 있는 칼질이네.",
+      "이제야 나다운 칼질이야."
+    ],
+    "chep.scratch": [
+      "내 비늘! 광택제 가져와요!",
+      "이건 오트쿠튀르였다고요!"
+    ],
+    "chep.hurt": [
+      "아! 얼굴은 안 돼요!",
+      "스타일리스트한테 다 이를 거예요!"
+    ],
+    "chep.last": [
+      "우아한 접시에 담아주세요...",
+      "왼쪽 옆모습이... 제일 예쁜데..."
+    ],
+    "chep.lost": [
+      "막! 멋진 관객이었어요.",
+      "%d번 모자라요. 아름다움은 닿기 어렵죠."
+    ],
+    "chep.close": [
+      "한 번이라니! 아이스크림 떨어뜨린 기분!"
+    ],
+    "ho.near": [
+      "그게 칼이냐 이쑤시개냐?",
+      "시원한 바람이네. 챔피언 합격!",
+      "지느러미 반쪽으로 피했다!"
+    ],
+    "ho.miss": [
+      "내가 식탁만 한데! 식탁만!",
+      "이걸 어떻게 놓치냐?",
+      "얘들아 와봐라! 또 시작이다!"
+    ],
+    "ho.streak": [
+      "%d번 헛칼! 시장 신기록이다!",
+      "나 %d번은 더 가만있을 수 있어!"
+    ],
+    "ho.again": [
+      "그 기술은 정어리한테 팔았다.",
+      "새로운 건 없냐? 챔피언 하품한다."
+    ],
+    "ho.feint": [
+      "날 겁줘? 바다를 겁주는 몸이다!",
+      "가짜 칼에 가짜 요리사!"
+    ],
+    "ho.fooled": [
+      "내가? 졸려? 꿈도 꿔!",
+      "백기? 그건 내 손수건이다!"
+    ],
+    "ho.bored": [
+      "무섭지? 나라도 무섭겠다!",
+      "셋 센다. 하나... 귀찮다."
+    ],
+    "ho.slow": [
+      "%d초! 단잠 잘 잤다!",
+      "네 가스레인지가 포기했다!"
+    ],
+    "ho.retry": [
+      "%d번째! 단골 카드 받아라!",
+      "네 자리 아직 따뜻하다. 앉아!",
+      "칼 또 가져왔네! 고맙다!"
+    ],
+    "ho.perfect": [
+      "잠깐! 그건 어디서 나왔냐?",
+      "흥. 챔피언이 기억해 두마."
+    ],
+    "ho.scratch": [
+      "안마냐? 더 세게 해라!",
+      "비늘 하나 가져라. 천 개 넘는다."
+    ],
+    "ho.hurt": [
+      "아야! 진짜 칠 줄은 몰랐다!",
+      "좋아! 이제부터 챔피언 시작이다!",
+      "운이다! 운이라고 한다!"
+    ],
+    "ho.last": [
+      "말도 안 돼... 챔피언이 지다니...",
+      "애들한텐 비밀이다..."
+    ],
+    "ho.few": [
+      "칼질 %d번 남았다. 겨울에 쓰려고?"
+    ],
+    "ho.lost": [
+      "아직도 챔피언! 박수는 어디 갔냐?",
+      "%d번 모자라! 바다 하나 차이다!"
+    ],
+    "ho.close": [
+      "한 번! 떨린다... 웃겨서!",
+      "숨 하나 남았었다. 약 오르냐?"
+    ],
+    "any.near": [
+      "빗나가도 예쁘네!",
+      "칼이 물을 무서워해?"
+    ],
+    "any.miss": [
+      "명중! 도마에!",
+      "거기 아무도 없어요!"
+    ],
+    "any.streak": [
+      "헛칼 %d번. 칼 안전하게 쥐세요."
+    ],
+    "any.again": [
+      "그럴 줄 알았어!",
+      "같은 수, 같은 결과!"
+    ],
+    "any.feint": [
+      "안 속아!",
+      "휘두르기만 하고 못 치네!"
+    ],
+    "any.fooled": [
+      "너무 쉬웠다!",
+      "한 눈 뜨고 자는 게 나야!"
+    ],
+    "any.bored": [
+      "칼 든 분 계세요?",
+      "지금 치세요! 한정 특가!"
+    ],
+    "any.bowl": [
+      "쿵! 아무도 없네!",
+      "그릇 1점, 칼 0점!"
+    ],
+    "any.spill": [
+      "귀한 소스를! 이 괴물!",
+      "냄새 좋다! 이젠 빙판이다!"
+    ],
+    "any.slow": [
+      "%d초! 손님 다 갔어요!",
+      "서두르세요, 물 다 졸았어요!"
+    ],
+    "any.woke": [
+      "어지러웠는데 놓쳤네, 고마워!",
+      "일어났다! 칼 소리 크네!",
+      "너무 일러! 이미 깼어!"
+    ],
+    "any.steal": [
+      "냠! 더 없어?",
+      "이건 회피 수수료로 칠게!"
+    ],
+    "any.retry": [
+      "%d판째! 몸 풀렸어?",
+      "아직도 질 만큼 안 졌어?"
+    ],
+    "any.back": [
+      "어디 갔었어? 숨었어?",
+      "도망간 줄 알았네!",
+      "잘 쉬었어? 이제 또 놓쳐봐!"
+    ],
+    "any.perfect": [
+      "어... 일부러 한 거야?",
+      "잠깐, 슬로모션으로 보여줘!"
+    ],
+    "any.scratch": [
+      "긁혔을 뿐이야. 삐졌어!",
+      "딱 가장자리? 누가 그래!"
+    ],
+    "any.hurt": [
+      "아야! 운 좋았네!",
+      "진짜 아팠어!"
+    ],
+    "any.last": [
+      "관상어 할걸 그랬나...",
+      "소금은 살살 쳐줘..."
+    ],
+    "any.few": [
+      "남은 칼질 %d번. 떨려?",
+      "카운트다운! 칼질 %d번!"
+    ],
+    "any.lost": [
+      "칼질 끝! 아직 %d번 필요!",
+      "도마 닦아! 쇼 끝났어!"
+    ],
+    "any.close": [
+      "한 번 모자라! 어쩜 이리 드라마!",
+      "한 번 차이! 히히!"
+    ],
+    "any.help": [
+      "좀 천천히 헤엄쳐 줄까?",
+      "에구. 살살 해줄까?",
+      "구명조끼 필요해? 공짜야!"
+    ],
+    "any.finally": [
+      "어? 나 맞았어? 누구야?",
+      "말도 안 돼... 다시 해봐!",
+      "..."
+    ],
+    "any.salad": [
+      "샐러드 파티? 한 그릇 남겨요!",
+      "토마토는 안 피해요!"
+    ],
+    "any.spared": [
+      "안 치는 거야? 그럼 갈게!",
+      "착하다! 언제 같이 헤엄치자!"
+    ],
+    "bold.near": [
+      "그렇게 조준하고 겨우 그거?",
+      "하품하다 피했다!",
+      "그 칼로 토스트에 버터나 발라!"
+    ],
+    "bold.miss": [
+      "칼 팔고 국수 사 먹어.",
+      "도마도 지고 너도 졌다!",
+      "샐러드도 도망가겠다!"
+    ],
+    "bold.streak": [
+      "%d번! 땔감 준비됐어?",
+      "헛칼 %d번. 액자에 걸어!",
+      "%d번째도 첫 번째만큼 별로네!"
+    ],
+    "bold.again": [
+      "아이디어 바닥? 말해도 돼!",
+      "같은 버튼만 누르네? 귀엽다!"
+    ],
+    "bold.feint": [
+      "연기는 대단한데 관객이 없네.",
+      "새우들이 널 보고 웃는다!"
+    ],
+    "bold.fooled": [
+      "함정이 이렇게 큰데 들어오네!",
+      "너한테 다리도 하나 팔게!",
+      "가짜 낮잠에 진짜 호구!"
+    ],
+    "bold.bored": [
+      "칼 무거워? 내가 들어줄까?",
+      "돌아서 있을게. 그래도 놓쳐!"
+    ],
+    "bold.bowl": [
+      "거기서 금 캐냐?",
+      "물고기보다 그릇을 잘 치네!"
+    ],
+    "bold.spill": [
+      "도마에 간 하지 말고 나한테 해!"
+    ],
+    "bold.slow": [
+      "%d초! 알도 낳겠다!",
+      "손님들 피자 먹으러 갔다!"
+    ],
+    "bold.woke": [
+      "차려놨는데 엎었네!",
+      "누워 있었는데! 그것도 놓쳐?"
+    ],
+    "bold.retry": [
+      "%d번째. 도마가 휴가 달래!",
+      "아직도 자신 있어? 좋네!"
+    ],
+    "bold.few": [
+      "남은 칼질 %d번. 헛칼 세트 아쉽겠다!"
+    ],
+    "bold.lost": [
+      "점심한테 졌네! 기분 어때?",
+      "내가 너보다 요리사 하겠다!",
+      "%d번 부족. 가까워 보였어?"
+    ],
+    "bold.close": [
+      "한 번! 아무도 안 믿어줄걸!",
+      "한 번! 오늘 밤 내 생각해!"
+    ],
+    "bold.salad": [
+      "이젠 채소를 괴롭히냐?"
+    ],
+    "soft.near": [
+      "아슬아슬해요!",
+      "거의 다 왔어요!"
+    ],
+    "soft.miss": [
+      "저 여기예요!",
+      "다시 해봐요!"
+    ],
+    "soft.streak": [
+      "천천히 해요. 제가 앉을 때까지요!"
+    ],
+    "soft.again": [
+      "다른 기술도 해봐요!"
+    ],
+    "soft.feint": [
+      "아직 안 무서워요!"
+    ],
+    "soft.fooled": [
+      "그냥 자는 척했어요!"
+    ],
+    "soft.bored": [
+      "먼저 하세요!"
+    ],
+    "soft.bowl": [
+      "그릇 조심해요!"
+    ],
+    "soft.spill": [
+      "어머, 소스가 쏟아졌어요!"
+    ],
+    "soft.slow": [
+      "천천히 하세요!"
+    ],
+    "soft.woke": [
+      "다시 깼어요!"
+    ],
+    "soft.retry": [
+      "한 번 더 해요!",
+      "이번엔 더 잘될 거예요!"
+    ],
+    "soft.back": [
+      "어서 와요!"
+    ],
+    "soft.perfect": [
+      "멋져요!",
+      "아름다워요!"
+    ],
+    "soft.scratch": [
+      "가운데를 노려봐요!"
+    ],
+    "soft.hurt": [
+      "앗, 맞았어요!"
+    ],
+    "soft.last": [
+      "정말 잘하시네요!"
+    ],
+    "soft.few": [
+      "칼질 %d번 남았어요!"
+    ],
+    "soft.lost": [
+      "%d번 더 필요해요!"
+    ],
+    "soft.close": [
+      "딱 한 번 모자라요!"
+    ],
+    "soft.help": [
+      "조금 천천히 헤엄칠까요?"
+    ],
+    "soft.finally": [
+      "해냈어요!"
+    ],
+    "soft.salad": [
+      "채소가 참 예쁘네요!"
+    ],
+    "soft.spared": [
+      "보내줘서 고마워요!"
+    ],
+    "soft.steal": [
+      "이 조각 먹어도 될까요?"
+    ]
+  }
+}

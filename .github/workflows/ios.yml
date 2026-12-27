@@ -99,6 +99,7 @@ jobs:
             -only-testing:UITests/GameUITests/testWinningSavesAndOpensTheNextLevel \
             -only-testing:UITests/GameUITests/testLosingAndTryingAgain \
             -only-testing:UITests/GameUITests/testScreenshotsInPlay \
+            -only-testing:UITests/GameUITests/testEveryLanguage \
             -only-testing:UITests/GameUITests/testButtonsAreNamedAndReachable \
             -resultBundlePath build/small.xcresult
 

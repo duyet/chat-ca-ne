@@ -38,16 +38,16 @@ struct Words: Decodable {
     var counts: [String: Int] { taunts.mapValues(\.count) }
 }
 
-/// "%d" and "%@", in order.
+/// "%d" and "%@", in order. "2%" is a plain word here.
 private func holes(_ text: String) -> [String] {
-    text.split(separator: "%", omittingEmptySubsequences: false).dropFirst().map { "%" + $0.prefix(1) }
+    text.split(separator: "%", omittingEmptySubsequences: false).dropFirst().map { "%" + $0.prefix(1) }.filter { $0 == "%d" || $0 == "%@" }
 }
 
 @Suite struct StringsTests {
     static let languages = Words.all.keys.sorted()
 
     @Test func theLanguagesAreThere() {
-        #expect(Set(Self.languages).isSuperset(of: ["vi", "en"]))
+        #expect(Set(Self.languages) == ["vi", "en", "zh-Hans", "ja", "ko", "th", "id", "es", "pt-BR", "fr"])
     }
 
     @Test(arguments: languages) func nothingIsMissing(language: String) {
@@ -114,7 +114,7 @@ private func holes(_ text: String) -> [String] {
                 }
             }
         }
-        if language == "vi" { #expect(words.counts.values.reduce(0, +) >= 150) }
+        #expect(words.counts.values.reduce(0, +) >= 150)
     }
 
     @Test(arguments: languages) func linesFitTheirBubble(language: String) {
@@ -170,18 +170,45 @@ private func holes(_ text: String) -> [String] {
 
     /// The fish are rude about chopping, and about nothing else.
     @Test(arguments: languages) func noUglyWords(language: String) {
-        let ugly = [
-            "đm", "dm", "vcl", "vl", "đéo", "địt", "lồn", "cặc", "chó", "đĩ", "ngu", "óc", "khùng", "điên", "tật", "què", "mù",
-            "béo", "mập", "xấu", "mẹ", "má", "cha", "ba má", "bố", "bắc kỳ", "nhà quê", "chết đi", "tự tử",
-            "damn", "hell", "shit", "fuck", "ass", "bitch", "bastard", "stupid", "idiot", "moron", "dumb", "crazy", "insane",
-            "blind", "lame", "fat", "ugly", "mother", "mom", "mama", "dad", "father", "god", "jesus", "kill", "die", "suicide", "sexy",
-        ]
+        let ugly = Self.ugly[language]!
         for (pool, lines) in Words.all[language]!.taunts {
             for line in lines {
+                // Chinese, Japanese and Thai have no spaces between words.
+                // "บ้าน" is Thai for a house, and starts like the word for mad.
+                let joined = line.replacing("บ้าน", with: " ")
+                if ["zh-Hans", "ja", "th"].contains(language) { #expect(!ugly.contains { joined.contains($0) }, "\(pool): \(line)") }
                 let words = line.lowercased().split { !$0.isLetter }.map(String.init)
                 let pairs = zip(words, words.dropFirst()).map { "\($0) \($1)" }
                 #expect(Set(words + pairs).isDisjoint(with: ugly), "\(pool): \(line)")
             }
         }
     }
+
+    private static let ugly: [String: [String]] = [
+        "vi": [
+            "đm", "dm", "vcl", "vl", "đéo", "địt", "lồn", "cặc", "chó", "đĩ", "ngu", "óc", "khùng", "điên", "tật", "què", "mù",
+            "béo", "mập", "xấu", "mẹ", "má", "cha", "ba má", "bố", "bắc kỳ", "nhà quê", "chết đi", "tự tử",
+        ],
+        "en": [
+            "damn", "hell", "shit", "fuck", "ass", "bitch", "bastard", "stupid", "idiot", "moron", "dumb", "crazy", "insane",
+            "blind", "lame", "fat", "ugly", "mother", "mom", "mama", "dad", "father", "god", "jesus", "kill", "die", "suicide", "sexy",
+        ],
+        "zh-Hans": ["妈", "爸", "爹", "死", "傻", "笨", "蠢", "瞎", "疯", "胖", "丑", "滚", "操", "屁", "白痴", "废物", "上帝"],
+        "ja": ["死", "殺", "馬鹿", "バカ", "ばか", "アホ", "あほ", "ブス", "デブ", "クソ", "くそ", "母", "父", "ママ", "パパ", "盲"],
+        "ko": ["바보", "멍청이", "병신", "새끼", "미친", "엄마", "아빠", "죽어", "씨발", "돼지", "장님"],
+        "th": ["โง่", "ควาย", "เหี้ย", "สัตว์", "แม่", "พ่อ", "ตาย", "บ้า", "ตาบอด", "อ้วน", "ขี้เหร่"],
+        "id": ["bodoh", "goblok", "tolol", "anjing", "babi", "bangsat", "gila", "ibumu", "bapakmu", "mati", "buta", "gendut", "jelek"],
+        "es": [
+            "mierda", "puta", "puto", "joder", "coño", "idiota", "estúpido", "tonto", "imbécil", "loco", "ciego", "gordo", "feo",
+            "madre", "mamá", "padre", "papá", "dios", "muérete", "culo",
+        ],
+        "pt-BR": [
+            "merda", "puta", "porra", "caralho", "idiota", "burro", "imbecil", "louco", "doido", "cego", "gordo", "feio", "mãe",
+            "pai", "deus", "morra", "bunda",
+        ],
+        "fr": [
+            "merde", "putain", "con", "connard", "idiot", "stupide", "imbécile", "débile", "fou", "aveugle", "moche", "mère",
+            "père", "dieu", "crève", "cul",
+        ],
+    ]
 }

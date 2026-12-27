@@ -1,0 +1,909 @@
+{
+  "text": {
+    "back": "Voltar",
+    "board.label": "Tábua de corte. Toque para cortar, arraste para mover a faca.",
+    "menu.subtitle": "Corte-me se puder!",
+    "menu.play": "Jogar fase %d",
+    "menu.levels": "Fases",
+    "menu.practice": "Treino",
+    "menu.knives": "Oficina",
+    "menu.book": "Livro de peixes",
+    "levels.title": "Fases",
+    "level.number": "Fase %d",
+    "level.locked": "bloqueada",
+    "hard.name": "Casca-grossa",
+    "hard.about": "Menos cortes, peixes mais rápidos",
+    "stars.count": "%d de %d estrelas",
+    "points.count": {
+      "one": "%d ponto",
+      "other": "%d pontos"
+    },
+    "misses.count": {
+      "one": "%d erro",
+      "other": "%d erros"
+    },
+    "chops.left": {
+      "one": "Resta %d corte",
+      "other": "Restam %d cortes"
+    },
+    "scales.count": {
+      "one": "%d escama",
+      "other": "%d escamas"
+    },
+    "seconds": "%@ segundos",
+    "practice.title": "Tábua de treino",
+    "practice.locked": "Abre na fase %d",
+    "practice.done": {
+      "one": "Treinou %d vez",
+      "other": "Treinou %d vezes"
+    },
+    "pause.title": "Pausado",
+    "button.resume": "Continuar",
+    "button.retry": "De novo",
+    "button.menu": "Menu",
+    "button.next": "Próxima fase",
+    "button.revenge": "Vingança!",
+    "button.help": "Peixes lentos",
+    "button.share": "Compartilhar",
+    "won.title": "Acertou!",
+    "won.record": "Novo recorde!",
+    "won.last": "Um verdadeiro chef!",
+    "won.spared": "Você soltou o peixe!",
+    "won.newDish": "Prato novo",
+    "won.levelUp": "Cozinha nível %d: mais 1 ponto de habilidade!",
+    "goal.win": "Terminar",
+    "goal.misses": {
+      "one": "≤ %d erro",
+      "other": "≤ %d erros"
+    },
+    "goal.score": "≥ %d pontos",
+    "lost.close": "Faltou um golpe!",
+    "lost.missing": "Faltaram %d golpes!",
+    "lost.tally": "Erros até agora: %d · Maior sequência de derrotas: %d",
+    "share.won": "Venci a fase %d com %d pontos!",
+    "share.tally": "Erros até agora: %d · Maior sequência de derrotas: %d",
+    "near.gap": "errou por %d mm",
+    "near.off": "%d mm fora do centro",
+    "near.late": "%@ s atrasado",
+    "near.early": "%@ s adiantado",
+    "cook.level": "Cozinha %d · %@",
+    "cook.title.0": "Lavador de pratos",
+    "cook.title.1": "Ajudante de cozinha",
+    "cook.title.2": "Raspador de escamas",
+    "cook.title.3": "Cortador do mercado",
+    "cook.title.4": "Cozinheiro de barraca",
+    "cook.title.5": "Mestre do caldo azedo",
+    "cook.title.6": "Chef de cozinha",
+    "cook.title.7": "Chefão da cozinha",
+    "cook.title.8": "Pesadelo da cabeça-de-cobra",
+    "cook.title.9": "Lenda do rio",
+    "knives.title": "Oficina de facas",
+    "knives.chosen": "Em uso",
+    "knives.choose": "Usar esta",
+    "knives.locked": "Abre na cozinha nível %d",
+    "knife.thep.name": "Faca de aço",
+    "knife.thep.about": "Equilibrada. A melhor para cortes perfeitos.",
+    "knife.tre.name": "Cutelo de bambu",
+    "knife.tre.about": "Lento e pesado. Quebra tigelas.",
+    "knife.vang.name": "Faca dourada",
+    "knife.vang.about": "Rápida e fina. Dá mais fintas.",
+    "settings.title": "Ajustes",
+    "settings.music": "Música",
+    "settings.sound": "Som",
+    "settings.voices": "Vozes dos peixes",
+    "settings.haptics": "Vibração",
+    "settings.language": "Idioma",
+    "settings.sass": "Como os peixes devem falar?",
+    "settings.private": "Tudo fica neste aparelho. Sem rede, sem anúncios.",
+    "settings.saveFailed": "Não foi possível salvar. Veja o espaço livre no aparelho.",
+    "sass.polite": "Educado",
+    "sass.polite.about": "Peixes bem-comportados, só palavras gentis.",
+    "sass.cheeky": "Provocador",
+    "sass.cheeky.about": "Peixes que adoram te zoar.",
+    "sass.unbearable": "Insuportável",
+    "sass.unbearable.about": "Depois não diga que não avisamos.",
+    "setting.home": "Casa",
+    "setting.river": "Mercado do rio",
+    "setting.stall": "Barraca noturna",
+    "setting.tet": "Cozinha do Tết",
+    "setting.restaurant": "Restaurante",
+    "book.title": "Livro de peixes",
+    "book.dodge": "Como desvia",
+    "book.tip": "Dica",
+    "book.unknown": "Ainda não pego",
+    "book.locked": "Acerte uma vez para aprender como ele desvia.",
+    "book.levels": "Visto nas fases %@",
+    "fish.ro.name": "Perca-trepadora",
+    "fish.ro.who": "Pequena, rápida e nunca parada.",
+    "fish.ro.dodge": "Pula reto para longe da lâmina.",
+    "fish.ro.tip": "Na beirada, ela precisa pular de volta por cima da faca.",
+    "fish.loc.name": "Cabeça-de-cobra",
+    "fish.loc.who": "Duro na queda. Sorri até de curativo.",
+    "fish.loc.dodge": "Desliza bem longe, de cabeça.",
+    "fish.loc.tip": "Espere com a faca para onde a cabeça aponta.",
+    "fish.tre.name": "Bagre",
+    "fish.tre.who": "Um velho professor. Cada palavra é uma lição.",
+    "fish.tre.dodge": "Pula para fora e volta num pulo.",
+    "fish.tre.tip": "Não corra atrás. Fique onde ele estava.",
+    "fish.chep.name": "Carpa",
+    "fish.chep.who": "Uma diva que pula alto para ser admirada.",
+    "fish.chep.dodge": "Pula para cima e cai no mesmo lugar.",
+    "fish.chep.tip": "Sem pressa. Corte depois que ela pousar.",
+    "fish.ho.name": "Barbo Chefão",
+    "fish.ho.who": "O maior do mercado, de chapéu de palha.",
+    "fish.ho.dodge": "Todos os truques, e uma rabanada que sacode a tábua.",
+    "fish.ho.tip": "Quando ele se preparar, pare com um corte forte.",
+    "technique.feint.name": "Finta",
+    "technique.feint.how": "Jogue a faca em direção ao peixe, mas não solte!",
+    "technique.feint.call": "Enganou o peixe!",
+    "technique.perfect.name": "Corte perfeito",
+    "technique.perfect.how": "Corte assim que o peixe tocar a tábua!",
+    "technique.perfect.call": "Perfeito!",
+    "technique.angled.name": "Corte diagonal",
+    "technique.angled.how": "Peixe de lado? Deslize o dedo cruzando o corpo!",
+    "technique.angled.call": "Belo ângulo!",
+    "technique.heavy.name": "Corte forte",
+    "technique.heavy.how": "Segure até o anel fechar e solte!",
+    "technique.heavy.call": "Golpe pesado!",
+    "technique.double.name": "Pegar o pulo",
+    "technique.double.how": "Ele pula duas vezes: corte no toque do meio!",
+    "technique.double.call": "Pegou no ar!",
+    "technique.corner.name": "Encurralado",
+    "technique.corner.how": "Leve o peixe até a beirada. Sem saída!",
+    "technique.corner.call": "Sem saída!",
+    "technique.slice.name": "Corte longo",
+    "technique.slice.how": "Deslize longe por dois peixes, ou por legume e peixe!",
+    "technique.slice.call": "Corte suave!",
+    "level.1.title": "Primeiros pulos",
+    "level.1.hint": "Espere ele ficar tonto e corte no meio!",
+    "level.2.title": "Perca ligeira",
+    "level.3.title": "Peixe e verduras",
+    "level.3.hint": "Dá para cortar a verdura também, com bônus!",
+    "level.4.title": "Dose dupla",
+    "level.4.hint": "Dois ao mesmo tempo. Um de cada vez!",
+    "level.5.title": "O grande deslize",
+    "level.6.title": "Tábua oleosa",
+    "level.6.hint": "Escorrega! E não corte o pote de molho!",
+    "level.7.title": "Esconde-esconde",
+    "level.8.title": "Hora do rush",
+    "level.8.hint": "Um pula, outro desliza. Olho vivo!",
+    "level.9.title": "Pula, pula",
+    "level.10.title": "Fumaça e barbatanas",
+    "level.10.hint": "Siga a sombra pela fumaça.",
+    "level.11.title": "O grande fingido",
+    "level.11.hint": "Cuidado com cochilo falso! Ele deixa um olho aberto.",
+    "level.12.title": "O ladrão de legumes",
+    "level.12.hint": "Alguns peixes roubam seu acompanhamento!",
+    "level.13.title": "A bailarina",
+    "level.14.title": "O blefador",
+    "level.14.hint": "Olha para um lado e pula para o outro.",
+    "level.15.title": "Sem saída",
+    "level.16.title": "Réveillon",
+    "level.16.hint": "A tigela se mexe e os peixes se escondem atrás!",
+    "level.17.title": "Grande inauguração",
+    "level.18.title": "Casa cheia",
+    "level.18.hint": "Noite cheia, peixes espertos. Calma!",
+    "level.19.title": "Três é demais",
+    "level.19.hint": "Três de uma vez. Vá no tonto!",
+    "level.20.title": "O grande chefão",
+    "level.20.hint": "Quando o chefão se preparar, corte forte!",
+    "dish.ro-plain": "Perca crocante",
+    "dish.loc-plain": "Cabeça-de-cobra na brasa",
+    "dish.tre-plain": "Bagre grelhado",
+    "dish.chep-plain": "Carpa frita dourada",
+    "dish.ho-plain": "Barbo gigante no vapor",
+    "dish.ro-hot": "Perca refogada com pimenta",
+    "dish.loc-hot": "Cabeça-de-cobra com sal e pimenta",
+    "dish.tre-hot": "Bagre com capim-limão e pimenta",
+    "dish.chep-hot": "Carpa refogada com galanga",
+    "dish.ho-hot": "Panelada picante de barbo",
+    "dish.ro-sour": "Sopa azeda de perca",
+    "dish.loc-sour": "Sopa azeda de cabeça-de-cobra",
+    "dish.tre-sour": "Sopa azeda de bagre",
+    "dish.chep-sour": "Carpa com picles",
+    "dish.ho-sour": "Panelada azeda de barbo",
+    "dish.ro-fresh": "Sopa de perca com verduras",
+    "dish.loc-fresh": "Mingau de cabeça-de-cobra",
+    "dish.tre-fresh": "Salada de bagre",
+    "dish.chep-fresh": "Mingau de carpa com endro",
+    "dish.ho-fresh": "Barbo com gengibre e cebola",
+    "dish.ro-rich": "Perca na panela",
+    "dish.loc-rich": "Cabeça-de-cobra na panela",
+    "dish.tre-rich": "Bagre com molho de gengibre",
+    "dish.chep-rich": "Carpa ao molho de soja",
+    "dish.ho-rich": "Barbo gigante ao coco",
+    "knives.upgrades": "%d de %d melhorias",
+    "knives.upgrade": "Melhorar",
+    "knives.best": "No máximo!",
+    "knives.speed": "Velocidade",
+    "knives.aim": "Mira",
+    "knives.power": "Força",
+    "knives.trick": "Fintas",
+    "percent": "%d por cento",
+    "cook.page": "Cozinha",
+    "skill.points": {
+      "one": "%d ponto",
+      "other": "%d pontos"
+    },
+    "skill.rank": "grau %d de %d",
+    "skill.train": "Aprender",
+    "skill.forget": "Recomeçar",
+    "branch.hands": "Mãos",
+    "branch.eyes": "Olhos",
+    "branch.kitchen": "Cozinha",
+    "skill.quick.name": "Rápido",
+    "skill.quick.about": "A lâmina cai 2% mais rápido por grau.",
+    "skill.steady.name": "Firme",
+    "skill.steady.about": "A linha do meio fica 3% mais larga por grau.",
+    "skill.strong.name": "Forte",
+    "skill.strong.about": "Cortes fortes descem mais rápido.",
+    "skill.nimble.name": "Ágil",
+    "skill.nimble.about": "Tira a lâmina 4% mais rápido por grau.",
+    "skill.spare.name": "Corte extra",
+    "skill.spare.about": "1 corte a mais por fase para cada grau.",
+    "skill.focus.name": "Foco",
+    "skill.focus.about": "Um pouco mais de tempo para o corte perfeito.",
+    "skill.patience.name": "Paciência",
+    "skill.patience.about": "Os combos duram mais.",
+    "skill.stagger.name": "Atordoar",
+    "skill.stagger.about": "Peixes encurralados ficam tontos por mais tempo.",
+    "skill.trickster.name": "Fintador",
+    "skill.trickster.about": "Cada peixe cai em mais 1 finta por grau.",
+    "skill.glimpse.name": "Relance",
+    "skill.glimpse.about": "Mostra de leve onde o peixe quer cair.",
+    "skill.flavour.name": "Tempero",
+    "skill.flavour.about": "4% mais pontos por grau.",
+    "skill.saver.name": "Pechincha",
+    "skill.saver.about": "Melhorias custam 6% menos por grau.",
+    "skill.scholar.name": "Estudioso",
+    "skill.scholar.about": "6% mais XP por grau.",
+    "skill.luck.name": "Sortudo",
+    "skill.luck.about": "Escamas douradas aparecem mais.",
+    "skill.charm.name": "Provocar",
+    "skill.charm.about": "Os peixes se exibem mais, então ficam mais fáceis de acertar.",
+    "level.101.title": "Cozinha da meia-noite",
+    "level.101.hint": "Que escuro! A luz segue a sua faca.",
+    "level.102.title": "Banquete de dois chefões",
+    "level.102.hint": "Dois chefões, uma tábua. Boa sorte!",
+    "knife.kho.name": "Faca de peixe seco",
+    "knife.kho.about": "Um peixe para cortar peixes. Eles riem tanto que nem desviam.",
+    "find.duck": "Patinho de borracha",
+    "find.bottle": "Garrafa com uma carta",
+    "book.fish": "Peixes",
+    "book.dishes": "Pratos",
+    "book.dishes.count": "%d de %d pratos feitos",
+    "book.dish.unknown": "Ainda não feito",
+    "book.secrets": "A página ???",
+    "book.secrets.count": "%d de %d segredos achados",
+    "secret.found": "Segredo: %@",
+    "secret.reward": "+%d XP, +%d escamas",
+    "won.mercy": "O chefão faz uma reverência para agradecer",
+    "secret.golden.name": "A perca dourada",
+    "secret.golden.riddle": "Nenhum erro nas suas mãos? Vá ver a perca.",
+    "secret.ghost.name": "O bagre fantasma",
+    "secret.ghost.riddle": "Perca e perca de noite, e a pena aparece.",
+    "secret.pearl.name": "A carpa pérola",
+    "secret.pearl.riddle": "Quatro cortes perfeitos e a dama surge no próximo jogo.",
+    "secret.punk.name": "A cabeça-de-cobra punk",
+    "secret.punk.riddle": "Um rebelde do mercado do rio só sai no modo Casca-grossa.",
+    "secret.mercy.name": "Coração de ouro",
+    "secret.mercy.riddle": "E se a faca ficar parada por muito, muito tempo?",
+    "secret.bossMercy.name": "O outro final",
+    "secret.bossMercy.riddle": "O chefão também tem coração. Precisa mesmo cortar?",
+    "secret.midnight.name": "Cozinha da meia-noite",
+    "secret.midnight.riddle": "Junte oito segredos e uma cozinha escura se abre.",
+    "secret.feast.name": "Banquete de dois chefões",
+    "secret.feast.riddle": "Vença o chefão no modo Casca-grossa e haverá banquete.",
+    "secret.driedFish.name": "A faca de peixe seco",
+    "secret.driedFish.riddle": "Deixe o peixe dar três mordidas e então vença. Eles lembram.",
+    "secret.hotSour.name": "A receita do caldo azedo",
+    "secret.hotSour.riddle": "Tomate, limão, pimenta: faltou um e não é sopa.",
+    "secret.dipping.name": "O molho da família",
+    "secret.dipping.riddle": "O pote proibido, um pouco de cebola, ervas. Delícia!",
+    "secret.salad.name": "O chef de saladas",
+    "secret.salad.riddle": "Como chamar quem corta seis legumes em vez de peixe?",
+    "secret.lumberjack.name": "O lenhador",
+    "secret.lumberjack.riddle": "Oito cortes seguidos só acertaram madeira. E você vence!",
+    "secret.lastChop.name": "O último corte",
+    "secret.lastChop.riddle": "Vença sem nada sobrando. Que susto!",
+    "secret.flawless.name": "A mão mágica",
+    "secret.flawless.riddle": "Da fase 10 em diante, alguém que nunca erra?",
+    "secret.lightning.name": "Relâmpago",
+    "secret.lightning.riddle": "A partir da fase 9, termine em menos de 9 segundos.",
+    "secret.showman.name": "O showman",
+    "secret.showman.riddle": "Cinco truques diferentes em um jogo. Aplausos!",
+    "secret.spiller.name": "Rei do molho derramado",
+    "secret.spiller.riddle": "O pote diz não. Quem corta três?",
+    "secret.lefty.name": "Time da esquerda",
+    "secret.lefty.riddle": "Quem precisa da metade direita da tábua? Você não.",
+    "secret.monk.name": "O mestre zen",
+    "secret.monk.riddle": "Respire por trinta segundos. Depois, seu primeiro corte.",
+    "secret.comeback.name": "Mais duro que o peixe",
+    "secret.comeback.riddle": "Perca uma fase dez vezes seguidas e depois vença.",
+    "secret.duck.name": "Amigo do patinho",
+    "secret.duck.riddle": "Alguém boia pelo mapa e ninguém nunca cutuca.",
+    "secret.bottle.name": "Uma carta do rio",
+    "secret.bottle.riddle": "O rio mandou uma carta. Você abriu?",
+    "secret.tickle.name": "Cócegas nos peixes",
+    "secret.tickle.riddle": "O peixe do menu também sente cócegas, sabia?",
+    "secret.knock.name": "Batendo na porta do chefão",
+    "secret.knock.riddle": "No livro, bata dez vezes na maior sombra."
+  },
+  "taunts": {
+    "ro.near": [
+      "Nada! Muito lento!",
+      "Hihi, fez cócegas!",
+      "Quase! Que pena!",
+      "Ui, uma brisinha!"
+    ],
+    "ro.miss": [
+      "Tô aqui! Agora aqui! Agora aqui!",
+      "Você deu uma surra no ar!",
+      "Lugar errado! Tente todos!"
+    ],
+    "ro.streak": [
+      "%d! Eu conto mais, vai!",
+      "%d erros! Ganho prêmio?"
+    ],
+    "ro.again": [
+      "Já vi! Próximo!",
+      "Reprise! Vaia!"
+    ],
+    "ro.feint": [
+      "Falso! Falsíssimo!",
+      "Nem pisquei! Não consigo!"
+    ],
+    "ro.fooled": [
+      "Peguei! Eu tava bem!",
+      "Melhor soneca! Zero minutos!"
+    ],
+    "ro.bored": [
+      "Alô? A gente ainda joga?",
+      "Dou voltas enquanto você pensa!"
+    ],
+    "ro.steal": [
+      "Hora do lanche! O seu virou meu!",
+      "Achou, comeu!"
+    ],
+    "ro.retry": [
+      "Rodada %d! Já aqueci!",
+      "Voltou! Oba! Má ideia!"
+    ],
+    "ro.perfect": [
+      "Uau! Você tem terceira mão?",
+      "Ei! Eu ainda tava rindo!"
+    ],
+    "ro.hurt": [
+      "Ai! Que grosso!",
+      "Tá, ai. Ainda tô ganhando!"
+    ],
+    "ro.last": [
+      "Escorreguei! Não vale!",
+      "Peraí, melhor de três?"
+    ],
+    "ro.lost": [
+      "Ganhei! Ganhei! Ganhei!",
+      "Mais %d golpes e era seu!"
+    ],
+    "ro.close": [
+      "Um golpe! Um só! Hihi!"
+    ],
+    "loc.near": [
+      "Belo abano. Tem velocidade menor?",
+      "Você corta como quem espanta mosca.",
+      "Quase não vale. Anota aí.",
+      "Quase me pegou. Quase. Anote."
+    ],
+    "loc.miss": [
+      "O que a tábua te fez?",
+      "Assinando o nome aí embaixo?",
+      "Fiquei parado e você errou igual.",
+      "Corajoso, cortar o chão."
+    ],
+    "loc.streak": [
+      "%d erros. Isso não é azar, parceiro.",
+      "%d seguidos! Alguém traz uma câmera.",
+      "São %d. A tábua quer advogado."
+    ],
+    "loc.again": [
+      "Mesmo truque? Já tenho a camiseta.",
+      "Você tem um golpe, eu tenho seu número.",
+      "Eu disse. Tente com a outra mão."
+    ],
+    "loc.feint": [
+      "Era pra me assustar?",
+      "Já vi colher mais assustadora.",
+      "Chega de abanar e corta."
+    ],
+    "loc.fooled": [
+      "Devia cobrar pela atuação.",
+      "Caiu? Caiu mesmo!",
+      "Nunca confie num peixe."
+    ],
+    "loc.bored": [
+      "Sem pressa. Eu só envelheço.",
+      "Nesse ritmo viro peixe seco.",
+      "Quer que eu suba no prato?"
+    ],
+    "loc.bowl": [
+      "Quebrou, pagou.",
+      "Toc, toc. É uma tigela."
+    ],
+    "loc.steal": [
+      "Põe na minha conta.",
+      "Eu como de graça. Regra da casa."
+    ],
+    "loc.retry": [
+      "Tentativa %d. Você é mais teimoso que eu.",
+      "Voltou pelo autógrafo?",
+      "Você de novo? Errar é sua tradição."
+    ],
+    "loc.perfect": [
+      "Ei, quem te ensinou isso?",
+      "Sorte. Eu disse sorte."
+    ],
+    "loc.scratch": [
+      "Um arranhão. Um pouco mais pra esquerda.",
+      "Já levei pior de tampinha de garrafa."
+    ],
+    "loc.hurt": [
+      "Só isso?",
+      "Tá, doeu. Não conta pra ninguém.",
+      "Eu coleciono. Tem mais?"
+    ],
+    "loc.last": [
+      "Tá, você ganhou. Não posta.",
+      "Fiquei sem café da manhã, só isso."
+    ],
+    "loc.lost": [
+      "Faltaram %d golpes. Quase vizinhos.",
+      "Vá afiar isso. Eu espero.",
+      "A casa vence. A casa sou eu."
+    ],
+    "loc.close": [
+      "Um golpe! Durma bem hoje!",
+      "Mais. Um. Golpe. Ui, dói."
+    ],
+    "loc.salad": [
+      "Ótima salada. Volto mais tarde?",
+      "Agora você é o da salada?"
+    ],
+    "tre.near": [
+      "“Perto” é o jeito educado de “errado”.",
+      "Sua mira precisa de nota de rodapé.",
+      "Aviso à turma: não há peixe ali."
+    ],
+    "tre.miss": [
+      "Lição um: corte onde o peixe está.",
+      "Teoria curiosa. Errada, mas curiosa.",
+      "Pulou a leitura de novo?"
+    ],
+    "tre.streak": [
+      "%d respostas erradas. Eram duas opções.",
+      "%d erros. Corrijo em curva. Bem íngreme."
+    ],
+    "tre.again": [
+      "Repetir o erro não é treino.",
+      "Esse truque é da edição antiga."
+    ],
+    "tre.feint": [
+      "Tenho estabilidade. Não pisco.",
+      "Meio ponto pela atuação."
+    ],
+    "tre.fooled": [
+      "Tema de hoje: não confie em peixe.",
+      "Era prova surpresa. Você se surpreendeu."
+    ],
+    "tre.bored": [
+      "Entregando a prova em branco?",
+      "Me acorde quando a prova começar.",
+      "Dúvidas? Algum corte?"
+    ],
+    "tre.slow": [
+      "%d segundos. O arroz já ficou pronto.",
+      "%d segundos. Me aposentei duas vezes."
+    ],
+    "tre.retry": [
+      "Tentativa %d. Admiro a papelada.",
+      "De volta à aula. Primeira fila."
+    ],
+    "tre.perfect": [
+      "Hm. Correto. De quem você colou?",
+      "Nota máxima. Dói dizer."
+    ],
+    "tre.scratch": [
+      "Fora do centro. Revise geometria.",
+      "A linha do meio. Fica no meio."
+    ],
+    "tre.hurt": [
+      "Ai! Isso não estava na matéria!",
+      "Correto. Agora mostre o cálculo."
+    ],
+    "tre.last": [
+      "O aluno vira... malcriado...",
+      "Aula encerrada!"
+    ],
+    "tre.lost": [
+      "Faltaram %d golpes. Recuperação.",
+      "Reprovado. A biblioteca abre às nove."
+    ],
+    "tre.close": [
+      "A um golpe da aprovação. Que didático."
+    ],
+    "chep.near": [
+      "Cuidado! Acabei de polir as escamas.",
+      "Querido, minha cauda é frágil!",
+      "Fotos, sim. Tocar, não."
+    ],
+    "chep.miss": [
+      "Ofuscou? Acontece.",
+      "Não jogue faca na artista.",
+      "Tem ingresso pra esse corte?"
+    ],
+    "chep.streak": [
+      "%d erros e nem uma escama fora do lugar.",
+      "%d erros. Você só quer ficar olhando."
+    ],
+    "chep.again": [
+      "Esse golpe de novo? Moda passada.",
+      "Coleção de uma peça só. Corajoso."
+    ],
+    "chep.feint": [
+      "Era corte ou tchau?",
+      "Sem graça. De novo, do início."
+    ],
+    "chep.fooled": [
+      "E corta! Aplausos, por favor.",
+      "Desmaiei lindamente, né?"
+    ],
+    "chep.bored": [
+      "Olhar é de graça, querido.",
+      "Danço até você se decidir."
+    ],
+    "chep.steal": [
+      "Uma guarnição para a estrela."
+    ],
+    "chep.retry": [
+      "Meu maior fã, visita %d!",
+      "Voltou pro bis? Claro."
+    ],
+    "chep.perfect": [
+      "Enfim, um corte com bom gosto.",
+      "Esse sim era digno de mim."
+    ],
+    "chep.scratch": [
+      "Minhas escamas! Tragam o polidor!",
+      "Isso foi alta-costura, seu bruto!"
+    ],
+    "chep.hurt": [
+      "Ai! No rosto não!",
+      "Meu estilista vai ficar sabendo!"
+    ],
+    "chep.last": [
+      "Me sirvam num prato elegante...",
+      "Meu lado esquerdo... é o melhor..."
+    ],
+    "chep.lost": [
+      "Cortinas! Que público lindo.",
+      "Faltaram %d golpes. Beleza não se toca."
+    ],
+    "chep.close": [
+      "Um golpe! Como derrubar o sorvete!"
+    ],
+    "ho.near": [
+      "Isso é faca ou palito?",
+      "Que brisa boa. O campeão aprova.",
+      "Desviei com meia barbatana!"
+    ],
+    "ho.miss": [
+      "Sou do tamanho de uma mesa! Uma mesa!",
+      "Como se erra tudo isso?",
+      "Rapazes, venham ver! De novo!"
+    ],
+    "ho.streak": [
+      "%d erros. Novo recorde da feira!",
+      "Eu ficaria parado mais %d."
+    ],
+    "ho.again": [
+      "Vendi esse truque pra uma sardinha.",
+      "Algo novo? O campeão bocejou."
+    ],
+    "ho.feint": [
+      "Me assustar? Eu assusto o mar!",
+      "Faca falsa, chef falso."
+    ],
+    "ho.fooled": [
+      "Eu? Cansado? Sonha!",
+      "Minha bandeira branca é o lenço!"
+    ],
+    "ho.bored": [
+      "Com medo? Eu também teria.",
+      "Conto até três. Um... que preguiça."
+    ],
+    "ho.slow": [
+      "%d segundos. Tirei uma boa soneca.",
+      "Seu fogão já desistiu de você!"
+    ],
+    "ho.retry": [
+      "Tentativa %d! Seu cartão fidelidade!",
+      "Seu lugar ainda tá quente! Senta!",
+      "Trouxe outra faca! Que gostoso!"
+    ],
+    "ho.perfect": [
+      "Peraí! De onde saiu ISSO?",
+      "Hmpf. O campeão vai lembrar de você."
+    ],
+    "ho.scratch": [
+      "Massagem? Mais forte, por favor!",
+      "Leva uma escama. Tenho milhares."
+    ],
+    "ho.hurt": [
+      "Ai! Quem disse pra cortar de verdade?",
+      "Bom! AGORA o campeão começa!",
+      "Sorte! Eu disse que foi sorte!"
+    ],
+    "ho.last": [
+      "Impossível... o campeão... perde...",
+      "Não contem pros rapazes..."
+    ],
+    "ho.few": [
+      "Restam %d cortes. Guardando pro inverno?"
+    ],
+    "ho.lost": [
+      "Continuo campeão! Cadê meu aplauso?",
+      "Faltaram %d golpes. Um oceano inteiro!"
+    ],
+    "ho.close": [
+      "Um golpe! Tô tremendo... de rir!",
+      "Me restava um fôlego. Já irritou?"
+    ],
+    "any.near": [
+      "Até seus erros ficam bonitos!",
+      "Essa faca tem medo de água?"
+    ],
+    "any.miss": [
+      "Acerto em cheio! Na tábua!",
+      "Não tem ninguém em casa!"
+    ],
+    "any.streak": [
+      "%d erros. Segure a faca com cuidado."
+    ],
+    "any.again": [
+      "Eu vi vindo!",
+      "Mesmo truque, mesmo resultado!"
+    ],
+    "any.feint": [
+      "Não colou!",
+      "Muito balanço, nada de corte!"
+    ],
+    "any.fooled": [
+      "Foi fácil demais!",
+      "Quem dorme com um olho aberto? Eu!"
+    ],
+    "any.bored": [
+      "Tem alguém com faca aí?",
+      "Corte já! Oferta especial!"
+    ],
+    "any.bowl": [
+      "Toc! Ninguém em casa!",
+      "Tigela um, faca zero!"
+    ],
+    "any.spill": [
+      "O molho bom! Seu monstro!",
+      "Cheirinho bom! Agora é pista de patinação!"
+    ],
+    "any.slow": [
+      "%d segundos. Os convidados saíram!",
+      "Depressa, a água secou!"
+    ],
+    "any.woke": [
+      "Eu tava tonto e você errou. Valeu!",
+      "Acordei! Que faca barulhenta!",
+      "Cedo demais! Já acordei!"
+    ],
+    "any.steal": [
+      "Nham! Tem mais?",
+      "Isso é minha taxa de desvio!"
+    ],
+    "any.retry": [
+      "Rodada %d! Já aqueceu?",
+      "Já não perdeu o bastante?"
+    ],
+    "any.back": [
+      "Aonde você foi? Se escondeu?",
+      "Achei que tinha fugido!",
+      "Bom intervalo? Ótimo. Agora erre de novo!"
+    ],
+    "any.perfect": [
+      "Hã... foi de propósito?",
+      "Peraí, mostra isso em câmera lenta!"
+    ],
+    "any.scratch": [
+      "Só um arranhão. Agora tô emburrado!",
+      "Bem na beirada? Quem faz isso!"
+    ],
+    "any.hurt": [
+      "Ai! Que sorte!",
+      "Isso doeu mesmo!"
+    ],
+    "any.last": [
+      "Eu devia ter sido peixe de aquário...",
+      "Pouco sal, por favor..."
+    ],
+    "any.few": [
+      "Cortes restantes: %d. Nervoso?",
+      "Contagem regressiva! Cortes: %d!"
+    ],
+    "any.lost": [
+      "Sem cortes! Faltavam %d golpes.",
+      "Vá lavar a tábua. O show acabou!"
+    ],
+    "any.close": [
+      "Faltou um golpe! Que drama!",
+      "Foi a um golpe! Hihi!"
+    ],
+    "any.help": [
+      "Nado um pouco mais devagar?",
+      "Aw. Quer que eu pegue leve?",
+      "Precisa de boia? É de graça!"
+    ],
+    "any.finally": [
+      "Hã? Você me acertou? Quem foi?",
+      "Não... não pode ser... faz de novo!",
+      "..."
+    ],
+    "any.salad": [
+      "Festa da salada? Guarda uma tigela!",
+      "Tomate não desvia, sabia?"
+    ],
+    "any.spared": [
+      "Não vai cortar? Então eu vou!",
+      "Que gentil! Vamos nadar um dia!"
+    ],
+    "bold.near": [
+      "Tanta mira pra isso?",
+      "Desviei bocejando!",
+      "Use isso pra passar manteiga!"
+    ],
+    "bold.miss": [
+      "Venda a faca. Compre macarrão.",
+      "A tábua tá perdendo, mas você mais!",
+      "Até a salada escaparia!"
+    ],
+    "bold.streak": [
+      "%d! A lenha já tá pronta?",
+      "%d erros. Emoldure e pendure!",
+      "Erro %d, tão ruim quanto o primeiro!"
+    ],
+    "bold.again": [
+      "Sem ideias? Pode falar!",
+      "Apertando o mesmo botão? Fofo!"
+    ],
+    "bold.feint": [
+      "Quanto drama. Quantas cadeiras vazias.",
+      "Os camarões estão rindo de você!"
+    ],
+    "bold.fooled": [
+      "Armadilha enorme e você entra!",
+      "Também te vendo uma ponte!",
+      "Soneca falsa, queda de verdade!"
+    ],
+    "bold.bored": [
+      "Faca pesada? Eu seguro!",
+      "Viro de costas e você ainda erra!"
+    ],
+    "bold.bowl": [
+      "Procurando ouro aí dentro?",
+      "Você é melhor com tigela que com peixe!"
+    ],
+    "bold.spill": [
+      "Pra que temperar a tábua? Tempere a mim!"
+    ],
+    "bold.slow": [
+      "%d segundos! Eu poria ovos!",
+      "Seus convidados foram de pizza!"
+    ],
+    "bold.woke": [
+      "Servido no prato e você derrubou!",
+      "Eu tava deitado! E você errou!"
+    ],
+    "bold.retry": [
+      "Tentativa %d. A tábua pediu folga!",
+      "Ainda tão confiante? Adoro!"
+    ],
+    "bold.few": [
+      "Restam %d cortes. Vai sentir saudade!"
+    ],
+    "bold.lost": [
+      "Derrotado pelo almoço! Que tal?",
+      "Eu seria melhor chef que você!",
+      "Faltaram %d. Sentiu que era perto?"
+    ],
+    "bold.close": [
+      "Um golpe! Ninguém vai acreditar!",
+      "Um golpe! Pense em mim hoje à noite!"
+    ],
+    "bold.salad": [
+      "Agora implica com legume?"
+    ],
+    "soft.near": [
+      "Quase!",
+      "Tão perto!"
+    ],
+    "soft.miss": [
+      "Aqui!",
+      "Tente de novo!"
+    ],
+    "soft.streak": [
+      "Calma. Espere eu pousar!"
+    ],
+    "soft.again": [
+      "Tente outro truque!"
+    ],
+    "soft.feint": [
+      "Ainda sem susto!"
+    ],
+    "soft.fooled": [
+      "Eu só tava fingindo!"
+    ],
+    "soft.bored": [
+      "Depois de você!"
+    ],
+    "soft.bowl": [
+      "Cuidado com a tigela!"
+    ],
+    "soft.spill": [
+      "Ops, lá se foi o molho!"
+    ],
+    "soft.slow": [
+      "Sem pressa!"
+    ],
+    "soft.woke": [
+      "Acordei de novo!"
+    ],
+    "soft.retry": [
+      "Vamos de novo!",
+      "Dessa vez vai ser melhor!"
+    ],
+    "soft.back": [
+      "Que bom te ver de volta!"
+    ],
+    "soft.perfect": [
+      "Maravilhoso!",
+      "Lindo!"
+    ],
+    "soft.scratch": [
+      "Mire no meio!"
+    ],
+    "soft.hurt": [
+      "Ai, você me pegou!"
+    ],
+    "soft.last": [
+      "Você tem muito talento!"
+    ],
+    "soft.few": [
+      "Cortes restantes: %d!"
+    ],
+    "soft.lost": [
+      "Golpes que faltam: %d!"
+    ],
+    "soft.close": [
+      "Faltou só um golpe!"
+    ],
+    "soft.help": [
+      "Nado um pouquinho mais devagar?"
+    ],
+    "soft.finally": [
+      "Você conseguiu!"
+    ],
+    "soft.salad": [
+      "Que verduras lindas!"
+    ],
+    "soft.spared": [
+      "Valeu por me soltar!"
+    ],
+    "soft.steal": [
+      "Posso pegar este pedaço?"
+    ]
+  }
+}

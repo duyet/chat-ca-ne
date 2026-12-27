@@ -1,0 +1,886 @@
+{
+  "text": {
+    "back": "返回",
+    "board.label": "砧板。点按下刀，拖动移动刀。",
+    "menu.subtitle": "有本事来砍我！",
+    "menu.play": "玩第 %d 关",
+    "menu.levels": "关卡",
+    "menu.practice": "练习",
+    "menu.knives": "刀坊",
+    "menu.book": "鱼图鉴",
+    "levels.title": "关卡",
+    "level.number": "第 %d 关",
+    "level.locked": "未解锁",
+    "hard.name": "硬核",
+    "hard.about": "刀数更少，鱼更快",
+    "stars.count": "%d/%d 星",
+    "points.count": "%d 分",
+    "misses.count": "失手 %d 次",
+    "chops.left": "剩 %d 刀",
+    "scales.count": "%d 片鱼鳞",
+    "seconds": "%@ 秒",
+    "practice.title": "练习砧板",
+    "practice.locked": "第 %d 关解锁",
+    "practice.done": "练过 %d 次",
+    "pause.title": "暂停",
+    "button.resume": "继续",
+    "button.retry": "再来",
+    "button.menu": "菜单",
+    "button.next": "下一关",
+    "button.revenge": "报仇！",
+    "button.help": "鱼慢点",
+    "button.share": "分享",
+    "won.title": "拿下！",
+    "won.record": "新纪录！",
+    "won.last": "真大厨！",
+    "won.spared": "你放了这条鱼！",
+    "won.newDish": "新菜",
+    "won.levelUp": "厨师 %d 级：多 1 点技能！",
+    "goal.win": "通关",
+    "goal.misses": "失手 ≤ %d",
+    "goal.score": "≥ %d 分",
+    "lost.close": "就差一刀！",
+    "lost.missing": "还差 %d 刀！",
+    "lost.tally": "累计失手：%d · 最长连败：%d",
+    "share.won": "我通过了第 %d 关，得了 %d 分！",
+    "share.tally": "累计失手：%d · 最长连败：%d",
+    "near.gap": "差了 %d 毫米",
+    "near.off": "偏了 %d 毫米",
+    "near.late": "慢了 %@ 秒",
+    "near.early": "快了 %@ 秒",
+    "cook.level": "厨师 %d 级 · %@",
+    "cook.title.0": "洗碗工",
+    "cook.title.1": "帮厨",
+    "cook.title.2": "刮鳞工",
+    "cook.title.3": "菜市砍手",
+    "cook.title.4": "夜市摊主",
+    "cook.title.5": "酸汤大师",
+    "cook.title.6": "主厨",
+    "cook.title.7": "后厨老大",
+    "cook.title.8": "黑鱼的噩梦",
+    "cook.title.9": "河上传奇",
+    "knives.title": "刀坊",
+    "knives.chosen": "使用中",
+    "knives.choose": "用这把",
+    "knives.locked": "厨师 %d 级解锁",
+    "knife.thep.name": "钢刀",
+    "knife.thep.about": "均衡。最适合完美一刀。",
+    "knife.tre.name": "竹柄砍刀",
+    "knife.tre.about": "又慢又重，专砸碗。",
+    "knife.vang.name": "金刀",
+    "knife.vang.about": "又快又薄，假动作更多。",
+    "settings.title": "设置",
+    "settings.music": "音乐",
+    "settings.sound": "音效",
+    "settings.voices": "鱼的声音",
+    "settings.haptics": "震动",
+    "settings.language": "语言",
+    "settings.sass": "鱼要怎么说话？",
+    "settings.private": "一切只存在本机。无网络，无广告。",
+    "settings.saveFailed": "保存失败。请检查设备剩余空间。",
+    "sass.polite": "有礼貌",
+    "sass.polite.about": "乖乖鱼，只说好话。",
+    "sass.cheeky": "皮一下",
+    "sass.cheeky.about": "爱逗你的鱼。",
+    "sass.unbearable": "受不了",
+    "sass.unbearable.about": "可别说我们没提醒你。",
+    "setting.home": "家里",
+    "setting.river": "河边菜市",
+    "setting.stall": "夜市摊",
+    "setting.tet": "Tết 厨房",
+    "setting.restaurant": "餐馆",
+    "book.title": "鱼图鉴",
+    "book.dodge": "怎么躲",
+    "book.tip": "窍门",
+    "book.unknown": "还没抓到",
+    "book.locked": "抓到一次，才知道它怎么躲。",
+    "book.levels": "出现在第 %@ 关",
+    "fish.ro.name": "攀鲈",
+    "fish.ro.who": "个头小，动作快，一刻不停。",
+    "fish.ro.dodge": "直接从刀下蹦开。",
+    "fish.ro.tip": "到了边上，它得从刀边蹦回来。",
+    "fish.loc.name": "黑鱼",
+    "fish.loc.who": "硬得像钉子，贴着创可贴还笑。",
+    "fish.loc.dodge": "头朝前，滑出老远。",
+    "fish.loc.tip": "把刀放在它头对着的地方等。",
+    "fish.tre.name": "鲶鱼",
+    "fish.tre.who": "老讲师，句句都是教训。",
+    "fish.tre.dodge": "蹦出去，又蹦回来。",
+    "fish.tre.tip": "别追。留在它原来的位置。",
+    "fish.chep.name": "鲤鱼",
+    "fish.chep.who": "爱跳高给人看的大明星。",
+    "fish.chep.dodge": "跳起来，落回原地。",
+    "fish.chep.tip": "别急。等它落地再砍。",
+    "fish.ho.name": "鲃老大",
+    "fish.ho.who": "菜市最大的，戴着棕叶帽。",
+    "fish.ho.dodge": "招式齐全，还有震动砧板的甩尾。",
+    "fish.ho.tip": "它蓄力时，用重砍拦住它。",
+    "technique.feint.name": "假动作",
+    "technique.feint.how": "把刀冲向鱼，但别松手！",
+    "technique.feint.call": "骗到了！",
+    "technique.perfect.name": "完美一刀",
+    "technique.perfect.how": "鱼一落地就砍！",
+    "technique.perfect.call": "完美！",
+    "technique.angled.name": "斜砍",
+    "technique.angled.how": "鱼斜着？横着划过它的身子！",
+    "technique.angled.call": "好角度！",
+    "technique.heavy.name": "重砍",
+    "technique.heavy.how": "按住直到圈闭合，再松手！",
+    "technique.heavy.call": "重击！",
+    "technique.double.name": "接住弹跳",
+    "technique.double.how": "它蹦两下：在两次落地之间下刀！",
+    "technique.double.call": "弹跳中截住！",
+    "technique.corner.name": "逼到角落",
+    "technique.corner.how": "把鱼赶到边上，无路可逃！",
+    "technique.corner.call": "无处可逃！",
+    "technique.slice.name": "长划",
+    "technique.slice.how": "一刀划过两条鱼，或蔬菜加鱼！",
+    "technique.slice.call": "划得顺！",
+    "level.1.title": "初次蹦跶",
+    "level.1.hint": "等它晕了，再砍中间！",
+    "level.2.title": "灵巧小鲈",
+    "level.3.title": "鱼配青菜",
+    "level.3.hint": "蔬菜也能砍，有奖励！",
+    "level.4.title": "双鱼麻烦",
+    "level.4.hint": "同时两条。一条一条来！",
+    "level.5.title": "长长一滑",
+    "level.6.title": "油洒了",
+    "level.6.hint": "好滑！别砍到酱罐！",
+    "level.7.title": "躲猫猫",
+    "level.8.title": "高峰时段",
+    "level.8.hint": "一条蹦，一条滑。盯紧了！",
+    "level.9.title": "蹦蹦蹦",
+    "level.10.title": "烟雾与鱼鳍",
+    "level.10.hint": "在烟里跟住影子。",
+    "level.11.title": "装睡大王",
+    "level.11.hint": "小心假睡！它睁着一只眼。",
+    "level.12.title": "偷菜贼",
+    "level.12.hint": "有些鱼会偷你的配菜！",
+    "level.13.title": "舞者",
+    "level.14.title": "虚晃一枪",
+    "level.14.hint": "它往这边看，却往那边跳。",
+    "level.15.title": "无路可逃",
+    "level.16.title": "除夕夜",
+    "level.16.hint": "碗会动，鱼躲在后面！",
+    "level.17.title": "开张大吉",
+    "level.18.title": "晚餐高峰",
+    "level.18.hint": "夜晚忙，鱼也精。沉住气！",
+    "level.19.title": "三条太挤",
+    "level.19.hint": "三条一起。先砍晕的那条！",
+    "level.20.title": "大老板",
+    "level.20.hint": "老板蓄力时，狠狠砍！",
+    "dish.ro-plain": "香酥攀鲈",
+    "dish.loc-plain": "稻草烤黑鱼",
+    "dish.tre-plain": "炭烤鲶鱼",
+    "dish.chep-plain": "金黄炸鲤鱼",
+    "dish.ho-plain": "清蒸整条大鲃",
+    "dish.ro-hot": "胡椒焖攀鲈",
+    "dish.loc-hot": "椒盐黑鱼",
+    "dish.tre-hot": "香茅辣鲶鱼",
+    "dish.chep-hot": "高良姜焖鲤鱼",
+    "dish.ho-hot": "麻辣大鲃火锅",
+    "dish.ro-sour": "酸汤攀鲈",
+    "dish.loc-sour": "酸汤黑鱼",
+    "dish.tre-sour": "酸汤鲶鱼",
+    "dish.chep-sour": "酸菜鲤鱼",
+    "dish.ho-sour": "酸汤大鲃火锅",
+    "dish.ro-fresh": "攀鲈青菜汤",
+    "dish.loc-fresh": "黑鱼香草粥",
+    "dish.tre-fresh": "凉拌鲶鱼",
+    "dish.chep-fresh": "鲤鱼莳萝粥",
+    "dish.ho-fresh": "姜葱大鲃",
+    "dish.ro-rich": "砂锅攀鲈",
+    "dish.loc-rich": "砂锅黑鱼",
+    "dish.tre-rich": "姜汁鱼露鲶鱼",
+    "dish.chep-rich": "豆酱鲤鱼",
+    "dish.ho-rich": "椰汁焖大鲃",
+    "knives.upgrades": "已升级 %d/%d",
+    "knives.upgrade": "升级",
+    "knives.best": "已是最强！",
+    "knives.speed": "速度",
+    "knives.aim": "准头",
+    "knives.power": "力道",
+    "knives.trick": "假动作",
+    "percent": "百分之 %d",
+    "cook.page": "厨师",
+    "skill.points": "%d 点",
+    "skill.rank": "第 %d/%d 阶",
+    "skill.train": "学习",
+    "skill.forget": "重来",
+    "branch.hands": "手",
+    "branch.eyes": "眼",
+    "branch.kitchen": "厨房",
+    "skill.quick.name": "迅捷",
+    "skill.quick.about": "每阶下刀快 2%。",
+    "skill.steady.name": "稳当",
+    "skill.steady.about": "每阶中线宽 3%。",
+    "skill.strong.name": "强劲",
+    "skill.strong.about": "重砍落得更快。",
+    "skill.nimble.name": "灵活",
+    "skill.nimble.about": "每阶收刀快 4%。",
+    "skill.spare.name": "备用刀",
+    "skill.spare.about": "每阶每关多 1 刀。",
+    "skill.focus.name": "专注",
+    "skill.focus.about": "完美一刀的时间多一点。",
+    "skill.patience.name": "耐心",
+    "skill.patience.about": "连击持续更久。",
+    "skill.stagger.name": "眩晕",
+    "skill.stagger.about": "被逼角的鱼晕得更久。",
+    "skill.trickster.name": "滑头",
+    "skill.trickster.about": "每阶每条鱼多上当 1 次假动作。",
+    "skill.glimpse.name": "一瞥",
+    "skill.glimpse.about": "隐约显示鱼想落的位置。",
+    "skill.flavour.name": "风味",
+    "skill.flavour.about": "每阶分数多 4%。",
+    "skill.saver.name": "砍价",
+    "skill.saver.about": "每阶升级便宜 6%。",
+    "skill.scholar.name": "好学",
+    "skill.scholar.about": "每阶经验多 6%。",
+    "skill.luck.name": "走运",
+    "skill.luck.about": "金鳞更常出现。",
+    "skill.charm.name": "回敬",
+    "skill.charm.about": "鱼炫耀得更久，更好砍。",
+    "level.101.title": "午夜厨房",
+    "level.101.hint": "好黑！灯跟着你的刀走。",
+    "level.102.title": "双王宴",
+    "level.102.hint": "两个老板，一块砧板。祝你好运！",
+    "knife.kho.name": "咸鱼刀",
+    "knife.kho.about": "以鱼砍鱼。它们笑得太狠，忘了躲。",
+    "find.duck": "橡皮鸭",
+    "find.bottle": "漂流瓶",
+    "book.fish": "鱼",
+    "book.dishes": "菜",
+    "book.dishes.count": "已做 %d/%d 道菜",
+    "book.dish.unknown": "还没做过",
+    "book.secrets": "??? 页",
+    "book.secrets.count": "已发现 %d/%d 个秘密",
+    "secret.found": "秘密：%@",
+    "secret.reward": "+%d 经验，+%d 鱼鳞",
+    "won.mercy": "老板鞠躬道谢",
+    "secret.golden.name": "金鲈",
+    "secret.golden.riddle": "手上一刀没失手？去看看那条鲈鱼。",
+    "secret.ghost.name": "幽灵鲶鱼",
+    "secret.ghost.riddle": "夜市里输了又输，怜悯就会来。",
+    "secret.pearl.name": "珍珠鲤",
+    "secret.pearl.riddle": "四次完美一刀，下一局这位小姐就登场。",
+    "secret.punk.name": "朋克黑鱼",
+    "secret.punk.riddle": "河边菜市的叛逆鱼，只在硬核模式现身。",
+    "secret.mercy.name": "金子般的心",
+    "secret.mercy.riddle": "要是刀静静躺着，躺很久很久呢？",
+    "secret.bossMercy.name": "另一种结局",
+    "secret.bossMercy.riddle": "老板也有心。你非砍不可吗？",
+    "secret.midnight.name": "午夜厨房",
+    "secret.midnight.riddle": "集齐八个秘密，一间黑厨房就会打开。",
+    "secret.feast.name": "双王宴",
+    "secret.feast.riddle": "用硬核模式打败老板，就有一场盛宴。",
+    "secret.driedFish.name": "咸鱼刀",
+    "secret.driedFish.riddle": "让鱼吃三口再获胜。它们都记得。",
+    "secret.hotSour.name": "酸汤秘方",
+    "secret.hotSour.riddle": "番茄、青柠、辣椒：少一样就不是汤。",
+    "secret.dipping.name": "家传蘸酱",
+    "secret.dipping.riddle": "禁忌的罐子，加点葱，加点香草。好吃！",
+    "secret.salad.name": "沙拉大厨",
+    "secret.salad.riddle": "砍了六样蔬菜的鱼厨，该叫什么？",
+    "secret.lumberjack.name": "伐木工",
+    "secret.lumberjack.riddle": "连砍八刀，全砍在木头上。居然还赢了！",
+    "secret.lastChop.name": "最后一刀",
+    "secret.lastChop.riddle": "一刀不剩时获胜。心脏都要停了！",
+    "secret.flawless.name": "神之手",
+    "secret.flawless.riddle": "第 10 关起，真有人一刀不失手吗？",
+    "secret.lightning.name": "闪电",
+    "secret.lightning.riddle": "第 9 关起，9 秒内搞定。",
+    "secret.showman.name": "表演家",
+    "secret.showman.riddle": "一局用五种不同招式。掌声！",
+    "secret.spiller.name": "洒酱高手",
+    "secret.spiller.riddle": "罐子说不要。谁会砍三个？",
+    "secret.lefty.name": "左边队",
+    "secret.lefty.riddle": "谁需要右半边砧板？你不需要。",
+    "secret.monk.name": "禅师",
+    "secret.monk.riddle": "先呼吸三十秒。然后才下第一刀。",
+    "secret.comeback.name": "比鱼还硬",
+    "secret.comeback.riddle": "同一关连输十次，再赢下来。",
+    "secret.duck.name": "鸭子的朋友",
+    "secret.duck.riddle": "有人在地图边漂过，却从没人戳它。",
+    "secret.bottle.name": "河上来信",
+    "secret.bottle.riddle": "河给你送来一封信。拆开了吗？",
+    "secret.tickle.name": "挠鱼痒",
+    "secret.tickle.riddle": "菜单上的鱼可是怕痒的。",
+    "secret.knock.name": "敲老板的门",
+    "secret.knock.riddle": "在图鉴里，对最大的影子敲十下。"
+  },
+  "taunts": {
+    "ro.near": [
+      "哈哈，没碰到！",
+      "痒痒的！",
+      "好险好险！哈！",
+      "呼，一阵风！"
+    ],
+    "ro.miss": [
+      "我在这！这！这！",
+      "你把空气砍服了！",
+      "换个位置！都试试！"
+    ],
+    "ro.streak": [
+      "%d 次！我数到更大的，来！",
+      "失手 %d 次！有奖吗？"
+    ],
+    "ro.again": [
+      "看过啦！下一招！",
+      "重播！嘘！"
+    ],
+    "ro.feint": [
+      "假的！假假假！",
+      "我连眼都没眨！"
+    ],
+    "ro.fooled": [
+      "上当啦！我好好的！",
+      "睡了零分钟的好觉！"
+    ],
+    "ro.bored": [
+      "喂？还玩不玩？",
+      "你想，我先跑几圈！"
+    ],
+    "ro.steal": [
+      "点心时间！现在是我的！",
+      "谁捡到谁吃！"
+    ],
+    "ro.retry": [
+      "第 %d 轮！我早热身啦！",
+      "你又来啦！开心！不妙！"
+    ],
+    "ro.perfect": [
+      "哇！你有第三只手？",
+      "喂！我还没笑完！"
+    ],
+    "ro.hurt": [
+      "哎哟！没礼貌！",
+      "好吧，疼。还是我赢！"
+    ],
+    "ro.last": [
+      "我滑了！不算！",
+      "等等，三局两胜？"
+    ],
+    "ro.lost": [
+      "我赢啦赢啦赢啦！",
+      "再来 %d 刀你就赢啦！"
+    ],
+    "ro.close": [
+      "就差一刀！一刀！嘻嘻！"
+    ],
+    "loc.near": [
+      "风扇不错，有小档吗？",
+      "你这是在赶苍蝇吧。",
+      "离得近，算我客气。"
+    ],
+    "loc.miss": [
+      "砧板哪里惹你了？",
+      "在下面签名呢？",
+      "砍得挺用力，可惜是木头。"
+    ],
+    "loc.streak": [
+      "%d 次。这不叫运气差。",
+      "连着 %d 次。快拿相机。",
+      "%d 次，我都替你累了。"
+    ],
+    "loc.again": [
+      "又是这招？我早买了纪念衫。",
+      "你就这一招，我记着。",
+      "老套路，老结果。"
+    ],
+    "loc.feint": [
+      "这是吓我？",
+      "我见过更吓人的勺子。",
+      "演得不错，票呢？"
+    ],
+    "loc.fooled": [
+      "这场演出该收费。",
+      "你居然上当了？",
+      "别愣着，鼓掌啊。"
+    ],
+    "loc.bored": [
+      "慢慢来，我又不赶时间。",
+      "这么等下去，我成咸鱼了。",
+      "要不我先睡会儿？"
+    ],
+    "loc.bowl": [
+      "砸了你赔。",
+      "咚咚。这是碗。"
+    ],
+    "loc.steal": [
+      "记我账上。",
+      "我吃白食，规矩。"
+    ],
+    "loc.retry": [
+      "第 %d 次。你比我还硬。",
+      "回来签名吗？",
+      "第 %d 次，常客了。"
+    ],
+    "loc.perfect": [
+      "嘿，谁教你的？",
+      "运气。我说的是运气。"
+    ],
+    "loc.scratch": [
+      "挠背呢，往左一点。",
+      "瓶盖划的都比这深。"
+    ],
+    "loc.hurt": [
+      "就这点本事？",
+      "行，疼了。别说出去。",
+      "不错，这下我认真了。"
+    ],
+    "loc.last": [
+      "行，你赢。别发朋友圈。",
+      "我没吃早饭，就这样。"
+    ],
+    "loc.lost": [
+      "差 %d 刀。算半个邻居。",
+      "回去磨刀，我等你。",
+      "还差 %d 刀。差不多了，才怪。"
+    ],
+    "loc.close": [
+      "就差一刀！今晚睡得香！",
+      "一。刀。哎，真疼。"
+    ],
+    "loc.salad": [
+      "好沙拉。我晚点再来？",
+      "你现在改做沙拉了？"
+    ],
+    "tre.near": [
+      "“接近”是“错了”的客气说法。",
+      "你的准头得加个脚注。",
+      "差之毫厘，谬以千里。"
+    ],
+    "tre.miss": [
+      "第一课：鱼在哪，往哪砍。",
+      "有趣的理论。错了，但有趣。",
+      "此题答案不是砧板。"
+    ],
+    "tre.streak": [
+      "错了 %d 题。选项明明只有两个。",
+      "%d 次。我按曲线打分，很陡的曲线。"
+    ],
+    "tre.again": [
+      "重复错误不叫练习。",
+      "这招在旧版教材里。"
+    ],
+    "tre.feint": [
+      "我有编制，不眨眼。",
+      "演技给一半分。"
+    ],
+    "tre.fooled": [
+      "今日课题：别信任何鱼。",
+      "刚才是随堂测验。你栽了。"
+    ],
+    "tre.bored": [
+      "交白卷，是吧？",
+      "考试开始再叫我。",
+      "老师我先打个盹。"
+    ],
+    "tre.slow": [
+      "%d 秒。饭都熟了。",
+      "%d 秒。我都退休两次了。"
+    ],
+    "tre.retry": [
+      "第 %d 次。佩服你的材料。",
+      "回教室。请坐前排。"
+    ],
+    "tre.perfect": [
+      "嗯。正确。你抄谁的？",
+      "满分。说出来我心疼。"
+    ],
+    "tre.scratch": [
+      "偏了。去复习几何。",
+      "中线。在中间。"
+    ],
+    "tre.hurt": [
+      "哎哟！这不在大纲里！",
+      "答对了。写出步骤。"
+    ],
+    "tre.last": [
+      "学生变成……无礼……",
+      "下课！"
+    ],
+    "tre.lost": [
+      "差 %d 刀。暑期班见。",
+      "不及格。图书馆九点开门。"
+    ],
+    "tre.close": [
+      "差一刀及格。多有教育意义。"
+    ],
+    "chep.near": [
+      "小心！我才做的鳞片！",
+      "亲爱的，你弄乱我的尾巴了。",
+      "这点距离，是在致敬我吗？"
+    ],
+    "chep.miss": [
+      "看呆了吧？常有的事。",
+      "别对艺术家扔刀。",
+      "观众席在那边，亲爱的。"
+    ],
+    "chep.streak": [
+      "%d 次，我一根须都没乱。",
+      "失手 %d 次。你就是想多看我几眼。"
+    ],
+    "chep.again": [
+      "又是这招？上季流行款。",
+      "一件的系列，勇气可嘉。"
+    ],
+    "chep.feint": [
+      "那是砍还是招手？",
+      "毫无优雅。重来，从头。"
+    ],
+    "chep.fooled": [
+      "完美落幕！请鼓掌。",
+      "我昏得很美吧？"
+    ],
+    "chep.bored": [
+      "看我不收费，亲爱的。",
+      "你准备好前，我先跳一段。"
+    ],
+    "chep.steal": [
+      "给明星添点装饰。"
+    ],
+    "chep.retry": [
+      "头号粉丝第 %d 次到访！",
+      "来看加演？当然。"
+    ],
+    "chep.perfect": [
+      "终于有品位的一刀了。",
+      "这一刀，配得上我。"
+    ],
+    "chep.scratch": [
+      "我的鳞！快拿抛光剂！",
+      "这是高定，你这粗人！"
+    ],
+    "chep.hurt": [
+      "啊！别碰脸！",
+      "我要找造型师投诉！"
+    ],
+    "chep.last": [
+      "把我放在优雅的盘子上……",
+      "我的左边……是最美的一边……"
+    ],
+    "chep.lost": [
+      "谢幕！你们是好观众。",
+      "差 %d 刀。美，不好碰。"
+    ],
+    "chep.close": [
+      "就差一刀！像冰淇淋掉了！"
+    ],
+    "ho.near": [
+      "这是刀还是牙签？",
+      "好风！冠军满意。",
+      "砍到风了，冠军鼓掌。"
+    ],
+    "ho.miss": [
+      "我有桌子那么大！桌子！",
+      "这么大一条你都能错过？",
+      "冠军就在这，往哪砍呢？"
+    ],
+    "ho.streak": [
+      "%d 次。菜市新纪录！",
+      "我能再站 %d 次不动！"
+    ],
+    "ho.again": [
+      "这招我早卖给沙丁鱼了。",
+      "就这？冠军打哈欠了。"
+    ],
+    "ho.feint": [
+      "吓我？我吓海！",
+      "假刀，假大厨。"
+    ],
+    "ho.fooled": [
+      "我？累？做梦！",
+      "白旗是我的手帕！"
+    ],
+    "ho.bored": [
+      "怕了？换我也怕。",
+      "数到三。一……懒得数。"
+    ],
+    "ho.slow": [
+      "%d 秒。我睡了个好觉。",
+      "%d 秒。你的炉子都放弃了！"
+    ],
+    "ho.retry": [
+      "第 %d 次！发你会员卡！",
+      "座位还热着。坐！",
+      "第 %d 次！冠军给你留着呢！"
+    ],
+    "ho.perfect": [
+      "等等！这一招哪来的？",
+      "哼。冠军记住你了。"
+    ],
+    "ho.scratch": [
+      "按摩？再用力点！",
+      "拿片鳞去。我有几千片。"
+    ],
+    "ho.hurt": [
+      "哎哟！谁准你真砍的？",
+      "好！冠军现在才开始！",
+      "这才像样！"
+    ],
+    "ho.last": [
+      "不可能……冠军……输了……",
+      "别让兄弟们知道……"
+    ],
+    "ho.few": [
+      "剩 %d 刀。留着过冬？"
+    ],
+    "ho.lost": [
+      "冠军还是冠军！掌声呢？",
+      "差 %d 刀。隔着一片海！"
+    ],
+    "ho.close": [
+      "一刀！我笑得发抖！",
+      "我还剩一口气。气不气？"
+    ],
+    "any.near": [
+      "连失手都好看！",
+      "你的刀怕水吗？"
+    ],
+    "any.miss": [
+      "正中！正中砧板！",
+      "那边没人在家！"
+    ],
+    "any.streak": [
+      "%d 次。请握稳刀。"
+    ],
+    "any.again": [
+      "早看出来了！",
+      "同样的招，同样的结果！"
+    ],
+    "any.feint": [
+      "不信！",
+      "光挥不砍！"
+    ],
+    "any.fooled": [
+      "太简单了！",
+      "谁睁着一只眼睡？我！"
+    ],
+    "any.bored": [
+      "有人拿着刀吗？",
+      "现在砍！限时优惠！"
+    ],
+    "any.bowl": [
+      "咚！没人在家！",
+      "碗一分，刀零分！"
+    ],
+    "any.spill": [
+      "好酱啊！你这坏蛋！",
+      "好香！现在是溜冰场！"
+    ],
+    "any.slow": [
+      "%d 秒。客人都回家了！",
+      "快点，水都烧干了！"
+    ],
+    "any.woke": [
+      "我晕着你也没砍中！谢啦！",
+      "我醒啦！你的刀好响！",
+      "睡饱了，换我玩！"
+    ],
+    "any.steal": [
+      "好吃！还有吗？",
+      "这叫躲闪费！"
+    ],
+    "any.retry": [
+      "第 %d 轮！热身了吗？",
+      "还没输够吗？"
+    ],
+    "any.back": [
+      "你去哪了？躲起来了？",
+      "我还以为你跑了！",
+      "暂停够了吗？"
+    ],
+    "any.perfect": [
+      "呃……是故意的吗？",
+      "等下，慢动作给我看！"
+    ],
+    "any.scratch": [
+      "只是擦伤。我要生闷气！",
+      "就在边上？谁这么砍！"
+    ],
+    "any.hurt": [
+      "哎哟！运气好！",
+      "这下真疼！"
+    ],
+    "any.last": [
+      "早知道当观赏鱼……",
+      "盐少放点，拜托……"
+    ],
+    "any.few": [
+      "剩 %d 刀。紧张吗？",
+      "倒数！还剩 %d 刀！"
+    ],
+    "any.lost": [
+      "刀用光了！还差 %d！",
+      "去洗砧板吧。散场！"
+    ],
+    "any.close": [
+      "就差一刀！好戏啊！",
+      "就差一刀！嘻嘻！"
+    ],
+    "any.help": [
+      "要我游慢一点吗？",
+      "哎。要我让着你吗？",
+      "我给你放点水？"
+    ],
+    "any.finally": [
+      "咦？你砍中了？谁干的？",
+      "不……不会吧……再来一次！",
+      "终于！我都替你急！"
+    ],
+    "any.salad": [
+      "沙拉派对？给我留碗！",
+      "番茄可不会躲，你知道！"
+    ],
+    "any.spared": [
+      "不砍？那我走啦！",
+      "你人真好！下次一起游！"
+    ],
+    "bold.near": [
+      "瞄那么久，就这？",
+      "我边打哈欠边躲了！",
+      "差得不多，也不少。"
+    ],
+    "bold.miss": [
+      "卖刀，买面。",
+      "砧板输了，你也输了！",
+      "你砍的是桌子，不是鱼。"
+    ],
+    "bold.streak": [
+      "%d 次！柴火备好了吗？",
+      "%d 次。裱起来挂墙上！",
+      "%d 次。你是在练习失手吧？"
+    ],
+    "bold.again": [
+      "没新招了？说出来！",
+      "老按同一个键？可爱！"
+    ],
+    "bold.feint": [
+      "戏好多，观众好少。",
+      "虾都在笑你！"
+    ],
+    "bold.fooled": [
+      "这么大的陷阱，你也跳！",
+      "我还有桥卖给你呢！",
+      "你是自己跳进去的！"
+    ],
+    "bold.bored": [
+      "刀太重？我帮你拿！",
+      "我转过去，你还是砍不中！"
+    ],
+    "bold.bowl": [
+      "在里面淘金吗？",
+      "你砍碗比砍鱼强！"
+    ],
+    "bold.spill": [
+      "砧板调什么味？调我！"
+    ],
+    "bold.slow": [
+      "%d 秒！我都能下蛋了！",
+      "%d 秒！客人去吃披萨了！"
+    ],
+    "bold.woke": [
+      "端到盘里你都掉了！",
+      "我躺着呢！你还砍不中！"
+    ],
+    "bold.retry": [
+      "第 %d 次。砧板请假了！",
+      "还这么自信？喜欢！"
+    ],
+    "bold.few": [
+      "剩 %d 刀。想念整套吧！"
+    ],
+    "bold.lost": [
+      "被午饭打败！啥感觉？",
+      "我当大厨都比你强！",
+      "差 %d 刀。我都替你难为情。"
+    ],
+    "bold.close": [
+      "一刀！谁都不会信你！",
+      "一刀！今晚想想我！"
+    ],
+    "bold.salad": [
+      "现在欺负蔬菜了？"
+    ],
+    "soft.near": [
+      "差一点！",
+      "好近呀！"
+    ],
+    "soft.miss": [
+      "在这边！",
+      "再试试！"
+    ],
+    "soft.streak": [
+      "慢慢来。等我落地！"
+    ],
+    "soft.again": [
+      "换个招试试！"
+    ],
+    "soft.feint": [
+      "我还没害怕哦！"
+    ],
+    "soft.fooled": [
+      "我只是在装！"
+    ],
+    "soft.bored": [
+      "你先请！"
+    ],
+    "soft.bowl": [
+      "小心碗哦！"
+    ],
+    "soft.spill": [
+      "哎呀，酱洒了！"
+    ],
+    "soft.slow": [
+      "不着急！"
+    ],
+    "soft.woke": [
+      "我又醒啦！"
+    ],
+    "soft.retry": [
+      "再来一次！",
+      "这次会更好！"
+    ],
+    "soft.back": [
+      "欢迎回来！"
+    ],
+    "soft.perfect": [
+      "太棒了！",
+      "真漂亮！"
+    ],
+    "soft.scratch": [
+      "瞄准中间哦！"
+    ],
+    "soft.hurt": [
+      "哎哟，你砍中我啦！"
+    ],
+    "soft.last": [
+      "你真厉害！"
+    ],
+    "soft.few": [
+      "剩 %d 刀！"
+    ],
+    "soft.lost": [
+      "还差 %d 刀！"
+    ],
+    "soft.close": [
+      "只差一刀！"
+    ],
+    "soft.help": [
+      "要我游慢一点吗？"
+    ],
+    "soft.finally": [
+      "你成功啦！"
+    ],
+    "soft.salad": [
+      "好漂亮的蔬菜！"
+    ],
+    "soft.spared": [
+      "谢谢你放了我！"
+    ],
+    "soft.steal": [
+      "这块可以给我吗？"
+    ]
+  }
+}

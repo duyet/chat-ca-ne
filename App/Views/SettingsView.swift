@@ -17,9 +17,10 @@ struct SettingsView: View {
                     }
                     Text(tr("settings.private")).rounded(.caption, .medium)
                 }
-                .padding(18)
+                .padding(16)
+                .frame(width: 236)
                 .card()
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 7) {
                     Text(tr("settings.language")).accessibilityAddTraits(.isHeader)
                     languages
                     Text(tr("settings.sass")).padding(.top, 4).accessibilityAddTraits(.isHeader)
@@ -32,7 +33,7 @@ struct SettingsView: View {
                     }
                     Text(tr("sass.\(model.progress.sass.rawValue).about")).rounded(.caption, .medium)
                 }
-                .padding(18)
+                .padding(14)
                 .card()
             }
             .rounded(.headline)
@@ -41,8 +42,8 @@ struct SettingsView: View {
     }
 
     private var languages: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 6)], spacing: 6) {
-            ForEach(Language.allCases) { language in
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 5), spacing: 6) {
+            ForEach(Language.allCases, id: \.self) { language in
                 choice(language.name, isOn: Strings.shared.language == language, id: "language-\(language.rawValue)") {
                     model.choose(language)
                 }
@@ -58,9 +59,9 @@ struct SettingsView: View {
             Text(name)
                 .rounded(.subheadline, .heavy)
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.6)
                 .foregroundStyle(isOn ? Color.white : Color.ink)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, 5)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(isOn ? Color.chili : Color.white.opacity(0.6), in: .rect(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2))
