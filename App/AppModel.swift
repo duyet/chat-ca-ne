@@ -14,7 +14,7 @@ struct Play: Hashable {
 @MainActor @Observable
 final class AppModel {
     enum Screen: Equatable {
-        case menu, levels, practice, knives, book, settings
+        case menu, levels, practice, knives, cook, book, settings
         case game(Play)
     }
 
@@ -24,6 +24,8 @@ final class AppModel {
     private(set) var screen = Screen.menu
     private(set) var progress: GameCore.Progress
     private(set) var saveFailed = false
+    /// Secrets found just now, shown one after the other.
+    private(set) var finds: [Secret] = []
     @ObservationIgnored let feedback = Feedback()
     @ObservationIgnored private let store: ProgressStore
     @ObservationIgnored private var deck = TauntDeck(counts: Strings.shared.tauntCounts(), seed: .random(in: 0...UInt64.max))
@@ -39,6 +41,8 @@ final class AppModel {
             outcome.isWon = true
             progress.finish(outcome)
         }
+        for secret in Secret.allCases.prefix(options.secrets) { progress.discover(secret) }
+        for _ in 0..<options.upgrades { progress.upgrade(progress.knife) }
         for loss in 0..<options.losses {
             progress.finish(Outcome(run: UInt64(1000 + loss), level: options.level ?? 1, record: Record(time: 9, misses: 12)))
         }
@@ -71,9 +75,33 @@ final class AppModel {
     /// Each place has its own tune. The menu shares the river's.
     private func playMusic() {
         if case .game(let play) = screen, play.practice == nil {
-            feedback.playMusic(Level.all[play.level - 1].setting)
+            feedback.playMusic(Level.find(play.level)?.setting ?? .river)
         } else {
             feedback.playMusic(.river)
+        }
+    }
+
+    // MARK: Secrets
+
+    func discover(_ secret: Secret) {
+        guard !progress.hasFound(secret) else { return }
+        var new: [Secret] = []
+        update { new = $0.discover(secret) }
+        celebrate(new)
+    }
+
+    /// Shows what was found, over any screen, without stopping anything.
+    func celebrate(_ new: [Secret]) {
+        guard !new.isEmpty else { return }
+        let isBusy = !finds.isEmpty
+        finds += new
+        guard !isBusy else { return }
+        Task {
+            while !finds.isEmpty {
+                feedback.play(.secret)
+                try? await Task.sleep(for: .seconds(2.8))
+                finds.removeFirst()
+            }
         }
     }
 

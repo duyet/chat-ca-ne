@@ -6,6 +6,7 @@ struct MenuView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
     @State private var scene: GameScene?
+    @State private var pokes = 0
 
     var body: some View {
         GeometryReader { space in
@@ -26,7 +27,8 @@ struct MenuView: View {
                 .allowsHitTesting(false)
                 HStack {
                     controls.frame(width: space.size.width * 0.37, alignment: .leading)
-                    Spacer(minLength: 0)
+                    // The fish can be poked. A little extra, so VoiceOver skips it.
+                    Color.clear.contentShape(.rect).onTapGesture { poke() }.accessibilityHidden(true)
                 }
                 .padding(.leading, 6)
                 VStack {
@@ -43,6 +45,7 @@ struct MenuView: View {
                 // Cá lóc, the hero, keeps slipping past the knife.
                 var setup = GameScene.Setup(level: Level.all[4])
                 setup.knife = model.progress.knife
+                setup.upgrades = model.progress.cook.upgrades(of: model.progress.knife)
                 setup.calm = calm
                 setup.role = .attract
                 let scene = GameScene(setup)
@@ -51,6 +54,18 @@ struct MenuView: View {
             }
             .onChange(of: space.safeAreaInsets) { _, insets in scene?.insets = UIEdgeInsets(insets) }
         }
+    }
+
+    /// It teases, and now and then lets a clue slip.
+    private func poke() {
+        pokes += 1
+        let progress = model.progress
+        let clue = Secret.allCases.first { !progress.hasFound($0) }
+        let text = pokes % 3 == 0 ? clue.map { tr("secret.\($0.rawValue).riddle") } : nil
+        scene?.tickle(text ?? model.taunt(.loc, .bored, number: 0, isLate: false))
+        model.feedback.play(.boing)
+        model.feedback.speak(.loc, .laugh)
+        if pokes == 5 { model.discover(.tickle) }
     }
 
     private var controls: some View {
@@ -67,7 +82,7 @@ struct MenuView: View {
                 .rounded(.subheadline, .heavy)
                 .foregroundStyle(.white)
                 .shadow(color: .ink, radius: 0, x: 0, y: 2)
-            Chip(icon: "flame.fill", text: tr("cook.level", model.progress.cook.level, model.progress.cook.title))
+            cookButton
             Button(tr("menu.play", next)) { model.go(to: .game(Play(level: next))) }
                 .buttonStyle(ChunkyButton())
                 .accessibilityIdentifier("play")
@@ -82,5 +97,27 @@ struct MenuView: View {
             }
             .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
         }
+    }
+
+    /// The cook's level, with a mark when a skill point waits.
+    private var cookButton: some View {
+        let cook = model.progress.cook
+        return Button { model.go(to: .cook) } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "flame.fill").foregroundStyle(Color.chili)
+                Text(tr("cook.level", cook.level, cook.title)).lineLimit(1).minimumScaleFactor(0.7)
+                if cook.pointsLeft > 0 {
+                    Text("+\(cook.pointsLeft)").foregroundStyle(.white).padding(.horizontal, 7)
+                        .background(Color.chili, in: .capsule)
+                }
+            }
+            .rounded(.subheadline, .heavy)
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 44)
+            .background(Color.cream, in: .capsule)
+            .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 2.5))
+        }
+        .accessibilityIdentifier("cook")
     }
 }

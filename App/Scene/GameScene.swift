@@ -13,10 +13,12 @@ final class GameScene: SKScene {
     struct Setup {
         var level: Level
         var knife = KnifeStyle.thep
+        var upgrades = 0
         var kit = Kit()
         var isHard = false
         var isAssisted = false
         var losses = 0
+        var guest: Guise?
         var calm = false
         var seed = UInt64.random(in: 0...UInt64.max)
         var role = Role.play
@@ -57,9 +59,14 @@ final class GameScene: SKScene {
     private var toppingNodes: [Int: SKSpriteNode] = [:]
     private var pieceNodes: [Int: SKSpriteNode] = [:]
     private var landings: [SKSpriteNode] = []
+    /// The dark around the knife's light.
+    private var night: SKSpriteNode?
     private var bubble: (fish: Int, node: SKNode, box: Box, left: Double)?
-    private var marks: [SKSpriteNode] = []
-    private var nextMark = 0
+    private let marks: CutMarks
+    private let knifeStyle: KnifeStyle
+    private let upgrades: Int
+    private var crumbs: [SKSpriteNode] = []
+    private var nextCrumb = 0
     private var sparks: [SKSpriteNode] = []
     private var popups: [SKSpriteNode] = []
     private var nextPopup = 0
@@ -91,7 +98,7 @@ final class GameScene: SKScene {
     init(_ setup: Setup) {
         game = Game(
             level: setup.level, seed: setup.seed, kit: setup.kit, hard: setup.isHard, assisted: setup.isAssisted,
-            losses: setup.losses)
+            losses: setup.losses, guest: setup.guest)
         role = setup.role
         calm = setup.calm
         if role == .play, LaunchOptions.current.autoPlay { autoPlayer = .demo(winning: !LaunchOptions.current.loses) }
@@ -101,17 +108,20 @@ final class GameScene: SKScene {
         juice = Art.sprite("splat", width: 330, height: 330)
         spill = Art.sprite("spill", width: 960, height: 430)
         edge = Art.sprite("edge", width: 100, height: 100)
+        marks = CutMarks(wood: setup.level.setting)
+        knifeStyle = setup.knife
+        upgrades = setup.upgrades
         super.init(size: CGSize(width: 100, height: 100))
         scaleMode = .resizeFill
         backgroundColor = Palette.tile
-        build(setup.knife)
+        build(setup.knife.picture(setup.upgrades))
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }
 
     // MARK: Building
 
-    private func build(_ style: KnifeStyle) {
+    private func build(_ knifePicture: String) {
         let level = game.level
         backdrop.zPosition = -20
         addChild(backdrop)
@@ -143,12 +153,18 @@ final class GameScene: SKScene {
         addChild(edge)
 
         // Everything a chop needs is made now and reused later.
-        for _ in 0..<60 {
-            let mark = Art.sprite("mark", width: 20, height: 118)
-            mark.zPosition = 2
-            mark.isHidden = true
-            world.addChild(mark)
-            marks.append(mark)
+        marks.zPosition = 2
+        world.addChild(marks)
+        let looks = Set(level.fish.map(\.kind.rawValue) + [game.guest?.look].compactMap { $0 })
+        Art.keep(looks.flatMap { ["\($0)-body", "\($0)-tail"] } + ["wound", "graze"])
+        for _ in 0..<14 {
+            let crumb = Art.sprite("crumb", width: 20, height: 13)
+            crumb.color = level.setting.woodColor
+            crumb.colorBlendFactor = 1
+            crumb.zPosition = 34
+            crumb.isHidden = true
+            world.addChild(crumb)
+            crumbs.append(crumb)
         }
         for i in 0..<18 {
             let spark = i % 3 == 0 ? Art.sprite("starYellow", width: 34, height: 34) : Art.sprite("scale", width: 26, height: 26)
@@ -174,8 +190,14 @@ final class GameScene: SKScene {
             }
         }
         if level.steamy { addSmoke() }
+        if level.isDark {
+            let dark = Art.sprite("night", width: 2600, height: 2600)
+            dark.zPosition = 39
+            world.addChild(dark)
+            night = dark
+        }
 
-        let picture = Art.sprite("knife-\(style.rawValue)", width: 132, height: 350)
+        let picture = Art.sprite(knifePicture, width: 132, height: 350)
         // The centre of the blade is at 66, 110 in the picture.
         picture.anchorPoint = CGPoint(x: 0.5, y: 1 - 110.0 / 350)
         knife.addChild(picture)
@@ -198,6 +220,20 @@ final class GameScene: SKScene {
         hand.isHidden = true
         world.addChild(hand)
         syncToppings(isNew: false)
+        #if DEBUG
+            for i in 0..<LaunchOptions.current.chops where role == .play {
+                let spot = Vec(.random(in: 60...940), .random(in: 50...410))
+                let lean = Double.random(in: -0.9...0.9)
+                let chop: Chop =
+                    switch i % 6 {
+                    case 0: Chop(at: spot, force: .heavy)
+                    case 1: .slice(from: spot - Vec(150, 40), to: spot + Vec(150, 40))
+                    case 2, 3: .angled(from: spot, to: spot + Vec(sin(lean), cos(lean)) * 60)
+                    default: Chop(at: spot)
+                    }
+                marks.cut(chop, at: chop.point, with: knifeStyle, upgrades: upgrades)
+            }
+        #endif
         drawFrame()
     }
 
@@ -323,7 +359,7 @@ final class GameScene: SKScene {
 
     private func node(for fish: Fish) -> FishNode {
         if let node = fishNodes[fish.id] { return node }
-        let node = FishNode(kind: fish.kind)
+        let node = FishNode(kind: fish.kind, guise: fish.guise)
         world.addChild(node)
         fishNodes[fish.id] = node
         return node
@@ -370,6 +406,7 @@ final class GameScene: SKScene {
         knife.position = CGPoint(x: blade.x, y: blade.y + raise * 12)
         knife.setScale(1 + raise * 0.16)
         knife.alpha = state == .ready ? 0.92 : 1
+        night?.position = knife.position
         knife.zRotation = -turn + sway
         // Long, and it runs away from the blade as the knife goes up.
         knifeShadow.position = CGPoint(x: blade.x + raise * 40, y: blade.y - 60 - raise * 22)
@@ -459,7 +496,7 @@ final class GameScene: SKScene {
         case .woke(let id): fishNodes[id]?.act(.mimic, clock: clock, calm: calm)
         case .sneezed(let id): fishNodes[id]?.puff()
         case .missed(let point):
-            if let chop = game.knife.chop { addMark(chop, at: point) }
+            if let chop = game.knife.chop { hitWood(chop, at: point) }
             shake(role == .play ? 5 : 2)
             if role == .play { stuckUntil = clock + 0.2 }
         case .nearly(_, let nearly, let place): show(nearly, at: place)
@@ -474,13 +511,17 @@ final class GameScene: SKScene {
             if let node = fishNodes[id] {
                 node.stopActing()
                 node.addScar(at: cut.offset, side: 0, lean: cut.lean, isDeep: true)
+                if let chop = game.knife.chop { marks.cut(chop, at: chop.point, with: knifeStyle, upgrades: upgrades) }
                 splash(at: node.position, count: 10)
             }
         case .cut(let id, let cut):
             stop(0.09)
             shake(9)
             guard let node = fishNodes[id], let fish = game.fish.first(where: { $0.id == id }) else { break }
-            node.split(at: cut.offset, heading: fish.heading, calm: calm)
+            node.split(at: cut.offset, lean: cut.lean, heading: fish.heading, calm: calm)
+            // The blade goes through and into the wood below.
+            if let chop = game.knife.chop { marks.cut(chop, at: chop.point, with: knifeStyle, upgrades: upgrades) }
+            marks.stain("fish", at: fish.position, scale: fish.kind.halfLength / 100)
             if game.fish.count == game.level.fish.count, game.fish.allSatisfy(\.isCut) { node.stay() }
             splash(at: node.position, count: sparks.count)
         case .scored(let points, let combo, let place):
@@ -490,6 +531,7 @@ final class GameScene: SKScene {
         case .toppingChopped(let topping):
             syncToppings(isNew: true)
             shake(4)
+            if let stain = topping.kind.stain { marks.stain(stain, at: topping.position) }
             splash(at: CGPoint(x: topping.position.x, y: topping.position.y), count: topping.kind == .golden ? 14 : 5)
         case .pieceGone, .ate, .toppingLeft, .toppingStolen: syncToppings(isNew: true)
         case .broke(let topping):
@@ -537,14 +579,29 @@ final class GameScene: SKScene {
         world.speed = 0
     }
 
-    private func addMark(_ chop: Chop, at point: Vec) {
-        let mark = marks[nextMark]
-        nextMark = (nextMark + 1) % marks.count
-        mark.position = CGPoint(x: point.x, y: point.y)
-        mark.zRotation = -chop.angle
-        let length = chop.force == .slice ? 2 * chop.reach.length + 30 : 118
-        mark.size = CGSize(width: chop.force == .heavy ? 30 : 18, height: length)
-        mark.isHidden = false
+    /// The blade reached the board: a cut stays, and crumbs of wood fly.
+    private func hitWood(_ chop: Chop, at point: Vec) {
+        marks.cut(chop, at: point, with: knifeStyle, upgrades: upgrades)
+        guard !calm, role == .play else { return }
+        for _ in 0..<(chop.force == .heavy ? 9 : 5) {
+            let crumb = crumbs[nextCrumb]
+            nextCrumb = (nextCrumb + 1) % crumbs.count
+            let along = Double.random(in: -45...45)
+            crumb.removeAllActions()
+            crumb.position = CGPoint(x: point.x + sin(chop.angle) * along, y: point.y + cos(chop.angle) * along)
+            crumb.setScale(.random(in: 0.5...1.1))
+            crumb.alpha = 1
+            crumb.isHidden = false
+            let side: CGFloat = Bool.random() ? 1 : -1
+            let up = SKAction.moveBy(x: side * .random(in: 14...44), y: .random(in: 30...74), duration: 0.16)
+            up.timingMode = .easeOut
+            let down = SKAction.moveBy(x: side * .random(in: 10...26), y: .random(in: -70 ... -34), duration: 0.18)
+            down.timingMode = .easeIn
+            crumb.run(.group([
+                .rotate(byAngle: side * .random(in: 3...9), duration: 0.34),
+                .sequence([up, down, .fadeOut(withDuration: 0.12), .hide()]),
+            ]))
+        }
     }
 
     // MARK: Toppings
@@ -631,6 +688,13 @@ final class GameScene: SKScene {
         }
         bubble = (id, node, box, min(2.2, 0.9 + 0.03 * Double(text.count)))
         return true
+    }
+
+    /// The fish on the menu was poked. It says the line and wriggles.
+    func tickle(_ text: String?) {
+        guard let fish = game.fish.first else { return }
+        fishNodes[fish.id]?.act(.dance, clock: clock, calm: calm)
+        if let text { say(text, fish.id) }
     }
 
     /// A bubble goes when its time is up, or when a fish needs the place.
@@ -783,5 +847,28 @@ extension Double {
     /// "0,06"; never "0,00".
     @MainActor fileprivate var hundredths: String {
         max(self, 0.01).formatted(.number.precision(.fractionLength(2)).locale(Strings.shared.locale))
+    }
+}
+
+extension ToppingKind {
+    /// What a chop leaves of it on the board, in Cuts.spriteatlas.
+    fileprivate var stain: String? {
+        switch self {
+        case .tomato, .chilli, .lime, .ice, .onion, .herbs, .pepper, .sauce: rawValue
+        case .bowl, .chopsticks, .golden: nil
+        }
+    }
+}
+
+extension Setting {
+    /// The colour of fresh wood, as in design/cuts.mjs.
+    fileprivate var woodColor: UIColor {
+        switch self {
+        case .home: UIColor(hex: 0xF6D592)
+        case .river: UIColor(hex: 0xE6B36C)
+        case .stall: UIColor(hex: 0xC98E55)
+        case .tet: UIColor(hex: 0xF2B48E)
+        case .restaurant: UIColor(hex: 0xFBF1DA)
+        }
     }
 }

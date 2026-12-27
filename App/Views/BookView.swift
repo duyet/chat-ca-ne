@@ -1,22 +1,62 @@
 import GameCore
 import SwiftUI
 
-/// The fish book: who was caught, how it dodges and how to catch it.
+/// The fish book: who was caught, what was cooked, and what is still a secret.
 struct BookView: View {
+    enum Section: String, CaseIterable {
+        case fish, dishes, secrets
+
+        var icon: String {
+            switch self {
+            case .fish: "fish.fill"
+            case .dishes: "fork.knife"
+            case .secrets: "questionmark"
+            }
+        }
+    }
+
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
+    @State private var section = Section.fish
     @State private var kind = FishKind.ro
+    @State private var knocks = 0
 
     var body: some View {
         Page(title: tr("book.title"), setting: .river) {
-            HStack(spacing: 14) {
-                VStack(spacing: 6) {
-                    ForEach(FishKind.allCases, id: \.self) { tab($0) }
+            HStack(spacing: 12) {
+                VStack(spacing: 10) {
+                    ForEach(Section.allCases, id: \.self) { sectionButton($0) }
+                    Spacer(minLength: 0)
                 }
-                .frame(width: 112)
-                page
+                switch section {
+                case .fish:
+                    VStack(spacing: 6) {
+                        ForEach(FishKind.allCases, id: \.self) { tab($0) }
+                    }
+                    .frame(width: 104)
+                    page
+                case .dishes: DishAlbum()
+                case .secrets: SecretsPage()
+                }
             }
         }
+    }
+
+    private func sectionButton(_ one: Section) -> some View {
+        Button {
+            section = one
+            model.feedback.play(.tap)
+        } label: {
+            Image(systemName: one.icon)
+                .font(.system(size: 20, weight: .heavy))
+                .foregroundStyle(section == one ? Color.white : Color.ink)
+                .frame(width: 52, height: 52)
+                .background(section == one ? Color.chili : Color.cream, in: .rect(cornerRadius: 14))
+                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink, lineWidth: 3))
+        }
+        .accessibilityLabel(tr("book.\(one.rawValue)"))
+        .accessibilityAddTraits(section == one ? .isSelected : [])
+        .accessibilityIdentifier("book-\(one.rawValue)")
     }
 
     private func tab(_ tab: FishKind) -> some View {
@@ -52,7 +92,9 @@ struct BookView: View {
         let levels = Level.all.filter { $0.fish.contains { $0.kind == kind } }.map { "\($0.id)" }
         return HStack(spacing: 16) {
             picture(kind)
-                .frame(maxWidth: 230)
+                .frame(maxWidth: 210)
+                .contentShape(.rect)
+                .onTapGesture { knock() }
                 .id(kind)
                 .transition(calm ? .opacity : .scale(scale: 0.7).combined(with: .opacity))
             VStack(alignment: .leading, spacing: 7) {
@@ -73,6 +115,17 @@ struct BookView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .card()
         .animation(.spring(duration: 0.3, bounce: calm ? 0 : 0.4), value: kind)
+    }
+
+    /// Knocking on the boss's shadow, or on the boss, long enough wakes it up.
+    private func knock() {
+        guard kind == .ho else { return }
+        knocks += 1
+        model.feedback.play(.chop, pitch: 0.7)
+        if knocks == 10 {
+            model.feedback.speak(.ho, .laugh)
+            model.discover(.knock)
+        }
     }
 
     private func fact(_ name: String, _ text: String) -> some View {

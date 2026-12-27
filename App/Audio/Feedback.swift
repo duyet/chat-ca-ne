@@ -7,6 +7,8 @@ final class Feedback {
     var soundOn = true
     var hapticsOn = true
     var voicesOn = true
+    /// The knife in the hand: each one shakes it differently.
+    var knife = KnifeStyle.thep
     var musicOn = true {
         didSet { if musicOn != oldValue { mixer.playMusic(musicOn ? setting : nil) } }
     }
@@ -48,11 +50,18 @@ final class Feedback {
 
     private func vibrate(for sound: Sound) {
         switch sound {
-        case .chop, .veg, .crunch, .crisp: light.impactOccurred()
+        case .chop:
+            switch knife {
+            case .thep: light.impactOccurred()
+            case .tre: heavy.impactOccurred(intensity: 0.75)
+            case .vang: rigid.impactOccurred(intensity: 0.5)
+            case .kho: soft.impactOccurred()
+            }
+        case .veg, .crunch, .crisp: light.impactOccurred()
         case .cut, .bossHit, .quake, .smash: heavy.impactOccurred()
         case .clank, .near: rigid.impactOccurred(intensity: 0.7)
         case .charged: soft.impactOccurred()
-        case .win, .record, .levelUp: notice.notificationOccurred(.success)
+        case .win, .record, .levelUp, .secret: notice.notificationOccurred(.success)
         case .lose: notice.notificationOccurred(.error)
         case .technique(let technique): vibrate(for: technique)
         default: break

@@ -65,7 +65,7 @@ private func holes(_ text: String) -> [String] {
     @Test func everyNameHasItsWords() {
         let text = Words.all["en"]!.text
         var keys: [String] = []
-        for level in Level.all {
+        for level in Level.all + Level.hidden {
             keys.append("level.\(level.id).title")
             if level.teaches == nil { keys.append("level.\(level.id).hint") }
         }
@@ -76,6 +76,10 @@ private func holes(_ text: String) -> [String] {
         keys += Setting.allCases.map { "setting.\($0.rawValue)" }
         keys += Dish.all.map { "dish.\($0.id)" }
         keys += (0...(Cook.mostLevel - 1) / 3).map { "cook.title.\($0)" }
+        keys += Skill.allCases.flatMap { ["skill.\($0.rawValue).name", "skill.\($0.rawValue).about"] }
+        keys += SkillBranch.allCases.map { "branch.\($0.rawValue)" }
+        keys += Secret.allCases.flatMap { ["secret.\($0.rawValue).name", "secret.\($0.rawValue).riddle"] }
+        keys += ["knives.speed", "knives.aim", "knives.power", "knives.trick", "book.fish", "find.duck", "find.bottle"]
         for key in keys { #expect(text[key] != nil, "\(key)") }
     }
 
@@ -121,6 +125,15 @@ private func holes(_ text: String) -> [String] {
             for line in lines {
                 #expect(holes(line) == [] || (cause.hasNumber && holes(line) == ["%d"]), "\(pool): \(line)")
                 #expect(rows(line.replacingOccurrences(of: "%d", with: "188")) <= 2, "\(pool): \(line)")
+            }
+        }
+    }
+
+    /// The fish on the menu says the riddles too.
+    @Test(arguments: languages) func riddlesFitTheirBubble(language: String) {
+        for secret in Secret.allCases {
+            for riddle in Words.all[language]!.text["secret.\(secret.rawValue).riddle"]?.forms ?? [] {
+                #expect(rows(riddle) <= 3, "\(secret): \(riddle)")
             }
         }
     }

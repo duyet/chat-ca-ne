@@ -15,6 +15,22 @@ enum Art {
         return texture
     }
 
+    private static var pictures: [String: CGImage] = [:]
+
+    /// The pixels, to paint with. Reading them back is slow, so they are kept.
+    static func picture(_ name: String) -> CGImage {
+        if let picture = pictures[name] { return picture }
+        let picture = texture(name).cgImage()
+        pictures[name] = picture
+        return picture
+    }
+
+    /// Reads pictures now that a chop will need soon.
+    static func keep(_ names: [String]) {
+        SKTexture.preload(names.map(texture)) {}
+        for name in names { _ = picture(name) }
+    }
+
     static func sprite(_ name: String, width: CGFloat, height: CGFloat) -> SKSpriteNode {
         SKSpriteNode(texture: texture(name), size: CGSize(width: width, height: height))
     }
@@ -25,11 +41,11 @@ enum Art {
     /// Loads what every level uses, so the first chop does not stutter.
     static func preload() {
         let parts = FishKind.allCases.flatMap { kind in
-            ["body", "tail", "head", "rump", "slice"].map { "\(kind.rawValue)-\($0)" }
+            ["body", "tail"].map { "\(kind.rawValue)-\($0)" }
         }
         let effects = [
-            "pupil", "eyeDizzy", "lid", "tongue", "sweat", "zed", "flag", "line", "starYellow", "shadow", "mark", "scale", "aim",
-            "hand", "ring", "smoke", "glow", "edge", "splat", "spill", "tip",
+            "pupil", "eyeDizzy", "lid", "tongue", "sweat", "zed", "flag", "line", "starYellow", "shadow", "scale", "aim",
+            "hand", "ring", "smoke", "glow", "edge", "splat", "spill", "tip", "wound", "graze", "crumb",
         ]
         let toppings = ToppingKind.allCases.map { "top-\($0.rawValue)" }
         SKTexture.preload((parts + effects + toppings).map(texture)) {}

@@ -10,7 +10,7 @@ enum Sound: Hashable, Sendable {
     case veg, crunch, crisp, smash, clank, shine, sneeze, munch
     /// The boss, and a long press that is ready.
     case charge, quake, stopped, charged
-    case combo, comboLost, win, record, lose, levelUp, upgrade
+    case combo, comboLost, win, record, lose, levelUp, upgrade, secret
     case technique(Technique)
     case voice(FishKind, Tone)
 
@@ -18,14 +18,14 @@ enum Sound: Hashable, Sendable {
         [
             .tap, .swing, .chop, .cut, .bossHit, .hop, .slide, .doubleHop, .leap, .spin, .boing, .dizzy, .scratch, .near, .snap,
             .veg, .crunch, .crisp, .smash, .clank, .shine, .sneeze, .munch, .charge, .quake, .stopped, .charged, .combo, .comboLost,
-            .win, .record, .lose, .levelUp, .upgrade,
+            .win, .record, .lose, .levelUp, .upgrade, .secret,
         ] + Technique.allCases.map(Sound.technique)
         + FishKind.allCases.flatMap { kind in Tone.allCases.map { .voice(kind, $0) } }
 
     /// Keeps its pitch.
     var isTune: Bool {
         switch self {
-        case .win, .record, .lose, .levelUp, .upgrade, .tap, .shine, .combo, .technique: true
+        case .win, .record, .lose, .levelUp, .upgrade, .secret, .tap, .shine, .combo, .technique: true
         default: false
         }
     }
@@ -175,6 +175,12 @@ enum Synth {
             render(1.6) { t in
                 notes([523, 784, 659, 1047, 1319, 1568], gap: 0.1, decay: 4.5, t) * 0.27
                     + notes([262, 330, 392], gap: 0.3, decay: 3, t) * 0.16
+            }
+        case .secret:
+            // A door that opens slowly, and something glitters behind it.
+            render(1.7) { t in
+                notes([466, 587, 740, 932, 1175, 1480, 1865], gap: 0.085, decay: 4, t) * (0.8 + 0.2 * sin(turn(7, t))) * 0.22
+                    + glide(from: 110, to: 220, over: 0.7, t) * swell(t, 0.7) * 0.2
             }
         case .upgrade:
             // Two strokes on a whetstone and a ring.
