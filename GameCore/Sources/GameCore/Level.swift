@@ -46,6 +46,8 @@ public struct Level: Identifiable, Sendable {
     public var movingBowl = false
     /// Slides go further.
     public var oily = false
+    /// Only the light around the knife shows the board. It hides things too.
+    public var isDark = false
     /// Steam drifts over the board. It only hides things.
     public var steamy = false
     /// How fast the fish move. 1 is normal.
