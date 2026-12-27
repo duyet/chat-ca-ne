@@ -15,12 +15,29 @@ enum Art {
         return texture
     }
 
+    private static var pictures: [String: CGImage] = [:]
+
+    /// The pixels, to paint with. Reading them back from a texture can stop the
+    /// game for a moment, so that is the last resort, and they are kept.
+    static func picture(_ name: String) -> CGImage {
+        if let picture = pictures[name] { return picture }
+        let texture = texture(name)
+        var picture = UIImage(named: name)?.cgImage
+        // An atlas may trim the clear edges, and then the drawing would move.
+        if let size = picture.map({ CGSize(width: $0.width, height: $0.height) }),
+            abs(size.width - texture.size().width) > 1 || abs(size.height - texture.size().height) > 1
+        { picture = nil }
+        let kept = picture ?? texture.cgImage()
+        pictures[name] = kept
+        return kept
+    }
+
     static func sprite(_ name: String, width: CGFloat, height: CGFloat) -> SKSpriteNode {
         SKSpriteNode(texture: texture(name), size: CGSize(width: width, height: height))
     }
 
     /// A small picture for a SwiftUI view.
-    static func image(_ name: String) -> Image { Image(decorative: texture(name).cgImage(), scale: 2) }
+    static func image(_ name: String) -> Image { Image(decorative: picture(name), scale: 2) }
 
     /// Loads what every level uses, so the first chop does not stutter.
     static func preload() {
@@ -51,7 +68,7 @@ enum Art {
     static func piece(_ piece: Piece) -> SKSpriteNode {
         let kind = piece.kind
         let whole = CGSize(width: 2 * (kind.halfWidth + margin), height: 2 * (kind.halfHeight + margin))
-        let picture = UIImage(cgImage: texture("top-\(kind.rawValue)").cgImage())
+        let picture = UIImage(cgImage: picture("top-\(kind.rawValue)"))
         // The picture's y goes down.
         let points = piece.outline.map { CGPoint(x: whole.width / 2 + $0.x, y: whole.height / 2 - $0.y) }
         let image = UIGraphicsImageRenderer(size: whole, format: .init(for: .init(displayScale: 2))).image { context in
