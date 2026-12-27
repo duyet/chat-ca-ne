@@ -124,7 +124,8 @@ struct LevelsView: View {
         } label: {
             Art.image(picture).resizable().scaledToFit()
                 .frame(width: 84 * scale)
-                .frame(minWidth: 44, minHeight: 44)
+                // 44 points is the least; rounding must not make it 43.99.
+                .frame(minWidth: 46, minHeight: 46)
                 .rotationEffect(.degrees(isUp ? 7 : -5))
                 .animation(isUp ? .easeInOut(duration: 1.6).repeatForever() : nil, value: isUp)
                 .phaseAnimator([1, 1.25, 1], trigger: count) { $0.scaleEffect(calm ? 1 : $1) } animation: { _ in .spring(duration: 0.18) }
