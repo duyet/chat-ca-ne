@@ -56,9 +56,11 @@ struct WonCard: View {
             }
             .padding(.horizontal, 22)
             .padding(.vertical, 14)
-            .fixedSize()
+            .fixedSize(horizontal: false, vertical: true)
             .card()
             .background { if (reward.isBest || reward.levelsUp > 0), !calm { StarBurst() } }
+            // Long words shrink rather than push the card off the screen.
+            .padding(.horizontal, 12)
         }
     }
 
@@ -101,6 +103,7 @@ struct WonCard: View {
             techniques
             HStack(spacing: 8) {
                 Text(tr("cook.level", reward.cookLevel, model.progress.cook.title)).rounded(.footnote, .heavy).lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Bar(share: model.progress.cook.towardsNext).frame(width: 90)
                 Text("+\(reward.xp) XP").rounded(.footnote, .heavy)
                 HStack(spacing: 2) {
@@ -169,7 +172,7 @@ private struct StarRow: View {
                         .scaleEffect(isShown ? 1 : 0.1)
                         .rotationEffect(.degrees(isShown ? 0 : -120))
                         .animation(calm ? nil : .spring(duration: 0.4, bounce: 0.5).delay(0.2 + Double(i) * 0.16), value: isShown)
-                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(1).opacity(earned[i] ? 1 : 0.6)
+                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(1).minimumScaleFactor(0.7).opacity(earned[i] ? 1 : 0.6)
                 }
             }
         }

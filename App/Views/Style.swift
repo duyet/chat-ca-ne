@@ -132,7 +132,7 @@ struct Chip: View {
     var body: some View {
         HStack(spacing: 5) {
             if let icon { Image(systemName: icon) }
-            Text(text).monospacedDigit().lineLimit(1)
+            Text(text).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
         }
         .rounded(.footnote, .heavy)
         .foregroundStyle(Color.ink)
