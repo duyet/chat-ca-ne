@@ -1,0 +1,19 @@
+name: probe
+# Temporary: finds out whether this repo can use the xcode-27 runner.
+on:
+  push:
+    branches: [feat/ios-game]
+    paths: [".github/workflows/probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 5
+    steps:
+      - run: |
+          sw_vers
+          ls -d /Applications/Xcode*
+          xcodebuild -version
+          sysctl -n hw.ncpu hw.memsize
+          echo "$ImageOS $ImageVersion $RUNNER_NAME $RUNNER_ENVIRONMENT"

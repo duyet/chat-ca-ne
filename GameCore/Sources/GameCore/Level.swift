@@ -9,13 +9,13 @@ public struct Level: Identifiable, Sendable {
     public let hint: String
     public let fish: [Spawn]
     /// Slides go further.
-    public var oily = false
+    public let oily: Bool
     /// Steam drifts over the board. It only hides things.
-    public var steamy = false
+    public let steamy: Bool
     /// How fast the fish move. 1 is normal.
-    public var speed = 1.0
+    public let speed: Double
     /// Seconds a fish stays dizzy after it lands, before any miss.
-    public var window = 0.40
+    public let window: Double
 
     static let windowGrowth = 0.025
     static let windowCap = 0.80
@@ -23,6 +23,25 @@ public struct Level: Identifiable, Sendable {
     /// The dizzy window grows a little with each miss, up to a cap.
     public func dizzyWindow(misses: Int) -> Double {
         min(Level.windowCap, window + Level.windowGrowth * Double(misses))
+    }
+
+    /// One fish for the menu picture. Nobody plays this.
+    public init(menuFish kind: FishKind, at position: Vec) {
+        self.init(id: 0, title: "", hint: "", fish: [.init(kind: kind, position: position)])
+    }
+
+    init(
+        id: Int, title: String, hint: String, fish: [Spawn], oily: Bool = false, steamy: Bool = false,
+        speed: Double = 1, window: Double = 0.40
+    ) {
+        self.id = id
+        self.title = title
+        self.hint = hint
+        self.fish = fish
+        self.oily = oily
+        self.steamy = steamy
+        self.speed = speed
+        self.window = window
     }
 
     public static let all: [Level] = [
