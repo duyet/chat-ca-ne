@@ -1,0 +1,40 @@
+#if DEBUG
+    import Foundation
+    import QuartzCore
+
+    /// Frame times and memory for the performance test in UITests.
+    struct FrameMeter {
+        private var gaps = [Double](repeating: 0, count: 1200)
+        private var work = [Double](repeating: 0, count: 1200)
+        private var count = 0
+
+        mutating func add(gap: Double, work: Double) {
+            guard count < gaps.count else { return }
+            gaps[count] = gap
+            self.work[count] = work
+            count += 1
+        }
+
+        /// "frames=… fps=… p95=… worst=… update=… memory=…", times in ms and memory in MB.
+        var report: String? {
+            guard count == gaps.count else { return nil }
+            let sorted = gaps.sorted()
+            let average = gaps.reduce(0, +) / Double(count)
+            let slow = work.sorted()[count * 95 / 100]
+            func ms(_ seconds: Double) -> String { String(format: "%.2f", seconds * 1000) }
+            return "frames=\(count) fps=\(String(format: "%.1f", 1 / average)) p95=\(ms(sorted[count * 95 / 100])) "
+                + "worst=\(ms(sorted[count - 1])) update95=\(ms(slow)) memory=\(Self.memory)"
+        }
+
+        private static var memory: Int {
+            var info = task_vm_info_data_t()
+            var size = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+            let result = withUnsafeMutablePointer(to: &info) {
+                $0.withMemoryRebound(to: integer_t.self, capacity: Int(size)) {
+                    task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &size)
+                }
+            }
+            return result == KERN_SUCCESS ? Int(info.phys_footprint / 1_048_576) : -1
+        }
+    }
+#endif

@@ -1,6 +1,6 @@
 name: ios
 
-# Builds the app and runs it on a simulator. Uses no secrets, so a pull request
+# Builds the app and runs it on simulators. Uses no secrets, so a pull request
 # from a fork cannot reach any.
 on:
   pull_request:
@@ -23,7 +23,7 @@ permissions:
 jobs:
   simulator:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
@@ -32,32 +32,75 @@ jobs:
           xcodebuild -version
           PATH="$(scripts/install-xcodegen.sh):$PATH"
           xcodegen generate
-          mkdir -p build
+          mkdir -p build/screenshots
 
-      - name: Pick a simulator
-        id: sim
+      # First, because it needs no simulator and shows compile errors soonest.
+      - name: Release build without signing
         run: |
-          udid=$(xcrun simctl list devices available -j | python3 scripts/pick-simulator.py)
-          echo "udid=$udid" >> "$GITHUB_OUTPUT"
-          xcrun simctl boot "$udid" || true
+          xcodebuild build -project ChatCaNe.xcodeproj -scheme ChatCaNe -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO -quiet
+          app=build/dd/Build/Products/Release-iphoneos/ChatCaNe.app
+          test -f "$app/PrivacyInfo.xcprivacy"
+          plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName'
+          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
+          du -sh "$app"
 
-      - name: Build
+      - name: Prepare simulators
+        run: |
+          large=$(xcrun simctl list devices available -j | python3 scripts/pick-simulator.py)
+          runtime=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(r for r,ds in json.load(sys.stdin)["devices"].items() if any(d["udid"]==sys.argv[1] for d in ds)))' "$large")
+          small=$(xcrun simctl create small com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$runtime")
+          echo "LARGE=$large" >> "$GITHUB_ENV"
+          echo "SMALL=$small" >> "$GITHUB_ENV"
+          xcrun simctl boot "$large"
+
+      - name: Build for the simulator
         run: |
           xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/dd -quiet
+            -destination "id=$LARGE" -derivedDataPath build/dd -quiet
 
-      - name: UI tests
+      - name: Tests on a large iPhone
         run: |
-          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+          xcrun simctl bootstatus "$LARGE" -b
           xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/dd \
-            -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult
+            -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
+            -skip-testing:UITests/GameUITests/testVideoTour -resultBundlePath build/large.xcresult
+
+      - name: Home Screen and video
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun simctl terminate "$LARGE" oneni.chatcane.app || true
+          xcrun simctl io "$LARGE" screenshot build/screenshots/home-screen.png || true
+          xcrun simctl io "$LARGE" recordVideo --codec h264 --force build/screenshots/play.mp4 &
+          recorder=$!
+          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
+            -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
+            -only-testing:UITests/GameUITests/testVideoTour -quiet || true
+          kill -INT "$recorder"
+          wait "$recorder" || true
+          xcrun simctl shutdown "$LARGE"
+
+      - name: Screens on a small iPhone
+        run: |
+          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
+            -destination "id=$SMALL" -derivedDataPath build/dd -parallel-testing-enabled NO \
+            -only-testing:UITests/GameUITests/testMenuPages \
+            -only-testing:UITests/GameUITests/testChoppingByHand \
+            -only-testing:UITests/GameUITests/testWinningSavesAndOpensTheNextLevel \
+            -resultBundlePath build/small.xcresult
 
       - name: Export screenshots
         if: ${{ !cancelled() }}
         run: |
-          xcrun xcresulttool export attachments --path build/ui.xcresult --output-path build/attachments
-          python3 scripts/export-screenshots.py build/attachments build/screenshots
+          for size in large small; do
+            [ -d "build/$size.xcresult" ] || continue
+            xcrun xcresulttool export attachments --path "build/$size.xcresult" --output-path "build/attachments-$size"
+            python3 scripts/export-screenshots.py "build/attachments-$size" "build/screenshots/$size" || true
+          done
+          if [ -f build/screenshots/large/performance.txt ]; then
+            { echo "Simulator numbers, not a real iPhone:"; cat build/screenshots/large/performance.txt; } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -66,14 +109,3 @@ jobs:
           path: build/screenshots
           if-no-files-found: ignore
           retention-days: 14
-
-      # The signed archive uses this configuration, so check that it compiles.
-      - name: Release build without signing
-        run: |
-          xcodebuild build -project ChatCaNe.xcodeproj -scheme ChatCaNe -configuration Release \
-            -destination "generic/platform=iOS" -derivedDataPath build/dd-release \
-            CODE_SIGNING_ALLOWED=NO -quiet
-          app=build/dd-release/Build/Products/Release-iphoneos/ChatCaNe.app
-          test -f "$app/PrivacyInfo.xcprivacy"
-          plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName'
-          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false

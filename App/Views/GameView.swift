@@ -2,80 +2,6 @@ import GameCore
 import SpriteKit
 import SwiftUI
 
-/// One level on screen: the scene, the clock and the cards over it.
-@MainActor @Observable
-final class GameSession {
-    enum Stage: Equatable {
-        case intro, playing, paused
-        /// The fish is cut and the card is about to come.
-        case finishing
-        case won(Record, isBest: Bool)
-    }
-
-    let level: Level
-    let scene: GameScene
-    private(set) var stage = Stage.intro
-    private(set) var time = 0.0.tenths
-    private(set) var misses = 0
-    @ObservationIgnored private let model: AppModel
-
-    init(number: Int, model: AppModel, calm: Bool) {
-        level = Level.all[number - 1]
-        self.model = model
-        scene = GameScene(level: level, knife: model.progress.knife, calm: calm, seed: .random(in: 0...UInt64.max))
-        scene.onEvent = { [weak self] in self?.handle($0) }
-        scene.onTick = { [weak self] in self?.tick($0) }
-    }
-
-    func start() {
-        stage = .playing
-        scene.isRunning = true
-    }
-
-    func pause() {
-        guard stage == .playing else { return }
-        stage = .paused
-        scene.isRunning = false
-    }
-
-    private func tick(_ game: Game) {
-        let text = game.elapsed.tenths
-        if text != time { time = text }
-        if game.misses != misses { misses = game.misses }
-    }
-
-    private func handle(_ event: GameEvent) {
-        let feedback = model.feedback
-        switch event {
-        case .chopStarted: break
-        case .dodged: feedback.play(.dodge)
-        case .landed: feedback.play(.land)
-        case .missed: feedback.play(.chop)
-        case .flipped: feedback.play(.flip)
-        case .teased: feedback.play(.tease)
-        case .bossHit: feedback.play(.bossHit)
-        case .cut: feedback.play(.cut)
-        case .won: finish()
-        }
-    }
-
-    private func finish() {
-        scene.isRunning = false
-        tick(scene.game)
-        stage = .finishing
-        let record = Record(time: scene.game.elapsed, misses: scene.game.misses)
-        var isBest = false
-        // Saved now, not when the card shows: the app may be closed at any time.
-        model.update { isBest = $0.finish(level: level.id, record) }
-        model.feedback.play(.win)
-        guard !LaunchOptions.current.hidesResult else { return }
-        Task {
-            try? await Task.sleep(for: .seconds(1.1))
-            stage = .won(record, isBest: isBest)
-        }
-    }
-}
-
 struct GameView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
@@ -88,14 +14,18 @@ struct GameView: View {
             ZStack {
                 Color(Palette.tile).ignoresSafeArea()
                 if let session {
-                    SpriteView(scene: session.scene, preferredFramesPerSecond: 120)
-                        .ignoresSafeArea()
-                        .accessibilityElement()
-                        .accessibilityLabel("Thớt cá. Chạm để chặt, kéo để di chuyển dao.")
-                        .accessibilityIdentifier("board")
-                        .accessibilityAddTraits(.allowsDirectInteraction)
-                    hud(session)
-                    cards(session)
+                    SpriteView(
+                        scene: session.scene, preferredFramesPerSecond: 120,
+                        options: [.ignoresSiblingOrder, .shouldCullNonVisibleNodes]
+                    )
+                    .id(ObjectIdentifier(session))
+                    .ignoresSafeArea()
+                    .accessibilityElement()
+                    .accessibilityLabel("Thớt cá. Chạm để chặt, kéo để di chuyển dao.")
+                    .accessibilityIdentifier("board")
+                    .accessibilityAddTraits(.allowsDirectInteraction)
+                    GameHud(session: session)
+                    GameCards(session: session, retry: { newSession(space.safeAreaInsets) })
                 }
             }
             .onAppear { newSession(space.safeAreaInsets) }
@@ -107,31 +37,86 @@ struct GameView: View {
         }
     }
 
-    private func newSession(_ insets: EdgeInsets? = nil) {
-        let old = session?.scene.insets ?? .zero
+    private func newSession(_ insets: EdgeInsets) {
         let new = GameSession(number: number, model: model, calm: calm)
-        new.scene.insets = insets.map(UIEdgeInsets.init) ?? old
+        new.scene.insets = UIEdgeInsets(insets)
         session = new
-        if LaunchOptions.current.autoPlay { new.start() }
     }
+}
 
-    private func hud(_ session: GameSession) -> some View {
-        VStack {
-            HStack(spacing: 12) {
+/// The strip above the board. Its parts redraw on their own.
+private struct GameHud: View {
+    let session: GameSession
+
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 10) {
                 RoundIcon(name: "pause.fill", label: "Tạm dừng") { session.pause() }
                     .accessibilityIdentifier("pause")
-                Text("Màn \(session.level.id): \(session.level.title)")
-                    .rounded(.headline, .heavy).foregroundStyle(Color.cream).lineLimit(1)
+                Text("Màn \(session.level.id)")
+                    .rounded(.title3, .black)
+                    .foregroundStyle(Color.cream)
+                    .shadow(color: .ink, radius: 0, x: 0, y: 2)
                 Spacer()
-                pill("clock.fill", session.time, "Thời gian \(session.time) giây", "time")
-                pill("scissors", "Hụt \(session.misses)", "\(session.misses) nhát hụt", "misses")
+                HudClock(session: session)
+                HudMisses(session: session)
             }
-            .padding(.top, 6)
+            HudHint(session: session)
             Spacer()
+            #if DEBUG
+                if let measured = session.measured {
+                    Text(measured).font(.caption2).accessibilityIdentifier("measured")
+                }
+            #endif
         }
+        .padding(.top, 6)
+        .padding(.horizontal, 6)
     }
+}
 
-    private func pill(_ icon: String, _ text: String, _ label: String, _ id: String) -> some View {
+private struct HudClock: View {
+    let session: GameSession
+
+    var body: some View {
+        let time = (Double(session.tenths) / 10).tenths
+        Pill(icon: "clock.fill", text: time, label: "Thời gian \(time) giây", id: "time")
+    }
+}
+
+private struct HudMisses: View {
+    let session: GameSession
+
+    var body: some View {
+        Pill(icon: "xmark", text: "\(session.misses)", label: "\(session.misses) nhát hụt", id: "misses")
+    }
+}
+
+private struct HudHint: View {
+    @Environment(\.accessibilityReduceMotion) private var calm
+    let session: GameSession
+
+    var body: some View {
+        Text(session.level.hint)
+            .rounded(.headline, .heavy)
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 8)
+            .background(Color.cream, in: .capsule)
+            .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
+            .opacity(session.showsHint ? 1 : 0)
+            .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsHint)
+            .allowsHitTesting(false)
+            .accessibilityHidden(!session.showsHint)
+    }
+}
+
+private struct Pill: View {
+    let icon: String
+    let text: String
+    let label: String
+    let id: String
+
+    var body: some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
             Text(text).monospacedDigit()
@@ -146,59 +131,81 @@ struct GameView: View {
         .accessibilityLabel(label)
         .accessibilityIdentifier(id)
     }
+}
 
-    @ViewBuilder
-    private func cards(_ session: GameSession) -> some View {
-        switch session.stage {
-        case .intro:
-            card(title: "Màn \(session.level.id)", lines: [session.level.hint]) {
-                Button("Vào bếp!") { session.start() }
-                    .buttonStyle(ChunkyButton())
-                    .accessibilityIdentifier("start")
+/// The pause card and the result card.
+private struct GameCards: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var calm
+    let session: GameSession
+    let retry: () -> Void
+
+    var body: some View {
+        ZStack {
+            switch session.stage {
+            case .paused: paused.transition(entrance)
+            case .won(let record, let isBest): won(record, isBest: isBest).transition(entrance)
+            case .playing, .finishing: EmptyView()
             }
-        case .paused:
-            card(title: "Tạm dừng", lines: ["Cá đang đợi bạn đó."]) {
-                Button("Chơi tiếp") { session.start() }.buttonStyle(ChunkyButton())
-                Button("Chơi lại") { newSession() }.buttonStyle(ChunkyButton(color: .cream, ink: .ink))
+        }
+        .animation(calm ? nil : .spring(duration: 0.35, bounce: 0.35), value: session.stage)
+    }
+
+    private var entrance: AnyTransition { calm ? .opacity : .scale(scale: 0.8).combined(with: .opacity) }
+
+    private var paused: some View {
+        panel {
+            Text("Tạm dừng").rounded(.largeTitle, .black).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 12) {
+                Button("Chơi tiếp") { session.resume() }.buttonStyle(ChunkyButton())
+                Button("Chơi lại", action: retry).buttonStyle(ChunkyButton(color: .cream, ink: .ink))
                 Button("Ra menu") { model.go(to: .menu) }.buttonStyle(ChunkyButton(color: .cream, ink: .ink))
             }
-        case .won(let record, let isBest):
-            card(title: isBest ? "Kỷ lục mới!" : "Chặt trúng rồi!", lines: result(record, isBest: isBest)) {
-                if session.level.id < Level.all.count {
+        }
+    }
+
+    private func won(_ record: Record, isBest: Bool) -> some View {
+        let isLast = session.level.id == Level.all.count
+        return panel {
+            HStack(spacing: 18) {
+                Image("\(session.level.fish[0].kind.rawValue)-whole")
+                    .resizable().scaledToFit().frame(width: 130, height: 92)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(isBest ? "Kỷ lục mới!" : (isLast ? "Đúng là đầu bếp!" : "Chặt trúng rồi!"))
+                        .rounded(.title, .black)
+                        .foregroundStyle(isBest ? Color.chili : Color.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    HStack(spacing: 14) {
+                        Label("\(record.time.tenths) giây", systemImage: "clock.fill")
+                        Label("\(record.misses) hụt", systemImage: "xmark")
+                    }
+                    .rounded(.title3, .heavy)
+                    if !isBest, let best = model.progress.best[session.level.id], best != record {
+                        Text("Nhanh nhất: \(best.time.tenths) giây").rounded(.subheadline)
+                    }
+                }
+            }
+            HStack(spacing: 12) {
+                if !isLast {
                     Button("Màn tiếp") { model.go(to: .game(session.level.id + 1)) }
                         .buttonStyle(ChunkyButton())
                         .accessibilityIdentifier("next")
                 }
-                Button("Chơi lại") { newSession() }.buttonStyle(ChunkyButton(color: .cream, ink: .ink))
+                Button("Chơi lại", action: retry).buttonStyle(ChunkyButton(color: .cream, ink: .ink))
+                    .accessibilityIdentifier("retry")
                 Button("Ra menu") { model.go(to: .menu) }.buttonStyle(ChunkyButton(color: .cream, ink: .ink))
             }
-        case .playing, .finishing:
-            EmptyView()
         }
     }
 
-    private func result(_ record: Record, isBest: Bool) -> [String] {
-        var lines = ["\(record.time.tenths) giây, hụt \(record.misses) nhát"]
-        if !isBest, let best = model.progress.best[number] {
-            lines.append("Nhanh nhất: \(best.time.tenths) giây")
-        }
-        if number == Level.all.count { lines.append("Bạn đã qua hết mọi màn. Đúng là đầu bếp!") }
-        return lines
-    }
-
-    private func card(title: String, lines: [String], @ViewBuilder buttons: () -> some View) -> some View {
+    private func panel(@ViewBuilder _ content: () -> some View) -> some View {
         ZStack {
-            Color.black.opacity(0.35).ignoresSafeArea()
-            VStack(spacing: 12) {
-                Text(title).rounded(.largeTitle, .black).accessibilityAddTraits(.isHeader)
-                ForEach(lines, id: \.self) { Text($0).rounded(.title3).multilineTextAlignment(.center) }
-                HStack(spacing: 12) { buttons() }.padding(.top, 6)
-            }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 22)
-            .frame(maxWidth: 560)
-            .card()
-            .fixedSize(horizontal: false, vertical: true)
+            Color.black.opacity(0.4).ignoresSafeArea()
+            VStack(spacing: 18, content: content)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 22)
+                .card()
         }
     }
 }

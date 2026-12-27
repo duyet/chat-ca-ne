@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct ChatCaNeApp: App {
     @State private var model = AppModel()
+    @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
@@ -12,6 +13,7 @@ struct ChatCaNeApp: App {
                 .persistentSystemOverlays(.hidden)
                 .preferredColorScheme(.light)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                .onChange(of: phase) { _, phase in model.feedback.setActive(phase == .active) }
         }
     }
 }

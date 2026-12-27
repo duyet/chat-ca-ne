@@ -5,7 +5,7 @@ struct KnivesView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        Page(title: "Chọn dao") {
+        Page(title: "Chọn dao", setting: .stall) {
             HStack(spacing: 16) {
                 ForEach(KnifeStyle.allCases, id: \.self) { knife in tile(knife) }
             }
@@ -21,7 +21,7 @@ struct KnivesView: View {
             model.feedback.play(.chop)
         } label: {
             VStack(spacing: 8) {
-                Image(uiImage: KitchenArt.knife(knife))
+                Image(decorative: Art.texture("knife-\(knife.rawValue)").cgImage(), scale: 2)
                     .resizable()
                     .scaledToFit()
                     .rotationEffect(.degrees(35))

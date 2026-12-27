@@ -2,7 +2,7 @@
 
 An iPhone game: a knife chops, the fish dodges.
 
-All art is drawn in code and all sounds are synthesised in code. The game has no
+All art and all sounds are made by code in this repo. The game has no
 ads, accounts, purchases or network use.
 
 ## How it plays
@@ -17,7 +17,8 @@ ads, accounts, purchases or network use.
 | Path | What it holds |
 |---|---|
 | `GameCore/` | The rules, levels, saving and a simulated player. No Apple frameworks. |
-| `App/` | SwiftUI menus, the SpriteKit scene, art and sounds. |
+| `App/` | SwiftUI menus, the SpriteKit scene and the sounds. |
+| `design/` | The art as code. `design/render.mjs` draws it into the asset catalog. |
 | `UITests/` | Runs the app on a simulator and keeps screenshots. |
 | `Config/App.xcconfig` | The app name and the bundle id. Change them only here. |
 | `scripts/` | Simulator, signing and TestFlight helpers, adapted from duyet/aidr. |

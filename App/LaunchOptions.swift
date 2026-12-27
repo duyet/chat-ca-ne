@@ -10,6 +10,8 @@ struct LaunchOptions {
     var timeScale = 1.0
     /// Leaves the cut fish on screen without the result card.
     var hidesResult = false
+    /// Measures frame times and memory.
+    var measures = false
     /// Starts without saved progress.
     var fresh = false
     /// Starts with this many levels finished, not saved.
@@ -27,6 +29,7 @@ struct LaunchOptions {
             options.levelsDone = defaults.integer(forKey: "demoLevelsDone")
             options.autoPlay = arguments.contains("--demo-auto")
             options.hidesResult = arguments.contains("--demo-hide-result")
+            options.measures = arguments.contains("--demo-measure")
             options.fresh = arguments.contains("--demo-fresh")
         #endif
         return options

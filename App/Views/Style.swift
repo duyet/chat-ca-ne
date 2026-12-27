@@ -38,24 +38,16 @@ extension View {
     }
 }
 
-/// The tiled wall behind every menu page.
-struct KitchenWall: View {
+/// One of the game's places as a full-screen picture behind a menu page.
+struct Scenery: View {
+    let setting: Setting
+
     var body: some View {
-        Canvas { context, size in
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(Palette.tile)))
-            var lines = Path()
-            for x in stride(from: 0, through: size.width, by: 66) {
-                lines.move(to: CGPoint(x: x, y: 0))
-                lines.addLine(to: CGPoint(x: x, y: size.height))
-            }
-            for y in stride(from: 33, through: size.height, by: 66) {
-                lines.move(to: CGPoint(x: 0, y: y))
-                lines.addLine(to: CGPoint(x: size.width, y: y))
-            }
-            context.stroke(lines, with: .color(Color(Palette.tileLine)), lineWidth: 3)
-        }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
+        Color.clear
+            .overlay { Image("\(setting.rawValue)-back").resizable().scaledToFill() }
+            .clipped()
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
     }
 }
 
@@ -63,16 +55,18 @@ struct KitchenWall: View {
 struct Page<Content: View>: View {
     @Environment(AppModel.self) private var model
     let title: String
+    let setting: Setting
     @ViewBuilder var content: Content
 
     var body: some View {
         ZStack {
-            KitchenWall()
+            Scenery(setting: setting)
             VStack(spacing: 12) {
                 HStack {
                     RoundIcon(name: "chevron.left", label: "Quay lại") { model.go(to: .menu) }
                     Spacer()
-                    Text(title).rounded(.title, .heavy).foregroundStyle(Color.cream)
+                    Text(title).rounded(.title, .black).foregroundStyle(Color.cream)
+                        .shadow(color: .ink, radius: 0, x: 0, y: 3)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Color.clear.frame(width: 48, height: 48)
