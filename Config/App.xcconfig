@@ -1,0 +1,4 @@
+// The app name and the bundle id live only here. The bundle id is registered
+// with Apple and is permanent. The name can change until the first release.
+APP_DISPLAY_NAME = Cá Lóc Lì Đòn
+APP_BUNDLE_ID = oneni.chatcane.app

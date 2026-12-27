@@ -1,0 +1,73 @@
+import Foundation
+
+public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
+    case thep, tre, vang
+
+    /// Levels to finish before this look unlocks. Looks change nothing in play.
+    public var levelsNeeded: Int {
+        switch self {
+        case .thep: 0
+        case .tre: 4
+        case .vang: 10
+        }
+    }
+}
+
+public struct Record: Codable, Equatable, Sendable {
+    public var time: Double
+    public var misses: Int
+
+    public init(time: Double, misses: Int) {
+        self.time = time
+        self.misses = misses
+    }
+}
+
+public struct Progress: Codable, Equatable, Sendable {
+    /// The fastest run of each finished level, by level number.
+    public private(set) var best: [Int: Record] = [:]
+    public private(set) var knife = KnifeStyle.thep
+    public var soundOn = true
+    public var musicOn = true
+    public var hapticsOn = true
+
+    public init() {}
+
+    public var levelsDone: Int { best.count }
+
+    /// Level 1 is open. Finishing a level opens the next one.
+    public func isUnlocked(level: Int) -> Bool { level == 1 || best[level - 1] != nil }
+
+    public func isUnlocked(_ knife: KnifeStyle) -> Bool { levelsDone >= knife.levelsNeeded }
+
+    /// Returns true when this is a new best time.
+    @discardableResult
+    public mutating func finish(level: Int, _ record: Record) -> Bool {
+        if let old = best[level], old.time <= record.time { return false }
+        best[level] = record
+        return true
+    }
+
+    public mutating func choose(_ knife: KnifeStyle) {
+        if isUnlocked(knife) { self.knife = knife }
+    }
+}
+
+/// Keeps the progress in one small file on the device.
+public struct ProgressStore: Sendable {
+    private let file: URL
+
+    public init(file: URL) { self.file = file }
+
+    /// A missing or broken file starts a new game.
+    public func load() -> Progress {
+        guard let data = try? Data(contentsOf: file) else { return Progress() }
+        return (try? JSONDecoder().decode(Progress.self, from: data)) ?? Progress()
+    }
+
+    public func save(_ progress: Progress) throws {
+        try FileManager.default.createDirectory(
+            at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(progress).write(to: file, options: .atomic)
+    }
+}

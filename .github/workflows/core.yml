@@ -1,0 +1,25 @@
+name: core
+
+# The game rules have no Apple frameworks, so they are tested on Linux, where
+# minutes cost a tenth of macOS ones.
+on:
+  push:
+    paths:
+      - "GameCore/**"
+      - ".github/workflows/core.yml"
+
+concurrency:
+  group: core-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path GameCore
