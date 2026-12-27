@@ -13,6 +13,8 @@ struct ChunkyButton: ButtonStyle {
         configuration.label
             .font(.system(.title3, design: .rounded, weight: .heavy))
             .foregroundStyle(ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             .padding(.horizontal, slim ? 13 : 22)
             .frame(minHeight: 48)
             .background(color, in: .capsule)
