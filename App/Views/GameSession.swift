@@ -280,6 +280,8 @@ final class GameSession {
             // Just long enough to see the last blade miss.
             try? await Task.sleep(for: .seconds(0.4))
             model.feedback.play(.lose)
+            // The card says the last words.
+            scene.hush()
             stage = .lost(loss)
         }
     }

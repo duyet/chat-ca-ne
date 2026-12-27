@@ -697,6 +697,11 @@ final class GameScene: SKScene {
         if let text { say(text, fish.id) }
     }
 
+    func hush() {
+        bubble?.node.removeFromParent()
+        bubble = nil
+    }
+
     /// A bubble goes when its time is up, or when a fish needs the place.
     private func watchBubble(_ passed: Double) {
         guard let (fish, node, box, left) = bubble else { return }

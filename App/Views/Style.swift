@@ -13,6 +13,8 @@ struct ChunkyButton: ButtonStyle {
         configuration.label
             .font(.system(.title3, design: .rounded, weight: .heavy))
             .foregroundStyle(ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             .padding(.horizontal, slim ? 13 : 22)
             .frame(minHeight: 48)
             .background(color, in: .capsule)
@@ -130,7 +132,7 @@ struct Chip: View {
     var body: some View {
         HStack(spacing: 5) {
             if let icon { Image(systemName: icon) }
-            Text(text).monospacedDigit().lineLimit(1)
+            Text(text).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
         }
         .rounded(.footnote, .heavy)
         .foregroundStyle(Color.ink)

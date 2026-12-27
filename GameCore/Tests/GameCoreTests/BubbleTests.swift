@@ -29,6 +29,20 @@ import Testing
         #expect(said > 0 && silent * 5 <= said, "\(silent) of \(said + silent) had no room")
     }
 
+    /// The last words stand next to the two halves, not on them.
+    @Test func lastWordsLeaveTheHalvesInView() throws {
+        var game = Game(level: Level.all[5], seed: 3)
+        var player = AutoPlayer(seed: 3, skill: .expert)
+        while !game.isOver, game.elapsed < 90 {
+            player.act(on: &game)
+            _ = game.step(tick)
+        }
+        try #require(game.isWon)
+        let fish = try #require(game.fish.last)
+        let box = try #require(Bubble.place(size: Vec(400, 60), for: fish.id, in: game, hint: false))
+        #expect(!box.touches(Box(fish.position, half: Vec(fish.kind.halfLength, fish.kind.halfHeight))))
+    }
+
     @Test func aFishInTheWayIsNoticed() {
         let game = board("l2", at: Vec(300, 230))
         #expect(!Bubble.isClear(Box(Vec(300, 250), half: Vec(100, 40)), in: game))
