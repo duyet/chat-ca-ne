@@ -23,7 +23,7 @@ permissions:
 jobs:
   simulator:
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v7
 
@@ -32,7 +32,7 @@ jobs:
           xcodebuild -version
           PATH="$(scripts/install-xcodegen.sh):$PATH"
           xcodegen generate
-          mkdir -p build/screenshots
+          mkdir -p build/screenshots build/video
 
       # First, because it needs no simulator and shows compile errors soonest.
       - name: Release build without signing
@@ -45,6 +45,8 @@ jobs:
           plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName'
           test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
           du -sh "$app"
+          # The launch arguments of the UI tests must do nothing in a release.
+          if grep -q "demo-hide-result" "$app/ChatCaNe"; then echo "::error::test hooks are in the release build"; exit 1; fi
 
       - name: Prepare simulators
         run: |
@@ -59,20 +61,23 @@ jobs:
         run: |
           xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
             -destination "id=$LARGE" -derivedDataPath build/dd -quiet
+          # Proves that the check above can find the hooks.
+          grep -rq "demo-hide-result" build/dd/Build/Products/Debug-iphonesimulator/ChatCaNe.app
 
       - name: Tests on a large iPhone
         run: |
           xcrun simctl bootstatus "$LARGE" -b
           xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
             -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
-            -skip-testing:UITests/GameUITests/testVideoTour -resultBundlePath build/large.xcresult
+            -skip-testing:UITests/GameUITests/testVideoTour \
+            -skip-testing:UITests/GameUITests/testBossWithReduceMotion -resultBundlePath build/large.xcresult
 
       - name: Home Screen and video
         if: ${{ !cancelled() }}
         run: |
           xcrun simctl terminate "$LARGE" oneni.chatcane.app || true
           xcrun simctl io "$LARGE" screenshot build/screenshots/home-screen.png || true
-          xcrun simctl io "$LARGE" recordVideo --codec h264 --force build/screenshots/play.mp4 &
+          xcrun simctl io "$LARGE" recordVideo --codec hevc --force build/video/play.mp4 &
           recorder=$!
           xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
             -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
@@ -88,12 +93,28 @@ jobs:
             -only-testing:UITests/GameUITests/testMenuPages \
             -only-testing:UITests/GameUITests/testChoppingByHand \
             -only-testing:UITests/GameUITests/testWinningSavesAndOpensTheNextLevel \
+            -only-testing:UITests/GameUITests/testButtonsAreNamedAndReachable \
             -resultBundlePath build/small.xcresult
+
+      - name: Screens on an iPad with Reduce Motion
+        run: |
+          xcrun simctl shutdown "$SMALL" || true
+          tablet=$(xcrun simctl list devices available -j | python3 scripts/pick-simulator.py "iPad")
+          xcrun simctl boot "$tablet"
+          xcrun simctl bootstatus "$tablet" -b
+          xcrun simctl spawn "$tablet" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
+            -destination "id=$tablet" -derivedDataPath build/dd -parallel-testing-enabled NO \
+            -only-testing:UITests/GameUITests/testMenuPages \
+            -only-testing:UITests/GameUITests/testChoppingByHand \
+            -only-testing:UITests/GameUITests/testButtonsAreNamedAndReachable \
+            -only-testing:UITests/GameUITests/testBossWithReduceMotion \
+            -resultBundlePath build/ipad.xcresult
 
       - name: Export screenshots
         if: ${{ !cancelled() }}
         run: |
-          for size in large small; do
+          for size in large small ipad; do
             [ -d "build/$size.xcresult" ] || continue
             xcrun xcresulttool export attachments --path "build/$size.xcresult" --output-path "build/attachments-$size"
             python3 scripts/export-screenshots.py "build/attachments-$size" "build/screenshots/$size" || true
@@ -109,3 +130,11 @@ jobs:
           path: build/screenshots
           if-no-files-found: ignore
           retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: video
+          path: build/video
+          if-no-files-found: ignore
+          retention-days: 7
