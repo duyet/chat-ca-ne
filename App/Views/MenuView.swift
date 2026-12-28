@@ -129,7 +129,8 @@ struct MenuView: View {
         return Button { model.go(to: .cook) } label: {
             HStack(spacing: 8) {
                 Image(systemName: "flame.fill").foregroundStyle(Color.chili)
-                Text(tr("cook.level", cook.level, cook.title)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(tr("cook.level", cook.level, cook.title)).lineLimit(2).minimumScaleFactor(0.7)
+                    .multilineTextAlignment(.leading)
                 if cook.pointsLeft > 0 {
                     Text("+\(cook.pointsLeft)").foregroundStyle(.white).padding(.horizontal, 7)
                         .background(Color.chili, in: .capsule)
