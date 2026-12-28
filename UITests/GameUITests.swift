@@ -15,7 +15,14 @@ final class GameUITests: XCTestCase {
     /// How far a folding phone is open. Other devices have no hinge.
     private let flat = CGFloat.pi
     private func open(_ angle: CGFloat) {
-        if #available(iOS 27.1, *), let hinge = XCUIDevice.shared.hinge { hinge.angle = angle }
+        hinge?.setValue(angle, forKey: "angle")
+    }
+
+    /// Asked for by name, because the headers of Xcode 27.2 do not have it yet.
+    private var hinge: NSObject? {
+        let device = XCUIDevice.shared
+        guard device.responds(to: NSSelectorFromString("hinge")) else { return nil }
+        return device.value(forKey: "hinge") as? NSObject
     }
 
     private func launch(_ arguments: String...) {
@@ -610,8 +617,8 @@ final class GameUITests: XCTestCase {
     }
 
     /// iPhone Duo: closed, open and partly folded in the middle of a level.
-    func testFoldingDuringALevel() throws {
-        guard #available(iOS 27.1, *), XCUIDevice.shared.hinge != nil else { throw XCTSkip("no hinge") }
+    func testFoldingDuringALevel() {
+        XCTAssertNotNil(hinge, "this device cannot fold")
         launch("-demoLevel", "1")
         startAndMiss()
         open(0)
@@ -644,6 +651,22 @@ final class GameUITests: XCTestCase {
             keep("63-closed-\(page)")
             checkFrames("closed \(page)", in: app.windows.firstMatch.frame)
             back()
+        }
+    }
+
+    /// The layout on both sides of a fold, with a fold that the app pretends.
+    func testFoldedLayouts() {
+        for (fold, isPlayable) in [("across", true), ("down", false)] {
+            launch("-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3", "-demoFold", fold)
+            XCTAssertTrue(element(isPlayable ? "pause" : "no-room").waitForExistence(timeout: 20))
+            pause(3)
+            keep("64-fold-\(fold)")
+            XCTAssertEqual(element("no-room").exists, !isPlayable)
+            checkFrames("fold \(fold)", in: app.windows.firstMatch.frame)
+            launch("-demoLevelsDone", "10", "-demoFold", fold)
+            XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+            pause(1)
+            keep("64-fold-\(fold)-menu")
         }
     }
 
