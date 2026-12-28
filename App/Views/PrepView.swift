@@ -93,7 +93,7 @@ struct PrepView: View {
     // MARK: The kit
 
     private var kit: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 5) {
             title(tr("menu.knives"), Text(model.progress.knife.name))
             HStack(spacing: 8) {
                 ForEach(KnifeStyle.allCases.filter(model.progress.cook.owns), id: \.self) { knife in

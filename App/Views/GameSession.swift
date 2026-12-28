@@ -431,7 +431,11 @@ final class GameSession {
     private func show(_ new: Call, with sound: Sound? = nil) {
         if let sound { model.feedback.play(sound) }
         call = new
-        isCallLow = scene.game.feasts.contains { feast in scene.game.fish.contains { $0.id == feast.fish && $0.position.y > 200 } }
+        // Not over the fish that is being sliced, and not over the big boss.
+        isCallLow = scene.game.fish.contains { fish in
+            (fish.kind == .ho && !fish.isCut && fish.position.y > 260)
+                || (fish.position.y > 200 && scene.game.feasts.contains { $0.fish == fish.id })
+        }
         markWords()
         callTask?.cancel()
         callTask = Task {
