@@ -35,6 +35,7 @@ struct CookView: View {
                 icon: "sparkles", text: tr("skill.points", cook.pointsLeft),
                 color: cook.pointsLeft > 0 ? Color(UIColor(hex: 0xFFE27A)) : .cream
             )
+            .fixedSize()
             .accessibilityIdentifier("points")
         }
         .padding(.horizontal, 16)

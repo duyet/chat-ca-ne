@@ -86,13 +86,14 @@ private struct GameHud: View {
         .frame(maxWidth: above > 30 ? Board.width * scale + 30 : .infinity)
         .padding(.top, 6 + above)
         .padding(.horizontal, 6)
-        ZStack {
-            HudHint(session: session)
-            HudCall(session: session)
-        }
-        .frame(maxWidth: Board.width * scale)
         // Over the upper edge of the board, where Bubble.hint keeps it free.
-        .position(x: middle, y: top + (Board.height - Bubble.hint.centre.y) * scale)
+        let upper = top + (Board.height - Bubble.hint.centre.y) * scale
+        HudHint(session: session)
+            .frame(maxWidth: Board.width * scale)
+            .position(x: middle, y: session.isHintLow ? top + (Board.height - 48) * scale : upper)
+        HudCall(session: session)
+            .frame(maxWidth: Board.width * scale)
+            .position(x: middle, y: upper)
         if session.play.practice == nil {
             HudWish(session: session)
                 .frame(maxWidth: Board.width * scale)

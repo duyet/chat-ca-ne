@@ -25,7 +25,7 @@ struct LevelsView: View {
             islands: [
                 (.home, 150, 400), (.river, 475, 340), (.stall, 800, 400), (.tet, 1125, 340), (.restaurant, 1450, 400),
             ],
-            hidden: [Vec(318, 655), Vec(1282, 655)], duck: Vec(640, 672), bottle: Vec(965, 676))
+            hidden: [Vec(318, 655), Vec(1282, 655)], duck: Vec(640, 664), bottle: Vec(965, 664))
         static let tall = Chart(
             image: "map-tall", size: Vec(900, 1300),
             islands: [
