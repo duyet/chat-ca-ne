@@ -62,6 +62,8 @@ struct Page<Content: View>: View {
     let setting: Setting
     /// Shows the scales in the corner.
     var showsScales = false
+    /// Where the back button leads.
+    var parent = AppModel.Screen.menu
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -69,7 +71,7 @@ struct Page<Content: View>: View {
             Scenery(setting: setting)
             VStack(spacing: 12) {
                 HStack {
-                    RoundIcon(name: "chevron.left", label: tr("back"), id: "back") { model.go(to: .menu) }
+                    RoundIcon(name: "chevron.left", label: tr("back"), id: "back") { model.go(to: parent) }
                     Spacer()
                     PageTitle(title)
                     Spacer()
@@ -198,6 +200,22 @@ extension FishKind {
 
 extension ToppingKind {
     @MainActor var name: String { tr("topping.\(rawValue).name") }
+}
+
+extension Tool {
+    @MainActor var name: String { tr("tool.\(rawValue).name") }
+    /// Its picture, from design/props.mjs.
+    var picture: String { self == .lid ? "trick-lid" : "tool-\(rawValue)" }
+}
+
+extension Role {
+    @MainActor var name: String { tr("role.\(rawValue).name") }
+    var picture: String { "role-\(rawValue)" }
+}
+
+extension Trick {
+    @MainActor var name: String { tr("trick.\(rawValue).name") }
+    var picture: String { self == .parry ? "parry-knife" : "trick-\(rawValue)" }
 }
 
 extension Technique {

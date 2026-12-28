@@ -396,7 +396,76 @@
     "dish.chep-crisp": "Salad ikan mas akar teratai",
     "dish.tre-noodle": "Sup mi lele",
     "dish.chep-noodle": "Mi ikan mas dill",
-    "dish.ho-noodle": "Pesta mi tambra"
+    "dish.ho-noodle": "Pesta mi tambra",
+    "won.newTool": "Alat baru: %@",
+    "prep.start": "Ayo cincang!",
+    "prep.tools": "Alat",
+    "prep.choose": "Bawa 2 alat. Masing-masing hanya bisa dipakai beberapa kali!",
+    "prep.locked": "Menangkan level %d untuk membukanya",
+    "prep.hard": "Mode Tangguh: tanpa alat!",
+    "tools.left": "sisa %d kali",
+    "guide.tools": "Ketuk alat, lalu ketuk talenan untuk menaruhnya!",
+    "guide.tired": "Cincang asal bikin tangan lelah. Istirahat dulu biar cepat lagi!",
+    "call.sneaked": "Dia kabur diam-diam!",
+    "call.stolen": "Alat dicuri!",
+    "call.nibbled": "Makan umpan!",
+    "call.stopped": "Langsung berhenti!",
+    "call.gripped": "Terjepit!",
+    "call.healed": "Dibantu perawat!",
+    "call.warned": "Ketahuan penjaga!",
+    "call.adapted": "Bos sudah siap: %@",
+    "tool.towel.name": "Lap",
+    "tool.towel.about": "Mengeringkan talenan dan tangan. Ikan tak licin dan lebih lama pusing.",
+    "tool.bait.name": "Bola dedak",
+    "tool.bait.about": "Memancing satu ikan yang sadar. Tak mempan kalau penjaga bangun.",
+    "tool.salt.name": "Garam",
+    "tool.salt.about": "Ikan tak bisa mendarat di lingkaran. Yang kena lebih lama pusing.",
+    "tool.tongs.name": "Capit",
+    "tool.tongs.about": "Ambil, lalu ketuk ikan yang pusing. Di talenan basah capit terpeleset.",
+    "tool.lid.name": "Tutup panci",
+    "tool.lid.about": "Berdiri seperti tembok. Ikan yang menabraknya tak bisa lari.",
+    "role.lookout.name": "Penjaga",
+    "role.lookout.about": "Selama dia bangun, tak ada yang tertipu gerak tipu.",
+    "role.coward.name": "Penakut",
+    "role.coward.about": "Sembunyi di belakang teman. Kalau sendirian, lama pusingnya.",
+    "role.bully.name": "Preman",
+    "role.bully.about": "Mencuri alatmu dan makanan di talenan.",
+    "role.healer.name": "Perawat",
+    "role.healer.about": "Membangunkan teman lebih cepat. Tangkap dia dulu!",
+    "trick.umbrella.name": "Payung terbang",
+    "trick.umbrella.how": "Dia melayang dengan payung. Tunggu mendarat, baru cincang!",
+    "trick.umbrella.call": "Terbang tinggi!",
+    "trick.lid.name": "Di bawah tutup",
+    "trick.lid.how": "Cincang tepi tutupnya supaya terpental!",
+    "trick.lid.call": "Dong! Kena tutupnya!",
+    "trick.decoy.name": "Ikan karet",
+    "trick.decoy.how": "Yang matanya X itu mainan. Cincang ikan di sebelahnya!",
+    "trick.decoy.call": "Cit! Ikan karet!",
+    "trick.boat.name": "Mendayung",
+    "trick.boat.how": "Dia mendayung melintasi talenan. Cincang di depannya!",
+    "trick.boat.call": "Dayung terus!",
+    "trick.clamp.name": "Jepit pisau",
+    "trick.clamp.how": "Pisaunya terjepit! Goyangkan jari kiri-kanan sampai lepas!",
+    "trick.clamp.call": "Macet! Goyangkan!",
+    "trick.thief.name": "Maling lap",
+    "trick.thief.how": "Dia menutup muka dengan lap. Cincang lapnya!",
+    "trick.thief.call": "Wus! Cuma angin!",
+    "trick.rope.name": "Lompat tali",
+    "trick.rope.how": "Cincang saat dia menyentuh talenan, di antara dua lompatan!",
+    "trick.rope.call": "Lompat, lompat!",
+    "trick.phone.name": "Menelepon",
+    "trick.phone.how": "Jangan tunggu! Cincang sebelum teleponnya ditutup!",
+    "trick.phone.call": "Halo? Sebentar ya!",
+    "trick.whistle.name": "Kartu kuning",
+    "trick.whistle.how": "Abaikan kartunya. Cincang saja!",
+    "trick.whistle.call": "Priit! Kartu kuning!",
+    "trick.banner.name": "Spanduk tamat",
+    "trick.banner.how": "Belum selesai! Cincang saat dia merayakan!",
+    "trick.banner.call": "Sudah tamat!",
+    "trick.banner.sign": "TAMAT",
+    "trick.duel.name": "Duel sendok sup",
+    "trick.duel.how": "Cincang saat sendoknya berkilat. Tiga kali dan kamu menang!",
+    "trick.duel.call": "Trang! Terlalu cepat!"
   },
   "taunts": {
     "ro.near": [
@@ -1006,6 +1075,49 @@
     "bold.disarmed": [
       "Pisau murahan! Aku mau uangku balik!",
       "Cuma hoki! Kembalikan pisauku!"
+    ],
+    "soft.trick": [
+      "Lihat atraksiku ya!"
+    ],
+    "any.trick": [
+      "Jurus ini belum pernah dilihat orang!",
+      "Saatnya ganti suasana!"
+    ],
+    "bold.trick": [
+      "Buka matamu lebar-lebar!",
+      "Jurus ini kulatih tiga tahun!"
+    ],
+    "soft.foiled": [
+      "Meleset, maaf ya!"
+    ],
+    "any.foiled": [
+      "Itu tadi mengincar apa?",
+      "Salah tempat, coba lagi!"
+    ],
+    "bold.foiled": [
+      "Talenannya saja kasihan padamu!",
+      "Kena! Kena angin!"
+    ],
+    "soft.outwitted": [
+      "Hebat, jurusku ketahuan!"
+    ],
+    "any.outwitted": [
+      "Lho, kok kamu tahu?",
+      "Waduh, rahasiaku bocor!"
+    ],
+    "bold.outwitted": [
+      "Cuma hoki, jangan senang dulu!",
+      "Yang tadi tidak dihitung! Ulangi!"
+    ],
+    "soft.adapt": [
+      "Aku sudah hafal jurusmu!"
+    ],
+    "any.adapt": [
+      "Jurus itu semua juga sudah tahu!",
+      "Pelajaranmu sudah kuhafal!"
+    ],
+    "bold.adapt": [
+      "Cuma punya satu jurus, ya?"
     ]
   }
 }

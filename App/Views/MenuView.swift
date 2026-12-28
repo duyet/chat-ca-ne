@@ -107,7 +107,7 @@ struct MenuView: View {
                 .foregroundStyle(.white)
                 .shadow(color: .ink, radius: 0, x: 0, y: 2)
             cookButton
-            Button(tr("menu.play", next)) { model.go(to: .game(Play(level: next))) }
+            Button(tr("menu.play", next)) { model.start(Play(level: next)) }
                 .buttonStyle(ChunkyButton())
                 .accessibilityIdentifier("play")
             HStack(spacing: 8) {

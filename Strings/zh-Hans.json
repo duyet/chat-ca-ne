@@ -396,7 +396,76 @@
     "dish.chep-crisp": "鲤鱼藕片沙拉",
     "dish.tre-noodle": "鲶鱼米线汤",
     "dish.chep-noodle": "莳萝鲤鱼米线",
-    "dish.ho-noodle": "大鲃米线盛宴"
+    "dish.ho-noodle": "大鲃米线盛宴",
+    "won.newTool": "新工具：%@",
+    "prep.start": "开砍！",
+    "prep.tools": "工具",
+    "prep.choose": "带上两件工具，每件只能用几次！",
+    "prep.locked": "通过第%d关后获得",
+    "prep.hard": "硬核模式：不能带工具！",
+    "tools.left": "还能用%d次",
+    "guide.tools": "先点工具，再点砧板放下！",
+    "guide.tired": "乱砍手会累。歇一下，刀就快回来了！",
+    "call.sneaked": "它溜走了！",
+    "call.stolen": "工具被偷了！",
+    "call.nibbled": "上钩了！",
+    "call.stopped": "刹住了！",
+    "call.gripped": "夹住了！",
+    "call.healed": "被护士扶起来了！",
+    "call.warned": "被哨兵发现了！",
+    "call.adapted": "鱼王已防备：%@",
+    "tool.towel.name": "抹布",
+    "tool.towel.about": "擦干砧板和手。鱼不再打滑，晕得更久。",
+    "tool.bait.name": "米糠团",
+    "tool.bait.about": "引来一条清醒的鱼。哨兵醒着时没鱼上钩。",
+    "tool.salt.name": "撒盐",
+    "tool.salt.about": "鱼不能落在盐圈里，碰到就晕得更久。",
+    "tool.tongs.name": "夹子",
+    "tool.tongs.about": "拿起夹子，再点晕着的鱼把它夹住。砧板湿了会打滑。",
+    "tool.lid.name": "锅盖",
+    "tool.lid.about": "立起来当墙。鱼撞上去就无路可逃。",
+    "role.lookout.name": "哨兵",
+    "role.lookout.about": "它醒着时，虚晃一刀骗不了任何鱼。",
+    "role.coward.name": "胆小鬼",
+    "role.coward.about": "躲在别的鱼后面。只剩自己时会晕很久。",
+    "role.bully.name": "恶霸",
+    "role.bully.about": "偷走你的工具和砧板上的菜。",
+    "role.healer.name": "护士",
+    "role.healer.about": "让同伴早早爬起来。先抓它！",
+    "trick.umbrella.name": "撑伞",
+    "trick.umbrella.how": "它撑着伞飘下来。等它落地再砍！",
+    "trick.umbrella.call": "飞咯！",
+    "trick.lid.name": "躲进锅盖",
+    "trick.lid.how": "砍锅盖边缘，把它掀飞！",
+    "trick.lid.call": "咚！砍到锅盖了！",
+    "trick.decoy.name": "橡皮鱼",
+    "trick.decoy.how": "眼睛是叉的是玩具。砍旁边那条！",
+    "trick.decoy.call": "吱！是橡皮鱼！",
+    "trick.boat.name": "划船",
+    "trick.boat.how": "它划船横穿砧板。往它前面砍！",
+    "trick.boat.call": "嘿哟，嘿哟！",
+    "trick.clamp.name": "铁鳍夹刀",
+    "trick.clamp.how": "刀被夹住了！快速左右晃动手指挣脱！",
+    "trick.clamp.call": "夹住了！快晃！",
+    "trick.thief.name": "偷抹布",
+    "trick.thief.how": "它用抹布挡脸。就砍那块抹布！",
+    "trick.thief.call": "呼！砍了个空！",
+    "trick.rope.name": "跳绳",
+    "trick.rope.how": "在两次跳跃之间，趁它落在砧板上时砍！",
+    "trick.rope.call": "跳绳咯！",
+    "trick.phone.name": "接电话",
+    "trick.phone.how": "别等！在它挂断前砍下去！",
+    "trick.phone.call": "喂？稍等一下！",
+    "trick.whistle.name": "吹哨罚牌",
+    "trick.whistle.how": "别管黄牌，照砍不误！",
+    "trick.whistle.call": "哔！黄牌！",
+    "trick.banner.name": "拉横幅",
+    "trick.banner.how": "还没完呢！趁它庆祝时砍！",
+    "trick.banner.call": "剧终啦！",
+    "trick.banner.sign": "剧 终",
+    "trick.duel.name": "汤勺对决",
+    "trick.duel.how": "汤勺闪光时就砍。三次就赢！",
+    "trick.duel.call": "当！太早了！"
   },
   "taunts": {
     "ro.near": [
@@ -1004,6 +1073,49 @@
     "bold.disarmed": [
       "便宜刀！我要退款！",
       "纯属运气！还我刀！"
+    ],
+    "soft.trick": [
+      "看我表演一下！"
+    ],
+    "any.trick": [
+      "这招还没人见过呢！",
+      "换个新花样！"
+    ],
+    "bold.trick": [
+      "睁大眼睛看好了！",
+      "这招我练了三年！"
+    ],
+    "soft.foiled": [
+      "没砍到，不好意思啦！"
+    ],
+    "any.foiled": [
+      "你瞄的是哪儿呀？",
+      "砍错地方啦！"
+    ],
+    "bold.foiled": [
+      "连砧板都替你难过！",
+      "砍得好！砍中空气了！"
+    ],
+    "soft.outwitted": [
+      "厉害，被你破招了！"
+    ],
+    "any.outwitted": [
+      "咦，你怎么知道的？",
+      "糟糕，露馅了！"
+    ],
+    "bold.outwitted": [
+      "运气而已，别得意！",
+      "这次不算，重来！"
+    ],
+    "soft.adapt": [
+      "我记住你的招数了！"
+    ],
+    "any.adapt": [
+      "这招大家都会了！",
+      "你的套路我学完了！"
+    ],
+    "bold.adapt": [
+      "你就只会这一招吗？"
     ]
   }
 }

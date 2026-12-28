@@ -16,6 +16,8 @@ final class AppModel {
     enum Screen: Equatable {
         case menu, levels, practice, knives, cook, book, settings
         case game(Play)
+        /// What waits in the level, and what to take along.
+        case prep(Play)
     }
 
     /// The app name, from Config/App.xcconfig.
@@ -75,12 +77,21 @@ final class AppModel {
         playMusic()
     }
 
+    /// The first two levels begin at once. After them the cook packs first.
+    func start(_ play: Play) { go(to: play.practice == nil && play.level > 2 ? .prep(play) : .game(play)) }
+
+    /// What the cook takes along. Hard mode and the practice board know no help.
+    func tools(for play: Play) -> [Tool] {
+        guard !play.isHard, play.practice == nil else { return [] }
+        let demo = LaunchOptions.current.tools
+        return demo.isEmpty ? progress.tools : demo
+    }
+
     /// Each place has its own tune. The menu shares the river's.
     private func playMusic() {
-        if case .game(let play) = screen, play.practice == nil {
-            feedback.playMusic(Level.find(play.level)?.setting ?? .river)
-        } else {
-            feedback.playMusic(.river)
+        switch screen {
+        case .game(let play) where play.practice == nil, .prep(let play): feedback.playMusic(Level.find(play.level)?.setting ?? .river)
+        default: feedback.playMusic(.river)
         }
     }
 

@@ -38,6 +38,15 @@ final class FishNode: SKNode {
     /// The little knife, once the fish pulled one out.
     private var blade: SKSpriteNode?
     private var isBladeBroken = false
+    /// What it uses for its other tricks, made when it is needed.
+    private var gear: [String: SKSpriteNode] = [:]
+    private var lastTrick: Trick?
+    private let breath: BreathBar
+    private var badge: SKSpriteNode?
+    /// The boss is ready for this way of hitting.
+    private var shield: SKNode?
+    private var shielded: Technique?
+    private var isGripped = false
     /// It just stopped a chop, until then.
     private var clashUntil = 0.0
     private var dances = 0
@@ -73,6 +82,7 @@ final class FishNode: SKNode {
         stars = (0..<3).map { _ in Art.sprite("starYellow", width: 30, height: 30) }
         zeds = (0..<3).map { Art.sprite("zed", width: 22 + CGFloat($0) * 6, height: 22 + CGFloat($0) * 6) }
         peek = Art.sprite("pupil", width: eyeRadius * 1.1, height: eyeRadius * 1.1)
+        breath = BreathBar(width: 84)
         super.init()
 
         if guise == .ghost { alpha = 0.82 }
@@ -114,6 +124,9 @@ final class FishNode: SKNode {
             addChild(star)
         }
 
+        breath.position.y = -high - 24
+        breath.zPosition = 0.55
+        addChild(breath)
         addChild(pieces)
         peek.zPosition = 0.3
         pieces.addChild(peek)
@@ -155,6 +168,9 @@ final class FishNode: SKNode {
         position = CGPoint(x: fish.position.x, y: fish.position.y)
         zPosition = 10 + CGFloat((Board.height - fish.position.y) / Board.height)
         guard !fish.isCut else { return }
+        breath.show(fish.breath, isShown: showsLine && fish.breath < 0.97)
+        for node in gear.values { node.isHidden = true }
+        mark(fish)
         var pose = Pose()
         pose.wag = calm ? 0 : sin(clock * 6) * 0.14
         let lift = CGFloat(fish.height)
@@ -222,7 +238,12 @@ final class FishNode: SKNode {
             pose.wide = 1 + 0.1 * full
             pose.tall = 1 + 0.1 * full
             if !calm { pose.tilt = sin(clock * 50) * 0.03 * full }
+        case .tricking(let trick, _) where trick != .parry:
+            lastTrick = trick
+            pose.gaze = look(knife - fish.position, 0.45)
+            act(trick, fish, clock, calm, &pose)
         case .tricking:
+            lastTrick = .parry
             // Stands up behind its little knife and never lets the big one out of sight.
             pose.gaze = look(knife - fish.position, 0.45)
             pose.lid = true
@@ -237,6 +258,8 @@ final class FishNode: SKNode {
         show(pose, fish, lift: lift, clock: clock, calm: calm)
         line.isHidden = pose.glow == 0 || !showsLine
         glow(fish.phase, clock: clock, calm: calm)
+        if case .tricking(let trick, let elapsed) = fish.phase, trick != .parry { equip(trick, elapsed, fish, clock, calm) }
+        if case .dizzy = fish.phase { holdTail(fish) } else { isGripped = false }
         wear(fish.loot)
     }
 
@@ -350,6 +373,7 @@ final class FishNode: SKNode {
         body.xScale = heading * pose.wide * grow
         body.yScale = pose.tall * grow * (pose.isUpsideDown ? -1 : 1)
         body.zRotation = pose.tilt * heading + fish.angle
+        body.position.x = 0
         body.position.y = lift * 0.62 + pose.bob - (1 - pose.tall) * high * 0.8
         // The shadow stays on the board and lets go of the body.
         shadow.position = CGPoint(x: lift * 0.12, y: -high * 0.78 - lift * 0.1)
@@ -549,7 +573,7 @@ final class FishNode: SKNode {
     private func hold(_ fish: Fish, clock: Double, calm: Bool) {
         var drawn = 0.0
         if case .tricking(.parry, let elapsed) = fish.phase { drawn = min(1, elapsed / (Trick.tell * 0.7)) }
-        guard drawn > 0 || fish.isStumped else {
+        guard drawn > 0 || (fish.isStumped && lastTrick == .parry) else {
             blade?.isHidden = true
             return
         }
@@ -581,11 +605,263 @@ final class FishNode: SKNode {
     /// The big knife met the little one.
     func clash(clock: Double) { clashUntil = clock + 0.3 }
 
-    /// A heavy chop snapped it. Otherwise it only hangs there, useless.
-    func lose(isBroken: Bool) {
+    /// A heavy chop snapped it. Otherwise it only hangs there, useless. What it
+    /// held for another trick flies off.
+    func lose(_ trick: Trick, isBroken: Bool, calm: Bool) {
+        if trick != .parry { toss(trick.picture, calm: calm) }
         guard isBroken, !isBladeBroken else { return }
         isBladeBroken = true
         (blade ?? makeBlade()).texture = Art.texture("parry-broken")
+    }
+
+    // MARK: The other tricks
+
+    /// How it holds itself while it does one.
+    private func act(_ trick: Trick, _ fish: Fish, _ clock: Double, _ calm: Bool, _ pose: inout Pose) {
+        switch trick {
+        case .parry: break
+        case .umbrella:
+            pose.lid = true
+            if !calm { pose.tilt = sin(clock * 3) * 0.1 }
+        case .lid: pose.tall = 0.9
+        case .decoy:
+            // Beside the toy it whistles as if nothing had happened.
+            pose.lid = true
+            pose.gaze = CGPoint(x: 0, y: 0.4)
+        case .boat: if !calm { pose.bob = sin(clock * 5) * 4 }
+        case .clamp:
+            pose.tilt = 0.1
+            if fish.shaken != nil, !calm { pose.tilt += sin(clock * 30) * 0.05 }
+        case .thief:
+            pose.lid = true
+            if !calm { pose.tilt = sin(clock * 6) * 0.08 }
+        case .rope: pose.tall = fish.height > 5 ? 1.08 : 0.92
+        case .phone:
+            pose.gaze = CGPoint(x: 0.1, y: 0.42)
+            pose.tilt = 0.08
+        case .whistle:
+            pose.lid = true
+            pose.tilt = 0.14
+            pose.tall = 1.06
+        case .banner:
+            pose.isAway = true
+            if !calm { pose.bob = abs(sin(clock * 8)) * 12 }
+        case .duel:
+            pose.lid = true
+            pose.tilt = 0.1
+            if clock < clashUntil, !calm { pose.tilt += sin(clock * 90) * 0.06 }
+        }
+    }
+
+    /// One thing that it uses, shown for this frame.
+    private func show(_ name: String, _ width: CGFloat, _ height: CGFloat, id: String? = nil, z: CGFloat = 0.4) -> SKSpriteNode {
+        let id = id ?? name
+        if let node = gear[id] {
+            node.isHidden = false
+            return node
+        }
+        let node = Art.sprite(name, width: width, height: height)
+        node.zPosition = z
+        addChild(node)
+        gear[id] = node
+        return node
+    }
+
+    /// Draws what it holds. In the first moment it comes out: that is the tell.
+    private func equip(_ trick: Trick, _ elapsed: Double, _ fish: Fish, _ clock: Double, _ calm: Bool) {
+        let drawn = min(1, elapsed / (Trick.tell * 0.7))
+        let out = CGFloat(calm ? 1 : drawn * (2 - drawn))
+        let since = elapsed - Trick.tell
+        let head = CGFloat(fish.heading)
+        let up = CGFloat(fish.height) * 0.62
+        let wave = calm ? 0 : CGFloat(sin(clock * 6))
+        switch trick {
+        case .parry: break
+        case .umbrella:
+            let node = show("trick-umbrella", 240, 210)
+            node.position = CGPoint(x: head * 0.15 * length, y: up + 0.5 * high + 92 * out)
+            node.setScale(0.3 + 0.7 * out)
+            node.zRotation = wave * 0.08
+        case .lid:
+            let node = show("trick-lid", 280, 150)
+            let size = max(0.9, (length + 14) / 128)
+            node.xScale = size
+            node.yScale = size
+            node.position = CGPoint(x: 0, y: 0.3 * high + 170 * (1 - out))
+            node.zRotation = clock < clashUntil && !calm ? sin(clock * 90) * 0.05 : 0
+        case .decoy:
+            let node = show("trick-decoy", 250, 150, z: 0.45)
+            node.setScale(length / 116 * (0.2 + 0.8 * out))
+            guard let decoy = fish.decoy else { return node.position = .zero }
+            let way = CGPoint(x: decoy.x - fish.position.x, y: decoy.y - fish.position.y)
+            node.position = way
+            // The real one hops aside.
+            let left = CGFloat(calm ? 0 : max(0, 1 - since / 0.2))
+            body.position.x = way.x * left
+            body.position.y += 120 * left * (1 - left)
+        case .boat:
+            let size = max(0.85, length / 118)
+            let boat = show("trick-boat", 304, 92)
+            boat.setScale(size)
+            boat.xScale = size * out
+            boat.position = CGPoint(x: 0, y: -0.5 * high + (calm ? 0 : sin(clock * 5) * 4))
+            for (i, x) in [-0.35, 0.35].enumerated() {
+                let oar = show("oar", 150, 44, id: "oar\(i)", z: 0.42)
+                oar.anchorPoint = CGPoint(x: 0.12, y: 0.5)
+                oar.position = CGPoint(x: x * length * 1.4, y: -0.3 * high)
+                oar.zRotation = -.pi / 2 - head * (0.5 + (calm ? 0 : 0.45 * sin(clock * 7)))
+                oar.alpha = out
+            }
+        case .clamp:
+            let gap: CGFloat = fish.shaken == nil ? 62 + 6 * wave : 34
+            for (i, side) in [-1.0, 1.0].enumerated() {
+                let mitt = show("trick-clamp", 106, 124, id: "mitt\(i)", z: 0.46)
+                mitt.xScale = CGFloat(-side) * 0.9
+                mitt.yScale = 0.9
+                mitt.position = CGPoint(x: CGFloat(side) * gap, y: (high + 46) * out)
+                mitt.zRotation = CGFloat(side) * (fish.shaken == nil ? -0.25 : 0.05)
+            }
+        case .thief:
+            let node = show("trick-thief", 156, 124)
+            node.anchorPoint = CGPoint(x: 0.06, y: 0.8)
+            node.position = CGPoint(x: head * 0.62 * length, y: 0.55 * high)
+            node.xScale = head * (0.3 + 0.7 * out)
+            node.zRotation = head * wave * 0.22
+        case .rope:
+            let node = show("trick-rope", 330, 240, z: 0.42)
+            let size = (length + 34) / 150
+            // Under the fish when it is highest.
+            let turn = max(0, since).truncatingRemainder(dividingBy: Trick.jump) / Trick.jump
+            let round = CGFloat(since < 0 ? 1 : -cos(2 * .pi * (turn - 0.69)))
+            node.xScale = size
+            node.yScale = size * (abs(round) < 0.08 ? 0.08 : round) * out
+            node.position = CGPoint(x: 0, y: up * 0.4)
+        case .phone:
+            let node = show("trick-phone", 186, 96)
+            node.position = CGPoint(x: head * 0.6 * length, y: high * (0.4 + 0.5 * out))
+            node.xScale = head * 0.8
+            node.yScale = 0.8
+            node.zRotation = head * 0.35 + wave * 0.04
+        case .whistle:
+            let card = show("trick-whistle", 84, 104)
+            card.position = CGPoint(x: head * 0.45 * length, y: high * 0.6 + 74 * out)
+            card.setScale(0.5 + 0.5 * out)
+            card.zRotation = wave * 0.08
+            let whistle = show("whistle", 84, 64)
+            whistle.position = CGPoint(x: head * 1.12 * length, y: -0.16 * high)
+            whistle.xScale = -head * 0.7
+            whistle.yScale = 0.7
+        case .banner:
+            let node = show("trick-banner", 612, 112, z: 0.9)
+            // Across the board, and never over the fish.
+            let y = fish.position.y > Board.height / 2 ? 84.0 : 370
+            node.position = CGPoint(x: Board.width / 2 - fish.position.x, y: y - fish.position.y)
+            node.xScale = 0.1 + 0.9 * out
+            guard node.children.isEmpty else { return }
+            let sign = SKSpriteNode()
+            sign.zPosition = 0.01
+            node.addChild(sign)
+            let words = tr("trick.banner.sign")
+            Painter.paint({ Art.label(words, size: 54, color: .white) }) { texture in
+                sign.texture = texture
+                sign.size = texture.size()
+                sign.setScale(min(1, 440 / texture.size().width))
+            }
+        case .duel: fence(since, out, head, fish, clock, calm)
+        }
+    }
+
+    /// The boss lifts its ladle and it flashes: that is when to chop.
+    private func fence(_ since: Double, _ out: CGFloat, _ head: CGFloat, _ fish: Fish, _ clock: Double, _ calm: Bool) {
+        let isGlint = since >= 0 && Trick.isGlint(since)
+        let ladle = show("trick-duel", 264, 92)
+        ladle.anchorPoint = CGPoint(x: 0.12, y: 0.5)
+        ladle.position = CGPoint(x: head * 0.55 * length, y: 0.45 * high)
+        ladle.xScale = head * (0.4 + 0.6 * out)
+        let shiver = clock < clashUntil && !calm ? sin(clock * 90) * 0.1 : 0
+        ladle.zRotation = head * ((isGlint ? 0.95 : 0.25) + shiver)
+        if isGlint {
+            aura.isHidden = false
+            aura.color = .white
+            aura.alpha = calm ? 0.7 : 0.55 + 0.35 * sin(clock * 34)
+            let star = show("starYellow", 74, 74, id: "glint", z: 0.5)
+            star.position = CGPoint(x: ladle.position.x + head * 130, y: ladle.position.y + 185)
+            star.zRotation = calm ? 0 : clock * 4
+        }
+        // One light for each blow.
+        for i in 0..<3 {
+            let pip = show("starYellow", 36, 36, id: "pip\(i)", z: 0.5)
+            pip.position = CGPoint(x: -head * (0.2 * length + CGFloat(i) * 40), y: high + 44)
+            pip.color = Palette.ink
+            pip.colorBlendFactor = i < fish.blows ? 0 : 0.75
+        }
+    }
+
+    /// Beaten: it flies out of its fins.
+    private func toss(_ name: String, calm: Bool) {
+        for (id, old) in gear where id == name || (name == Trick.clamp.picture && id.hasPrefix("mitt")) {
+            let node = SKSpriteNode(texture: old.texture, size: old.size)
+            node.anchorPoint = old.anchorPoint
+            node.position = old.position
+            node.xScale = old.xScale
+            node.yScale = old.yScale
+            node.zPosition = 0.7
+            addChild(node)
+            let leave = SKAction.sequence([.fadeOut(withDuration: 0.2), .removeFromParent()])
+            guard !calm else {
+                node.run(leave)
+                continue
+            }
+            let side: CGFloat = old.position.x < 0 ? -1 : 1
+            let rise = SKAction.moveBy(x: side * 110, y: 210, duration: 0.3)
+            rise.timingMode = .easeOut
+            let fall = SKAction.moveBy(x: side * 70, y: -130, duration: 0.24)
+            fall.timingMode = .easeIn
+            node.run(.group([.rotate(byAngle: -side * 7, duration: 0.6), .sequence([rise, fall, leave])]))
+        }
+    }
+
+    // MARK: Badges
+
+    /// What it does for the others, and what the boss is ready for.
+    private func mark(_ fish: Fish) {
+        if let role = fish.role, badge == nil {
+            let sprite = Art.sprite(role.picture, width: 43, height: 46)
+            sprite.zPosition = 0.56
+            addChild(sprite)
+            badge = sprite
+        }
+        badge?.position = CGPoint(x: -CGFloat(fish.heading) * 0.8 * length, y: high + 18 + CGFloat(fish.height) * 0.62)
+        if fish.counter != shielded {
+            shielded = fish.counter
+            shield?.removeFromParent()
+            shield = fish.counter.map(makeShield)
+        }
+        shield?.position = CGPoint(x: -CGFloat(fish.heading) * 0.95 * length, y: 0.4 * high)
+    }
+
+    private func makeShield(_ technique: Technique) -> SKNode {
+        let node = Art.sprite("shield", width: 91, height: 101)
+        let texture = Art.symbol(technique.icon, size: 34)
+        let sign = SKSpriteNode(texture: texture, size: texture.size())
+        sign.setScale(min(1, 42 / max(texture.size().width, texture.size().height)))
+        sign.zPosition = 0.01
+        node.addChild(sign)
+        node.zPosition = 0.57
+        addChild(node)
+        return node
+    }
+
+    /// The tongs hold its tail while it lies there.
+    func grip() { isGripped = true }
+
+    private func holdTail(_ fish: Fish) {
+        guard isGripped else { return }
+        let node = show("tool-tongs", 116, 116)
+        node.anchorPoint = CGPoint(x: 0.88, y: 0.88)
+        let away = -CGFloat(fish.heading) * 0.85 * length
+        node.position = CGPoint(x: away * cos(fish.angle), y: away * sin(fish.angle))
+        node.xScale = CGFloat(fish.heading)
     }
 
     // MARK: Being hit

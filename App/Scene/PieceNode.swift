@@ -82,6 +82,34 @@ final class PieceNode: SKNode {
     }
 }
 
+/// How much breath a fish or the hand of the cook has left.
+final class BreathBar: SKNode {
+    private let fill: SKSpriteNode
+
+    init(width: CGFloat) {
+        fill = SKSpriteNode(color: .white, size: CGSize(width: width - 6, height: 8))
+        super.init()
+        let frame = SKShapeNode(rectOf: CGSize(width: width, height: 14), cornerRadius: 5)
+        frame.fillColor = Palette.ink
+        frame.lineWidth = 0
+        addChild(frame)
+        fill.anchorPoint = CGPoint(x: 0, y: 0.5)
+        fill.position.x = 3 - width / 2
+        fill.zPosition = 0.01
+        addChild(fill)
+        isHidden = true
+    }
+
+    required init?(coder: NSCoder) { fatalError("not used") }
+
+    func show(_ share: Double, isShown: Bool) {
+        isHidden = !isShown
+        guard isShown else { return }
+        fill.xScale = max(0.02, share)
+        fill.color = UIColor(hex: share > 0.5 ? 0x8BD450 : (share > 0.25 ? 0xFFC53D : 0xFF6B4A))
+    }
+}
+
 /// Over a fish that is being sliced: how much time is left for it.
 final class FeastBar: SKNode {
     private static let size = CGSize(width: 220, height: 24)

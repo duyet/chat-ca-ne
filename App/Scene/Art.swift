@@ -53,10 +53,19 @@ enum Art {
         let effects = [
             "pupil", "eyeDizzy", "lid", "tongue", "sweat", "zed", "flag", "line", "starYellow", "shadow", "scale", "aim",
             "hand", "ring", "smoke", "glow", "edge", "splat", "spill", "tip", "wound", "graze", "crumb",
-            "notch", "parry-knife", "parry-broken", "parry-shard", "clang",
-        ]
+            "notch", "parry-knife", "parry-broken", "parry-shard", "clang", "oar", "whistle", "salt-ring", "lid-wall", "shield",
+        ] + Trick.allCases.dropFirst().map(\.picture) + Tool.allCases.map(\.picture) + Role.allCases.map(\.picture)
         let toppings = ToppingKind.allCases.map { "top-\($0.rawValue)" }
         SKTexture.preload((parts + effects + toppings).map(texture)) {}
+    }
+
+    /// A sign of the system in one colour.
+    static func symbol(_ name: String, size: CGFloat) -> SKTexture {
+        if let texture = cache[name] { return texture }
+        let picture = UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: size, weight: .black)) ?? UIImage()
+        let texture = SKTexture(image: UIGraphicsImageRenderer(size: picture.size).image { _ in picture.withTintColor(Palette.ink).draw(at: .zero) })
+        cache[name] = texture
+        return texture
     }
 
     // MARK: Toppings

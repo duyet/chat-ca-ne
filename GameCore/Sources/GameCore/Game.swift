@@ -662,7 +662,7 @@ public struct Game: Sendable {
         fish[i].phase = .dizzy(remaining: opening, total: opening)
         events.append(.trickBeaten(fish: fish[i].id, trick))
         award(Trick.points, at: fish[i].position, &events)
-        tease(i, .disarmed, nil, &events)
+        tease(i, trick == .parry ? .disarmed : .outwitted, nil, &events)
     }
 
     /// One step of a trick, up to its end.

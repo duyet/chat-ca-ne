@@ -168,6 +168,15 @@ struct WonCard: View {
                 .accessibilityLabel(tr("scales.count", reward.scales))
                 .accessibilityAddTraits(.isStaticText)
             }
+            if reward.newTool != nil || reward.newTrick != nil {
+                HStack(spacing: 6) {
+                    if let tool = reward.newTool {
+                        Chip(icon: "bag.fill", text: tr("won.newTool", tool.name), color: Color(UIColor(hex: 0xFFE27A)))
+                            .accessibilityIdentifier("new-tool")
+                    }
+                    if let trick = reward.newTrick { Chip(icon: "book.fill", text: trick.name, color: Color(UIColor(hex: 0xD8EFB4))) }
+                }
+            }
             if reward.levelsUp > 0 {
                 Chip(icon: "flame.fill", text: tr("won.levelUp", reward.cookLevel), color: Color(UIColor(hex: 0xFFE27A)))
             }
@@ -203,7 +212,7 @@ struct WonCard: View {
     private var buttons: some View {
         HStack(spacing: room.isNarrow ? 6 : 10) {
             if !isLast, !session.play.isHard, session.level.secret == nil {
-                Button(tr("button.next")) { model.go(to: .game(Play(level: session.level.id + 1))) }
+                Button(tr("button.next")) { model.start(Play(level: session.level.id + 1)) }
                     .buttonStyle(ChunkyButton())
                     .accessibilityIdentifier("next")
             }

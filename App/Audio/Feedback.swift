@@ -62,6 +62,7 @@ final class Feedback {
         case .squash: soft.impactOccurred()
         case .bone: beat([(rigid, 0), (heavy, 0.03)])
         case .stuck: rigid.impactOccurred(intensity: 0.9)
+        case .squeak, .flutter: soft.impactOccurred(intensity: 0.6)
         case .parry: beat([(rigid, 0), (rigid, 0.05), (light, 0.1)])
         case .orderMet: beat([(light, 0), (light, 0.09)])
         case .spoiled, .orderBroken: notice.notificationOccurred(.warning)

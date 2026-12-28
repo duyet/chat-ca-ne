@@ -432,7 +432,76 @@
     "dish.chep-crisp": "Salada de carpa e raiz de lótus",
     "dish.tre-noodle": "Sopa de macarrão com bagre",
     "dish.chep-noodle": "Macarrão de carpa com endro",
-    "dish.ho-noodle": "Banquete de macarrão de barbo gigante"
+    "dish.ho-noodle": "Banquete de macarrão de barbo gigante",
+    "won.newTool": "Utensílio novo: %@",
+    "prep.start": "Bora cortar!",
+    "prep.tools": "Utensílios",
+    "prep.choose": "Leve 2 utensílios. Cada um só serve algumas vezes!",
+    "prep.locked": "Vença a fase %d para ganhar",
+    "prep.hard": "Modo Difícil: sem utensílios!",
+    "tools.left": "usos: %d",
+    "guide.tools": "Toque num utensílio e depois na tábua para colocar!",
+    "guide.tired": "Cortar sem parar cansa a mão. Descanse um pouco e ela volta a ser rápida!",
+    "call.sneaked": "Saiu de fininho!",
+    "call.stolen": "Roubou o utensílio!",
+    "call.nibbled": "Mordeu a isca!",
+    "call.stopped": "Parou na hora!",
+    "call.gripped": "Bem preso!",
+    "call.healed": "A enfermeira ajudou!",
+    "call.warned": "O vigia viu!",
+    "call.adapted": "O chefão espera: %@",
+    "tool.towel.name": "Pano",
+    "tool.towel.about": "Seca a tábua e a mão. Ninguém escorrega e a tontura dura mais.",
+    "tool.bait.name": "Bolinha de farelo",
+    "tool.bait.about": "Atrai um peixe calmo. Com um vigia acordado, ninguém morde.",
+    "tool.salt.name": "Sal",
+    "tool.salt.about": "Ninguém cai dentro do círculo. Quem encosta fica tonto por mais tempo.",
+    "tool.tongs.name": "Pegador",
+    "tool.tongs.about": "Pegue e toque num peixe tonto para segurar. No molhado escorrega.",
+    "tool.lid.name": "Tampa de panela",
+    "tool.lid.about": "Vira uma parede. O peixe que bate nela não tem saída.",
+    "role.lookout.name": "Vigia",
+    "role.lookout.about": "Enquanto está acordado, ninguém cai na finta.",
+    "role.coward.name": "Medroso",
+    "role.coward.about": "Fica atrás dos outros. Sozinho, fica tonto um tempão.",
+    "role.bully.name": "Valentão",
+    "role.bully.about": "Rouba seus utensílios e a comida da tábua.",
+    "role.healer.name": "Enfermeira",
+    "role.healer.about": "Levanta os amigos bem cedo. Pegue ela primeiro!",
+    "trick.umbrella.name": "Guarda-chuva",
+    "trick.umbrella.how": "Ele flutua no guarda-chuva. Espere descer e corte!",
+    "trick.umbrella.call": "Lá vou eu!",
+    "trick.lid.name": "Debaixo da tampa",
+    "trick.lid.how": "Corte na borda para a tampa sair voando!",
+    "trick.lid.call": "Bong! Só a tampa!",
+    "trick.decoy.name": "Peixe de borracha",
+    "trick.decoy.how": "O de olho em X é brinquedo. Corte o do lado!",
+    "trick.decoy.call": "Nhec! Era de borracha!",
+    "trick.boat.name": "No barquinho",
+    "trick.boat.how": "Ele rema pela tábua. Corte na frente dele!",
+    "trick.boat.call": "Rema, rema!",
+    "trick.clamp.name": "Barbatanas de aço",
+    "trick.clamp.how": "A faca ficou presa! Balance o dedo para soltar!",
+    "trick.clamp.call": "Travou! Balança!",
+    "trick.thief.name": "Ladrão de pano",
+    "trick.thief.how": "Ele esconde o rosto com o pano. Corte no pano!",
+    "trick.thief.call": "Vush! Só vento!",
+    "trick.rope.name": "Pula corda",
+    "trick.rope.how": "Corte quando ele toca a tábua, entre dois pulos!",
+    "trick.rope.call": "Pula, pula!",
+    "trick.phone.name": "No telefone",
+    "trick.phone.how": "Não espere! Corte antes que ele desligue!",
+    "trick.phone.call": "Alô? Só um momento!",
+    "trick.whistle.name": "Cartão amarelo",
+    "trick.whistle.how": "Esqueça o cartão. Pode cortar!",
+    "trick.whistle.call": "Piii! Amarelo!",
+    "trick.banner.name": "Fim?",
+    "trick.banner.how": "Ainda não acabou! Corte enquanto ele comemora!",
+    "trick.banner.call": "Acabou, pessoal!",
+    "trick.banner.sign": "FIM",
+    "trick.duel.name": "Duelo de conchas",
+    "trick.duel.how": "Corte quando a concha brilhar. Três vezes e você vence!",
+    "trick.duel.call": "Clang! Cedo demais!"
   },
   "taunts": {
     "ro.near": [
@@ -1042,6 +1111,49 @@
     "bold.disarmed": [
       "Faca barata! Quero meu dinheiro de volta!",
       "Pura sorte! Devolva minha faca!"
+    ],
+    "soft.trick": [
+      "Olha só o meu showzinho!"
+    ],
+    "any.trick": [
+      "Essa ninguém viu ainda!",
+      "Hora de variar um pouco!"
+    ],
+    "bold.trick": [
+      "Abre bem o olho e aprende!",
+      "Treinei três anos pra isso!"
+    ],
+    "soft.foiled": [
+      "Errou, foi mal aí!"
+    ],
+    "any.foiled": [
+      "Você mirou em quê?",
+      "Não era aí, tenta de novo!"
+    ],
+    "bold.foiled": [
+      "Até a tábua ficou com pena!",
+      "Belo golpe! No vento!"
+    ],
+    "soft.outwitted": [
+      "Boa, você me descobriu!"
+    ],
+    "any.outwitted": [
+      "Ué, como você sabia?",
+      "Ih, descobriram meu segredo!"
+    ],
+    "bold.outwitted": [
+      "Foi sorte, nem comemora!",
+      "Essa não valeu! De novo!"
+    ],
+    "soft.adapt": [
+      "Já decorei a sua jogada!"
+    ],
+    "any.adapt": [
+      "Essa jogada todo mundo conhece!",
+      "Já aprendi a sua lição!"
+    ],
+    "bold.adapt": [
+      "Você só sabe essa jogada?"
     ]
   }
 }

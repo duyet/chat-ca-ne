@@ -432,7 +432,76 @@
     "dish.chep-crisp": "Ensalada de carpa y raíz de loto",
     "dish.tre-noodle": "Sopa de fideos con bagre",
     "dish.chep-noodle": "Fideos de carpa con eneldo",
-    "dish.ho-noodle": "Gran festín de fideos de barbo"
+    "dish.ho-noodle": "Gran festín de fideos de barbo",
+    "won.newTool": "Utensilio nuevo: %@",
+    "prep.start": "¡A cortar!",
+    "prep.tools": "Utensilios",
+    "prep.choose": "Lleva 2 utensilios. ¡Cada uno sirve pocas veces!",
+    "prep.locked": "Gana el nivel %d para tenerlo",
+    "prep.hard": "Modo Duro: ¡sin utensilios!",
+    "tools.left": "usos: %d",
+    "guide.tools": "¡Toca un utensilio y luego la tabla para ponerlo!",
+    "guide.tired": "Cortar a lo loco cansa la mano. ¡Descansa un poco y será rápida otra vez!",
+    "call.sneaked": "¡Se escabulló!",
+    "call.stolen": "¡Te lo robó!",
+    "call.nibbled": "¡Mordió el cebo!",
+    "call.stopped": "¡Frenado en seco!",
+    "call.gripped": "¡Bien agarrado!",
+    "call.healed": "¡Lo ayudó la enfermera!",
+    "call.warned": "¡Lo vio el vigía!",
+    "call.adapted": "El jefe espera: %@",
+    "tool.towel.name": "Paño",
+    "tool.towel.about": "Seca la tabla y la mano. Nadie resbala y el mareo dura más.",
+    "tool.bait.name": "Bola de salvado",
+    "tool.bait.about": "Atrae a un pez tranquilo. Con un vigía despierto nadie pica.",
+    "tool.salt.name": "Sal",
+    "tool.salt.about": "Nadie puede caer en el círculo. Quien lo toca se marea más.",
+    "tool.tongs.name": "Pinzas",
+    "tool.tongs.about": "Tómalas y toca un pez mareado para sujetarlo. En mojado resbalan.",
+    "tool.lid.name": "Tapa de olla",
+    "tool.lid.about": "Hace de muro. El pez que choca no tiene salida.",
+    "role.lookout.name": "Vigía",
+    "role.lookout.about": "Mientras esté despierto, nadie cae en un amago.",
+    "role.coward.name": "Miedoso",
+    "role.coward.about": "Se esconde detrás de otros. Solo, se marea mucho rato.",
+    "role.bully.name": "Matón",
+    "role.bully.about": "Roba tus utensilios y la comida de la tabla.",
+    "role.healer.name": "Enfermera",
+    "role.healer.about": "Levanta pronto a los demás. ¡Atrápala primero!",
+    "trick.umbrella.name": "Paraguas",
+    "trick.umbrella.how": "Flota con su paraguas. ¡Espera a que baje y corta!",
+    "trick.umbrella.call": "¡A volar!",
+    "trick.lid.name": "Bajo la tapa",
+    "trick.lid.how": "¡Corta en el borde para que la tapa salga volando!",
+    "trick.lid.call": "¡Bong! ¡Solo la tapa!",
+    "trick.decoy.name": "Pez de goma",
+    "trick.decoy.how": "El de ojos en X es de juguete. ¡Corta el de al lado!",
+    "trick.decoy.call": "¡Ñic! ¡Era de goma!",
+    "trick.boat.name": "En barca",
+    "trick.boat.how": "Cruza la tabla remando. ¡Corta por delante de él!",
+    "trick.boat.call": "¡Rema, rema!",
+    "trick.clamp.name": "Aletas de acero",
+    "trick.clamp.how": "¡Atrapó el cuchillo! ¡Sacude el dedo para soltarlo!",
+    "trick.clamp.call": "¡Atascado! ¡Sacude!",
+    "trick.thief.name": "Ladrón de paños",
+    "trick.thief.how": "Se tapa la cara con el paño. ¡Corta el paño!",
+    "trick.thief.call": "¡Fiu! ¡Puro aire!",
+    "trick.rope.name": "Salta la cuerda",
+    "trick.rope.how": "¡Corta cuando toca la tabla, entre dos saltos!",
+    "trick.rope.call": "¡Salta, salta!",
+    "trick.phone.name": "Al teléfono",
+    "trick.phone.how": "¡No esperes! ¡Corta antes de que cuelgue!",
+    "trick.phone.call": "¿Hola? ¡Un momento!",
+    "trick.whistle.name": "Tarjeta amarilla",
+    "trick.whistle.how": "Olvida la tarjeta. ¡Tú corta!",
+    "trick.whistle.call": "¡Piii! ¡Amarilla!",
+    "trick.banner.name": "¿Fin?",
+    "trick.banner.how": "¡No ha terminado! ¡Corta mientras celebra!",
+    "trick.banner.call": "¡Se acabó!",
+    "trick.banner.sign": "FIN",
+    "trick.duel.name": "Duelo de cucharones",
+    "trick.duel.how": "Corta cuando el cucharón brilla. ¡A la tercera ganas!",
+    "trick.duel.call": "¡Clang! ¡Muy pronto!"
   },
   "taunts": {
     "ro.near": [
@@ -1042,6 +1111,49 @@
     "bold.disarmed": [
       "¡Cuchillo barato! ¡Quiero mi dinero!",
       "¡Suerte! ¡Dame mi cuchillo!"
+    ],
+    "soft.trick": [
+      "¡Mira mi numerito!"
+    ],
+    "any.trick": [
+      "¡Esto no lo ha visto nadie!",
+      "¡Hora de cambiar un poco!"
+    ],
+    "bold.trick": [
+      "¡Abre bien los ojos y aprende!",
+      "¡Tres años practicando esto!"
+    ],
+    "soft.foiled": [
+      "¡Fallaste, lo siento mucho!"
+    ],
+    "any.foiled": [
+      "¿A qué apuntabas?",
+      "¡Ahí no era, prueba otra vez!"
+    ],
+    "bold.foiled": [
+      "¡Hasta la tabla siente pena!",
+      "¡Gran golpe! ¡Al aire!"
+    ],
+    "soft.outwitted": [
+      "¡Muy bien, me descubriste!"
+    ],
+    "any.outwitted": [
+      "¿Eh? ¿Cómo lo supiste?",
+      "¡Ay, se acabó el secreto!"
+    ],
+    "bold.outwitted": [
+      "¡Pura suerte, no celebres!",
+      "¡Esa no vale! ¡Otra vez!"
+    ],
+    "soft.adapt": [
+      "¡Ya me sé tu jugada!"
+    ],
+    "any.adapt": [
+      "¡Esa jugada ya la conocen todos!",
+      "¡Ya aprendí tu lección!"
+    ],
+    "bold.adapt": [
+      "¿No tienes otra jugada?"
     ]
   }
 }

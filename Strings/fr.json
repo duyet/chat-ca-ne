@@ -432,7 +432,76 @@
     "dish.chep-crisp": "Salade de carpe à la racine de lotus",
     "dish.tre-noodle": "Soupe de nouilles au silure",
     "dish.chep-noodle": "Nouilles de carpe à l’aneth",
-    "dish.ho-noodle": "Grand festin de nouilles au barbeau"
+    "dish.ho-noodle": "Grand festin de nouilles au barbeau",
+    "won.newTool": "Nouvel ustensile : %@",
+    "prep.start": "À la découpe !",
+    "prep.tools": "Ustensiles",
+    "prep.choose": "Emporte 2 ustensiles. Chacun ne sert que quelques fois !",
+    "prep.locked": "Gagne le niveau %d pour l’avoir",
+    "prep.hard": "Mode Coriace : sans ustensiles !",
+    "tools.left": "reste : %d",
+    "guide.tools": "Touche un ustensile, puis la planche pour le poser !",
+    "guide.tired": "Couper sans arrêt fatigue la main. Repose-la et elle redevient rapide !",
+    "call.sneaked": "Il s’est éclipsé !",
+    "call.stolen": "Ustensile volé !",
+    "call.nibbled": "Il a mordu !",
+    "call.stopped": "Stoppé net !",
+    "call.gripped": "Bien tenu !",
+    "call.healed": "L’infirmière l’a relevé !",
+    "call.warned": "Le guetteur a tout vu !",
+    "call.adapted": "Le boss s’attend à : %@",
+    "tool.towel.name": "Torchon",
+    "tool.towel.about": "Sèche la planche et la main. Plus de glissades, étourdi plus longtemps.",
+    "tool.bait.name": "Boule de son",
+    "tool.bait.about": "Attire un poisson calme. Si un guetteur veille, personne ne mord.",
+    "tool.salt.name": "Sel",
+    "tool.salt.about": "Personne ne se pose dans le cercle. Qui le touche reste étourdi.",
+    "tool.tongs.name": "Pince",
+    "tool.tongs.about": "Prends-la, puis touche un poisson étourdi. Elle glisse sur le mouillé.",
+    "tool.lid.name": "Couvercle",
+    "tool.lid.about": "Se dresse comme un mur. Qui s’y cogne est coincé.",
+    "role.lookout.name": "Guetteur",
+    "role.lookout.about": "Tant qu’il veille, personne ne tombe dans une feinte.",
+    "role.coward.name": "Peureux",
+    "role.coward.about": "Se cache derrière les autres. Seul, il reste longtemps étourdi.",
+    "role.bully.name": "Brute",
+    "role.bully.about": "Vole tes ustensiles et la nourriture sur la planche.",
+    "role.healer.name": "Infirmière",
+    "role.healer.about": "Relève vite les autres. Attrape-la d’abord !",
+    "trick.umbrella.name": "Ombrelle",
+    "trick.umbrella.how": "Il plane sous son ombrelle. Attends qu’il se pose, puis coupe !",
+    "trick.umbrella.call": "Je m’envole !",
+    "trick.lid.name": "Sous le couvercle",
+    "trick.lid.how": "Coupe au bord pour faire sauter le couvercle !",
+    "trick.lid.call": "Bong ! Le couvercle !",
+    "trick.decoy.name": "Poisson en plastique",
+    "trick.decoy.how": "Celui aux yeux en X est un jouet. Coupe celui d’à côté !",
+    "trick.decoy.call": "Pouic ! Un jouet !",
+    "trick.boat.name": "En barque",
+    "trick.boat.how": "Il traverse la planche à la rame. Coupe devant lui !",
+    "trick.boat.call": "Ho hisse !",
+    "trick.clamp.name": "Nageoires d’acier",
+    "trick.clamp.how": "Le couteau est coincé ! Secoue le doigt pour le libérer !",
+    "trick.clamp.call": "Coincé ! Secoue !",
+    "trick.thief.name": "Voleur de torchon",
+    "trick.thief.how": "Il cache sa tête derrière le torchon. Coupe le torchon !",
+    "trick.thief.call": "Pfiou ! Du vent !",
+    "trick.rope.name": "Corde à sauter",
+    "trick.rope.how": "Coupe quand il touche la planche, entre deux sauts !",
+    "trick.rope.call": "Hop, hop, hop !",
+    "trick.phone.name": "Au téléphone",
+    "trick.phone.how": "N’attends pas ! Coupe avant qu’il raccroche !",
+    "trick.phone.call": "Allô ? Un instant !",
+    "trick.whistle.name": "Carton jaune",
+    "trick.whistle.how": "Oublie le carton. Coupe !",
+    "trick.whistle.call": "Triiit ! Carton jaune !",
+    "trick.banner.name": "Fin ?",
+    "trick.banner.how": "Ce n’est pas fini ! Coupe pendant qu’il fête ça !",
+    "trick.banner.call": "C’est fini !",
+    "trick.banner.sign": "FIN",
+    "trick.duel.name": "Duel de louches",
+    "trick.duel.how": "Coupe quand la louche brille. Trois fois et c’est gagné !",
+    "trick.duel.call": "Clang ! Trop tôt !"
   },
   "taunts": {
     "ro.near": [
@@ -1042,6 +1111,49 @@
     "bold.disarmed": [
       "Couteau en toc ! Rembourse-moi !",
       "Chance ! Rends-moi mon couteau !"
+    ],
+    "soft.trick": [
+      "Regarde mon petit numéro !"
+    ],
+    "any.trick": [
+      "Celui-là, personne ne l’a vu !",
+      "Changeons un peu !"
+    ],
+    "bold.trick": [
+      "Ouvre grand les yeux !",
+      "Trois ans d’entraînement !"
+    ],
+    "soft.foiled": [
+      "Raté, désolé pour toi !"
+    ],
+    "any.foiled": [
+      "Tu visais quoi, au juste ?",
+      "Pas là, essaie encore !"
+    ],
+    "bold.foiled": [
+      "Même la planche a pitié de toi !",
+      "Joli coup ! Dans le vide !"
+    ],
+    "soft.outwitted": [
+      "Bravo, tu m’as eu !"
+    ],
+    "any.outwitted": [
+      "Hein ? Comment tu savais ?",
+      "Zut, mon secret est percé !"
+    ],
+    "bold.outwitted": [
+      "De la chance, rien de plus !",
+      "Ça ne compte pas ! On refait !"
+    ],
+    "soft.adapt": [
+      "Je connais ton coup maintenant !"
+    ],
+    "any.adapt": [
+      "Ce coup, tout le monde le connaît !",
+      "J’ai bien appris ta leçon !"
+    ],
+    "bold.adapt": [
+      "Tu n’as qu’un seul coup ?"
     ]
   }
 }

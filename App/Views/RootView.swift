@@ -40,6 +40,7 @@ struct RootView: View {
         case .book: BookView()
         case .settings: SettingsView()
         case .practice: PracticeView()
+        case .prep(let play): PrepView(play: play).id(play)
         case .game(let play): GameView(play: play).id(play)
         }
     }

@@ -82,7 +82,8 @@ struct DishPicture: View {
     }
 }
 
-/// What lies on the boards and what it does, and the tricks of the fish.
+/// What lies on the boards and what it does, the tools of the cook and the
+/// tricks of the fish.
 struct FoodPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.room) private var room
@@ -111,12 +112,20 @@ struct FoodPage: View {
                 row(tr("order.title"), tr("guide.order"), Image(systemName: "star.bubble.fill"), isKnown: true)
             }
             .padding(.horizontal, 14)
+            Text(tr("prep.tools")).rounded(.headline, .black).padding(.top, 8).accessibilityAddTraits(.isHeader)
+            ForEach(Tool.allCases, id: \.self) { tool in
+                let isKnown = model.progress.owns(tool)
+                row(
+                    isKnown ? tool.name : "???", isKnown ? tr("tool.\(tool.rawValue).about") : tr("prep.locked", tool.level),
+                    Art.image(tool.picture), isKnown: isKnown)
+            }
+            .padding(.horizontal, 14)
             Text(tr("book.tricks")).rounded(.headline, .black).padding(.top, 8).accessibilityAddTraits(.isHeader)
             ForEach(Trick.allCases, id: \.self) { trick in
                 let isKnown = model.progress.beatenTricks.contains(trick)
                 row(
-                    isKnown ? tr("trick.\(trick.rawValue).name") : "???", tr(isKnown ? "trick.\(trick.rawValue).how" : (model.progress.seenGuides.contains(.parry) ? "guide.parry" : "trick.unknown")),
-                    Art.image("parry-knife"), isKnown: isKnown)
+                    isKnown ? trick.name : "???", tr(isKnown || model.progress.seenTricks.contains(trick) ? "trick.\(trick.rawValue).how" : "trick.unknown"),
+                    Art.image(trick.picture), isKnown: isKnown)
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 12)

@@ -207,7 +207,7 @@ struct LevelsView: View {
         // 44 points is the least; rounding must not make it 43.99.
         let size = max(45, 92 * scale)
         return Button {
-            model.go(to: .game(Play(level: level.id, isHard: isHard)))
+            model.start(Play(level: level.id, isHard: isHard))
         } label: {
             ZStack {
                 Circle().fill(Color.ink).offset(y: 4)
