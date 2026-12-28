@@ -71,6 +71,7 @@ jobs:
       - name: Tests on a large iPhone
         run: |
           xcrun simctl bootstatus "$LARGE" -b
+          scripts/settle.sh
           xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
             -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
             -skip-testing:UITests/GameUITests/testVideoTour \
@@ -92,6 +93,9 @@ jobs:
 
       - name: Screens on a small iPhone
         run: |
+          xcrun simctl boot "$SMALL"
+          xcrun simctl bootstatus "$SMALL" -b
+          scripts/settle.sh
           xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
             -destination "id=$SMALL" -derivedDataPath build/dd -parallel-testing-enabled NO \
             -only-testing:UITests/GameUITests/testMenuPages \
@@ -109,6 +113,7 @@ jobs:
           xcrun simctl boot "$tablet"
           xcrun simctl bootstatus "$tablet" -b
           xcrun simctl spawn "$tablet" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+          scripts/settle.sh
           xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
             -destination "id=$tablet" -derivedDataPath build/dd -parallel-testing-enabled NO \
             -only-testing:UITests/GameUITests/testMenuPages \
