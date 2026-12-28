@@ -26,7 +26,7 @@ struct MenuView: View {
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
                 HStack {
-                    controls.frame(width: space.size.width * 0.37, alignment: .leading)
+                    controls(space.size.height).frame(width: space.size.width * 0.37, alignment: .leading)
                     // The fish can be poked. A little extra, so VoiceOver skips it.
                     Color.clear.contentShape(.rect).onTapGesture { poke() }.accessibilityHidden(true)
                 }
@@ -68,12 +68,13 @@ struct MenuView: View {
         if pokes == 5 { model.discover(.tickle) }
     }
 
-    private var controls: some View {
+    /// The name shrinks on a low screen, so the last row of buttons stays on it.
+    private func controls(_ height: CGFloat) -> some View {
         let next = model.progress.nextLevel
-        return VStack(alignment: .leading, spacing: 9) {
+        return VStack(alignment: .leading, spacing: height < 400 ? 7 : 9) {
             // "Cá Lóc" and "Lì Đòn" each stay whole when the name takes two lines.
             Text(AppModel.name.replacing("Cá ", with: "Cá\u{A0}").replacing("Lì ", with: "Lì\u{A0}"))
-                .font(.system(size: 50, weight: .black, design: .rounded))
+                .font(.system(size: min(50, height * 0.105), weight: .black, design: .rounded))
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
                 .foregroundStyle(Color(UIColor(hex: 0xFFD94A)))
