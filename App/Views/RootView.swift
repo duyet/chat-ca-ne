@@ -59,6 +59,9 @@ struct RootView: View {
                 content
                     .frame(width: sizes[turn].x, height: sizes[turn].y)
                     .clipped()
+                    // In the middle of the screen, where the tests expect it.
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .ignoresSafeArea()
                     .task {
                         while turn + 1 < sizes.count {
                             try? await Task.sleep(for: .seconds(LaunchOptions.current.sizeWait))

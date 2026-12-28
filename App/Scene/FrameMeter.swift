@@ -1,5 +1,6 @@
 #if DEBUG
     import Foundation
+    import GameCore
     import QuartzCore
 
     /// Frame times and memory for the performance test in UITests.

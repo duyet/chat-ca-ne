@@ -60,7 +60,9 @@ final class GameUITests: XCTestCase {
     private func waitForMisses(_ count: Int) {
         let changed = expectation(
             for: NSPredicate(format: "label BEGINSWITH %@", "\(count) "), evaluatedWith: element("misses"))
-        wait(for: [changed], timeout: 8)
+        // Right after the first launch one look alone can take 8 seconds.
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [changed], timeout: 30), .completed, "says \(element("misses").label), not \(count)")
     }
 
     func testMenuPages() {
