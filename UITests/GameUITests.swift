@@ -18,7 +18,7 @@ final class GameUITests: XCTestCase {
         hinge?.setValue(angle, forKey: "angle")
     }
 
-    /// Asked for by name, because the headers of Xcode 27.2 do not have it yet.
+    /// Asked for by name, because Xcode 27.2 and older do not have it.
     private var hinge: NSObject? {
         let device = XCUIDevice.shared
         guard device.responds(to: NSSelectorFromString("hinge")) else { return nil }
@@ -688,16 +688,18 @@ final class GameUITests: XCTestCase {
         }
     }
 
-    /// The layout on both sides of a fold, with a fold that the app pretends.
+    /// The layout on both sides of a fold, with a fold that the app pretends in
+    /// a window as big as an open iPhone Duo.
     func testFoldedLayouts() {
+        let size = ["-demoSizes", "951x669"]
         for (fold, isPlayable) in [("across", true), ("down", false)] {
-            launch("-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3", "-demoFold", fold)
+            launch(["-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3", "-demoFold", fold] + size)
             XCTAssertTrue(element(isPlayable ? "pause" : "no-room").waitForExistence(timeout: 20))
             pause(3)
             keep("64-fold-\(fold)")
             XCTAssertEqual(element("no-room").exists, !isPlayable)
             checkFrames("fold \(fold)", in: app.windows.firstMatch.frame)
-            launch("-demoLevelsDone", "10", "-demoFold", fold)
+            launch(["-demoLevelsDone", "10", "-demoFold", fold] + size)
             XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
             pause(1)
             keep("64-fold-\(fold)-menu")

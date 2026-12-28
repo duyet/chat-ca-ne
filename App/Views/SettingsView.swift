@@ -44,7 +44,7 @@ struct SettingsView: View {
     }
 
     private var languages: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: room.isNarrow ? 3 : 5), spacing: 6) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: room.isNarrow ? 3 : (room.width < 650 ? 4 : 5)), spacing: 6) {
             ForEach(Language.allCases, id: \.self) { language in
                 choice(language.name, isOn: Strings.shared.language == language, id: "language-\(language.rawValue)") {
                     model.choose(language)

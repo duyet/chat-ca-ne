@@ -20,9 +20,9 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 
-# The newest one, with an iPhone Duo.
+# The first one whose tests can fold an iPhone Duo.
 env:
-  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
 
 permissions:
   contents: read
@@ -85,6 +85,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - name: duo
+            device: iPhone Duo
+            only: >-
+              testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testWinningSavesAndOpensTheNextLevel
+              testFoldingDuringALevel
           - name: large
             device: iPhone 18 Pro
             skip: >-
@@ -113,12 +118,7 @@ jobs:
               testTurningDuringALevel
           - name: ipad-13
             device: iPad Pro 13-inch
-            only: testMenuPages testChoppingByHand testEverySize testResizingDuringTheBoss testTurningDuringALevel
-          - name: duo
-            device: iPhone Duo
-            only: >-
-              testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testWinningSavesAndOpensTheNextLevel
-              testFoldingDuringALevel testFoldedLayouts
+            only: testMenuPages testChoppingByHand testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldedLayouts
     name: test (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v7

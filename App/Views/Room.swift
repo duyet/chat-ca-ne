@@ -9,8 +9,9 @@ struct Room: Equatable {
     /// The screen is folded a little, so half of it is out of use.
     var isFolded = false
 
-    /// Too narrow for two columns.
-    var isNarrow: Bool { width < 600 }
+    /// Too narrow for two columns. In a low window, such as a closed iPhone Duo,
+    /// one column would be cut off below, so there two may be tighter.
+    var isNarrow: Bool { width < (height < 500 ? 540 : 600) }
     /// A page made for a phone does not fit, and has to scroll.
     var isShort: Bool { isNarrow || height < 335 }
     var isTall: Bool { Bench.isTall(Vec(width, height)) }
