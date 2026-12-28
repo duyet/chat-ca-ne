@@ -10,7 +10,7 @@ HOW TO PLAY
 1. Tap "Chơi màn 1" / "Play level 1" on the menu.
 2. Tap the board to chop. The fish always dodges the first chop.
 3. While stars circle its head, tap the glowing line on its body. After the last hit you can cut it into more slices for about a second.
-4. Hold a finger down for a heavy chop. Swipe to lean the blade or to slice along the board. "Thớt tập" / "Practice" on the menu shows each move.
+4. Hold a finger down for a heavy chop. Swipe to lean the blade or to slice along the board. "Thớt tập" / "Practice" on the menu shows each move once its level is open. Short lessons come inside play, one time each.
 
 The language can be changed in the settings (gear on the menu). English is one of ten.
 
