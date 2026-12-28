@@ -38,6 +38,8 @@
       "other": "Treinou %d vezes"
     },
     "pause.title": "Pausado",
+    "wait.small": "A tábua precisa de mais espaço. Aumente a janela.",
+    "wait.folded": "A dobra atrapalha. Abra a tela por completo para continuar.",
     "button.resume": "Continuar",
     "button.retry": "De novo",
     "button.menu": "Menu",

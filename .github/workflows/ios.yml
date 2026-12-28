@@ -22,9 +22,9 @@ permissions:
   contents: read
 
 jobs:
-  simulator:
-    runs-on: macos-26
-    timeout-minutes: 120
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 
@@ -34,117 +34,161 @@ jobs:
           node scripts/strings.mjs --check
           PATH="$(scripts/install-xcodegen.sh):$PATH"
           xcodegen generate
-          mkdir -p build/screenshots build/video
 
-      # First, because it needs no simulator and shows compile errors soonest.
+      # First, because it shows compile errors soonest.
       - name: Release build without signing
         run: |
           xcodebuild build -project ChatCaNe.xcodeproj -scheme ChatCaNe -configuration Release \
             -destination "generic/platform=iOS" -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO -quiet
           app=build/dd/Build/Products/Release-iphoneos/ChatCaNe.app
-          test -f "$app/PrivacyInfo.xcprivacy"
-          plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName'
+          plutil -p "$app/PrivacyInfo.xcprivacy" | grep -q CA92.1
+          plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName|CFBundleIconName'
           test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
+          # The icon and both kinds of device made it into the app.
+          test -n "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")"
+          test "$(plutil -extract UIDeviceFamily json -o - "$app/Info.plist")" = "[1,2]"
           du -sh "$app"
           # Every language made it into the app.
           for file in Strings/*.json; do test -f "$app/$(basename "$file" .json).lproj/Localizable.strings"; done
           # The launch arguments of the UI tests must do nothing in a release.
           if grep -q "demo-hide-result" "$app/ChatCaNe"; then echo "::error::test hooks are in the release build"; exit 1; fi
 
-      - name: Prepare simulators
-        run: |
-          large=$(xcrun simctl list devices available -j | python3 scripts/pick-simulator.py)
-          runtime=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(r for r,ds in json.load(sys.stdin)["devices"].items() if any(d["udid"]==sys.argv[1] for d in ds)))' "$large")
-          small=$(xcrun simctl create small com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$runtime")
-          echo "LARGE=$large" >> "$GITHUB_ENV"
-          echo "SMALL=$small" >> "$GITHUB_ENV"
-          xcrun simctl boot "$large"
-
       - name: Build for the simulator
         run: |
           xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=$LARGE" -derivedDataPath build/dd -quiet
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd ARCHS=arm64 -quiet
           # Proves that the check above can find the hooks.
           grep -rq "demo-hide-result" build/dd/Build/Products/Debug-iphonesimulator/ChatCaNe.app
+          rm -r build/dd/Build/Products/Release-iphoneos
+          tar -czf products.tgz -C build/dd/Build Products
 
-      - name: Tests on a large iPhone
+      - uses: actions/upload-artifact@v7
+        with:
+          name: products
+          path: products.tgz
+          retention-days: 1
+
+  # Each device on its own machine, so nobody waits for the slowest one.
+  test:
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: large
+            device: iPhone 18 Pro
+            skip: >-
+              testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testVideoTour
+              testBossWithReduceMotion testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldingDuringALevel
+          - name: pictures
+            device: iPhone 18 Pro
+            only: testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks
+            video: true
+          - name: languages
+            device: iPhone 18 Pro
+            only: testEveryLanguage
+          - name: small
+            device: small
+            only: >-
+              testMenuPages testChoppingByHand testWinningSavesAndOpensTheNextLevel testLosingAndTryingAgain
+              testScreenshotsInPlay testButtonsAreNamedAndReachable
+          - name: small-languages
+            device: small
+            only: testEveryLanguage
+          - name: ipad-11
+            device: iPad Pro 11-inch
+            calm: true
+            only: >-
+              testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testBossWithReduceMotion
+              testTurningDuringALevel
+          - name: ipad-13
+            device: iPad Pro 13-inch
+            only: testMenuPages testChoppingByHand testEverySize testResizingDuringTheBoss testTurningDuringALevel
+          - name: duo
+            device: iPhone Duo
+            only: >-
+              testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testWinningSavesAndOpensTheNextLevel
+              testFoldingDuringALevel
+    name: test (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: products
+
+      - name: Start the simulator
+        env:
+          DEVICE: ${{ matrix.device }}
+          CALM: ${{ matrix.calm }}
         run: |
-          xcrun simctl bootstatus "$LARGE" -b
+          mkdir -p build/screenshots build/video build/dd
+          tar -xzf products.tgz -C build/dd
+          rm products.tgz
+          export SIM_MAX=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          list() { xcrun simctl list devices available -j; }
+          if [ "$DEVICE" = small ]; then
+            large=$(list | python3 scripts/pick-simulator.py "iPhone 18 Pro")
+            runtime=$(list | python3 -c 'import json,sys; print(next(r for r,ds in json.load(sys.stdin)["devices"].items() if any(d["udid"]==sys.argv[1] for d in ds)))' "$large")
+            device=$(xcrun simctl create small com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$runtime")
+          else
+            device=$(list | python3 scripts/pick-simulator.py "$DEVICE")
+          fi
+          echo "SIM=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          if [ "$CALM" = true ]; then
+            xcrun simctl spawn "$device" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+          fi
           scripts/settle.sh
-          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
-            -skip-testing:UITests/GameUITests/testVideoTour \
-            -skip-testing:UITests/GameUITests/testBossWithReduceMotion -resultBundlePath build/large.xcresult
+
+      - name: Test
+        env:
+          ONLY: ${{ matrix.only }}
+          SKIP: ${{ matrix.skip }}
+        run: |
+          run=$(ls build/dd/Products/*.xctestrun)
+          tests=()
+          for name in $ONLY; do tests+=("-only-testing:UITests/GameUITests/$name"); done
+          for name in $SKIP; do tests+=("-skip-testing:UITests/GameUITests/$name"); done
+          xcodebuild test-without-building -xctestrun "$run" -destination "id=$SIM" \
+            -parallel-testing-enabled NO "${tests[@]}" -resultBundlePath build/result.xcresult
 
       - name: Home Screen and video
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.video }}
         run: |
-          xcrun simctl terminate "$LARGE" oneni.chatcane.app || true
-          xcrun simctl io "$LARGE" screenshot build/screenshots/home-screen.png || true
-          xcrun simctl io "$LARGE" recordVideo --codec hevc --force build/video/play.mp4 &
+          xcrun simctl terminate "$SIM" oneni.chatcane.app || true
+          xcrun simctl io "$SIM" screenshot build/screenshots/home-screen.png || true
+          xcrun simctl io "$SIM" recordVideo --codec hevc --force build/video/play.mp4 &
           recorder=$!
-          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=$LARGE" -derivedDataPath build/dd -parallel-testing-enabled NO \
-            -only-testing:UITests/GameUITests/testVideoTour -quiet || true
+          xcodebuild test-without-building -xctestrun build/dd/Products/*.xctestrun -destination "id=$SIM" \
+            -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testVideoTour -quiet || true
           kill -INT "$recorder"
           wait "$recorder" || true
-          xcrun simctl shutdown "$LARGE"
-
-      - name: Screens on a small iPhone
-        run: |
-          xcrun simctl boot "$SMALL"
-          xcrun simctl bootstatus "$SMALL" -b
-          scripts/settle.sh
-          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=$SMALL" -derivedDataPath build/dd -parallel-testing-enabled NO \
-            -only-testing:UITests/GameUITests/testMenuPages \
-            -only-testing:UITests/GameUITests/testChoppingByHand \
-            -only-testing:UITests/GameUITests/testWinningSavesAndOpensTheNextLevel \
-            -only-testing:UITests/GameUITests/testLosingAndTryingAgain \
-            -only-testing:UITests/GameUITests/testScreenshotsInPlay \
-            -only-testing:UITests/GameUITests/testEveryLanguage \
-            -only-testing:UITests/GameUITests/testButtonsAreNamedAndReachable \
-            -resultBundlePath build/small.xcresult
-
-      - name: Screens on an iPad with Reduce Motion
-        run: |
-          xcrun simctl shutdown "$SMALL" || true
-          tablet=$(xcrun simctl list devices available -j | python3 scripts/pick-simulator.py "iPad")
-          xcrun simctl boot "$tablet"
-          xcrun simctl bootstatus "$tablet" -b
-          xcrun simctl spawn "$tablet" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
-          scripts/settle.sh
-          xcodebuild test-without-building -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "id=$tablet" -derivedDataPath build/dd -parallel-testing-enabled NO \
-            -only-testing:UITests/GameUITests/testMenuPages \
-            -only-testing:UITests/GameUITests/testChoppingByHand \
-            -only-testing:UITests/GameUITests/testButtonsAreNamedAndReachable \
-            -only-testing:UITests/GameUITests/testBossWithReduceMotion \
-            -resultBundlePath build/ipad.xcresult
 
       - name: Export screenshots
         if: ${{ !cancelled() }}
         run: |
-          for size in large small ipad; do
-            [ -d "build/$size.xcresult" ] || continue
-            xcrun xcresulttool export attachments --path "build/$size.xcresult" --output-path "build/attachments-$size"
-            python3 scripts/export-screenshots.py "build/attachments-$size" "build/screenshots/$size" || true
-          done
-          if [ -f build/screenshots/large/performance.txt ]; then
-            { echo "Simulator numbers, not a real iPhone:"; cat build/screenshots/large/performance.txt; } >> "$GITHUB_STEP_SUMMARY"
+          [ -d build/result.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/attachments
+          python3 scripts/export-screenshots.py build/attachments build/screenshots || true
+          if [ -f build/screenshots/performance.txt ]; then
+            { echo "Simulator numbers, not a real iPhone:"; cat build/screenshots/performance*.txt; } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.name }}
           path: build/screenshots
           if-no-files-found: ignore
           retention-days: 14
 
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.video }}
         with:
           name: video
           path: build/video

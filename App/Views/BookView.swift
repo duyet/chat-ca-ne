@@ -17,29 +17,36 @@ struct BookView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.room) private var room
     @State private var section = Section.fish
     @State private var kind = FishKind.ro
     @State private var knocks = 0
 
     var body: some View {
         Page(title: tr("book.title"), setting: .river) {
-            HStack(spacing: 12) {
-                VStack(spacing: 10) {
+            Sides {
+                strip(10) {
                     ForEach(Section.allCases, id: \.self) { sectionButton($0) }
                     Spacer(minLength: 0)
                 }
                 switch section {
                 case .fish:
-                    VStack(spacing: 6) {
+                    strip(6) {
                         ForEach(FishKind.allCases, id: \.self) { tab($0) }
                     }
-                    .frame(width: 104)
+                    .frame(maxWidth: room.isNarrow ? .infinity : 104)
                     page
                 case .dishes: DishAlbum()
                 case .secrets: SecretsPage()
                 }
             }
         }
+    }
+
+    /// Down the side of the page, or along the top of it.
+    private func strip(_ spacing: Double, @ViewBuilder _ content: () -> some View) -> some View {
+        let layout = room.isNarrow ? AnyLayout(HStackLayout(spacing: spacing)) : AnyLayout(VStackLayout(spacing: spacing))
+        return layout { content() }
     }
 
     private func sectionButton(_ one: Section) -> some View {
@@ -90,9 +97,9 @@ struct BookView: View {
     private var page: some View {
         let isCaught = model.progress.hasCaught(kind)
         let levels = Level.all.filter { $0.fish.contains { $0.kind == kind } }.map { "\($0.id)" }
-        return HStack(spacing: 16) {
+        return Sides(spacing: 16) {
             picture(kind)
-                .frame(maxWidth: 210)
+                .frame(maxWidth: room.isWide ? 330 : 210)
                 .contentShape(.rect)
                 .onTapGesture { knock() }
                 .id(kind)

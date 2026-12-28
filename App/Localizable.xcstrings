@@ -38573,6 +38573,136 @@
     }
    }
   },
+  "wait.folded": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The fold is in the way. Open the screen flat to go on."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El pliegue estorba. Abre la pantalla del todo para seguir."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le pli gêne. Ouvrez l’écran à plat pour continuer."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lipatan menghalangi talenan. Buka layar sampai rata untuk lanjut."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "折り目がじゃまです。画面を平らに開いてね。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "접힌 부분이 도마를 가려요. 화면을 평평하게 펴 주세요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A dobra atrapalha. Abra a tela por completo para continuar."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "รอยพับบังเขียงอยู่ กางจอให้ราบเพื่อเล่นต่อ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nếp gập đang chắn thớt. Hãy mở phẳng màn hình để chơi tiếp."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "折痕挡住了案板，请把屏幕展平后继续。"
+     }
+    }
+   }
+  },
+  "wait.small": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The board needs more room. Make the window bigger."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tabla necesita más sitio. Agranda la ventana."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La planche manque de place. Agrandissez la fenêtre."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Talenan butuh tempat lebih. Perbesar jendelanya."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まな板が入りません。ウインドウを広げてね。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "도마 놓을 자리가 부족해요. 창을 키워 주세요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A tábua precisa de mais espaço. Aumente a janela."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เขียงต้องการที่มากกว่านี้ ขยายหน้าต่างหน่อย"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thớt cần thêm chỗ. Hãy kéo cửa sổ to ra."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "案板需要更多空间，请把窗口拉大。"
+     }
+    }
+   }
+  },
   "won.last": {
    "extractionState": "manual",
    "localizations": {

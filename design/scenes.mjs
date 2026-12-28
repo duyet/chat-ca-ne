@@ -1,5 +1,6 @@
-// Five places to cook. Each has a backdrop (1600 x 738, cropped to the screen)
-// and a board (1440 x 600, the playing area is the middle 1000 x 460).
+// Five places to cook. Each has a backdrop and a board (1440 x 600, the playing
+// area is the middle 1000 x 460). A phone shows the backdrop from y 0 to 738. It
+// goes from -431 to 1169, so an iPad shows more of the kitchen above and below.
 import { INK } from "./fish.mjs";
 
 const line = (d, w, c, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
@@ -43,6 +44,9 @@ const plate = () => `${shadow(66, 64, 10)}<circle r="64" fill="#fff" stroke="${I
 const mint = () => at(0, 0, herb("#49A35B", "#2C7340"), 0, 0.6);
 const ticket = () => `<g><rect x="-22" y="0" width="44" height="62" rx="3" fill="#FFF8E6" stroke="${INK}" stroke-width="3"/>${line("M-13 16H13M-13 27H6M-13 38H11", 3.4, "#9C8B76")}<rect x="-6" y="-8" width="12" height="14" rx="3" fill="#E4412B" stroke="${INK}" stroke-width="2.6"/></g>`;
 
+const plank = (y, c, d) => `<rect x="120" y="${y + 22}" width="1360" height="26" fill="#000" opacity=".22" filter="url(#b6)"/><rect x="120" y="${y}" width="1360" height="30" rx="8" fill="${c}" stroke="${INK}" stroke-width="5"/><rect x="126" y="${y + 18}" width="1348" height="9" rx="4" fill="${d}" opacity=".7"/>`;
+const lantern = () => `<path d="M-44 0Q-44 -48 0 -50Q44 -48 44 0Q44 48 0 50Q-44 48 -44 0Z" fill="#E4412B" stroke="${INK}" stroke-width="5"/><path d="M-20 -46Q-34 0 -20 46M20 -46Q34 0 20 46M0 -50V50" fill="none" stroke="#FFB347" stroke-width="4" opacity=".8"/><rect x="-20" y="-60" width="40" height="13" rx="4" fill="#F6B93B" stroke="${INK}" stroke-width="4"/><rect x="-20" y="47" width="40" height="13" rx="4" fill="#F6B93B" stroke="${INK}" stroke-width="4"/>${line("M-8 62V88M0 62V94M8 62V88", 4, "#F6B93B")}`;
+
 // MARK: Boards
 
 function board({ light, dark, edge, grainColor, r = 34, props, strength = 1.5, planks = true, extra = "", top = "" }) {
@@ -70,54 +74,69 @@ export const oil = () => {
 export const SCENES = {
   home: {
     backdrop: () => {
-      let s = `<defs>${blur("b30", 26)}<linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3BE" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE9A0" stop-opacity=".12"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="738" fill="#BFE3DA"/>`;
-      for (let x = 0; x < 20; x++) for (let y = 0; y < 10; y++) if ((x + y) % 2) s += `<rect x="${x * 82 - 20}" y="${y * 82 - 30}" width="82" height="82" fill="#E9F5EC"/>`; 
-      for (let x = 0; x < 20; x++) for (let y = 0; y < 10; y++) if (!((x + y) % 2)) s += `<g transform="translate(${x * 82 + 21} ${y * 82 + 11})" fill="#8FCABB"><circle r="6"/><circle cx="13" r="5"/><circle cx="-13" r="5"/><circle cy="13" r="5"/><circle cy="-13" r="5"/></g>`;
-      return s + `<path d="M-80 -60L520 -60L1180 800L380 800Z" fill="url(#sun)" filter="url(#b30)"/><path d="M700 -60L880 -60L1540 800L1300 800Z" fill="url(#sun)" opacity=".6" filter="url(#b30)"/>`;
+      let s = `<defs>${blur("b6", 6)}${blur("b30", 26)}<linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3BE" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE9A0" stop-opacity=".12"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></linearGradient></defs><rect y="-431" width="1600" height="1600" fill="#BFE3DA"/>`;
+      for (let x = 0; x < 20; x++) for (let y = -5; y < 15; y++) if ((x + y) & 1) s += `<rect x="${x * 82 - 20}" y="${y * 82 - 30}" width="82" height="82" fill="#E9F5EC"/>`; 
+      for (let x = 0; x < 20; x++) for (let y = -5; y < 15; y++) if (!((x + y) & 1)) s += `<g transform="translate(${x * 82 + 21} ${y * 82 + 11})" fill="#8FCABB"><circle r="6"/><circle cx="13" r="5"/><circle cx="-13" r="5"/><circle cy="13" r="5"/><circle cy="-13" r="5"/></g>`;
+      s += `<path d="M-80 -60L520 -60L1180 800L380 800Z" fill="url(#sun)" filter="url(#b30)"/><path d="M700 -60L880 -60L1540 800L1300 800Z" fill="url(#sun)" opacity=".6" filter="url(#b30)"/>`;
+      // A shelf above, and what waits to be cut below.
+      s += plank(-180, "#C98B4C", "#8E5A2B") + at(300, -240, bowl("#F3E3B8", bits(9, 4, ["#F7A53B", "#7CB84A"])), 0, 0.9) + at(470, -226, garlic(), 0, 1.3) + at(560, -222, garlic(), -14, 1.1) + at(800, -250, pineapple(), 0, 0.95) + at(1010, -240, bowl("#C4641F", bits(9, 5, ["#E4412B", "#FFD9A0"]), "#D4552F"), 0, 0.9) + at(1210, -238, melon(), 0, 1);
+      return s + at(330, 910, onion(), 74, 1.1) + at(620, 900, chili(), -12, 1.2) + at(720, 950, chili("#F2A51F", "#C97612"), 16, 1.1) + at(960, 910, lime(), 0, 1.1) + at(1070, 950, lime(), 50, 0.8) + at(1270, 920, herb(), 60, 1.1) + at(470, 1080, plate(), 0, 1.1) + at(820, 1080, garlic(), 8, 1.4) + at(1130, 1090, bowl("#D9912B", bits(10, 8, ["#E4412B", "#fff", "#6DAE3C"])), 0, 1);
     },
     board: () => board({ light: "#F7D79B", dark: "#E2AE68", edge: "#A9713A", grainColor: "#9A5F28", props: at(66, 470, lime(), 0) + at(98, 392, lime(), 40, 0.72) + at(70, 130, onion(), 8, 0.92) + at(1212, 140, bowl("#C4641F", bits(9, 5, ["#E4412B", "#FFD9A0", "#6DAE3C"])), 0) + at(1206, 420, chili(), -62) + at(1222, 510, chili("#F2A51F", "#C97612"), -28, 0.85) }),
   },
   river: {
     backdrop: () => {
       const r = rand(11);
-      let s = `<defs>${blur("b20", 18)}<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58BFC4"/><stop offset="1" stop-color="#1F7F95"/></linearGradient>${grain("pg", 0.09, 0.004, "#4A2A16", 1.4, 8)}</defs><rect width="1600" height="738" fill="url(#wa)"/>`;
-      for (let i = 0; i < 60; i++) { const x = r() * 1600, y = r() * 738, w = 40 + r() * 80; s += line(`M${x} ${y}q${w / 4} -10 ${w / 2} 0t${w / 2} 0`, 4, "#C9F1EC", `opacity="${0.25 + r() * 0.35}"`); }
-      s += `<g>${at(60, 120, lotusLeaf(), 20)}${at(150, 660, lotusLeaf(), 200, 0.8)}${at(1530, 90, lotusLeaf(), 120, 0.9)}${at(1500, 650, lotusLeaf(), 300)}${at(1490, 630, lotus(), 10, 0.9)}</g>`;
+      let s = `<defs>${blur("b6", 6)}${blur("b20", 18)}<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58BFC4"/><stop offset="1" stop-color="#1F7F95"/></linearGradient>${grain("pg", 0.09, 0.004, "#4A2A16", 1.4, 8)}</defs><rect y="-431" width="1600" height="1600" fill="url(#wa)"/>`;
+      for (let i = 0; i < 130; i++) { const x = r() * 1600, y = -431 + r() * 1600, w = 40 + r() * 80; s += line(`M${x} ${y}q${w / 4} -10 ${w / 2} 0t${w / 2} 0`, 4, "#C9F1EC", `opacity="${0.25 + r() * 0.35}"`); }
+      s += `<g>${at(60, 120, lotusLeaf(), 20)}${at(150, 660, lotusLeaf(), 200, 0.8)}${at(1530, 90, lotusLeaf(), 120, 0.9)}${at(1500, 650, lotusLeaf(), 300)}${at(1490, 630, lotus(), 10, 0.9)}${at(80, -230, lotusLeaf(), 70, 1.1)}${at(1520, -300, lotusLeaf(), 10)}${at(1500, -290, lotus(), -8)}${at(90, 960, lotusLeaf(), 150, 1.1)}${at(110, 940, lotus(), 6)}${at(1530, 1010, lotusLeaf(), 260)}</g>`;
       // The boat.
-      s += `<path d="M210 -40Q150 369 210 780H1390Q1450 369 1390 -40Z" fill="#0b3b48" opacity=".45" filter="url(#b20)"/><path d="M230 -40Q170 369 230 780H1370Q1430 369 1370 -40Z" fill="#8A5430" stroke="${INK}" stroke-width="7"/><path d="M262 -40Q206 369 262 780H1338Q1394 369 1338 -40Z" fill="#B57945" stroke="${INK}" stroke-width="5"/><path d="M262 -40Q206 369 262 780H1338Q1394 369 1338 -40Z" fill="#000" filter="url(#pg)"/>`;
-      for (let x = 330; x < 1330; x += 104) s += line(`M${x} -10V750`, 4, "#6B3E20", 'opacity=".7"');
-      return s;
+      s += `<path d="M210 -480Q150 369 210 1218H1390Q1450 369 1390 -480Z" fill="#0b3b48" opacity=".45" filter="url(#b20)"/><path d="M230 -480Q170 369 230 1218H1370Q1430 369 1370 -480Z" fill="#8A5430" stroke="${INK}" stroke-width="7"/><path d="M262 -480Q206 369 262 1218H1338Q1394 369 1338 -480Z" fill="#B57945" stroke="${INK}" stroke-width="5"/><path d="M262 -480Q206 369 262 1218H1338Q1394 369 1338 -480Z" fill="#000" filter="url(#pg)"/>`;
+      for (let x = 330; x < 1330; x += 104) s += line(`M${x} -440V1180`, 4, "#6B3E20", 'opacity=".7"');
+      // The load of the boat.
+      s += at(420, -190, pineapple(), -10, 1.1) + at(540, -170, pineapple(), 14, 1) + at(760, -180, melon(), -6, 1.2) + at(930, -200, melon(), 10, 1) + at(1170, -190, hat(), 0, 1.2) + at(660, -340, herb(), 80, 1.2) + at(980, -350, onion(), 84, 1.1);
+      return s + at(400, 930, hat(), 0, 1.1) + at(640, 930, melon(), 12, 1.1) + at(830, 940, chili(), 10, 1.1) + at(960, 930, lime(), 0, 1) + at(1150, 930, pineapple(), -70, 1.1) + at(520, 1080, onion(), 80, 1.1) + at(900, 1080, herb(), 96, 1.2) + at(1200, 1090, garlic(), 0, 1.3);
     },
     board: () => board({ light: "#EFC78A", dark: "#CF9450", edge: "#8A5426", grainColor: "#7A431B", r: 60, props: at(70, 150, pineapple(), -12, 1) + at(76, 440, melon(), -14, 0.98) + at(1204, 440, hat(), 0, 0.98) + at(1214, 150, herb(), 14, 1.05) + at(1160, 236, chili(), 40, 0.62) }),
   },
   stall: {
     backdrop: () => {
-      let s = `<defs>${blur("b40", 40)}<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#221A45"/><stop offset="1" stop-color="#40285A"/></linearGradient></defs><rect width="1600" height="738" fill="url(#n)"/>`;
+      let s = `<defs>${blur("b6", 6)}${blur("b40", 40)}<radialGradient id="ember"><stop offset="0" stop-color="#FFC64A"/><stop offset=".55" stop-color="#F0561F"/><stop offset="1" stop-color="#5A1A18"/></radialGradient><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#221A45"/><stop offset="1" stop-color="#40285A"/></linearGradient></defs><rect y="-431" width="1600" height="1600" fill="url(#n)"/>`;
+      // The street behind the stall.
+      const far = rand(5);
+      for (let i = 0; i < 40; i++) s += `<circle cx="${far() * 1600}" cy="${-330 + far() * 330}" r="${8 + far() * 26}" fill="${["#FFB347", "#F0567A", "#7FD0E8", "#FFE27A"][i % 4]}" opacity="${0.12 + far() * 0.22}"/>`;
+      for (let i = 0; i < 20; i++) s += `<path d="M${i * 80} -431H${i * 80 + 80}V-330A40 34 0 0 1 ${i * 80} -330Z" fill="${i % 2 ? "#FFF3D9" : "#E4412B"}" stroke="${INK}" stroke-width="4"/>`;
+      for (const [x, k] of [[330, 1], [620, 0.8], [980, 0.8], [1270, 1]]) s += line(`M${x} -330V${-250 * k}`, 4, INK) + at(x, -200 * k, lantern(), 0, k);
       // A dented steel table under warm light.
-      s += `<rect x="-20" y="92" width="1640" height="700" fill="#3B3A66"/><rect x="-20" y="92" width="1640" height="16" fill="#7C7CB0"/>`;
+      s += `<rect x="-20" y="92" width="1640" height="1100" fill="#3B3A66"/><rect x="-20" y="92" width="1640" height="16" fill="#7C7CB0"/>`;
       const r = rand(21);
-      for (let i = 0; i < 46; i++) { const x = r() * 1600, y = 130 + r() * 590; s += line(`M${x} ${y}h${50 + r() * 160}`, 2.5, "#7C80A3", `opacity="${0.2 + r() * 0.35}"`); }
+      for (let i = 0; i < 80; i++) { const x = r() * 1600, y = 130 + r() * 1020; s += line(`M${x} ${y}h${50 + r() * 160}`, 2.5, "#7C80A3", `opacity="${0.2 + r() * 0.35}"`); }
       for (const [x, c] of [[180, "#FFB347"], [800, "#FF9A3C"], [1430, "#FFB347"]]) s += `<ellipse cx="${x}" cy="240" rx="330" ry="250" fill="${c}" opacity=".34" filter="url(#b40)" style="mix-blend-mode:screen"/>`;
-      return s;
+      return s + at(380, 930, skewer("#E4573A"), 8, 1.2) + at(400, 990, skewer("#7DB34A"), 4, 1.2) + at(690, 950, grill(), 0, 1.2) + at(930, 930, beer(), 0, 1.2) + at(1030, 1000, beer(), 0, 1.1) + at(1240, 950, bowl("#D9912B", bits(10, 8, ["#E4412B", "#fff", "#6DAE3C"]), "#D4552F"), 0, 1.1) + at(560, 1110, lime(), 0, 1) + at(1140, 1110, chili(), 12, 1.2);
     },
     board: () => board({ light: "#E6B77C", dark: "#B87A44", edge: "#6E4024", grainColor: "#5E2F16", props: at(70, 430, grill(), 0, 1) + at(66, 180, skewer("#E4573A"), 74, 0.9) + at(110, 186, skewer("#7DB34A"), 80, 0.8) + at(1214, 140, beer(), 0, 1.1) + at(1212, 300, bowl("#D9912B", bits(10, 8, ["#E4412B", "#fff", "#6DAE3C"]), "#D4552F"), 0, 0.92) + at(1210, 460, lime(), 0, 0.9) }),
   },
   tet: {
     backdrop: () => {
-      let s = `<defs>${blur("b40", 40)}<radialGradient id="r"><stop offset="0" stop-color="#E5402F"/><stop offset="1" stop-color="#A81B22"/></radialGradient></defs><rect width="1600" height="738" fill="url(#r)"/>`;
+      let s = `<defs>${blur("b6", 6)}${blur("b40", 40)}<radialGradient id="r"><stop offset="0" stop-color="#E5402F"/><stop offset="1" stop-color="#A81B22"/></radialGradient>${grain("tg", 0.003, 0.07, "#4A1B12", 1.6, 6)}</defs><rect y="-431" width="1600" height="1600" fill="#7E3420"/><rect y="-431" width="1600" height="1600" fill="#000" filter="url(#tg)"/><rect width="1600" height="738" fill="url(#r)"/><rect y="-8" width="1600" height="8" fill="#4A1B12" opacity=".5"/><rect y="738" width="1600" height="14" fill="#4A1B12" opacity=".5"/>`;
       for (let x = 0; x < 15; x++) for (let y = 0; y < 8; y++) { const X = x * 118 + (y % 2) * 59 - 20, Y = y * 104; s += `<g transform="translate(${X} ${Y})" fill="none" stroke="#F6B93B" stroke-width="3.5" opacity=".42"><circle r="30"/><path d="M0 -30Q14 -12 0 0Q-14 -12 0 -30M0 30Q14 12 0 0Q-14 12 0 30M-30 0Q-12 14 0 0Q-12 -14 -30 0M30 0Q12 14 0 0Q12 -14 30 0"/></g>`; }
       s += `<rect x="0" y="0" width="1600" height="20" fill="#F6B93B"/><rect x="0" y="718" width="1600" height="20" fill="#F6B93B"/>`;
-      return s + `<ellipse cx="800" cy="330" rx="640" ry="260" fill="#FFD27A" opacity=".28" filter="url(#b40)"/>`;
+      return s + `<ellipse cx="800" cy="330" rx="640" ry="260" fill="#FFD27A" opacity=".28" filter="url(#b40)"/>`
+        + at(400, -170, chung(), 8, 1.1) + at(540, -140, chung(), -12, 0.9) + at(830, -190, branch(), 0, 1.1) + at(1150, -170, envelope(), 14, 1.1) + at(1250, -160, envelope(), -8, 1.1)
+        + at(370, 940, envelope(), -16, 1.1) + at(470, 960, envelope(), 10, 1) + at(720, 950, bowl("#F3E3B8", bits(8, 12, ["#F7A53B", "#E4573A", "#7CB84A"]), "#D9342B"), 0, 1.2) + at(960, 950, chung(), 14, 1.1) + at(1200, 950, garlic(), 0, 1.4) + [420, 610, 860, 1080, 1290].map((x, i) => at(x, i % 2 ? 1070 : 1100, flower(), i * 30, 1.6)).join("");
     },
     board: () => board({ light: "#F2C48C", dark: "#D48B56", edge: "#8E4527", grainColor: "#8E3F1E", r: 44, props: at(84, 122, branch(), -8, 0.8) + at(72, 450, chung(), -8, 0.98) + at(1206, 130, envelope(), 12, 0.98) + at(1232, 168, envelope(), -10, 0.8) + at(1212, 330, bowl("#F3E3B8", bits(8, 12, ["#F7A53B", "#E4573A", "#7CB84A"]), "#D9342B"), 0, 0.95) + at(1206, 478, garlic(), 10, 1.15) }),
   },
   restaurant: {
     backdrop: () => {
-      let s = `<defs>${blur("b40", 44)}<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7686"/><stop offset=".5" stop-color="#8DA5B2"/><stop offset="1" stop-color="#4E6473"/></linearGradient>${grain("sg", 0.002, 0.35, "#FFFFFF", 0.7, 4)}</defs><rect width="1600" height="738" fill="url(#st)"/><rect width="1600" height="738" fill="#000" filter="url(#sg)"/>`;
-      s += `<rect width="1600" height="60" fill="#24343F"/><rect y="56" width="1600" height="12" fill="#D7A93E"/>`;
+      let s = `<defs>${blur("b6", 6)}${blur("b40", 44)}<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7686"/><stop offset=".5" stop-color="#8DA5B2"/><stop offset="1" stop-color="#4E6473"/></linearGradient>${grain("sg", 0.002, 0.35, "#FFFFFF", 0.7, 4)}</defs><rect y="-431" width="1600" height="1600" fill="url(#st)"/><rect y="-431" width="1600" height="1600" fill="#000" filter="url(#sg)"/>`;
+      s += `<rect y="-431" width="1600" height="491" fill="#24343F"/>`;
+      for (let x = 0; x < 20; x++) for (let y = 0; y < 5; y++) s += `<rect x="${x * 82 + (y % 2) * 41 - 40}" y="${-428 + y * 84}" width="76" height="78" rx="6" fill="#2E4350"/>`;
+      s += plank(-150, "#D7A93E", "#8E6A1E") + [330, 480, 630].map((x) => at(x, -215, plate(), 0, 0.95)).join("") + at(840, -215, bowl("#E2572B", bits(11, 14, ["#FFD75E", "#fff", "#6DAE3C"]), "#24343F"), 0, 0.95) + at(1080, -230, pan(), 180, 0.9) + at(1290, -215, plate(), 0, 0.95);
+      s += `<rect y="56" width="1600" height="12" fill="#D7A93E"/>`;
       for (const x of [300, 372, 1190, 1262, 1334]) s += at(x, 60, ticket(), (x % 7) - 3, 0.95);
       for (const x of [330, 1270]) s += `<ellipse cx="${x}" cy="380" rx="360" ry="330" fill="#FFF1C9" opacity=".3" filter="url(#b40)"/>`;
-      return s;
+      return s + at(400, 960, pan(), 60, 1.2) + at(720, 940, plate() + mint(), 0, 1.2) + at(960, 960, plate() + at(0, 0, lime(), 0, 0.62), 0, 1.2) + at(1220, 940, chili(), 8, 1.3) + at(1200, 1030, chili("#F2A51F", "#C97612"), -10, 1.2) + at(640, 1110, garlic(), 0, 1.2);
     },
     board: () => board({ light: "#FFF7E6", dark: "#EADBBE", edge: "#A9977A", grainColor: "#C9B48C", strength: 0.9, planks: false, r: 30, props: at(76, 420, pan(), 82, 0.98) + at(72, 160, plate() + at(0, 0, lime(), 0, 0.62), 0, 1) + at(1210, 140, plate() + mint(), 0, 1) + at(1212, 330, bowl("#E2572B", bits(11, 14, ["#FFD75E", "#fff", "#6DAE3C"]), "#24343F"), 0, 0.98) + at(1208, 476, chili(), -40, 0.95) }),
   },

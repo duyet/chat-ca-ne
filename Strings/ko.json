@@ -23,6 +23,8 @@
     "practice.locked": "%d단계에서 열려요",
     "practice.done": "%d번 연습함",
     "pause.title": "잠깐 멈춤",
+    "wait.small": "도마 놓을 자리가 부족해요. 창을 키워 주세요.",
+    "wait.folded": "접힌 부분이 도마를 가려요. 화면을 평평하게 펴 주세요.",
     "button.resume": "계속",
     "button.retry": "다시 하기",
     "button.menu": "메뉴",

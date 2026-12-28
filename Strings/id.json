@@ -23,6 +23,8 @@
     "practice.locked": "Buka di level %d",
     "practice.done": "Dilatih %d kali",
     "pause.title": "Jeda",
+    "wait.small": "Talenan butuh tempat lebih. Perbesar jendelanya.",
+    "wait.folded": "Lipatan menghalangi talenan. Buka layar sampai rata untuk lanjut.",
     "button.resume": "Lanjut",
     "button.retry": "Main lagi",
     "button.menu": "Menu",

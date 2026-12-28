@@ -23,6 +23,8 @@
     "practice.locked": "レベル%dで解放",
     "practice.done": "%d回練習した",
     "pause.title": "一時停止",
+    "wait.small": "まな板が入りません。ウインドウを広げてね。",
+    "wait.folded": "折り目がじゃまです。画面を平らに開いてね。",
     "button.resume": "再開",
     "button.retry": "もう一回",
     "button.menu": "メニュー",

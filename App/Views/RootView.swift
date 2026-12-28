@@ -8,7 +8,11 @@ struct RootView: View {
     var body: some View {
         ZStack {
             Color(Palette.tile).ignoresSafeArea()
-            screen.transition(calm ? .opacity : .opacity.combined(with: .scale(scale: 1.05)))
+            #if DEBUG
+                DemoWindow { fitted }
+            #else
+                fitted
+            #endif
             VStack {
                 if let secret = model.finds.first {
                     SecretBanner(secret: secret).id(secret)
@@ -21,6 +25,10 @@ struct RootView: View {
         }
         .animation(.easeOut(duration: 0.22), value: model.screen)
         .animation(.spring(duration: 0.35, bounce: calm ? 0 : 0.4), value: model.finds.first)
+    }
+
+    private var fitted: some View {
+        Fitted { screen.transition(calm ? .opacity : .opacity.combined(with: .scale(scale: 1.05))) }
     }
 
     @ViewBuilder private var screen: some View {
@@ -36,6 +44,31 @@ struct RootView: View {
         }
     }
 }
+
+#if DEBUG
+    /// A window of another size, for the UI tests.
+    private struct DemoWindow<Content: View>: View {
+        @ViewBuilder var content: Content
+        @State private var turn = 0
+
+        var body: some View {
+            let sizes = LaunchOptions.current.sizes
+            if sizes.isEmpty {
+                content
+            } else {
+                content
+                    .frame(width: sizes[turn].x, height: sizes[turn].y)
+                    .clipped()
+                    .task {
+                        while turn + 1 < sizes.count {
+                            try? await Task.sleep(for: .seconds(LaunchOptions.current.sizeWait))
+                            turn += 1
+                        }
+                    }
+            }
+        }
+    }
+#endif
 
 /// Says which secret was found and what it pays.
 private struct SecretBanner: View {

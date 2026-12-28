@@ -38,6 +38,8 @@
       "other": "Practicado %d veces"
     },
     "pause.title": "Pausa",
+    "wait.small": "La tabla necesita más sitio. Agranda la ventana.",
+    "wait.folded": "El pliegue estorba. Abre la pantalla del todo para seguir.",
     "button.resume": "Seguir",
     "button.retry": "Otra vez",
     "button.menu": "Menú",

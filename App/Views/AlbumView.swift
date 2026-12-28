@@ -4,6 +4,7 @@ import SwiftUI
 /// All the dishes: every fish in every taste, with what was chopped beside it.
 struct DishAlbum: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
 
     var body: some View {
         let cooked = model.progress.dishes
@@ -11,7 +12,7 @@ struct DishAlbum: View {
             Text(tr("book.dishes.count", cooked.count, Dish.all.count)).rounded(.headline, .black)
                 .accessibilityIdentifier("dishes")
             ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: room.isNarrow ? 3 : 5), spacing: 10) {
                     ForEach(Dish.all, id: \.self) { dish in
                         let isCooked = cooked.contains(dish.id)
                         VStack(spacing: 2) {
@@ -82,6 +83,7 @@ struct DishPicture: View {
 /// Every secret with its riddle. The name comes when it is found.
 struct SecretsPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
 
     var body: some View {
         let progress = model.progress
@@ -89,7 +91,7 @@ struct SecretsPage: View {
             Text(tr("book.secrets.count", progress.secrets.count, Secret.allCases.count)).rounded(.headline, .black)
                 .accessibilityIdentifier("secrets")
             ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 8) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: room.isNarrow ? 1 : (room.isWide ? 3 : 2)), spacing: 8) {
                     ForEach(Secret.allCases, id: \.self) { row($0, isFound: progress.hasFound($0)) }
                 }
                 .padding(.horizontal, 14)

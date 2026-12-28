@@ -38,6 +38,8 @@
       "other": "Travaillé %d fois"
     },
     "pause.title": "Pause",
+    "wait.small": "La planche manque de place. Agrandissez la fenêtre.",
+    "wait.folded": "Le pli gêne. Ouvrez l’écran à plat pour continuer.",
     "button.resume": "Reprendre",
     "button.retry": "Rejouer",
     "button.menu": "Menu",

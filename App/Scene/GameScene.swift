@@ -32,13 +32,16 @@ final class GameScene: SKScene {
     /// The frame report of the performance test.
     var onMeasured: (String) -> Void = { _ in }
     /// The clock runs only while this is true.
-    var isRunning = true
+    var isRunning = true {
+        didSet { if !isRunning { letGo() } }
+    }
     /// Shows a hand that does the right thing at the right moment.
     var showsHand = false
     /// The hint is on the screen, and bubbles must keep off it.
     var hasHint = false
-    var insets = UIEdgeInsets.zero {
-        didSet { if insets != oldValue { layOut() } }
+    /// What the device takes of the window at each side.
+    var edges = Edges() {
+        didSet { if edges != oldValue { layOut() } }
     }
 
     private(set) var game: Game
@@ -73,10 +76,12 @@ final class GameScene: SKScene {
     private let juice: SKSpriteNode
     private let spill: SKSpriteNode
     private let edge: SKSpriteNode
-    private var laidOutSize = CGSize.zero
+    private var laidOut: (size: CGSize, bench: Bench)?
 
     private var lastTime: TimeInterval?
-    private var leftover = 0.0
+    private var ticker = Ticker()
+    /// What the finger did since the last frame, and when.
+    private var inbox: [(time: TimeInterval, input: Input)] = []
     private var clock = 0.0
     /// Seconds left of the short stop after a hit.
     private var hitStop = 0.0
@@ -92,8 +97,6 @@ final class GameScene: SKScene {
     #if DEBUG
         private var meter = LaunchOptions.current.measures ? FrameMeter() : nil
     #endif
-
-    private static let step = 1.0 / 120
 
     init(_ setup: Setup) {
         game = Game(
@@ -259,34 +262,25 @@ final class GameScene: SKScene {
 
     private func layOut() {
         guard size.width > 200, size.height > 100 else { return }
-        let area: CGRect
-        switch role {
-        case .play:
-            // The board stays clear of the notch and below the clock.
-            let side = max(insets.left, insets.right, 30) + 12
-            let bottom = max(insets.bottom, 10) + 12
-            let top = insets.top + 62
-            area = CGRect(x: side, y: bottom, width: size.width - side * 2, height: size.height - top - bottom)
-        case .attract:
-            let right = max(insets.right, 20) + 8
-            area = CGRect(x: size.width * 0.38, y: 20, width: size.width * 0.62 - right, height: size.height - 40)
-        }
-        let scale = min(area.width / Board.width, area.height / Board.height)
-        let board = CGRect(
-            x: area.midX - Board.width * scale / 2, y: area.midY - Board.height * scale / 2,
-            width: Board.width * scale, height: Board.height * scale)
-        world.setScale(scale)
-        world.position = board.origin
+        let window = Vec(size.width, size.height)
+        let bench = role == .play ? Bench.play(size: window, edges: edges) : .menu(size: window, edges: edges)
+        world.setScale(bench.scale)
+        world.position = CGPoint(x: bench.origin.x, y: bench.origin.y)
 
-        // Fills the screen; the picture is 1600 by 738.
-        let fill = max(size.width / 1600, size.height / 738)
-        backdrop.size = CGSize(width: 1600 * fill, height: 738 * fill)
-        backdrop.position = CGPoint(x: size.width / 2, y: size.height / 2)
+        // The kitchen is a square of 1600 and lies around the board. A bigger
+        // window shows more of it.
+        let fill = max(size.width / 1600, size.height / 1600, bench.scale * 0.82)
+        let half = 800 * fill
+        let middle = bench.screen(Board.centre).y
+        backdrop.size = CGSize(width: 2 * half, height: 2 * half)
+        backdrop.position = CGPoint(x: size.width / 2, y: min(half, max(size.height - half, middle)))
         edge.size = CGSize(width: size.width * 1.1, height: size.height * 1.15)
-        edge.position = backdrop.position
-        if size != laidOutSize {
-            laidOutSize = size
-            Ambience.add(game.level.setting, to: ambience, size: size, board: board, calm: calm)
+        edge.position = CGPoint(x: size.width / 2, y: size.height / 2)
+        if laidOut?.size != size || laidOut?.bench != bench {
+            laidOut = (size, bench)
+            let board = CGRect(
+                origin: world.position, size: CGSize(width: Board.width * bench.scale, height: Board.height * bench.scale))
+            Ambience.add(game.level.setting, to: ambience, size: size, board: board, fill: fill, calm: calm)
         }
     }
 
@@ -308,12 +302,16 @@ final class GameScene: SKScene {
             // Slow motion slows the whole game, the fish as much as the knife.
             let pace = slowLeft > 0 ? 0.3 : 1
             slowLeft -= passed
-            leftover += passed * pace * LaunchOptions.current.timeScale
-            while leftover >= Self.step {
-                leftover -= Self.step
+            let time = passed * pace * LaunchOptions.current.timeScale
+            for (at, input) in inbox {
+                ticker.add(input, share: (at - lastTime) / max(currentTime - lastTime, 1e-6), of: time)
+            }
+            inbox = []
+            ticker.pass(time)
+            while ticker.next(&game) {
                 autoPlayer?.act(on: &game)
                 if role == .attract { keepMissing() }
-                for event in game.step(Self.step) { show(event) }
+                for event in game.step(Ticker.step) { show(event) }
             }
             watchBubble(passed)
             onTick(game)
@@ -337,7 +335,7 @@ final class GameScene: SKScene {
 
     /// The menu's knife chops at the fish now and then, always too early.
     private func keepMissing() {
-        attractWait -= Self.step
+        attractWait -= Ticker.step
         guard attractWait <= 0, let fish = game.fish.first, fish.phase == .alert else { return }
         attractWait = 2.1
         game.chop(at: fish.position)
@@ -780,7 +778,7 @@ final class GameScene: SKScene {
 
     // MARK: Touch
 
-    /// A tap chops there. A drag carries the knife, and lifting the finger
+    /// Fingers, a pencil and a mouse all come here. A tap chops there. A drag carries the knife, and lifting the finger
     /// chops. A long press is a heavy chop, a short swipe leans the blade, and
     /// a long one cuts all along the way.
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -788,13 +786,16 @@ final class GameScene: SKScene {
         finger = touch
         if !game.hasStarted { onFirstTouch() }
         gesture = Gesture(at: point(touch), time: touch.timestamp)
-        game.touch(at: spot(touch))
+        inbox.append((touch.timestamp, .touch(spot(touch))))
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let finger, touches.contains(finger), isRunning else { return }
-        gesture?.move(to: point(finger))
-        game.moveKnife(to: spot(finger))
+        // All reports of the finger, also those between two frames.
+        for part in event?.coalescedTouches(for: finger) ?? [finger] {
+            gesture?.move(to: point(part))
+            inbox.append((part.timestamp, .move(spot(part))))
+        }
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -804,12 +805,23 @@ final class GameScene: SKScene {
         guard isRunning, let move = gesture?.end(at: point(finger), time: finger.timestamp), let start = gesture?.start else { return }
         let end = spot(finger)
         let from = board(start)
-        switch move {
-        case .tap, .drag: game.chop(at: end)
-        case .hold: game.chop(Chop(at: end, force: .heavy))
-        case .swipe: game.chop(.angled(from: from, to: end))
-        case .slice: game.chop(.slice(from: from, to: end))
-        }
+        let chop: Chop =
+            switch move {
+            case .tap, .drag: Chop(at: end)
+            case .hold: Chop(at: end, force: .heavy)
+            case .swipe: .angled(from: from, to: end)
+            case .slice: .slice(from: from, to: end)
+            }
+        inbox.append((finger.timestamp, .chop(chop)))
+    }
+
+    /// The game stops or the window changes. A chop that was asked for stays; a
+    /// finger that still lies on the screen counts for nothing.
+    private func letGo() {
+        finger = nil
+        gesture = nil
+        inbox.removeAll { if case .chop = $0.input { false } else { true } }
+        ticker.forgetMoves()
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -826,7 +838,7 @@ final class GameScene: SKScene {
 
     /// The same place on the board.
     private func board(_ point: Vec) -> Vec {
-        Vec((point.x - world.position.x) / world.xScale, (point.y - world.position.y) / world.yScale)
+        laidOut?.bench.board(point) ?? .zero
     }
 
     private func spot(_ touch: UITouch) -> Vec { board(point(touch)) }

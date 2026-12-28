@@ -5,15 +5,43 @@ import SwiftUI
 struct LevelsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.room) private var room
     @State private var isUp = false
     @State private var isHard = false
     @State private var pokes: [Secret: Int] = [:]
 
-    /// The picture's size, and the islands' centres from design/map.mjs.
-    private static let picture = CGSize(width: 1600, height: 738)
-    private static let islands: [(setting: Setting, x: Double, y: Double)] = [
-        (.home, 150, 400), (.river, 475, 340), (.stall, 800, 400), (.tet, 1125, 340), (.restaurant, 1450, 400),
-    ]
+    /// A picture from design/map.mjs, and where things lie in it.
+    private struct Chart {
+        let image: String
+        let size: Vec
+        let islands: [(setting: Setting, x: Double, y: Double)]
+        /// The two hidden levels, in the order of `Level.hidden`.
+        let hidden: [Vec]
+        let duck: Vec
+        let bottle: Vec
+
+        static let wide = Chart(
+            image: "map", size: Vec(1600, 738),
+            islands: [
+                (.home, 150, 400), (.river, 475, 340), (.stall, 800, 400), (.tet, 1125, 340), (.restaurant, 1450, 400),
+            ],
+            hidden: [Vec(318, 655), Vec(1282, 655)], duck: Vec(640, 672), bottle: Vec(965, 676))
+        static let tall = Chart(
+            image: "map-tall", size: Vec(900, 1300),
+            islands: [
+                (.home, 220, 230), (.river, 680, 230), (.stall, 450, 650), (.tet, 220, 1070), (.restaurant, 680, 1070),
+            ],
+            hidden: [Vec(130, 600), Vec(770, 600)], duck: Vec(130, 740), bottle: Vec(770, 740))
+        /// With a smaller map the levels cover each other.
+        static let least = 0.41
+
+        /// Where the island of a level is, to begin there when the map scrolls.
+        func anchor(level: Int) -> UnitPoint {
+            let setting = Level.all.first { $0.id == level }?.setting
+            guard let island = islands.first(where: { $0.setting == setting }) else { return .center }
+            return UnitPoint(x: island.x / size.x, y: island.y / size.y)
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -22,11 +50,23 @@ struct LevelsView: View {
             )
             .ignoresSafeArea()
             GeometryReader { space in
-                let scale = min(space.size.width / Self.picture.width, space.size.height / Self.picture.height)
-                map(scale)
-                    .frame(width: Self.picture.width * scale, height: Self.picture.height * scale)
+                let chart = room.isTall ? Chart.tall : .wide
+                // The tall map needs its upper edge, so it begins below the title.
+                let title = room.isTall ? (room.isNarrow ? 116.0 : 66) : 0
+                let height = space.size.height - title
+                let fit = min(space.size.width / chart.size.x, height / chart.size.y)
+                let scale = max(fit, Chart.least)
+                let picture = map(chart, scale).frame(width: chart.size.x * scale, height: chart.size.y * scale)
+                if fit < Chart.least {
+                    ScrollView([.horizontal, .vertical], showsIndicators: false) {
+                        picture.frame(minWidth: space.size.width, minHeight: height)
+                    }
+                    .defaultScrollAnchor(chart.anchor(level: model.progress.nextLevel))
+                    .padding(.top, title)
+                } else {
                     // A little low, below the title.
-                    .position(x: space.size.width / 2, y: space.size.height / 2 + 14)
+                    picture.position(x: space.size.width / 2, y: title + height / 2 + (room.isTall ? 0 : 14))
+                }
             }
             VStack {
                 HStack {
@@ -34,9 +74,9 @@ struct LevelsView: View {
                     Spacer()
                     PageTitle(tr(isHard ? "hard.about" : "levels.title"))
                     Spacer()
-                    if model.progress.levelsDone > 0 { hardSwitch }
-                    starCount
+                    if !room.isNarrow { switches }
                 }
+                if room.isNarrow { HStack { switches } }
                 Spacer()
             }
             .padding(.vertical, 12)
@@ -46,6 +86,11 @@ struct LevelsView: View {
             isUp = !calm
             isHard = LaunchOptions.current.isHard
         }
+    }
+
+    @ViewBuilder private var switches: some View {
+        if model.progress.levelsDone > 0 { hardSwitch }
+        starCount
     }
 
     private var starCount: some View {
@@ -81,10 +126,10 @@ struct LevelsView: View {
         .accessibilityIdentifier("hard")
     }
 
-    private func map(_ scale: Double) -> some View {
+    private func map(_ chart: Chart, _ scale: Double) -> some View {
         ZStack(alignment: .topLeading) {
-            Image("map").resizable().accessibilityHidden(true)
-            ForEach(Self.islands, id: \.setting) { island in
+            Image(chart.image).resizable().accessibilityHidden(true)
+            ForEach(chart.islands, id: \.setting) { island in
                 let levels = Level.all.filter { $0.setting == island.setting }
                 fish(levels, scale).position(x: island.x * scale, y: (island.y - 100) * scale)
                 Text(tr("setting.\(island.setting.rawValue)"))
@@ -106,11 +151,13 @@ struct LevelsView: View {
                             y: (island.y + (i < 2 ? 126 : 16)) * scale)
                 }
             }
-            ForEach(Level.hidden.filter { model.progress.isUnlocked(level: $0.id) }) { level in
-                stop(level, scale).position(x: (level.id == 101 ? 318 : 1282) * scale, y: 655 * scale)
+            ForEach(Array(zip(Level.hidden, chart.hidden)), id: \.0.id) { level, place in
+                if model.progress.isUnlocked(level: level.id) {
+                    stop(level, scale).position(x: place.x * scale, y: place.y * scale)
+                }
             }
-            driftwood(.duck, picture: "duck", scale).position(x: 640 * scale, y: 672 * scale)
-            driftwood(.bottle, picture: "bottle", scale).position(x: 965 * scale, y: 676 * scale)
+            driftwood(.duck, picture: "duck", scale).position(x: chart.duck.x * scale, y: chart.duck.y * scale)
+            driftwood(.bottle, picture: "bottle", scale).position(x: chart.bottle.x * scale, y: chart.bottle.y * scale)
         }
     }
 

@@ -23,6 +23,8 @@
     "practice.locked": "第 %d 关解锁",
     "practice.done": "练过 %d 次",
     "pause.title": "暂停",
+    "wait.small": "案板需要更多空间，请把窗口拉大。",
+    "wait.folded": "折痕挡住了案板，请把屏幕展平后继续。",
     "button.resume": "继续",
     "button.retry": "再来",
     "button.menu": "菜单",

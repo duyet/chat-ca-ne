@@ -79,7 +79,9 @@ struct Page<Content: View>: View {
                         Color.clear.frame(width: 48, height: 48)
                     }
                 }
-                content.frame(maxWidth: .infinity, maxHeight: .infinity)
+                // Buttons and words keep their size on a big screen, so a page
+                // does not need all of it.
+                content.frame(maxWidth: 1060, maxHeight: 760).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .padding(.vertical, 12)
             .padding(.horizontal, 8)

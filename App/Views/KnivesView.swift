@@ -5,6 +5,7 @@ import SwiftUI
 struct KnivesView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.room) private var room
     @State private var shown: KnifeStyle?
     /// Grows with every upgrade, so the knife jumps.
     @State private var jumps = 0
@@ -13,14 +14,24 @@ struct KnivesView: View {
 
     var body: some View {
         Page(title: tr("knives.title"), setting: .stall, showsScales: true) {
-            HStack(spacing: 14) {
-                VStack(spacing: 8) {
+            Sides(spacing: 14) {
+                tabs {
                     // The secret one shows only when it is there.
                     ForEach(KnifeStyle.allCases.filter { $0 != .kho || model.progress.cook.owns($0) }, id: \.self) { tab($0) }
                 }
-                .frame(width: 120)
                 bench
             }
+            .frame(maxHeight: room.isNarrow ? 700 : 520)
+            .scrolls(room.isShort)
+        }
+    }
+
+    /// In a column beside the knife, or in a row above it.
+    @ViewBuilder private func tabs(@ViewBuilder _ content: () -> some View) -> some View {
+        if room.isNarrow {
+            HStack(spacing: 8, content: content).frame(height: 84)
+        } else {
+            VStack(spacing: 8, content: content).frame(width: 120)
         }
     }
 
@@ -58,12 +69,12 @@ struct KnivesView: View {
         let cook = model.progress.cook
         let count = cook.upgrades(of: knife)
         let isOpen = cook.owns(knife)
-        return HStack(spacing: 16) {
+        return Sides(spacing: 16) {
             Art.image(knife.picture(count))
                 .resizable().scaledToFit()
                 .rotationEffect(.degrees(28))
                 .opacity(isOpen ? 1 : 0.35)
-                .frame(maxWidth: 150, maxHeight: 230)
+                .frame(maxWidth: 150, maxHeight: room.isNarrow ? 150 : 230)
                 .phaseAnimator([1, 1.18, 1], trigger: jumps) { $0.scaleEffect(calm ? 1 : $1) } animation: { _ in .spring(duration: 0.2, bounce: 0.5) }
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 7) {

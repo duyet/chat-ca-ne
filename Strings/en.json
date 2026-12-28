@@ -38,6 +38,8 @@
       "other": "Worked %d times"
     },
     "pause.title": "Paused",
+    "wait.small": "The board needs more room. Make the window bigger.",
+    "wait.folded": "The fold is in the way. Open the screen flat to go on.",
     "button.resume": "Resume",
     "button.retry": "Play again",
     "button.menu": "Menu",

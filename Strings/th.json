@@ -23,6 +23,8 @@
     "practice.locked": "เปิดที่ด่าน %d",
     "practice.done": "ฝึกแล้ว %d ครั้ง",
     "pause.title": "พักก่อน",
+    "wait.small": "เขียงต้องการที่มากกว่านี้ ขยายหน้าต่างหน่อย",
+    "wait.folded": "รอยพับบังเขียงอยู่ กางจอให้ราบเพื่อเล่นต่อ",
     "button.resume": "เล่นต่อ",
     "button.retry": "เล่นอีก",
     "button.menu": "เมนู",

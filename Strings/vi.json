@@ -23,6 +23,8 @@
     "practice.locked": "Mở ở màn %d",
     "practice.done": "Trúng chiêu %d lần",
     "pause.title": "Tạm dừng",
+    "wait.small": "Thớt cần thêm chỗ. Hãy kéo cửa sổ to ra.",
+    "wait.folded": "Nếp gập đang chắn thớt. Hãy mở phẳng màn hình để chơi tiếp.",
     "button.resume": "Chơi tiếp",
     "button.retry": "Chơi lại",
     "button.menu": "Ra menu",

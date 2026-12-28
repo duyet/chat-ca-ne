@@ -32,6 +32,13 @@ struct LaunchOptions {
     /// Starts with this many losses in a row on the opened level.
     var losses = 0
 
+    /// Lays the game out in a window of this size, and later in the next one.
+    var sizes: [Vec] = []
+    /// Seconds between two sizes.
+    var sizeWait = 6.0
+    /// A fold "across" the screen or "down" its middle.
+    var fold: String?
+
     static let current: LaunchOptions = {
         var options = LaunchOptions()
         #if DEBUG
@@ -48,6 +55,13 @@ struct LaunchOptions {
             options.knife = defaults.string(forKey: "demoKnife").flatMap(KnifeStyle.init)
             options.chops = defaults.integer(forKey: "demoChops")
             options.losses = defaults.integer(forKey: "demoLosses")
+            options.sizes = (defaults.string(forKey: "demoSizes") ?? "").split(separator: ",").compactMap {
+                let sides = $0.split(separator: "x").compactMap { Double($0) }
+                return sides.count == 2 ? Vec(sides[0], sides[1]) : nil
+            }
+            let wait = defaults.double(forKey: "demoSizeWait")
+            options.sizeWait = wait > 0 ? wait : 6
+            options.fold = defaults.string(forKey: "demoFold")
             options.isHard = arguments.contains("--demo-hard")
             options.loses = arguments.contains("--demo-lose")
             options.autoPlay = options.loses || arguments.contains("--demo-auto")

@@ -4,13 +4,15 @@ import SwiftUI
 /// The practice board: every technique, one at a time, with nothing to lose.
 struct PracticeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
 
     var body: some View {
         Page(title: tr("practice.title"), setting: .home) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: room.isNarrow ? 2 : 4), spacing: 8) {
                 ForEach(Technique.allCases.sorted { $0.level < $1.level }, id: \.self) { tile($0) }
             }
             .padding(.horizontal, 4)
+            .scrolls(room.isShort)
         }
     }
 

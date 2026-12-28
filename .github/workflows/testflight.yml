@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   upload:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 120
     env:
       BUILD_NUMBER: ${{ github.run_number }}

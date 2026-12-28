@@ -7,10 +7,19 @@ import UIKit
 final class GameSession {
     enum Stage: Equatable {
         case playing, paused
+        /// The window changed. Nothing moves until the player can go on.
+        case waiting(Wait)
         /// It is over and the card is about to come.
         case finishing
         case won(Record, Reward)
         case lost(Loss)
+    }
+
+    enum Wait: Equatable {
+        /// Seconds before the game goes on.
+        case count(Int)
+        /// The board would be too small to play fairly.
+        case noRoom
     }
 
     struct Loss: Equatable {
@@ -45,6 +54,8 @@ final class GameSession {
     @ObservationIgnored private let losses: Int
     @ObservationIgnored private var hintTask: Task<Void, Never>?
     @ObservationIgnored private var praiseTask: Task<Void, Never>?
+    @ObservationIgnored private var countTask: Task<Void, Never>?
+    @ObservationIgnored private var isFair = true
     @ObservationIgnored private var lastWords: String?
     @ObservationIgnored private var lastSaid = -9.0
 
@@ -100,15 +111,53 @@ final class GameSession {
 
     func resume() {
         guard stage == .paused else { return }
+        guard isFair else {
+            stage = .waiting(.noRoom)
+            return
+        }
         stage = .playing
         scene.isRunning = true
         if scene.game.hasStarted, let fish = scene.game.fish.first(where: { !$0.isCut }) { say(fish.id, .back, number: 0) }
     }
 
     func pause() {
-        guard stage == .playing else { return }
+        guard stage == .playing || isWaiting else { return }
+        countTask?.cancel()
         stage = .paused
         scene.isRunning = false
+    }
+
+    private var isWaiting: Bool { if case .waiting = stage { true } else { false } }
+
+    /// The window has a new size, or a fold moved in it. The game stands still
+    /// and keeps everything as it is, also a blade on its way down.
+    func windowChanged(_ edges: Edges, isFair: Bool) {
+        scene.edges = edges
+        self.isFair = isFair
+        guard stage == .playing || isWaiting else { return }
+        countTask?.cancel()
+        // Also lets go of a finger that was down.
+        scene.isRunning = false
+        guard isFair else {
+            stage = .waiting(.noRoom)
+            return
+        }
+        guard scene.game.hasStarted else {
+            stage = .playing
+            scene.isRunning = true
+            return
+        }
+        stage = .waiting(.count(3))
+        countTask = Task {
+            for left in [3, 2, 1] {
+                stage = .waiting(.count(left))
+                model.feedback.play(.tap)
+                try? await Task.sleep(for: .seconds(0.6))
+                guard !Task.isCancelled else { return }
+            }
+            stage = .playing
+            scene.isRunning = true
+        }
     }
 
     private func start() {

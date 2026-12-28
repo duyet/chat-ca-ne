@@ -34,7 +34,7 @@ final class Strings {
 
     private(set) var language: Language
     @ObservationIgnored fileprivate var bundle: Bundle
-    @ObservationIgnored fileprivate(set) var locale: Locale
+    fileprivate(set) var locale: Locale
 
     private init() {
         // iOS picked it from the phone's languages, or from the language set for

@@ -11,6 +11,8 @@ struct GameView: View {
 
     var body: some View {
         GeometryReader { space in
+            let (size, edges) = space.window
+            let bench = Bench.play(size: size, edges: edges)
             ZStack {
                 Color(Palette.tile).ignoresSafeArea()
                 if let session {
@@ -24,12 +26,14 @@ struct GameView: View {
                     .accessibilityLabel(tr("board.label"))
                     .accessibilityIdentifier("board")
                     .accessibilityAddTraits(.allowsDirectInteraction)
-                    GameHud(session: session)
-                    GameCards(session: session) { newSession(space.safeAreaInsets, isAssisted: $0) }
+                    GameHud(session: session, top: size.y - edges.top - bench.top, middle: bench.screen(Board.centre).x - edges.left, scale: bench.scale)
+                    GameCards(session: session) { newSession(edges, bench, isAssisted: $0) }
                 }
             }
-            .onAppear { newSession(space.safeAreaInsets, isAssisted: false) }
-            .onChange(of: space.safeAreaInsets) { _, insets in session?.scene.insets = UIEdgeInsets(insets) }
+            .onAppear { newSession(edges, bench, isAssisted: false) }
+            // Turned, folded, opened, or a window that somebody pulls at.
+            .onChange(of: bench) { session?.windowChanged(edges, isFair: bench.isFair) }
+            .onChange(of: size) { session?.windowChanged(edges, isFair: bench.isFair) }
         }
         .defersSystemGestures(on: .all)
         .onChange(of: scenePhase) { _, phase in
@@ -38,39 +42,35 @@ struct GameView: View {
     }
 
     /// At once: no loading and no menu between a loss and the next try.
-    private func newSession(_ insets: EdgeInsets, isAssisted: Bool) {
+    private func newSession(_ edges: Edges, _ bench: Bench, isAssisted: Bool) {
         let new = GameSession(play, model: model, calm: calm, isAssisted: isAssisted)
-        new.scene.insets = UIEdgeInsets(insets)
+        new.windowChanged(edges, isFair: bench.isFair)
         session = new
     }
 }
 
 /// The strip above the board. Its parts redraw on their own.
 private struct GameHud: View {
+    @Environment(\.room) private var room
     let session: GameSession
+    /// The upper edge of the board and its middle, seen from the safe area.
+    let top: Double
+    let middle: Double
+    let scale: Double
 
     var body: some View {
+        let isNarrow = room.width < Bench.narrow
+        // Beside the board, not far away at the edge of a big screen.
+        let above = max(0, top - Bench.stripHeight(width: room.width) - 14)
         VStack(spacing: 6) {
-            HStack(spacing: 8) {
-                RoundIcon(name: "pause.fill", label: tr("pause.title"), id: "pause") { session.pause() }
-                if let technique = session.play.practice {
-                    Pill(icon: technique.icon, text: technique.name, label: technique.name, id: "technique")
-                    Spacer()
-                    HudPractice(session: session)
-                } else {
-                    Pill(
-                        icon: session.play.isHard ? "flame.fill" : nil, text: session.level.label,
-                        label: session.level.label, id: "level")
-                    Spacer()
-                    HudScore(session: session)
-                    HudClock(session: session)
-                    HudChops(session: session)
-                    HudMisses(session: session)
+            if isNarrow {
+                HStack(spacing: 8) { name }
+                HStack(spacing: 8) { if session.play.practice == nil { numbers } }
+            } else {
+                HStack(spacing: 8) {
+                    name
+                    if session.play.practice == nil { numbers }
                 }
-            }
-            ZStack {
-                HudHint(session: session)
-                HudPraise(session: session)
             }
             Spacer()
             #if DEBUG
@@ -79,8 +79,37 @@ private struct GameHud: View {
                 }
             #endif
         }
-        .padding(.top, 6)
+        .frame(maxWidth: above > 30 ? Board.width * scale + 30 : .infinity)
+        .padding(.top, 6 + above)
         .padding(.horizontal, 6)
+        ZStack {
+            HudHint(session: session)
+            HudPraise(session: session)
+        }
+        .frame(maxWidth: Board.width * scale)
+        // Over the upper edge of the board, where Bubble.hint keeps it free.
+        .position(x: middle, y: top + (Board.height - Bubble.hint.centre.y) * scale)
+    }
+
+    @ViewBuilder private var name: some View {
+        RoundIcon(name: "pause.fill", label: tr("pause.title"), id: "pause") { session.pause() }
+        if let technique = session.play.practice {
+            Pill(icon: technique.icon, text: technique.name, label: technique.name, id: "technique")
+            Spacer()
+            HudPractice(session: session)
+        } else {
+            Pill(
+                icon: session.play.isHard ? "flame.fill" : nil, text: session.level.label,
+                label: session.level.label, id: "level")
+            Spacer()
+        }
+    }
+
+    @ViewBuilder private var numbers: some View {
+        HudScore(session: session)
+        HudClock(session: session)
+        HudChops(session: session)
+        HudMisses(session: session)
     }
 }
 
@@ -218,6 +247,7 @@ private struct GameCards: View {
             case .won(let record, let reward):
                 WonCard(session: session, record: record, reward: reward, retry: { retry(false) }).transition(entrance)
             case .lost(let loss): LostCard(session: session, loss: loss, retry: retry).transition(entrance)
+            case .waiting(let wait): WaitCard(session: session, wait: wait)
             case .playing, .finishing: EmptyView()
             }
         }
@@ -246,11 +276,5 @@ struct StarBurst: View {
         .onAppear { isOut = true }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-    }
-}
-
-extension UIEdgeInsets {
-    init(_ insets: EdgeInsets) {
-        self.init(top: insets.top, left: insets.leading, bottom: insets.bottom, right: insets.trailing)
     }
 }
