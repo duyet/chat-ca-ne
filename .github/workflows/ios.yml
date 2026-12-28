@@ -73,7 +73,16 @@ jobs:
           # Proves that the check above can find the hooks.
           grep -rq "demo-hide-result" build/dd/Build/Products/Debug-iphonesimulator/ChatCaNe.app
           rm -r build/dd/Build/Products/Release-iphoneos
-          tar -czf products.tgz -C build/dd/Build Products
+
+      # The same app and test hooks, optimised like the release. The limits for
+      # frame times are about the game people get.
+      - name: Optimised build for the frame times
+        run: |
+          xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/fast ARCHS=arm64 \
+            SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule -quiet
+          mv build/fast/Build/Products build/dd/Build/Fast
+          tar -czf products.tgz -C build/dd/Build Products Fast
 
       - uses: actions/upload-artifact@v7
         with:
@@ -99,8 +108,10 @@ jobs:
           - name: large
             device: iPhone 18 Pro
             skip: >-
+              testFrameTimes testFrameTimesAfter500Chops
               testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices testVideoTour testStorePictures
               testBossWithReduceMotion testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldingDuringALevel testFoldedLayouts
+            measured: true
           - name: pictures
             device: iPhone 18 Pro
             only: testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices
@@ -151,6 +162,18 @@ jobs:
           xcodebuild test-without-building -xctestrun "$run" -destination "id=$SIM" \
             -parallel-testing-enabled NO "${tests[@]}" -resultBundlePath build/result.xcresult
 
+      # The optimised app must keep the limits. The Debug numbers are only there
+      # to compare: that build runs the same code many times slower.
+      - name: Frame times
+        if: ${{ !cancelled() && matrix.measured }}
+        run: |
+          xcodebuild test-without-building -xctestrun build/dd/Products/*.xctestrun -destination "id=$SIM" \
+            -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testFrameTimes \
+            -only-testing:UITests/GameUITests/testFrameTimesAfter500Chops -resultBundlePath build/debug.xcresult || true
+          xcodebuild test-without-building -xctestrun build/dd/Fast/*.xctestrun -destination "id=$SIM" \
+            -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testFrameTimes \
+            -only-testing:UITests/GameUITests/testFrameTimesAfter500Chops -resultBundlePath build/fast.xcresult
+
       - name: Home Screen and video
         if: ${{ !cancelled() && matrix.video }}
         run: |
@@ -169,9 +192,14 @@ jobs:
           [ -d build/result.xcresult ] || exit 0
           xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/attachments
           python3 scripts/export-screenshots.py build/attachments build/screenshots || true
-          if [ -f build/screenshots/performance.txt ]; then
-            { echo "Simulator numbers, not a real iPhone:"; cat build/screenshots/performance*.txt; } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          for kind in debug fast; do
+            [ -d build/$kind.xcresult ] || continue
+            xcrun xcresulttool export attachments --path build/$kind.xcresult --output-path build/$kind-attachments
+            python3 scripts/export-screenshots.py build/$kind-attachments build/screenshots/$kind || true
+            for file in build/screenshots/$kind/performance*.txt; do
+              echo "$kind, simulator, not a real iPhone: $(cat "$file")" | tee -a "$GITHUB_STEP_SUMMARY"
+            done
+          done
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
