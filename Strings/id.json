@@ -1,0 +1,888 @@
+{
+  "text": {
+    "back": "Kembali",
+    "board.label": "Talenan. Ketuk untuk menebas, geser untuk menggerakkan pisau.",
+    "menu.subtitle": "Tebas aku kalau bisa!",
+    "menu.play": "Main level %d",
+    "menu.levels": "Level",
+    "menu.practice": "Latihan",
+    "menu.knives": "Bengkel",
+    "menu.book": "Buku ikan",
+    "levels.title": "Level",
+    "level.number": "Level %d",
+    "level.locked": "terkunci",
+    "hard.name": "Sangar",
+    "hard.about": "Tebasan lebih sedikit, ikan lebih ngebut",
+    "stars.count": "%d dari %d bintang",
+    "points.count": "%d poin",
+    "misses.count": "%d meleset",
+    "chops.left": "sisa %d tebasan",
+    "scales.count": "%d sisik",
+    "seconds": "%@ detik",
+    "practice.title": "Talenan latihan",
+    "practice.locked": "Buka di level %d",
+    "practice.done": "Dilatih %d kali",
+    "pause.title": "Jeda",
+    "button.resume": "Lanjut",
+    "button.retry": "Main lagi",
+    "button.menu": "Menu",
+    "button.next": "Level berikut",
+    "button.revenge": "Balas dendam!",
+    "button.help": "Ikan lambat",
+    "button.share": "Bagikan",
+    "won.title": "Kena!",
+    "won.record": "Rekor baru!",
+    "won.last": "Koki sejati!",
+    "won.spared": "Kamu melepas ikannya!",
+    "won.newDish": "Hidangan baru",
+    "won.levelUp": "Koki level %d: tambah 1 poin skill!",
+    "goal.win": "Selesaikan",
+    "goal.misses": "≤ %d meleset",
+    "goal.score": "≥ %d poin",
+    "lost.close": "Kurang satu pukulan!",
+    "lost.missing": "Kurang %d pukulan!",
+    "lost.tally": "Total meleset: %d · Kalah beruntun terpanjang: %d",
+    "share.won": "Menang level %d dengan %d poin!",
+    "share.tally": "Total meleset: %d · Kalah beruntun terpanjang: %d",
+    "near.gap": "meleset %d mm",
+    "near.off": "%d mm dari tengah",
+    "near.late": "telat %@ dtk",
+    "near.early": "terlalu cepat %@ dtk",
+    "cook.level": "Koki %d · %@",
+    "cook.title.0": "Tukang cuci piring",
+    "cook.title.1": "Asisten dapur",
+    "cook.title.2": "Pengerik sisik",
+    "cook.title.3": "Penebas pasar",
+    "cook.title.4": "Koki warung malam",
+    "cook.title.5": "Jago sup asam",
+    "cook.title.6": "Kepala koki",
+    "cook.title.7": "Bos dapur",
+    "cook.title.8": "Mimpi buruk gabus",
+    "cook.title.9": "Legenda sungai",
+    "knives.title": "Bengkel pisau",
+    "knives.chosen": "Dipakai",
+    "knives.choose": "Pakai ini",
+    "knives.locked": "Buka di koki level %d",
+    "knife.thep.name": "Pisau baja",
+    "knife.thep.about": "Seimbang. Terbaik untuk tebasan sempurna.",
+    "knife.tre.name": "Golok bambu",
+    "knife.tre.about": "Lambat dan berat. Mangkuk hancur.",
+    "knife.vang.name": "Pisau emas",
+    "knife.vang.about": "Cepat dan ramping. Lebih sering menipu.",
+    "settings.title": "Pengaturan",
+    "settings.music": "Musik",
+    "settings.sound": "Suara",
+    "settings.voices": "Suara ikan",
+    "settings.haptics": "Getar",
+    "settings.language": "Bahasa",
+    "settings.sass": "Ikannya mau ngomong gimana?",
+    "settings.private": "Semua tersimpan di perangkat ini. Tanpa jaringan, tanpa iklan.",
+    "settings.saveFailed": "Gagal menyimpan. Cek sisa ruang di perangkatmu.",
+    "sass.polite": "Sopan",
+    "sass.polite.about": "Ikan manis dengan kata-kata baik.",
+    "sass.cheeky": "Usil",
+    "sass.cheeky.about": "Ikan yang hobi meledekmu.",
+    "sass.unbearable": "Pedas banget",
+    "sass.unbearable.about": "Jangan bilang kami tak memperingatkan.",
+    "setting.home": "Rumah",
+    "setting.river": "Pasar sungai",
+    "setting.stall": "Warung malam",
+    "setting.tet": "Dapur Tết",
+    "setting.restaurant": "Restoran",
+    "book.title": "Buku ikan",
+    "book.dodge": "Cara mengelak",
+    "book.tip": "Tips",
+    "book.unknown": "Belum tertangkap",
+    "book.locked": "Tangkap sekali untuk tahu cara mengelaknya.",
+    "book.levels": "Muncul di level %@",
+    "fish.ro.name": "Betok",
+    "fish.ro.who": "Kecil, gesit, dan tak pernah diam.",
+    "fish.ro.dodge": "Melompat lurus menjauhi pisau.",
+    "fish.ro.tip": "Di tepi, ia harus melompat balik melewati pisau.",
+    "fish.loc.name": "Gabus",
+    "fish.loc.who": "Keras kepala. Senyum meski penuh plester.",
+    "fish.loc.dodge": "Meluncur jauh, kepala duluan.",
+    "fish.loc.tip": "Tunggu dengan pisau ke arah kepalanya menghadap.",
+    "fish.tre.name": "Lele",
+    "fish.tre.who": "Dosen tua. Tiap kata adalah pelajaran.",
+    "fish.tre.dodge": "Melompat keluar, lalu langsung balik.",
+    "fish.tre.tip": "Jangan dikejar. Tunggu di tempat ia tadi.",
+    "fish.chep.name": "Ikan mas",
+    "fish.chep.who": "Diva yang melompat tinggi demi dipuji.",
+    "fish.chep.dodge": "Melompat tinggi dan mendarat di tempat yang sama.",
+    "fish.chep.tip": "Santai saja. Tebas setelah ia mendarat.",
+    "fish.ho.name": "Bos Tambra",
+    "fish.ho.who": "Yang terbesar di pasar, pakai topi daun.",
+    "fish.ho.dodge": "Semua jurus, plus bantingan ekor yang menggoyang talenan.",
+    "fish.ho.tip": "Saat ia bersiap, hentikan dengan tebasan berat.",
+    "technique.feint.name": "Tipuan",
+    "technique.feint.how": "Serbu ikan dengan pisau, tapi jangan dilepas!",
+    "technique.feint.call": "Kena tipu!",
+    "technique.perfect.name": "Tebasan sempurna",
+    "technique.perfect.how": "Tebas tepat saat ikan mendarat!",
+    "technique.perfect.call": "Sempurna!",
+    "technique.angled.name": "Tebasan miring",
+    "technique.angled.how": "Ikan miring? Geser melintang tubuhnya!",
+    "technique.angled.call": "Sudut jitu!",
+    "technique.heavy.name": "Tebasan berat",
+    "technique.heavy.how": "Tahan sampai lingkaran menutup, lalu lepas!",
+    "technique.heavy.call": "Hantaman berat!",
+    "technique.double.name": "Tangkap pantulan",
+    "technique.double.how": "Ia melompat dua kali: tebas di sentuhan tengah!",
+    "technique.double.call": "Kena di pantulan!",
+    "technique.corner.name": "Terpojok",
+    "technique.corner.how": "Giring ikan ke tepi. Tak ada jalan keluar!",
+    "technique.corner.call": "Tak bisa kabur!",
+    "technique.slice.name": "Irisan panjang",
+    "technique.slice.how": "Geser panjang lewat dua ikan, atau sayur dan ikan!",
+    "technique.slice.call": "Irisan mulus!",
+    "level.1.title": "Lompatan pertama",
+    "level.1.hint": "Tunggu sampai ia pusing, lalu tebas tengahnya!",
+    "level.2.title": "Betok kecil yang gesit",
+    "level.3.title": "Ikan dan sayur",
+    "level.3.hint": "Sayurnya boleh ditebas juga, dapat bonus!",
+    "level.4.title": "Dobel repot",
+    "level.4.hint": "Dua sekaligus. Satu-satu saja!",
+    "level.5.title": "Luncuran panjang",
+    "level.6.title": "Minyak tumpah",
+    "level.6.hint": "Licin! Dan jangan tebas toples sausnya!",
+    "level.7.title": "Sembunyi-sembunyi",
+    "level.8.title": "Jam sibuk",
+    "level.8.hint": "Satu melompat, satu meluncur. Awasi baik-baik!",
+    "level.9.title": "Lompat, lompat",
+    "level.10.title": "Asap dan sirip",
+    "level.10.hint": "Ikuti bayangannya menembus asap.",
+    "level.11.title": "Si pura-pura",
+    "level.11.hint": "Awas tidur bohongan! Sebelah mata terbuka.",
+    "level.12.title": "Si pencuri sayur",
+    "level.12.hint": "Ada ikan yang mencuri topingmu!",
+    "level.13.title": "Si penari",
+    "level.14.title": "Si penggertak",
+    "level.14.hint": "Menoleh ke satu arah, lompat ke arah lain.",
+    "level.15.title": "Tak ada jalan keluar",
+    "level.16.title": "Malam Tahun Baru",
+    "level.16.hint": "Mangkuknya bergerak, ikan sembunyi di baliknya!",
+    "level.17.title": "Pembukaan meriah",
+    "level.18.title": "Malam ramai",
+    "level.18.hint": "Malam sibuk, ikan licik. Tetap tenang!",
+    "level.19.title": "Bertiga ramai",
+    "level.19.hint": "Tiga sekaligus. Incar yang pusing!",
+    "level.20.title": "Bos besar",
+    "level.20.hint": "Saat bos bersiap, tebas keras!",
+    "dish.ro-plain": "Betok goreng renyah",
+    "dish.loc-plain": "Gabus bakar jerami",
+    "dish.tre-plain": "Lele bakar",
+    "dish.chep-plain": "Ikan mas goreng emas",
+    "dish.ho-plain": "Tambra kukus utuh",
+    "dish.ro-hot": "Betok masak lada",
+    "dish.loc-hot": "Gabus garam cabai",
+    "dish.tre-hot": "Lele cabai serai",
+    "dish.chep-hot": "Ikan mas bumbu lengkuas",
+    "dish.ho-hot": "Hotpot tambra pedas",
+    "dish.ro-sour": "Sup asam betok",
+    "dish.loc-sour": "Sup asam gabus",
+    "dish.tre-sour": "Sup asam lele",
+    "dish.chep-sour": "Ikan mas sawi asin",
+    "dish.ho-sour": "Hotpot tambra asam",
+    "dish.ro-fresh": "Sup betok sayur segar",
+    "dish.loc-fresh": "Bubur gabus rempah",
+    "dish.tre-fresh": "Salad lele",
+    "dish.chep-fresh": "Bubur ikan mas dill",
+    "dish.ho-fresh": "Tambra jahe daun bawang",
+    "dish.ro-rich": "Betok kuali tanah",
+    "dish.loc-rich": "Gabus kuali tanah",
+    "dish.tre-rich": "Lele saus ikan jahe",
+    "dish.chep-rich": "Ikan mas saus tauco",
+    "dish.ho-rich": "Tambra santan",
+    "knives.upgrades": "%d dari %d peningkatan",
+    "knives.upgrade": "Tingkatkan",
+    "knives.best": "Sudah mentok!",
+    "knives.speed": "Kecepatan",
+    "knives.aim": "Bidikan",
+    "knives.power": "Tenaga",
+    "knives.trick": "Tipuan",
+    "percent": "%d persen",
+    "cook.page": "Koki",
+    "skill.points": "%d poin",
+    "skill.rank": "peringkat %d dari %d",
+    "skill.train": "Pelajari",
+    "skill.forget": "Mulai ulang",
+    "branch.hands": "Tangan",
+    "branch.eyes": "Mata",
+    "branch.kitchen": "Dapur",
+    "skill.quick.name": "Cepat",
+    "skill.quick.about": "Pisau jatuh 2% lebih cepat tiap peringkat.",
+    "skill.steady.name": "Mantap",
+    "skill.steady.about": "Garis tengah 3% lebih lebar tiap peringkat.",
+    "skill.strong.name": "Kuat",
+    "skill.strong.about": "Tebasan berat turun lebih cepat.",
+    "skill.nimble.name": "Lincah",
+    "skill.nimble.about": "Menarik pisau 4% lebih cepat tiap peringkat.",
+    "skill.spare.name": "Tebasan cadangan",
+    "skill.spare.about": "Tambah 1 tebasan per level tiap peringkat.",
+    "skill.focus.name": "Fokus",
+    "skill.focus.about": "Sedikit lebih lama untuk tebasan sempurna.",
+    "skill.patience.name": "Sabar",
+    "skill.patience.about": "Kombo bertahan lebih lama.",
+    "skill.stagger.name": "Oleng",
+    "skill.stagger.about": "Ikan yang terpojok pusing lebih lama.",
+    "skill.trickster.name": "Penipu",
+    "skill.trickster.about": "Tiap ikan kena 1 tipuan lebih banyak tiap peringkat.",
+    "skill.glimpse.name": "Intipan",
+    "skill.glimpse.about": "Samar menunjukkan di mana ikan mau mendarat.",
+    "skill.flavour.name": "Bumbu",
+    "skill.flavour.about": "Poin 4% lebih banyak tiap peringkat.",
+    "skill.saver.name": "Tukang tawar",
+    "skill.saver.about": "Peningkatan 6% lebih murah tiap peringkat.",
+    "skill.scholar.name": "Kutu buku",
+    "skill.scholar.about": "XP 6% lebih banyak tiap peringkat.",
+    "skill.luck.name": "Hoki",
+    "skill.luck.about": "Sisik emas lebih sering muncul.",
+    "skill.charm.name": "Balas ledek",
+    "skill.charm.about": "Ikan pamer lebih lama, jadi lebih mudah kena.",
+    "level.101.title": "Dapur tengah malam",
+    "level.101.hint": "Gelap banget! Lampunya mengikuti pisaumu.",
+    "level.102.title": "Pesta dua bos",
+    "level.102.hint": "Dua bos, satu talenan. Semoga beruntung!",
+    "knife.kho.name": "Pisau ikan asin",
+    "knife.kho.about": "Ikan menebas ikan. Mereka ketawa terlalu keras sampai lupa mengelak.",
+    "find.duck": "Bebek karet",
+    "find.bottle": "Botol berisi surat",
+    "book.fish": "Ikan",
+    "book.dishes": "Hidangan",
+    "book.dishes.count": "%d dari %d hidangan dimasak",
+    "book.dish.unknown": "Belum dimasak",
+    "book.secrets": "Halaman ???",
+    "book.secrets.count": "%d dari %d rahasia ditemukan",
+    "secret.found": "Rahasia: %@",
+    "secret.reward": "+%d XP, +%d sisik",
+    "won.mercy": "Sang bos membungkuk berterima kasih",
+    "secret.golden.name": "Betok emas",
+    "secret.golden.riddle": "Tak ada satu pun meleset? Temui si betok.",
+    "secret.ghost.name": "Lele hantu",
+    "secret.ghost.riddle": "Kalah dan kalah di warung malam, lalu rasa iba datang.",
+    "secret.pearl.name": "Ikan mas mutiara",
+    "secret.pearl.riddle": "Empat tebasan sempurna, lalu sang nona muncul.",
+    "secret.punk.name": "Gabus punk",
+    "secret.punk.riddle": "Si pemberontak di pasar sungai hanya muncul di mode Sangar.",
+    "secret.mercy.name": "Hati emas",
+    "secret.mercy.riddle": "Bagaimana kalau pisaunya diam saja lama, lama sekali?",
+    "secret.bossMercy.name": "Akhir yang lain",
+    "secret.bossMercy.riddle": "Bos juga punya hati. Harus banget ditebas?",
+    "secret.midnight.name": "Dapur tengah malam",
+    "secret.midnight.riddle": "Kumpulkan delapan rahasia, dan dapur gelap terbuka.",
+    "secret.feast.name": "Pesta dua bos",
+    "secret.feast.riddle": "Kalahkan bos dengan cara Sangar, lalu ada pesta.",
+    "secret.driedFish.name": "Pisau ikan asin",
+    "secret.driedFish.riddle": "Biarkan ikan makan tiga gigit, lalu menanglah. Mereka ingat.",
+    "secret.hotSour.name": "Resep sup asam",
+    "secret.hotSour.riddle": "Tomat, jeruk nipis, cabai: kurang satu, bukan sup.",
+    "secret.dipping.name": "Sambal keluarga",
+    "secret.dipping.riddle": "Toples terlarang, sedikit bawang, sedikit daun. Enak!",
+    "secret.salad.name": "Koki salad",
+    "secret.salad.riddle": "Sebutan apa untuk koki ikan yang menebas enam sayur?",
+    "secret.lumberjack.name": "Si tukang kayu",
+    "secret.lumberjack.riddle": "Delapan tebasan cuma kena kayu. Tetap menang!",
+    "secret.lastChop.name": "Tebasan terakhir",
+    "secret.lastChop.riddle": "Menang dengan sisa nol. Jantung mau copot!",
+    "secret.flawless.name": "Tangan ajaib",
+    "secret.flawless.riddle": "Mulai level 10, adakah yang tak pernah meleset?",
+    "secret.lightning.name": "Kilat",
+    "secret.lightning.riddle": "Mulai level 9, selesai dalam kurang dari 9 detik.",
+    "secret.showman.name": "Si pemain panggung",
+    "secret.showman.riddle": "Lima jurus berbeda dalam satu game. Tepuk tangan!",
+    "secret.spiller.name": "Si penumpah saus",
+    "secret.spiller.riddle": "Toples bilang jangan. Siapa berani tebas tiga?",
+    "secret.lefty.name": "Tim kiri",
+    "secret.lefty.riddle": "Siapa butuh separuh kanan talenan? Bukan kamu.",
+    "secret.monk.name": "Guru zen",
+    "secret.monk.riddle": "Bernapaslah tiga puluh detik. Baru tebasan pertama.",
+    "secret.comeback.name": "Lebih tangguh dari ikan",
+    "secret.comeback.riddle": "Kalah sepuluh kali beruntun di satu level, lalu menanglah.",
+    "secret.duck.name": "Sahabat si bebek",
+    "secret.duck.riddle": "Ada yang hanyut di peta. Tak ada yang pernah menyentuhnya.",
+    "secret.bottle.name": "Surat dari sungai",
+    "secret.bottle.riddle": "Sungai mengirimmu surat. Sudah kamu buka?",
+    "secret.tickle.name": "Penggelitik ikan",
+    "secret.tickle.riddle": "Ikan di menu itu geli, lho.",
+    "secret.knock.name": "Mengetuk pintu bos",
+    "secret.knock.riddle": "Di buku, ketuk sepuluh kali bayangan terbesar."
+  },
+  "taunts": {
+    "ro.near": [
+      "Belum kena! Kelamaan!",
+      "Hihi, geli tahu!",
+      "Dikit lagi! Sayang banget!",
+      "Ih, ada angin lewat!"
+    ],
+    "ro.miss": [
+      "Aku di sini! Di sini! Di sini!",
+      "Hebat, udaranya kalah telak!",
+      "Salah tempat! Coba semua yang lain!"
+    ],
+    "ro.streak": [
+      "Sudah %d! Aku bisa hitung lebih banyak!",
+      "%d meleset! Ada hadiahnya?"
+    ],
+    "ro.again": [
+      "Udah lihat! Berikutnya!",
+      "Tayangan ulang! Huu!"
+    ],
+    "ro.feint": [
+      "Palsu! Palsu banget!",
+      "Aku kedip pun nggak!"
+    ],
+    "ro.fooled": [
+      "Kena! Aku baik-baik aja!",
+      "Tidur terbaik! Nol menit!"
+    ],
+    "ro.bored": [
+      "Halo? Kita masih main?",
+      "Aku lari keliling dulu ya!"
+    ],
+    "ro.steal": [
+      "Waktunya ngemil! Punyamu jadi punyaku!",
+      "Siapa cepat, dia makan!"
+    ],
+    "ro.retry": [
+      "Ronde %d! Aku udah pemanasan!",
+      "Kamu balik! Hore! ide buruk!"
+    ],
+    "ro.perfect": [
+      "Wah! Tanganmu ada tiga?",
+      "Eh! Aku belum selesai ketawa!"
+    ],
+    "ro.hurt": [
+      "Aduh! Kasar!",
+      "Oke, sakit. Tetap menang!"
+    ],
+    "ro.last": [
+      "Aku terpeleset! Nggak dihitung!",
+      "Tunggu, dua dari tiga?"
+    ],
+    "ro.lost": [
+      "Aku menang! Menang! Menang!",
+      "Tinggal %d pukulan lagi, hihi!"
+    ],
+    "ro.close": [
+      "Kurang satu! Satu! Hihi!"
+    ],
+    "loc.near": [
+      "Kipasnya enak, bos. Ada yang pelan?",
+      "Nebas kok kayak ngusir lalat.",
+      "Nyaris itu cuma hiburan, bos.",
+      "Hampir kena. Hampir. Catat itu."
+    ],
+    "loc.miss": [
+      "Talenan salah apa sama kamu?",
+      "Tanda tangan di bawah situ?",
+      "Aku diam saja, kamu tetap meleset.",
+      "Berani juga menebas lantai."
+    ],
+    "loc.streak": [
+      "%d meleset. Itu bukan sial, bos.",
+      "%d beruntun! Siapa punya kamera?",
+      "Sudah %d. Talenan mau panggil pengacara."
+    ],
+    "loc.again": [
+      "Jurus yang sama? Aku hafal.",
+      "Cuma punya satu jurus, dan aku hafal.",
+      "Sudah kuduga. Coba tangan satunya."
+    ],
+    "loc.feint": [
+      "Itu mau menakutiku?",
+      "Aku pernah lihat sendok lebih seram.",
+      "Berhenti melambai, mulai menebas."
+    ],
+    "loc.fooled": [
+      "Pertunjukan tadi harusnya bayar.",
+      "Kamu kena tipu? Kena tipu!",
+      "Jangan percaya ikan, bos."
+    ],
+    "loc.bored": [
+      "Santai aja. Aku makin tua nih.",
+      "Begini terus, aku jadi ikan asin.",
+      "Mau aku naik ke piring sendiri?"
+    ],
+    "loc.bowl": [
+      "Pecah, ganti ya.",
+      "Tok tok. Itu mangkuk."
+    ],
+    "loc.steal": [
+      "Catat di bon-ku.",
+      "Aku makan gratis. Aturan rumah."
+    ],
+    "loc.retry": [
+      "Percobaan %d. Kamu lebih ngotot dariku, bos.",
+      "Balik minta tanda tangan?",
+      "Kamu lagi! Meleset? Ya. Terus."
+    ],
+    "loc.perfect": [
+      "Eh, siapa yang ngajarin itu?",
+      "Hoki. Aku bilang hoki."
+    ],
+    "loc.scratch": [
+      "Garukan punggung. Geser dikit ke kiri.",
+      "Tutup botol lebih sakit dari itu."
+    ],
+    "loc.hurt": [
+      "Cuma segitu?",
+      "Oke, itu perih. Jangan bilang siapa-siapa.",
+      "Aku koleksi yang begitu. Ada lagi?"
+    ],
+    "loc.last": [
+      "Oke, kamu menang. Jangan diposting.",
+      "Aku skip sarapan, itu saja."
+    ],
+    "loc.lost": [
+      "Kurang %d pukulan. Hampir tetangga.",
+      "Asah dulu pisaumu. Aku tunggu.",
+      "Rumah menang. Rumahnya aku."
+    ],
+    "loc.close": [
+      "Kurang satu pukulan! Tidur nyenyak ya!",
+      "Satu. Lagi. Pukulan. Aduh."
+    ],
+    "loc.salad": [
+      "Salad enak. Aku balik nanti aja?",
+      "Jadi sekarang kamu tukang salad?"
+    ],
+    "tre.near": [
+      "Nyaris itu istilah sopan untuk salah.",
+      "Bidikanmu perlu catatan kaki.",
+      "Catatan kelas: tak ada ikan di situ."
+    ],
+    "tre.miss": [
+      "Pelajaran satu: tebas tempat ikan berada.",
+      "Teori menarik. Salah, tapi menarik.",
+      "Bacaan wajib dilewati lagi?"
+    ],
+    "tre.streak": [
+      "%d jawaban salah. Pilihannya cuma dua.",
+      "%d meleset. Nilai saya kurva. Kurva curam."
+    ],
+    "tre.again": [
+      "Mengulang kesalahan bukan latihan.",
+      "Jurus itu ada di edisi lama."
+    ],
+    "tre.feint": [
+      "Saya dosen tetap. Saya tak berkedip.",
+      "Setengah nilai untuk aktingnya."
+    ],
+    "tre.fooled": [
+      "Topik hari ini: jangan percaya ikan.",
+      "Itu kuis dadakan. Kamu tersandung."
+    ],
+    "tre.bored": [
+      "Mengumpulkan kertas kosong, ya?",
+      "Bangunkan saya saat ujian mulai.",
+      "Ada pertanyaan? Ada tebasan?"
+    ],
+    "tre.slow": [
+      "%d detik. Nasinya sudah matang.",
+      "%d detik. Saya sudah pensiun dua kali."
+    ],
+    "tre.retry": [
+      "Percobaan %d. Berkasnya rapi.",
+      "Kembali ke kelas. Bangku depan."
+    ],
+    "tre.perfect": [
+      "Hm. Benar. Contek siapa?",
+      "Nilai penuh. Berat saya ucapkan."
+    ],
+    "tre.scratch": [
+      "Melenceng dari tengah. Ulangi geometrimu.",
+      "Garis tengah itu ada di tengah."
+    ],
+    "tre.hurt": [
+      "Aduh! Itu tak ada di silabus!",
+      "Benar. Sekarang tunjukkan caranya."
+    ],
+    "tre.last": [
+      "Murid melampaui guru... kurang ajar...",
+      "Kelas bubar!"
+    ],
+    "tre.lost": [
+      "Kurang %d poin. Semester pendek!",
+      "Gagal. Perpustakaan buka jam 9."
+    ],
+    "tre.close": [
+      "Kurang satu poin. Sungguh mendidik."
+    ],
+    "chep.near": [
+      "Hati-hati! Sisikku baru disalon!",
+      "Sayang, ekorku jadi kusut.",
+      "Foto boleh. Menyentuh jangan."
+    ],
+    "chep.miss": [
+      "Terpukau, ya? Wajar.",
+      "Jangan lempar pisau ke sang seniman.",
+      "Kamu punya tiket untuk tebasan itu?"
+    ],
+    "chep.streak": [
+      "%d meleset dan sehelai kumis pun tak bergeser.",
+      "%d meleset. Kamu cuma mau menatapku."
+    ],
+    "chep.again": [
+      "Jurus itu lagi? Musim lalu banget.",
+      "Koleksi satu potong. Berani."
+    ],
+    "chep.feint": [
+      "Itu menebas atau melambai?",
+      "Tanpa keanggunan. Ulang dari awal."
+    ],
+    "chep.fooled": [
+      "Dan... cut! Tepuk tangan, dong.",
+      "Aku pingsan dengan indah, kan?"
+    ],
+    "chep.bored": [
+      "Menatap itu gratis, sayang.",
+      "Aku menari dulu sampai kamu siap."
+    ],
+    "chep.steal": [
+      "Sedikit hiasan untuk sang bintang."
+    ],
+    "chep.retry": [
+      "Penggemar nomor satu, kunjungan ke-%d!",
+      "Balik untuk encore? Tentu."
+    ],
+    "chep.perfect": [
+      "Akhirnya, tebasan berkelas.",
+      "Nah, itu layak untukku."
+    ],
+    "chep.scratch": [
+      "Sisikku! Ambilkan semir!",
+      "Itu busana desainer, kasar!"
+    ],
+    "chep.hurt": [
+      "Ah! Jangan wajahku!",
+      "Penata gayaku akan tahu soal ini!"
+    ],
+    "chep.last": [
+      "Sajikan aku di piring yang elegan...",
+      "Sisi kiriku... sisi terbaikku..."
+    ],
+    "chep.lost": [
+      "Tirai turun! Kalian penonton yang manis.",
+      "Kurang %d pukulan. Cantik itu sulit."
+    ],
+    "chep.close": [
+      "Satu pukulan! Seperti es krim jatuh!"
+    ],
+    "ho.near": [
+      "Itu pisau atau tusuk gigi?",
+      "Angin sepoi. Sang juara setuju.",
+      "Kuhindari pakai setengah sirip!"
+    ],
+    "ho.miss": [
+      "Badanku segede meja! Meja!",
+      "Segede ini kok bisa meleset?",
+      "Sini, lihat! Kejadian lagi!"
+    ],
+    "ho.streak": [
+      "%d meleset. Rekor pasar baru!",
+      "Aku bisa diam %d kali lagi."
+    ],
+    "ho.again": [
+      "Jurus itu sudah kujual ke sarden.",
+      "Ada yang baru? Sang juara menguap."
+    ],
+    "ho.feint": [
+      "Menakutiku? Aku menakuti laut!",
+      "Pisau palsu, koki palsu."
+    ],
+    "ho.fooled": [
+      "Aku? Capek? Mimpi!",
+      "Bendera putihku itu saputangan!"
+    ],
+    "ho.bored": [
+      "Takut? Aku juga pasti takut.",
+      "Kuhitung sampai tiga. Satu... malas."
+    ],
+    "ho.slow": [
+      "%d detik. Tidur siangku enak.",
+      "Kompormu sudah menyerah!"
+    ],
+    "ho.retry": [
+      "Percobaan %d! Ini kartu langgananmu!",
+      "Kursimu masih hangat. Duduk!",
+      "Kamu bawa pisau lagi! Manis!"
+    ],
+    "ho.perfect": [
+      "Tunggu! Dari mana itu datang?",
+      "Hmph. Sang juara akan mengingatmu."
+    ],
+    "ho.scratch": [
+      "Pijat? Lebih keras, dong!",
+      "Ambil satu sisik. Aku punya ribuan."
+    ],
+    "ho.hurt": [
+      "Aduh! Siapa suruh menebas beneran?",
+      "Bagus! SEKARANG sang juara mulai!",
+      "Hoki! Kubilang itu hoki!"
+    ],
+    "ho.last": [
+      "Mustahil... sang juara... kalah...",
+      "Jangan bilang anak-anak soal ini..."
+    ],
+    "ho.few": [
+      "Sisa %d tebasan. Buat musim dingin?"
+    ],
+    "ho.lost": [
+      "Tetap juara! Mana tepuk tangannya?",
+      "Kurang %d pukulan. Itu selebar samudra!"
+    ],
+    "ho.close": [
+      "Satu pukulan! Gemetar... ketawa!",
+      "Napasku tinggal satu. Sebal, kan?"
+    ],
+    "any.near": [
+      "Meleset pun kelihatan cantik!",
+      "Pisaunya takut air, ya?"
+    ],
+    "any.miss": [
+      "Kena telak! Di talenan!",
+      "Di sana sepi, ya!"
+    ],
+    "any.streak": [
+      "%d meleset. Pegang pisaunya yang aman ya."
+    ],
+    "any.again": [
+      "Sudah kelihatan dari tadi!",
+      "Jurus sama, hasil sama!"
+    ],
+    "any.feint": [
+      "Nggak kemakan!",
+      "Ayunan doang, tebasan nol!"
+    ],
+    "any.fooled": [
+      "Gampang banget!",
+      "Siapa tidur sambil melek? Aku!"
+    ],
+    "any.bored": [
+      "Ada yang pegang pisau di sana?",
+      "Tebas sekarang! Promo spesial!"
+    ],
+    "any.bowl": [
+      "Klontang! Mangkuk menang!",
+      "Mangkuk satu, pisau nol!"
+    ],
+    "any.spill": [
+      "Saus enaknya! Kejam kamu!",
+      "Harum! Sekarang jadi arena seluncur!"
+    ],
+    "any.slow": [
+      "%d detik. Tamunya sudah pulang!",
+      "Cepat dong, airnya sudah kering!"
+    ],
+    "any.woke": [
+      "Aku pusing dan kamu meleset. Makasih!",
+      "Aku bangun! Pisaumu berisik!",
+      "Kecepetan! Aku udah melek!"
+    ],
+    "any.steal": [
+      "Nyam! Ada lagi?",
+      "Ini ongkos mengelak, ya!"
+    ],
+    "any.retry": [
+      "Ronde %d! Sudah pemanasan?",
+      "Belum puas kalah?"
+    ],
+    "any.back": [
+      "Ke mana tadi? Sembunyi?",
+      "Kukira kamu kabur!",
+      "Istirahat enak? Bagus. Meleset lagi!"
+    ],
+    "any.perfect": [
+      "Eh... itu disengaja?",
+      "Tunggu, ulangi pelan-pelan!"
+    ],
+    "any.scratch": [
+      "Cuma baret. Sekarang aku ngambek!",
+      "Pas di pinggir? Siapa begitu!"
+    ],
+    "any.hurt": [
+      "Aduh! Hoki!",
+      "Itu sakit beneran!"
+    ],
+    "any.last": [
+      "Harusnya aku jadi ikan hias...",
+      "Garamnya jangan banyak-banyak..."
+    ],
+    "any.few": [
+      "Sisa tebasan: %d. Deg-degan?",
+      "Hitung mundur! Sisa tebasan: %d!"
+    ],
+    "any.lost": [
+      "Tebasan habis! Masih butuh: %d!",
+      "Cuci talenannya. Pertunjukan bubar!"
+    ],
+    "any.close": [
+      "Kurang satu pukulan! Dramatis!",
+      "Tinggal satu pukulan! Hihi!"
+    ],
+    "any.help": [
+      "Mau aku berenang lebih pelan?",
+      "Aw. Mau kuberi keringanan?",
+      "Butuh pelampung? Gratis!"
+    ],
+    "any.finally": [
+      "Hah? Kena aku? Siapa tadi?",
+      "Nggak... mustahil... ulangi!",
+      "..."
+    ],
+    "any.salad": [
+      "Pesta salad? Sisakan semangkuk!",
+      "Tomat tak mengelak, lho!"
+    ],
+    "any.spared": [
+      "Nggak jadi menebas? Aku pamit, ya!",
+      "Kamu baik! Kapan-kapan berenang bareng!"
+    ],
+    "bold.near": [
+      "Sudah membidik lama, begitu hasilnya?",
+      "Kuhindari sambil menguap!",
+      "Pakai buat olesi roti aja!"
+    ],
+    "bold.miss": [
+      "Jual pisaunya. Beli mi.",
+      "Talenan kalah, kamu juga!",
+      "Salad pun bisa kabur dari kamu!"
+    ],
+    "bold.streak": [
+      "%d! Kayu bakarnya sudah siap?",
+      "%d meleset. Pigura, lalu pajang!",
+      "Meleset ke-%d, sejelek yang pertama!"
+    ],
+    "bold.again": [
+      "Kehabisan ide? Bilang saja!",
+      "Pencet tombol yang sama? Imut!"
+    ],
+    "bold.feint": [
+      "Dramanya besar. Kursinya kosong.",
+      "Udang-udang menertawakanmu!"
+    ],
+    "bold.fooled": [
+      "Jebakan sebesar itu, kamu masuk!",
+      "Aku juga jual jembatan, mau?",
+      "Tidur palsu, korban asli!"
+    ],
+    "bold.bored": [
+      "Pisaunya berat? Sini kupegang!",
+      "Kubalik badan. Tetap meleset!"
+    ],
+    "bold.bowl": [
+      "Cari harta karun di situ?",
+      "Kamu lebih jago kena mangkuk dari ikan!"
+    ],
+    "bold.spill": [
+      "Kenapa bumbui talenan? Bumbui aku!"
+    ],
+    "bold.slow": [
+      "%d detik! Aku sempat bertelur!",
+      "Tamumu pergi beli pizza!"
+    ],
+    "bold.woke": [
+      "Disajikan di piring, malah kamu jatuhkan!",
+      "Aku lagi rebahan! Tetap meleset!"
+    ],
+    "bold.retry": [
+      "Percobaan %d. Talenan minta libur!",
+      "Masih sepede ini? Suka!"
+    ],
+    "bold.few": [
+      "Sisa tebasan: %d. Kangen yang lengkap!"
+    ],
+    "bold.lost": [
+      "Dikalahkan makan siang! Rasanya?",
+      "Aku jadi koki lebih baik darimu!",
+      "Butuh %d lagi. Terasa dekat?"
+    ],
+    "bold.close": [
+      "Satu pukulan! Tak ada yang percaya!",
+      "Satu pukulan! Ingat aku nanti malam!"
+    ],
+    "bold.salad": [
+      "Sekarang gangguin sayuran?"
+    ],
+    "soft.near": [
+      "Hampir!",
+      "Dikit lagi!"
+    ],
+    "soft.miss": [
+      "Di sini!",
+      "Coba lagi!"
+    ],
+    "soft.streak": [
+      "Santai dulu. Tunggu aku mendarat!"
+    ],
+    "soft.again": [
+      "Coba jurus lain!"
+    ],
+    "soft.feint": [
+      "Belum takut kok!"
+    ],
+    "soft.fooled": [
+      "Aku cuma pura-pura!"
+    ],
+    "soft.bored": [
+      "Silakan duluan!"
+    ],
+    "soft.bowl": [
+      "Awas mangkuknya!"
+    ],
+    "soft.spill": [
+      "Ups, sausnya tumpah!"
+    ],
+    "soft.slow": [
+      "Pelan-pelan saja!"
+    ],
+    "soft.woke": [
+      "Aku bangun lagi!"
+    ],
+    "soft.retry": [
+      "Yuk, sekali lagi!",
+      "Kali ini pasti lebih baik!"
+    ],
+    "soft.back": [
+      "Selamat datang kembali!"
+    ],
+    "soft.perfect": [
+      "Luar biasa!",
+      "Indah sekali!"
+    ],
+    "soft.scratch": [
+      "Bidik tengahnya ya!"
+    ],
+    "soft.hurt": [
+      "Aduh, kena aku!"
+    ],
+    "soft.last": [
+      "Kamu hebat banget!"
+    ],
+    "soft.few": [
+      "Sisa tebasan: %d!"
+    ],
+    "soft.lost": [
+      "Masih butuh pukulan: %d!"
+    ],
+    "soft.close": [
+      "Kurang satu pukulan saja!"
+    ],
+    "soft.help": [
+      "Mau aku berenang lebih pelan?"
+    ],
+    "soft.finally": [
+      "Kamu berhasil!"
+    ],
+    "soft.salad": [
+      "Sayurnya bagus!"
+    ],
+    "soft.spared": [
+      "Terima kasih sudah melepasku!"
+    ],
+    "soft.steal": [
+      "Boleh aku ambil sepotong?"
+    ]
+  }
+}

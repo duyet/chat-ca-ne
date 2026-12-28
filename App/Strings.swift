@@ -2,15 +2,26 @@ import Foundation
 import Observation
 
 /// The languages of the game, each with its own name.
-enum Language: String, CaseIterable, Identifiable {
+enum Language: String, CaseIterable {
     case vi, en
-
-    var id: String { rawValue }
+    case chinese = "zh-Hans"
+    case ja, ko, th, id
+    case es
+    case portuguese = "pt-BR"
+    case fr
 
     var name: String {
         switch self {
         case .vi: "Tiếng Việt"
         case .en: "English"
+        case .chinese: "简体中文"
+        case .ja: "日本語"
+        case .ko: "한국어"
+        case .th: "ไทย"
+        case .id: "Indonesia"
+        case .es: "Español"
+        case .portuguese: "Português"
+        case .fr: "Français"
         }
     }
 }

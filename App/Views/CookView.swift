@@ -24,7 +24,9 @@ struct CookView: View {
         let cook = model.progress.cook
         return HStack(spacing: 12) {
             Text(tr("cook.level", cook.level, cook.title)).rounded(.headline, .black).lineLimit(1)
-            Bar(share: cook.towardsNext)
+                .minimumScaleFactor(0.7)
+                .layoutPriority(1)
+            Bar(share: cook.towardsNext).frame(minWidth: 70)
             Text(cook.level < Cook.mostLevel ? "\(cook.xp)/\(Cook.xp(for: cook.level + 1)) XP" : "\(cook.xp) XP")
                 .rounded(.footnote, .heavy).monospacedDigit().lineLimit(1)
             Chip(

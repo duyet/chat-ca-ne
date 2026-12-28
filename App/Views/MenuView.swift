@@ -72,7 +72,8 @@ struct MenuView: View {
     private func controls(_ height: CGFloat) -> some View {
         let next = model.progress.nextLevel
         return VStack(alignment: .leading, spacing: height < 400 ? 7 : 9) {
-            Text(AppModel.name)
+            // "Cá Lóc" and "Lì Đòn" each stay whole when the name takes two lines.
+            Text(AppModel.name.replacing("Cá ", with: "Cá\u{A0}").replacing("Lì ", with: "Lì\u{A0}"))
                 .font(.system(size: min(50, height * 0.105), weight: .black, design: .rounded))
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)

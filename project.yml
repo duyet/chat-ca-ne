@@ -31,7 +31,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # The fallback for a phone in a language the game does not have.
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, vi]
+        CFBundleLocalizations: [en, vi, zh-Hans, ja, ko, th, id, es, pt-BR, fr]
         LSApplicationCategoryType: public.app-category.games
         UILaunchScreen:
           UIColorName: LaunchBackground

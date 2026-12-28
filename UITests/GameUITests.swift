@@ -261,6 +261,41 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["play"].label.hasPrefix("Chơi màn"))
     }
 
+    /// The main screens in all ten languages, and what iOS thinks is cut off.
+    func testEveryLanguage() throws {
+        for code in ["vi", "en", "zh-Hans", "ja", "ko", "th", "id", "es", "pt-BR", "fr"] {
+            language = code
+            var clipped: [String] = []
+            launch("-demoLevelsDone", "8")
+            XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+            pause(0.8)
+            keep("50-\(code)-1-menu")
+            for page in ["practice", "knives", "cook", "book", "settings"] {
+                app.buttons[page].tap()
+                XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+                pause(0.5)
+                keep("50-\(code)-2-\(page)")
+                try app.performAccessibilityAudit(for: .textClipped) { issue in
+                    clipped.append("\(page): \(issue.element?.label ?? issue.compactDescription)")
+                    return true
+                }
+                back()
+            }
+            launch("-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3")
+            XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
+            pause(4)
+            keep("50-\(code)-3-play")
+            launch("-demoLevel", "3", "-demoLevelsDone", "2", "--demo-auto")
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 60))
+            pause(0.8)
+            keep("50-\(code)-4-won")
+            let report = XCTAttachment(string: clipped.isEmpty ? "nothing" : clipped.joined(separator: "\n"))
+            report.name = "clipped-\(code)"
+            report.lifetime = .keepAlways
+            add(report)
+        }
+    }
+
     /// Slow motion catches the tell, the dodge and the dizzy window.
     func testScreenshotsInPlay() {
         for level in [2, 4, 6, 7, 9, 11, 13, 15, 17, 20] {
