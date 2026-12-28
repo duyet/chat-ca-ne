@@ -41,6 +41,18 @@ struct LaunchOptions {
     /// A fold "across" the screen or "down" its middle.
     var fold: String?
 
+    /// Only a clumsy player chops into the little knife.
+    var isClumsy: Bool { freeze == "parry" }
+
+    /// Whether this is what the picture should show.
+    func wants(_ event: GameEvent) -> Bool {
+        switch (freeze, event) {
+        case ("parry", .parried), ("beaten", .trickBeaten): true
+        case ("parry", _), ("beaten", _): false
+        default: true
+        }
+    }
+
     static let current: LaunchOptions = {
         var options = LaunchOptions()
         #if DEBUG

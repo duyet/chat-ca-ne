@@ -18,7 +18,8 @@ final class GameUITests: XCTestCase {
         hinge?.setValue(angle, forKey: "angle")
     }
 
-    /// Asked for by name, because Xcode 27.2 and older do not have it.
+    /// Asked for by name, because Xcode 27.2 and older do not have it. It
+    /// works from iOS 27.3 on.
     private var hinge: NSObject? {
         let device = XCUIDevice.shared
         guard device.responds(to: NSSelectorFromString("hinge")) else { return nil }
@@ -44,7 +45,8 @@ final class GameUITests: XCTestCase {
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id] }
 
     private func keep(_ name: String) {
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        // After unfolding, the main screen can still be the dark one outside.
+        let shot = XCTAttachment(screenshot: hinge == nil ? XCUIScreen.main.screenshot() : app.screenshot())
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)

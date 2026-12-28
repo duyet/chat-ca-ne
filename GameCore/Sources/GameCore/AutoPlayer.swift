@@ -269,19 +269,28 @@ public struct AutoPlayer: Sendable {
 
 extension AutoPlayer {
     /// The players of the demo: a good one that wins, and a poor one that loses.
-    public static func demo(winning: Bool) -> AutoPlayer { AutoPlayer(seed: 7, skill: winning ? .expert : .beginner) }
+    /// The good one never chops into the little knife, a clumsy one does.
+    public static func demo(winning: Bool, isClumsy: Bool = false) -> AutoPlayer {
+        AutoPlayer(seed: 7, skill: isClumsy ? .average : winning ? .expert : .beginner)
+    }
 
     /// A game that ends the wanted way when the demo plays it. The same seed
     /// always gives the same game, so pictures do not depend on luck.
-    public static func demoSeed(winning: Bool, _ make: (UInt64) -> Game) -> UInt64 {
+    ///
+    /// With `showing`, one where that happens too, for example a rare trick.
+    /// How a clumsy player ends does not matter.
+    public static func demoSeed(
+        winning: Bool, isClumsy: Bool = false, showing: (GameEvent) -> Bool = { _ in true }, _ make: (UInt64) -> Game
+    ) -> UInt64 {
         (1...400).first { seed in
             var game = make(seed)
-            var player = demo(winning: winning)
+            var player = demo(winning: winning, isClumsy: isClumsy)
+            var isShown = false
             while !game.isOver, game.elapsed < 120 {
                 player.act(on: &game)
-                _ = game.step(1.0 / 120)
+                isShown = game.step(1.0 / 120).contains(where: showing) || isShown
             }
-            return winning ? game.isWon : game.isLost
+            return isShown && (isClumsy || (winning ? game.isWon : game.isLost))
         } ?? 1
     }
 }

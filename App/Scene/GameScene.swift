@@ -117,7 +117,9 @@ final class GameScene: SKScene {
             losses: setup.losses, guest: setup.guest, lastTrick: setup.lastTrick, seenTricks: setup.seenTricks)
         role = setup.role
         calm = setup.calm
-        if role == .play, LaunchOptions.current.autoPlay { autoPlayer = .demo(winning: !LaunchOptions.current.loses) }
+        if role == .play, LaunchOptions.current.autoPlay {
+            autoPlayer = .demo(winning: !LaunchOptions.current.loses, isClumsy: LaunchOptions.current.isClumsy)
+        }
         backdrop = SKSpriteNode(texture: Art.texture("\(setup.level.setting.rawValue)-back"))
         knifeShadow = Art.sprite("shadow", width: 56, height: 290)
         charge = Art.sprite("ring", width: 150, height: 150)

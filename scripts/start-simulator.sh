@@ -5,6 +5,8 @@ set -euo pipefail
 mkdir -p build/screenshots build/video build/dd
 tar -xzf products.tgz -C build/dd
 rm products.tgz
+# The machine does not have the iOS of this Xcode, and an older one cannot fold.
+xcodebuild -downloadPlatform iOS -quiet | tail -1
 export SIM_MAX=$(xcrun --sdk iphonesimulator --show-sdk-version)
 list() { xcrun simctl list devices available -j; }
 if [ "$DEVICE" = small ]; then

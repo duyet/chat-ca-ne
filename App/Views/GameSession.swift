@@ -89,7 +89,10 @@ final class GameSession {
             if let knife = LaunchOptions.current.knife { setup.knife = knife }
             if LaunchOptions.current.autoPlay {
                 let copy = setup
-                setup.seed = AutoPlayer.demoSeed(winning: !LaunchOptions.current.loses) { seed in
+                setup.seed = AutoPlayer.demoSeed(
+                    winning: !LaunchOptions.current.loses, isClumsy: LaunchOptions.current.isClumsy,
+                    showing: LaunchOptions.current.wants
+                ) { seed in
                     Game(
                         level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
                         losses: copy.losses, guest: copy.guest, lastTrick: copy.lastTrick, seenTricks: copy.seenTricks)
