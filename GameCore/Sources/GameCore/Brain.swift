@@ -6,6 +6,7 @@ struct Memory: Sendable {
     var read = [Int](repeating: 0, count: DodgeStyle.allCases.count)
     /// How the last hits were made. Nil is a plain one.
     var habits: [Technique?] = []
+    private var used: [Technique: Int] = [:]
 
     mutating func saw(chopAt spot: Vec) {
         spots.append(spot)
@@ -15,6 +16,7 @@ struct Memory: Sendable {
     mutating func wasHit(after style: DodgeStyle?, by technique: Technique?) {
         if let style { read[style.rawValue] += 1 }
         habits.append(technique)
+        used[technique ?? .perfect, default: 0] += 1
         if habits.count > 3 { habits.removeFirst() }
     }
 
@@ -22,6 +24,11 @@ struct Memory: Sendable {
     var habit: Technique?? {
         guard habits.count >= 2, habits[habits.count - 1] == habits[habits.count - 2] else { return nil }
         return .some(habits[habits.count - 1])
+    }
+
+    /// What hit the fish most in this game. A plain chop counts as a quick one.
+    var favourite: Technique {
+        Technique.allCases.max { used[$0, default: 0] < used[$1, default: 0] } ?? .perfect
     }
 
     /// Three hits in a row in the same way, and not plain ones.
@@ -37,7 +44,8 @@ extension Fish {
     /// Draws new random choices. Called when the fish has its eyes on the knife again.
     mutating func becomeAlert(rng: inout SeededRandom) {
         phase = .alert
-        height = 0
+        dropProps()
+        isWarned = false
         angle = 0
         position = Vec(Board.xRange(for: kind).clamp(position.x), Board.yRange(for: kind).clamp(position.y))
         calmFor = 0
@@ -54,7 +62,7 @@ extension Fish {
         let wits = isTired ? min(level.smart, 0.1) : level.smart
         let moves = moves(on: level, world)
         guard wits > 0, moves.count > 1 else {
-            plan.style = kind.signature
+            plan.style = moves[0]
             return
         }
         var best = plan.style
@@ -68,8 +76,10 @@ extension Fish {
     }
 
     private func moves(on level: Level, _ world: Surroundings) -> [DodgeStyle] {
-        if kind == .ho { return bossPhase == 0 ? [.surge, .flop] : [.surge, .flop, .whirl] }
-        return [kind.signature]
+        if kind == .ho { return bossMoves() }
+        let behind: [DodgeStyle] = role == .coward && world.shelter != nil ? [.hide] : []
+        let greedy: [DodgeStyle] = role == .bully && world.loot != nil && loot == nil ? [.grab] : []
+        return [kind.signature] + behind + greedy
             + kind.repertoire.filter { style in
                 switch style {
                 case .hide: level.moves.contains(style) && world.shelter != nil
@@ -94,7 +104,9 @@ extension Fish {
         // A scratch teaches it not to do the same thing again.
         if scratches > 0, style == lastStyle { score -= 0.4 }
         if style == kind.signature { score += 0.4 - 0.25 * wits }
-        if style == .hide || style == .grab { score += 0.2 }
+        if style == .hide || style == .grab { score += role == .coward || role == .bully ? 0.7 : 0.2 }
+        // Driven to the edge once, the boss keeps to the middle.
+        if counter == .corner, min(spot.x - xs.lowerBound, xs.upperBound - spot.x) < 160 { score -= 0.6 }
         return score + noise(style) * (0.9 - 0.5 * wits)
     }
 

@@ -250,6 +250,8 @@ public struct Effects: Equatable, Sendable {
     public internal(set) var juice = 0.0
     public internal(set) var slime = 0.0
     public internal(set) var scent = 0.0
+    /// The cook wiped the board.
+    public internal(set) var dry = 0.0
     /// Where the lime squirted.
     public internal(set) var juiceSpot = Vec.zero
 
@@ -261,6 +263,7 @@ public struct Effects: Equatable, Sendable {
         juice = max(0, juice - dt)
         slime = max(0, slime - dt)
         scent = max(0, scent - dt)
+        dry = max(0, dry - dt)
     }
 
     /// A sponge soaks up what lies on the board and hangs in the air.

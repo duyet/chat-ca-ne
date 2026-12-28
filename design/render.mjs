@@ -9,6 +9,7 @@ import { KINDS, body, defs, eye, tail } from "./fish.mjs";
 import { TALL, map } from "./map.mjs";
 import { STAIN_KINDS, WOODS, crumb, cut, fray, graze, stain, wound } from "./cuts.mjs";
 import { PARTS, icon, knife } from "./parts.mjs";
+import { PROPS } from "./props.mjs";
 import { FINDS, GUISES, guiseBody, guiseTail, guiseWhole } from "./secrets.mjs";
 import { SCENES, oil } from "./scenes.mjs";
 import { EXTRAS, TOPPINGS, topping } from "./toppings.mjs";
@@ -62,7 +63,7 @@ for (const kind of Object.keys(TOPPINGS)) {
   const { width, height, svg } = topping(kind);
   save(`top-${kind}`, "Toppings", svg, centred(width, height), width * 2.5, height * 2.5);
 }
-for (const [name, [w, h, svg]] of Object.entries({ ...PARTS, ...EXTRAS, ...FINDS })) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
+for (const [name, [w, h, svg]] of Object.entries({ ...PARTS, ...EXTRAS, ...FINDS, ...PROPS })) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
 for (const style of ["thep", "tre", "vang", "kho"]) {
   // Three upgrades change the look, and five change it again.
   ["", "-3", "-5"].forEach((grade, i) => save(`knife-${style}${grade}`, "Effects", knife(style, i), "0 0 132 350", 264, 700));

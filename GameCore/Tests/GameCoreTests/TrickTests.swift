@@ -66,7 +66,118 @@ import Testing
         #expect(events.dodges.count == 1 && events.hits == 0)
     }
 
+    // MARK: The other tricks
+
+    private func busy(_ trick: Trick, since: Double = 0.02, _ fish: String = "l2", at place: Vec = Vec(400, 230)) -> Game {
+        var game = board(fish, at: place) { $0.chopLimit = 12 }
+        game.fish[0].heading = 1
+        // One step before the tell ends, so the props come out.
+        game.fish[0].phase = .tricking(trick, elapsed: Trick.tell - tick / 2)
+        game.begin()
+        game.rest(since)
+        return game
+    }
+
+    private func beaten(_ events: [GameEvent], _ trick: Trick) -> Bool { events.contains(.trickBeaten(fish: 0, trick)) }
+    private func foiled(_ events: [GameEvent]) -> Bool { events.contains { if case .foiled = $0 { true } else { false } } }
+
+    /// Whatever stops a blade costs one chop, never the hit points or the combo.
+    @Test func aStoppedBladeCostsOneChop() {
+        for trick in [Trick.lid, .thief] {
+            var game = busy(trick)
+            let events = game.land(game.fish[0].position)
+            #expect(foiled(events) && events.hits == 0 && events.misses == 0 && game.spent == 1, "\(trick)")
+        }
+    }
+
+    @Test(arguments: [(Trick.lid, 0.75), (.lid, -0.75), (.thief, 0.7)]) func theWeakSpotBeatsIt(trick: Trick, offset: Double) {
+        var game = busy(trick)
+        let events = game.land(game.fish[0].position + Vec(offset * 125, 0))
+        #expect(beaten(events, trick) && game.fish[0].isOpen)
+        #expect(game.land(game.fish[0].position).hits == 1)
+    }
+
+    @Test(arguments: [Trick.phone, .whistle, .banner, .boat, .rope]) func whoeverActsHitsIt(trick: Trick) {
+        var game = busy(trick)
+        let events = game.land(game.fish[0].position)
+        #expect(beaten(events, trick) && events.hits == 1)
+    }
+
+    @Test func theUmbrellaWaits() {
+        var early = busy(.umbrella, since: 0.4)
+        #expect(early.fish[0].height > 80)
+        let events = early.land(early.fish[0].position)
+        #expect(events.hits == 0 && events.misses == 1)
+        early.run { game, _ in game.fish[0].phase == .alert }
+        #expect(early.beaten == nil, "a wasted chop warned it")
+        var patient = busy(.umbrella)
+        #expect(beaten(patient.run { game, _ in game.fish[0].isOpen }, .umbrella) && patient.spent == 0)
+    }
+
+    @Test func theRubberFishSqueaks() {
+        var game = busy(.decoy)
+        let decoy = game.fish[0].decoy!
+        #expect(decoy == Vec(400, 230) && abs(game.fish[0].position.x - decoy.x) > 250)
+        check(foiled(game.land(decoy)) && game.spent == 1)
+        check(beaten(game.land(game.fish[0].position), .decoy) && game.fish[0].decoy == nil)
+    }
+
+    @Test func theCaughtBladeIsShakenFree() {
+        var game = busy(.clamp)
+        check(game.land(game.fish[0].position).contains(.caught(fish: 0)))
+        game.land(game.fish[0].position)
+        #expect(game.spent == 1, "it is caught only once")
+        var events: [GameEvent] = []
+        for i in 0..<20 {
+            game.moveKnife(to: Vec(400 + (i % 2 == 0 ? 40 : 0), 230))
+            events += game.step(tick)
+        }
+        #expect(beaten(events, .clamp) && game.fish[0].isOpen && game.fish[0].shaken == nil)
+    }
+
+    @Test func theRopeIsOnlySafeInTheAir() {
+        var game = busy(.rope, since: 0.45)
+        #expect(game.fish[0].height > 25)
+        check(game.land(game.fish[0].position).hits == 0)
+    }
+
+    @Test func thePhoneCallEndsWithoutTheFish() {
+        var game = busy(.phone)
+        let events = game.run { $1.contains(.sneakedOff(fish: 0)) }
+        #expect(events.dodges.count == 1 && game.spent == 0 && game.fish[0].breath > 0.7)
+    }
+
+    @Test func theDuelTakesThreeAnswers() {
+        var game = busy(.duel, "h6", at: Vec(500, 230))
+        // Too early: it rings, and costs a chop.
+        check(foiled(game.land(game.fish[0].position)) && game.spent == 1)
+        for blow in 1...3 {
+            game.run { game, _ in
+                if game.knife.state == .ready, case .tricking(_, let elapsed) = game.fish[0].phase {
+                    let since = (elapsed - Trick.tell).truncatingRemainder(dividingBy: Trick.beat)
+                    return since > 0.42 && since < 0.5
+                }
+                return false
+            }
+            let events = game.land(game.fish[0].position)
+            #expect(events.contains { if case .clashed(_, _, blow) = $0 { true } else { false } }, "blow \(blow)")
+        }
+        #expect(game.beaten == .duel && game.spent == 1 && game.fish[0].isOpen)
+    }
+
+    /// Every trick ends on its own, and leaves nothing behind.
+    @Test(arguments: Trick.allCases) func everyTrickEnds(trick: Trick) {
+        var game = busy(trick, trick.isBoss ? "h6" : "l2")
+        game.touch(at: Vec(20, 20))
+        game.rest(trick.hold + 2.5)
+        let one = game.fish[0]
+        if case .tricking = one.phase { check(false, "it never ends") }
+        #expect(one.decoy == nil && one.shaken == nil && one.blows == 0 && game.spent == 0)
+        #expect(Board.xRange(for: one.kind).contains(one.position.x))
+    }
+
     // MARK: When it comes
+
 
     private struct Count {
         var games = 0
@@ -84,7 +195,7 @@ import Testing
                 player.act(on: &game)
                 for case .trickBegan(let id, let trick) in game.step(tick) {
                     came += 1
-                    if game.fish[id].kind == .ho { Issue.record("the boss has its own") }
+                    if (game.fish[id].kind == .ho) != trick.isBoss { Issue.record("the boss has its own") }
                     if game.chopsLeft ?? 9 < 2 { Issue.record("with \(game.chopsLeft!) chops left") }
                     if !game.feasts.isEmpty || game.knife.isFalling { Issue.record("while the player was busy") }
                     if !level.tricks.contains(trick) || trick == last { Issue.record("not here") }
@@ -117,7 +228,8 @@ import Testing
             #expect(watch(level, seen: [], games: 6).came == 0)
         }
         for trick in Trick.allCases {
-            let level = Level.all.first { $0.tricks == [trick] }!
+            var level = Level.all.first { $0.tricks.contains(trick) }!
+            level.tricks = [trick]
             #expect(watch(level, seen: Set(Trick.allCases), last: trick).came == 0, "never twice in a row")
         }
         for technique in Technique.allCases {
@@ -130,6 +242,11 @@ import Testing
     @Test func theFirstOneIsPlanned() {
         for trick in Trick.allCases {
             let debuts = Level.all.filter { $0.debut == trick }
+            if trick.isWild {
+                // It surprises whoever got past the first tricks.
+                #expect(debuts.isEmpty && Level.all.first { $0.tricks.contains(trick) }?.id ?? 0 >= 10)
+                continue
+            }
             #expect(debuts.count == 1 && Level.all.first { $0.tricks.contains(trick) }?.id == debuts[0].id)
             let count = watch(debuts[0], seen: [])
             #expect(count.came >= count.games * 9 / 10)

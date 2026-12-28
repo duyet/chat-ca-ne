@@ -54,6 +54,12 @@ public enum TauntCause: String, CaseIterable, Codable, Sendable {
     case parry
     /// Clang.
     case parried
+    /// It begins another trick.
+    case trick
+    /// The blade was stopped by it.
+    case foiled
+    /// The boss knows now what the player does all the time.
+    case adapt
     /// The player beat its trick.
     case disarmed
     /// The player never chopped, and the fish leaves.

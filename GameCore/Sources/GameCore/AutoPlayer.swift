@@ -67,7 +67,7 @@ public struct AutoPlayer: Sendable {
             return
         }
         guard clock >= readyAt, !game.isOver, game.knife.state == .ready, game.knife.queued == nil else { return }
-        if carve(&game) || fetch(&game) { return }
+        if carve(&game) || equip(&game) || fetch(&game) { return }
         guard let target = pick(game) else { return }
         let stage = Self.stage(target.phase)
         if watched?.fish != target.id || watched?.phase != stage {
@@ -86,7 +86,9 @@ public struct AutoPlayer: Sendable {
             if clock >= plan.act { strike(target, &game) }
         case .charging(let remaining, _):
             if remaining < Fish.flashTime - 0.1, clock >= plan.act { chop(.init(at: shaky(target.position)), &game) }
-        case .tricking(.parry, let elapsed):
+        case .tricking(let trick, let elapsed) where trick != .parry:
+            if elapsed >= Trick.tell, clock >= plan.act { answer(trick, elapsed - Trick.tell, target, &game) }
+        case .tricking(_, let elapsed):
             guard elapsed >= Trick.tell, clock >= plan.act else { return }
             watched = nil
             // Some see the bare tail, some hit the little knife first.
@@ -98,6 +100,60 @@ public struct AutoPlayer: Sendable {
             }
         case .entering, .sulking, .stunned, .cut: break
         }
+    }
+
+    /// Some know what to do at once, and some learn it the hard way.
+    private mutating func answer(_ trick: Trick, _ since: Double, _ fish: Fish, _ game: inout Game) {
+        let knows = rng.chance(0.35 + skill.reads)
+        let nose = fish.heading * fish.kind.halfLength
+        var spot = fish.position
+        switch trick {
+        case .umbrella:
+            // It waits, or it hits the empty board.
+            guard !knows else {
+                readyAt = clock + 0.3
+                return
+            }
+        case .rope:
+            guard trick.height(since + game.kit.fall(.plain)) == 0 else { return }
+        case .duel:
+            guard Trick.isGlint(since + game.kit.fall(.plain)) || !knows else { return }
+        case .clamp where fish.shaken != nil:
+            rush = (spot + Vec(spot.x > 500 ? -300 : 300, 0), 12)
+            return
+        case .lid: if knows { spot.x += 0.72 * nose }
+        case .thief: if knows { spot.x += 0.65 * nose }
+        case .decoy: if !knows, let decoy = fish.decoy { spot = decoy }
+        case .boat: if knows { spot.x += fish.heading * 230 * game.kit.fall(.plain) }
+        case .parry, .clamp, .phone, .whistle, .banner: break
+        }
+        watched = nil
+        chop(Chop(at: shaky(spot)), &game)
+    }
+
+    /// Uses the tools it took along where they help.
+    private mutating func equip(_ game: inout Game) -> Bool {
+        guard !game.tools.isEmpty, game.hasStarted else { return false }
+        func has(_ tool: Tool) -> Bool { game.tools[tool, default: 0] > 0 && !game.props.contains { $0.tool == tool } }
+        let dizzy = game.fish.first { if case .dizzy = $0.phase { true } else { false } }
+        if let dizzy {
+            // Only with the finger near it, a moment after it saw it land.
+            guard has(.tongs), case .dizzy(let remaining, let total) = dizzy.phase, total - remaining > skill.delay.lowerBound,
+                total < 0.8, dizzy.hitsLeft > 1 || game.chopsLeft ?? 9 < 6
+            else { return false }
+            return game.use(.tongs, at: dizzy.position)
+        }
+        guard let calm = game.fish.first(where: { $0.phase == .alert && $0.calmFor > skill.pause.lowerBound }) else { return false }
+        if has(.towel), game.effects.dry == 0 { return game.use(.towel, at: calm.position) }
+        if has(.bait), !calm.hasBitten, calm.kind != .ho, game.helper(.lookout, for: calm.id) == nil {
+            readyAt = clock + skill.delay.lowerBound
+            return game.use(.bait, at: calm.position + Vec(calm.position.x > 500 ? -160 : 160, 0))
+        }
+        let open = calm.position.x > 500 ? -1.0 : 1.0
+        if has(.lid) { return game.use(.lid, at: calm.position + Vec(open * (calm.kind.halfLength + 60), 0)) }
+        // Where it means to land.
+        if has(.salt), abs(calm.position.x - 500) > 120 { return game.use(.salt, at: calm.position + Vec(open * 280, 0)) }
+        return false
     }
 
     private static func stage(_ phase: FishPhase) -> Int {
@@ -112,14 +168,17 @@ public struct AutoPlayer: Sendable {
         }
     }
 
+    /// A fish that stands there with a prop is as good as a calm one.
+    private static func order(_ phase: FishPhase) -> Int { stage(phase) == 7 ? 0 : stage(phase) }
+
     /// An open fish first, then one in the air, then the nearest calm one.
     private func pick(_ game: Game) -> Fish? {
         let live = game.fish.filter { !$0.isCut }
         if let open = live.first(where: \.isOpen) { return open }
         if let flying = live.first(where: { if case .dodging = $0.phase { true } else { false } }) { return flying }
         return live.min {
-            (Self.stage($0.phase), ($0.position - game.knife.position).length)
-                < (Self.stage($1.phase), ($1.position - game.knife.position).length)
+            (Self.order($0.phase), ($0.position - game.knife.position).length)
+                < (Self.order($1.phase), ($1.position - game.knife.position).length)
         }
     }
 

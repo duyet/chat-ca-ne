@@ -14,8 +14,8 @@ struct Run {
     var techniques: [Technique: Int] = [:]
 }
 
-func play(_ level: Level, seed: Int, _ skill: AutoPlayer.Skill, kit: Kit = Kit(), hard: Bool = false, limit: Double = 240, assisted: Bool = false) -> Run {
-    var game = Game(level: level, seed: UInt64(seed), kit: kit, hard: hard, assisted: assisted)
+func play(_ level: Level, seed: Int, _ skill: AutoPlayer.Skill, kit: Kit = Kit(), hard: Bool = false, limit: Double = 240, assisted: Bool = false, tools: [Tool] = []) -> Run {
+    var game = Game(level: level, seed: UInt64(seed), kit: kit, hard: hard, assisted: assisted, tools: tools)
     var player = AutoPlayer(seed: UInt64(seed) &+ 7919, skill: skill)
     while !game.isOver && game.elapsed < limit {
         player.act(on: &game, dt: tick)

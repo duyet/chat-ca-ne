@@ -61,6 +61,8 @@ public struct Level: Identifiable, Sendable {
     /// The tricks that may come here, and the one that comes here first.
     public var tricks: [Trick] = []
     var debut: Trick?
+    /// What some fish do for the others, by their place in the row.
+    public var roles: [Int: Role] = [:]
     /// What the customer wants, for the second star.
     public var order = Order.misses(0)
     /// Points for the third star.
@@ -195,7 +197,9 @@ public struct Level: Identifiable, Sendable {
             $0.smart = 0.45
             $0.moves = [.skid, .hide, .bounce, .dive]
             $0.toppings = [.cucumber, .bowl, .sauce, .taro]
-            $0.tricks = [.parry]
+            $0.roles = [2: .lookout]
+            $0.tricks = [.umbrella, .parry]
+            $0.debut = .umbrella
         },
         // Stall: cá trê hops twice.
         Level(9, .stall, "t t t t2 t") {
@@ -212,7 +216,8 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.chain, .skid]
             $0.steamy = true
             $0.toppings = [.tomato, .pepper, .noodles]
-            $0.tricks = [.parry]
+            $0.tricks = [.lid, .umbrella, .whistle]
+            $0.debut = .lid
         },
         Level(11, .stall, "t t2 t t t2 t") {
             $0.window = 0.48
@@ -229,7 +234,9 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.chain, .dart, .dive, .grab]
             $0.lure = 0.15
             $0.toppings = [.tomato, .lime, .pepper, .chilli]
-            $0.tricks = [.parry]
+            $0.roles = [1: .coward, 5: .coward]
+            $0.tricks = [.decoy, .parry, .phone]
+            $0.debut = .decoy
         },
         // Tết: cá chép shows off and lies at a slant.
         Level(13, .tet, "c c c2 c c c") {
@@ -238,6 +245,8 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.spin]
             $0.teaches = .angled
             $0.toppings = [.carrot, .tomato]
+            $0.tricks = [.boat, .lid]
+            $0.debut = .boat
         },
         Level(14, .tet, "c c2 c c c2 c c") {
             $0.window = 0.46
@@ -255,7 +264,8 @@ public struct Level: Identifiable, Sendable {
             $0.bluff = 0.2
             $0.toppings = [.tomato, .chopsticks, .ice]
             $0.teaches = .corner
-            $0.tricks = [.parry]
+            $0.tricks = [.clamp, .parry, .banner]
+            $0.debut = .clamp
         },
         Level(16, .tet, "c l c l2 c l c2 l c") {
             $0.atOnce = 2
@@ -267,6 +277,9 @@ public struct Level: Identifiable, Sendable {
             $0.lure = 0.1
             $0.toppings = [.carrot, .bowl, .ice, .shrimp]
             $0.movingBowl = true
+            $0.roles = [1: .bully, 4: .lookout]
+            $0.tricks = [.thief, .boat, .whistle]
+            $0.debut = .thief
         },
         // Restaurant: everybody, and the boss.
         Level(17, .restaurant, "r l r2 l r l2 r l r l") {
@@ -281,6 +294,7 @@ public struct Level: Identifiable, Sendable {
             $0.hardToppings = [.egg]
             $0.speed = 1.05
             $0.teaches = .slice
+            $0.roles = [1: .lookout, 4: .coward]
         },
         Level(18, .restaurant, "c t c t2 c2 t c t c2 t") {
             $0.atOnce = 2
@@ -292,7 +306,9 @@ public struct Level: Identifiable, Sendable {
             $0.lure = 0.2
             $0.toppings = [.shrimp, .bowl, .pepper, .garlic, .noodles]
             $0.speed = 1.05
-            $0.tricks = [.parry]
+            $0.roles = [1: .healer, 5: .coward]
+            $0.tricks = [.rope, .decoy, .clamp, .phone]
+            $0.debut = .rope
         },
         Level(19, .restaurant, "r t l c r t2 l c2 r l t c") {
             $0.atOnce = 3
@@ -304,7 +320,8 @@ public struct Level: Identifiable, Sendable {
             $0.lure = 0.15
             $0.toppings = [.tofu, .chilli, .onion, .garlic, .sauce, .shrimp]
             $0.speed = 1.05
-            $0.tricks = [.parry]
+            $0.roles = [1: .lookout, 3: .healer, 6: .bully, 9: .coward]
+            $0.tricks = [.parry, .lid, .thief, .rope, .whistle, .banner]
         },
         Level(20, .restaurant, "h6 r r l r t r l") {
             $0.aimHelp = 0.95
@@ -314,6 +331,9 @@ public struct Level: Identifiable, Sendable {
             $0.smart = 0.95
             $0.toppings = [.coconut, .herbs, .chilli, .pepper, .noodles]
             $0.bluff = 0.15
+            $0.roles = [1: .healer, 3: .lookout, 5: .bully]
+            $0.tricks = [.duel]
+            $0.debut = .duel
         },
     ].map { level in
         var level = level
@@ -329,8 +349,8 @@ public struct Level: Identifiable, Sendable {
     private static let goals: [(order: Order, score: Int, chops: Int, hard: Int)] = [
         (.misses(3), 700, 0, 3), (.slices(5), 1100, 0, 5), (.cut(.herbs, 1), 1800, 18, 6), (.cut(.cucumber, 1), 2900, 11, 9),
         (.chops(7), 1550, 9, 6), (.avoid(.sauce), 2400, 9, 8), (.neat(4), 2200, 10, 8), (.cut(.taro, 1), 3700, 14, 13),
-        (.time(20), 2200, 10, 10), (.slices(6), 3200, 12, 11), (.cut(.chilli, 2), 3500, 13, 12), (.avoid(.lime), 5000, 16, 15),
+        (.time(20), 2200, 10, 10), (.slices(6), 3200, 13, 12), (.cut(.chilli, 2), 3500, 13, 12), (.avoid(.lime), 5000, 16, 15),
         (.neat(6), 3000, 11, 10), (.chops(11), 3800, 13, 12), (.time(30), 3800, 14, 13), (.cut(.shrimp, 1), 4800, 19, 18),
-        (.neat(8), 5100, 20, 19), (.avoid(.garlic), 5200, 21, 20), (.cut(.tofu, 1), 6600, 25, 24), (.time(30), 5700, 20, 18),
+        (.neat(8), 5100, 21, 19), (.avoid(.garlic), 5200, 22, 20), (.cut(.tofu, 1), 6600, 25, 24), (.time(30), 5700, 21, 18),
     ]
 }

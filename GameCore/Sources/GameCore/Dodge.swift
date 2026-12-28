@@ -53,6 +53,8 @@ public struct DodgePlan: Equatable, Sendable {
     public var third: Leg?
     /// How far the body lies turned after the landing, in radians.
     public var angle = 0.0
+    /// The salt or the lid cuts this jump short.
+    public var stopper: Tool?
 
     public var last: Leg { third ?? second ?? first }
     public var landing: Vec { last.to }
@@ -93,6 +95,10 @@ struct Surroundings {
     var smells: [Vec] = []
     /// Where the other fish are or will land.
     var others: [Vec] = []
+    /// Salt. It lands nowhere near.
+    var salts: [Vec] = []
+    /// A lid that stands in the way.
+    var walls: [Vec] = []
 }
 
 extension Fish {
@@ -215,8 +221,35 @@ extension Fish {
             plan.second = leg(b, 0.24, 40)
             plan.third = leg(b + Vec(-facing * (100 + 60 * rolls.distance), open * 100), 0.24, 70)
         }
+        for salt in world.salts { avoid(salt, &plan) }
+        for wall in world.walls { stop(at: wall, &plan) }
         keepOff(world.knife, &plan)
         return (plan, facing)
+    }
+
+    private func end(_ plan: inout DodgePlan, at spot: Vec) {
+        if plan.third != nil { plan.third?.to = spot } else if plan.second != nil { plan.second?.to = spot } else { plan.first.to = spot }
+    }
+
+    /// Lands beside the salt, on the side it comes from.
+    private func avoid(_ salt: Vec, _ plan: inout DodgePlan) {
+        let xs = Board.xRange(for: kind, angle: plan.angle)
+        let spot = Vec(xs.clamp(plan.landing.x), Board.yRange(for: kind, angle: plan.angle).clamp(plan.landing.y))
+        guard (spot - salt).length < Tool.salt.reach else { return }
+        let side = position.x >= salt.x ? 1.0 : -1.0
+        let near = xs.clamp(salt.x + side * Tool.salt.reach)
+        plan.stopper = .salt
+        // At the edge of the board there is only the other side.
+        end(&plan, at: Vec(abs(near - salt.x) >= Tool.salt.reach - 1 ? near : xs.clamp(salt.x - side * Tool.salt.reach), spot.y))
+    }
+
+    /// Runs into the lid and stays on its own side.
+    private func stop(at wall: Vec, _ plan: inout DodgePlan) {
+        let spot = plan.landing
+        let side = position.x >= wall.x ? 1.0 : -1.0
+        guard (spot.x - wall.x) * side < kind.halfLength, abs(spot.y - wall.y) < Tool.lid.reach else { return }
+        plan.stopper = .lid
+        end(&plan, at: Vec(Board.xRange(for: kind, angle: plan.angle).clamp(wall.x + side * (kind.halfLength + 40)), spot.y))
     }
 
     /// A fish never lands under the knife it ran from.
@@ -236,6 +269,6 @@ extension Fish {
                 spot.x = xs.clamp(knife.x + side * (kind.halfLength + 40))
             }
         }
-        if plan.third != nil { plan.third?.to = spot } else if plan.second != nil { plan.second?.to = spot } else { plan.first.to = spot }
+        end(&plan, at: spot)
     }
 }
