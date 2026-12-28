@@ -3,6 +3,8 @@ name: ios
 # Builds the app and runs it on simulators. Uses no secrets, so a pull request
 # from a fork cannot reach any.
 on:
+  # By hand: pictures for the App Store instead of the tests.
+  workflow_dispatch:
   pull_request:
     paths:
       - "App/**"
@@ -81,6 +83,7 @@ jobs:
 
   # Each device on its own machine, so nobody waits for the slowest one.
   test:
+    if: github.event_name == 'pull_request'
     needs: build
     runs-on: xcode-27
     timeout-minutes: 90
@@ -91,7 +94,7 @@ jobs:
           - name: large
             device: iPhone 18 Pro
             skip: >-
-              testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices testVideoTour
+              testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices testVideoTour testStorePictures
               testBossWithReduceMotion testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldingDuringALevel testFoldedLayouts
           - name: pictures
             device: iPhone 18 Pro
@@ -134,26 +137,7 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
           CALM: ${{ matrix.calm }}
-        run: |
-          mkdir -p build/screenshots build/video build/dd
-          tar -xzf products.tgz -C build/dd
-          rm products.tgz
-          export SIM_MAX=$(xcrun --sdk iphonesimulator --show-sdk-version)
-          list() { xcrun simctl list devices available -j; }
-          if [ "$DEVICE" = small ]; then
-            large=$(list | python3 scripts/pick-simulator.py "iPhone 18 Pro")
-            runtime=$(list | python3 -c 'import json,sys; print(next(r for r,ds in json.load(sys.stdin)["devices"].items() if any(d["udid"]==sys.argv[1] for d in ds)))' "$large")
-            device=$(xcrun simctl create small com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$runtime")
-          else
-            device=$(list | python3 scripts/pick-simulator.py "$DEVICE")
-          fi
-          echo "SIM=$device" >> "$GITHUB_ENV"
-          xcrun simctl boot "$device"
-          xcrun simctl bootstatus "$device" -b
-          if [ "$CALM" = true ]; then
-            xcrun simctl spawn "$device" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
-          fi
-          scripts/settle.sh
+        run: scripts/start-simulator.sh
 
       - name: Test
         env:
@@ -204,3 +188,44 @@ jobs:
           path: build/video
           if-no-files-found: ignore
           retention-days: 7
+
+  store:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone 18 Pro Max, iPhone Duo, iPad Pro 13-inch]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: products
+
+      - name: Start the simulator
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: scripts/start-simulator.sh
+
+      - name: Take the pictures
+        run: |
+          xcodebuild test-without-building -xctestrun build/dd/Products/*.xctestrun -destination "id=$SIM" \
+            -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testStorePictures \
+            -resultBundlePath build/result.xcresult
+
+      - name: Export
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/attachments
+          python3 scripts/export-screenshots.py build/attachments build/screenshots
+          sips -g pixelWidth -g pixelHeight build/screenshots/store-*.png | grep pixel | sort | uniq -c
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: store-${{ matrix.device }}
+          path: build/screenshots
+          retention-days: 30

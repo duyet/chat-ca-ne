@@ -343,6 +343,37 @@ final class GameUITests: XCTestCase {
         }
     }
 
+    /// Clean pictures of the real game for the App Store, on a folding phone
+    /// open and closed. Runs only when somebody starts the workflow by hand.
+    func testStorePictures() {
+        for (state, angle) in hinge == nil ? [("", flat)] : [("open-", flat), ("closed-", 0)] {
+            open(angle)
+            for code in ["vi", "en"] {
+                language = code
+                let name = "\(state)\(code)"
+                for (i, (level, moment)) in [(13, "slices"), (8, "parry"), (20, "slices"), (5, "slices")].enumerated() {
+                    launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment)
+                    XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(moment) never came")
+                    keep("store-\(name)-\(i + 1)-\(moment)-\(level)")
+                }
+                for (i, level) in [10, 15, 20].enumerated() {
+                    launch("-demoLevel", "\(level)", "--demo-auto", "-demoTimeScale", "0.12")
+                    XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
+                    pause(3.5)
+                    keep("store-\(name)-\(i + 5)-play-\(level)")
+                }
+                launch("-demoLevelsDone", "17", "-demoSecrets", "9")
+                XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+                pause(2)
+                keep("store-\(name)-8-menu")
+                app.buttons["levels"].tap()
+                XCTAssertTrue(app.buttons["level-7"].waitForExistence(timeout: 5))
+                pause(1)
+                keep("store-\(name)-9-levels")
+            }
+        }
+    }
+
     func testScreenshotsOfCutFish() {
         for level in [1, 6, 10, 14, 20] {
             launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result")
