@@ -8,10 +8,31 @@ final class GameUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
+        open(flat)
         XCUIDevice.shared.orientation = .landscapeLeft
     }
 
+    /// How far a folding phone is open. Other devices have no hinge.
+    private let flat = CGFloat.pi
+    private var isOpen = true
+    private func open(_ angle: CGFloat) {
+        isOpen = angle > 0
+        hinge?.setValue(angle, forKey: "angle")
+    }
+
+    /// Asked for by name, because Xcode 27.2 and older do not have it. It
+    /// works from iOS 27.3 on.
+    private var hinge: NSObject? {
+        let device = XCUIDevice.shared
+        guard device.responds(to: NSSelectorFromString("hinge")) else { return nil }
+        return device.value(forKey: "hinge") as? NSObject
+    }
+
     private func launch(_ arguments: String...) {
+        launch(arguments)
+    }
+
+    private func launch(_ arguments: [String]) {
         app.launchArguments = ["--demo-fresh", "-AppleLanguages", "(\(language))"] + arguments
         app.launch()
     }
@@ -26,7 +47,9 @@ final class GameUITests: XCTestCase {
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id] }
 
     private func keep(_ name: String) {
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        // After unfolding, the main screen can still be the dark one outside.
+        let isUnfolded = hinge != nil && isOpen
+        let shot = XCTAttachment(screenshot: isUnfolded ? app.screenshot() : XCUIScreen.main.screenshot())
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)
@@ -37,7 +60,9 @@ final class GameUITests: XCTestCase {
     private func waitForMisses(_ count: Int) {
         let changed = expectation(
             for: NSPredicate(format: "label BEGINSWITH %@", "\(count) "), evaluatedWith: element("misses"))
-        wait(for: [changed], timeout: 8)
+        // Right after the first launch one look alone can take 8 seconds.
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [changed], timeout: 30), .completed, "says \(element("misses").label), not \(count)")
     }
 
     func testMenuPages() {
@@ -78,6 +103,9 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["???"].waitForExistence(timeout: 5))
         pause(0.6)
         keep("03-book-unknown")
+        app.buttons["book-foods"].tap()
+        pause(0.4)
+        keep("03-book-foods")
         app.buttons["book-dishes"].tap()
         XCTAssertTrue(element("dishes").waitForExistence(timeout: 5))
         pause(0.4)
@@ -180,6 +208,26 @@ final class GameUITests: XCTestCase {
         XCTAssertEqual(element("scales").label, after)
     }
 
+    /// Each lesson comes while the game goes on, the first time it matters, and
+    /// not again.
+    func testLessonsComeOnce() {
+        let slow = ["--demo-auto", "--demo-guides", "-demoTimeScale", "0.25"]
+        launch(["-demoLevel", "5", "-demoLevelsDone", "4"] + slow)
+        XCTAssertTrue(element("guide-parry").waitForExistence(timeout: 90))
+        keep("16-guide-parry")
+        launch(["-demoLevel", "3", "-demoLevelsDone", "2"] + slow)
+        XCTAssertTrue(element("guide-order").waitForExistence(timeout: 20))
+        keep("16-guide-order")
+        XCTAssertTrue(element("guide-feast").waitForExistence(timeout: 60))
+        pause(1)
+        keep("16-guide-feast")
+        XCTAssertTrue(app.buttons["retry"].waitForExistence(timeout: 90))
+        app.buttons["retry"].tap()
+        XCTAssertTrue(element("hint").waitForExistence(timeout: 10), "the hint of the level")
+        XCTAssertFalse(element("guide-order").exists)
+        XCTAssertFalse(element("guide-feast").waitForExistence(timeout: 20))
+    }
+
     /// Poking the duck three times is a secret, and it is told once.
     func testFindingASecret() {
         launch("-demoLevelsDone", "4")
@@ -279,6 +327,11 @@ final class GameUITests: XCTestCase {
                     clipped.append("\(page): \(issue.element?.label ?? issue.compactDescription)")
                     return true
                 }
+                if page == "book" {
+                    app.buttons["book-foods"].tap()
+                    pause(0.4)
+                    keep("50-\(code)-2-foods")
+                }
                 back()
             }
             launch("-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3")
@@ -305,6 +358,50 @@ final class GameUITests: XCTestCase {
             keep(String(format: "10-level-%02d-a", level))
             pause(2.5)
             keep(String(format: "10-level-%02d-b", level))
+        }
+    }
+
+    /// Stops right when it happens, so the picture shows it every time.
+    func testLittleKnifeAndManySlices() {
+        for (level, moment) in [(5, "parry"), (8, "parry"), (5, "beaten"), (3, "slices"), (13, "slices"), (20, "slices")] {
+            launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment)
+            XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(moment) never came on level \(level)")
+            keep(String(format: "21-%@-%02d", moment, level))
+        }
+    }
+
+    /// Clean pictures of the real game for the App Store, on a folding phone
+    /// open and closed. Runs only when somebody starts the workflow by hand.
+    func testStorePictures() {
+        for (state, angle) in hinge == nil ? [("", flat)] : [("open-", flat), ("closed-", 0)] {
+            open(angle)
+            for code in ["vi", "en"] {
+                language = code
+                let name = "\(state)\(code)"
+                let scenes = [
+                    ("1-taunt", 3, "taunt", "--demo-auto"), ("2-slices", 10, "slices", "--demo-auto"),
+                    ("3-parry", 8, "parry", "--demo-auto"), ("4-foods", 15, "foods", "--demo-auto"),
+                    ("5-market", 7, "dodge", "--demo-auto"), ("8-hard", 20, "taunt", "--demo-hard"),
+                ]
+                for (scene, level, moment, how) in scenes {
+                    launch(
+                        "-demoLevel", "\(level)", "-demoLevelsDone", "\(level - 1)", how, how == "--demo-hard" ? "--demo-lose" : how,
+                        "--demo-hide-result", "-demoFreeze", moment)
+                    XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(scene) never came")
+                    keep("store-\(name)-\(scene)")
+                }
+                launch("-demoLevelsDone", "17", "-demoSecrets", "9", "-demoUpgrades", "3")
+                XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+                pause(2)
+                keep("store-\(name)-9-menu")
+                for (page, scene) in [("knives", "6-knives"), ("cook", "6-skills"), ("levels", "7-map")] {
+                    app.buttons[page].tap()
+                    XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+                    pause(1)
+                    keep("store-\(name)-\(scene)")
+                    back()
+                }
+            }
         }
     }
 
@@ -479,13 +576,191 @@ final class GameUITests: XCTestCase {
 
     private func checkButtons(_ page: String) throws {
         pause(0.6)
-        let screen = app.windows.firstMatch.frame
+        checkFrames(page, in: app.windows.firstMatch.frame)
+        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .hitRegion, .trait])
+    }
+
+    /// A page that scrolls may go on below the screen, but never beside it. The
+    /// map goes on at every side.
+    private func checkFrames(_ page: String, in screen: CGRect) {
+        let scrolls = app.scrollViews.count > 0
+        let mapScrolls = scrolls && app.buttons["duck"].exists
         for button in app.buttons.allElementsBoundByIndex {
             XCTAssertFalse(button.label.isEmpty, "\(page): a button has no name")
-            XCTAssertTrue(screen.contains(button.frame), "\(page): \(button.label) is cut off at \(button.frame)")
+            var place = button.frame
+            if scrolls { place.origin.y = screen.minY; place.size.height = min(place.height, screen.height) }
+            if !mapScrolls {
+                XCTAssertTrue(screen.contains(place), "\(page): \(button.label) is cut off at \(button.frame) in \(screen)")
+            }
             XCTAssertGreaterThanOrEqual(min(button.frame.width, button.frame.height), 44, "\(page): \(button.label)")
         }
-        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .hitRegion, .trait])
+    }
+
+    // MARK: Sizes
+
+    private let pages = ["levels", "practice", "knives", "cook", "book", "settings"]
+
+    /// Every page and the board in windows as other devices, Split View and a
+    /// hand that pulls at the corner make them. Runs on a big iPad.
+    func testEverySize() {
+        let sizes = [(375, 1000), (507, 960), (600, 1000), (678, 466), (560, 400), (951, 669), (669, 951), (1000, 420), (1032, 640)]
+        for (width, height) in sizes {
+            let name = "60-\(width)x\(height)"
+            let size = ["-demoSizes", "\(width)x\(height)"]
+            launch(["-demoLevelsDone", "10"] + size)
+            XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+            let screen = app.windows.firstMatch.frame
+            let window = CGRect(x: screen.midX - Double(width) / 2, y: screen.midY - Double(height) / 2, width: Double(width), height: Double(height))
+                .insetBy(dx: -1, dy: -1)
+            pause(1)
+            keep("\(name)-menu")
+            checkFrames("\(name) menu", in: window)
+            for page in pages {
+                app.buttons[page].tap()
+                XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5), page)
+                pause(0.6)
+                keep("\(name)-\(page)")
+                checkFrames("\(name) \(page)", in: window)
+                back()
+            }
+            launch(["-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3"] + size)
+            // Too narrow for a fair board: it says so and plays nothing.
+            if width < 520 {
+                XCTAssertTrue(element("no-room").waitForExistence(timeout: 20))
+                keep("\(name)-play")
+                checkFrames("\(name) no room", in: window)
+                continue
+            }
+            XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
+            XCTAssertFalse(element("no-room").exists, "\(name) has room")
+            pause(4)
+            keep("\(name)-play")
+            checkFrames("\(name) play", in: window)
+            launch(["-demoLevel", "3", "-demoLevelsDone", "2", "--demo-auto"] + size)
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 60))
+            pause(0.8)
+            keep("\(name)-won")
+            checkFrames("\(name) won", in: window)
+        }
+    }
+
+    /// The window changes again and again while the simulated player plays,
+    /// also when it is too small for a while. The game goes on and is won.
+    func testResizingDuringTheBoss() {
+        launch("-demoLevel", "20", "--demo-auto", "-demoSizeWait", "5",
+            "-demoSizes", "1000x700,600x1000,375x900,678x466,951x669,1032x700")
+        XCTAssertTrue(element("no-room").waitForExistence(timeout: 40))
+        XCTAssertTrue(element("no-room").waitForNonExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["retry"].waitForExistence(timeout: 120))
+        keep("61-boss-resized")
+    }
+
+    /// Turning the device stops the clock, counts down and goes on with the
+    /// same numbers.
+    func testTurningDuringALevel() {
+        // Slow enough for the test to see the short countdown: looking for it
+        // can take a second on a busy simulator.
+        launch("-demoLevel", "1", "-demoTimeScale", "0.4")
+        startAndMiss()
+        XCUIDevice.shared.orientation = .portrait
+        checkCountdown("62-turned")
+        XCUIDevice.shared.orientation = .landscapeRight
+        checkCountdown("62-turned-back")
+        XCUIDevice.shared.orientation = .portrait
+        launch("-demoLevelsDone", "10")
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        pause(1)
+        keep("62-portrait-menu")
+        for page in pages {
+            app.buttons[page].tap()
+            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+            pause(0.6)
+            keep("62-portrait-\(page)")
+            checkFrames("portrait \(page)", in: app.windows.firstMatch.frame)
+            back()
+        }
+    }
+
+    /// iPhone Duo: closed, open and partly folded in the middle of a level.
+    func testFoldingDuringALevel() {
+        XCTAssertNotNil(hinge, "this device cannot fold")
+        launch("-demoLevel", "1")
+        startAndMiss()
+        open(0)
+        pause(1)
+        app.activate()
+        if app.buttons["resume"].waitForExistence(timeout: 5) { app.buttons["resume"].tap() }
+        checkRunning("63-closed")
+        open(flat)
+        pause(1)
+        if app.buttons["resume"].waitForExistence(timeout: 3) { app.buttons["resume"].tap() }
+        checkRunning("63-open")
+        open(.pi / 2)
+        pause(4)
+        keep("63-half-folded")
+        XCTAssertTrue(app.buttons["pause"].exists || element("no-room").exists)
+        XCTAssertEqual(element("misses").label.prefix(2), "1 ")
+        XCUIDevice.shared.orientation = .portrait
+        // One way around the fold lies across, the other way down the middle.
+        pause(8)
+        keep("63-half-folded-turned")
+        XCTAssertTrue(app.buttons["pause"].exists || element("no-room").exists)
+        XCTAssertEqual(element("misses").label.prefix(2), "1 ")
+        open(0)
+        launch("-demoLevelsDone", "10")
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        pause(1)
+        keep("63-closed-menu")
+        for page in pages {
+            app.buttons[page].tap()
+            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+            pause(0.6)
+            keep("63-closed-\(page)")
+            checkFrames("closed \(page)", in: app.windows.firstMatch.frame)
+            back()
+        }
+    }
+
+    /// The layout on both sides of a fold, with a fold that the app pretends in
+    /// a window as big as an open iPhone Duo.
+    func testFoldedLayouts() {
+        let size = ["-demoSizes", "951x669"]
+        for (fold, isPlayable) in [("across", true), ("down", false)] {
+            launch(["-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3", "-demoFold", fold] + size)
+            XCTAssertTrue(element(isPlayable ? "pause" : "no-room").waitForExistence(timeout: 20))
+            pause(3)
+            keep("64-fold-\(fold)")
+            XCTAssertEqual(element("no-room").exists, !isPlayable)
+            checkFrames("fold \(fold)", in: app.windows.firstMatch.frame)
+            launch(["-demoLevelsDone", "10", "-demoFold", fold] + size)
+            XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+            pause(1)
+            keep("64-fold-\(fold)-menu")
+        }
+    }
+
+    private func startAndMiss() {
+        let board = element("board")
+        XCTAssertTrue(board.waitForExistence(timeout: 20))
+        pause(1)
+        board.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.7)).tap()
+        waitForMisses(1)
+    }
+
+    private func checkCountdown(_ name: String) {
+        XCTAssertTrue(element("countdown").waitForExistence(timeout: 5), "no countdown")
+        keep("\(name)-count")
+        XCTAssertTrue(element("countdown").waitForNonExistence(timeout: 8))
+        checkRunning(name)
+    }
+
+    private func checkRunning(_ name: String) {
+        _ = element("countdown").waitForNonExistence(timeout: 8)
+        keep(name)
+        XCTAssertEqual(element("misses").label.prefix(2), "1 ")
+        let time = element("time").label
+        pause(1.5)
+        XCTAssertNotEqual(element("time").label, time, "the clock stands still")
     }
 
     /// Plays three levels at normal speed for the video.

@@ -32,9 +32,10 @@ import Testing
         print(
             "BALANCE level \(id): tries \((tries * 10).rounded() / 10), won in \(Int(wins.middle(\.time))) s with \(Int(wins.middle { Double($0.misses) })) misses")
         switch id {
+        case ...3: #expect(tries <= 1.1)
         case ...8: #expect(tries <= 2.2)
-        case ...13: #expect((1.2...4).contains(tries))
-        default: #expect((2.5...10).contains(tries), "level \(id): \(tries) tries")
+        case ...13: #expect((1.2...5).contains(tries))
+        default: #expect((4.5...13).contains(tries), "level \(id): \(tries) tries")
         }
         if id >= 10 { #expect(wins.middle(\.time) >= 12) }
     }

@@ -5,12 +5,13 @@ import SpriteKit
 /// clearly, and with Reduce Motion it all stands still.
 @MainActor
 enum Ambience {
-    /// `board` is the playing area in scene coordinates.
-    static func add(_ setting: Setting, to layer: SKNode, size: CGSize, board: CGRect, calm: Bool) {
+    /// `board` is the playing area in scene coordinates, and `fill` the scale of
+    /// the backdrop.
+    static func add(_ setting: Setting, to layer: SKNode, size: CGSize, board: CGRect, fill: CGFloat, calm: Bool) {
         layer.removeAllChildren()
         switch setting {
         case .home: sunDust(layer, size, calm)
-        case .river: ripples(layer, size, calm)
+        case .river: ripples(layer, size, fill, calm)
         case .stall: bulbs(layer, size, board, calm)
         case .tet: petals(layer, size, calm)
         case .restaurant: panSteam(layer, board, calm)
@@ -34,9 +35,8 @@ enum Ambience {
         }
     }
 
-    private static func ripples(_ layer: SKNode, _ size: CGSize, _ calm: Bool) {
-        // Only on the water at both ends of the backdrop, which is 1600 by 738.
-        let fill = max(size.width / 1600, size.height / 738)
+    private static func ripples(_ layer: SKNode, _ size: CGSize, _ fill: CGFloat, _ calm: Bool) {
+        // Only on the water at both ends of the backdrop, which is 1600 wide.
         for i in 0..<10 {
             let ripple = Art.sprite("ripple", width: 54, height: 17)
             let isLeft = i % 2 == 0

@@ -10,6 +10,11 @@ enum Sound: Hashable, Sendable {
     case veg, crunch, crisp, smash, clank, shine, sneeze, munch
     /// The boss, and a long press that is ready.
     case charge, quake, stopped, charged
+    /// Cutting on: through flesh, through the thick bone, stuck half way, mashed.
+    case slice, bone, stuck, squash, served, spoiled
+    /// The little knife comes out, and steel meets steel.
+    case draw, parry
+    case orderMet, orderBroken
     case combo, comboLost, win, record, lose, levelUp, upgrade, secret
     case technique(Technique)
     case voice(FishKind, Tone)
@@ -17,7 +22,8 @@ enum Sound: Hashable, Sendable {
     static let all: [Sound] =
         [
             .tap, .swing, .chop, .cut, .bossHit, .hop, .slide, .doubleHop, .leap, .spin, .boing, .dizzy, .scratch, .near, .snap,
-            .veg, .crunch, .crisp, .smash, .clank, .shine, .sneeze, .munch, .charge, .quake, .stopped, .charged, .combo, .comboLost,
+            .veg, .crunch, .crisp, .smash, .clank, .shine, .sneeze, .munch, .charge, .quake, .stopped, .charged, .slice, .bone, .stuck, .squash,
+            .served, .spoiled, .draw, .parry, .orderMet, .orderBroken, .combo, .comboLost,
             .win, .record, .lose, .levelUp, .upgrade, .secret,
         ] + Technique.allCases.map(Sound.technique)
         + FishKind.allCases.flatMap { kind in Tone.allCases.map { .voice(kind, $0) } }
@@ -25,7 +31,7 @@ enum Sound: Hashable, Sendable {
     /// Keeps its pitch.
     var isTune: Bool {
         switch self {
-        case .win, .record, .lose, .levelUp, .upgrade, .secret, .tap, .shine, .combo, .technique: true
+        case .win, .record, .lose, .levelUp, .upgrade, .secret, .tap, .shine, .combo, .served, .orderMet, .orderBroken, .technique: true
         default: false
         }
     }
@@ -139,6 +145,54 @@ enum Synth {
             }
         case .stopped:
             render(0.5) { t in notes([880, 659, 1175], gap: 0.07, decay: 9, t) * 0.34 + noise() * exp(-t * 120) * 0.3 }
+        case .slice:
+            // Quick and soft, and a small tap on the wood.
+            zip(
+                render(0.17) { t in sin(turn(205 - 260 * t, t)) * exp(-t * 42) * 0.5 + noise() * exp(-t * 260) * 0.22 },
+                smooth(render(0.17) { t in noise() * swell(t, 0.09) * 0.55 }, by: 6)
+            ).map { $0 + $1 }
+        case .bone:
+            // Two dry cracks over a deep thump.
+            render(0.3) { t in
+                noise() * (exp(-t * 210) + 0.8 * bump(t, at: 0.028, 170)) * 0.5
+                    + sin(turn(720, t)) * (exp(-t * 90) + 0.6 * bump(t, at: 0.028, 90)) * 0.24 + sin(turn(118, t)) * exp(-t * 26) * 0.6
+            }
+        case .stuck:
+            // Hard, and the blade hums in it.
+            render(0.3) { t in
+                sin(turn(260, t)) * exp(-t * 60) * 0.5 + noise() * exp(-t * 200) * 0.3
+                    + sin(turn(172, t)) * sin(turn(31, t)) * exp(-t * 14) * 0.3
+            }
+        case .squash:
+            zip(
+                render(0.26) { t in glide(from: 260, to: 90, over: 0.26, t) * exp(-t * 16) * 0.4 },
+                smooth(render(0.26) { t in noise() * exp(-t * 22) * (0.6 + 0.4 * sin(turn(46, t))) * 0.8 }, by: 8)
+            ).map { $0 + $1 }
+        case .served:
+            // A plate on the table and a small bell.
+            render(0.7) { t in
+                sin(turn(2350, t)) * exp(-t * 60) * 0.16 + noise() * exp(-t * 240) * 0.2
+                    + (t > 0.09 ? (sin(turn(1760, t - 0.09)) + 0.4 * sin(turn(3520, t - 0.09))) * exp(-(t - 0.09) * 7) * 0.2 : 0)
+            }
+        case .spoiled:
+            render(0.42) { t in
+                sin(turn(165 - 300 * t, t)) * exp(-t * 30) * 0.5 + glide(from: 330, to: 150, over: 0.42, t) * swell(t, 0.42) * 0.24
+            }
+        case .draw:
+            // A tiny blade out of its sheath.
+            render(0.36) { t in
+                noise() * swell(t, 0.16) * 0.14 + (sin(turn(2640 + 900 * t, t)) + 0.5 * sin(turn(3950, t))) * swell(t, 0.36) * exp(-t * 5) * 0.16
+            }
+        case .parry:
+            // Keng! Bright, with a long beating ring.
+            render(0.95) { t in
+                (sin(turn(2217, t)) + 0.8 * sin(turn(2239, t)) + 0.6 * sin(turn(3520, t)) + 0.4 * sin(turn(5274, t)) * exp(-t * 12))
+                    * exp(-t * 5.5) * 0.15 + noise() * exp(-t * 300) * 0.45
+            }
+        case .orderMet:
+            render(0.8) { t in notes([784, 988, 1319], gap: 0.09, decay: 7, t) * 0.3 }
+        case .orderBroken:
+            render(0.6) { t in notes([440, 370], gap: 0.16, decay: 9, t) * 0.3 }
         case .charged:
             render(0.16) { t in glide(from: 500, to: 900, over: 0.16, t) * swell(t, 0.16) * 0.25 }
         case .combo:

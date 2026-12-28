@@ -38,6 +38,8 @@
       "other": "Practicado %d veces"
     },
     "pause.title": "Pausa",
+    "wait.small": "La tabla necesita más espacio. Agranda la ventana.",
+    "wait.folded": "El pliegue estorba. Abre la pantalla del todo para seguir.",
     "button.resume": "Seguir",
     "button.retry": "Otra vez",
     "button.menu": "Menú",
@@ -52,10 +54,6 @@
     "won.newDish": "Plato nuevo",
     "won.levelUp": "Cocina nivel %d: ¡1 punto de habilidad más!",
     "goal.win": "Terminar",
-    "goal.misses": {
-      "one": "≤ %d fallo",
-      "other": "≤ %d fallos"
-    },
     "goal.score": "≥ %d puntos",
     "lost.close": "¡Te faltó un golpe!",
     "lost.missing": "¡Te faltaron %d golpes!",
@@ -118,7 +116,7 @@
     "fish.ro.dodge": "Salta directo lejos del filo.",
     "fish.ro.tip": "En el borde tiene que saltar de vuelta por encima del cuchillo.",
     "fish.loc.name": "Cabeza de serpiente",
-    "fish.loc.who": "Duro como una roca. Sonríe con una curita puesta.",
+    "fish.loc.who": "Duro como una roca. Sonríe hasta con una venda puesta.",
     "fish.loc.dodge": "Se desliza lejos, de cabeza.",
     "fish.loc.tip": "Espera con el cuchillo donde apunta su cabeza.",
     "fish.tre.name": "Bagre",
@@ -134,25 +132,25 @@
     "fish.ho.dodge": "Todos los trucos, y un coletazo que sacude la tabla.",
     "fish.ho.tip": "Cuando se prepara, páralo con un corte fuerte.",
     "technique.feint.name": "Finta",
-    "technique.feint.how": "¡Lanza el cuchillo al pez, pero no lo sueltes!",
+    "technique.feint.how": "¡Embiste con el cuchillo contra el pez, pero no sueltes!",
     "technique.feint.call": "¡Lo engañaste!",
     "technique.perfect.name": "Corte perfecto",
     "technique.perfect.how": "¡Corta justo cuando el pez toca la tabla!",
     "technique.perfect.call": "¡Perfecto!",
     "technique.angled.name": "Corte en diagonal",
-    "technique.angled.how": "¿Pez torcido? ¡Desliza el dedo a lo ancho de su cuerpo!",
+    "technique.angled.how": "¿Pez ladeado? ¡Desliza el dedo a lo ancho de su cuerpo!",
     "technique.angled.call": "¡Buen ángulo!",
     "technique.heavy.name": "Corte fuerte",
-    "technique.heavy.how": "¡Mantén hasta que el aro se cierre y suelta!",
+    "technique.heavy.how": "¡Mantén pulsado hasta que el aro se cierre y suelta!",
     "technique.heavy.call": "¡Golpe fuerte!",
-    "technique.double.name": "Pillar el bote",
-    "technique.double.how": "¡Salta dos veces: corta en el toque de en medio!",
-    "technique.double.call": "¡Pillado en el aire!",
+    "technique.double.name": "Cazar el rebote",
+    "technique.double.how": "¡Salta dos veces: corta entre un toque y otro!",
+    "technique.double.call": "¡Cazado en el aire!",
     "technique.corner.name": "Acorralado",
     "technique.corner.how": "¡Lleva al pez al borde. Sin salida!",
     "technique.corner.call": "¡Sin escapatoria!",
     "technique.slice.name": "Corte largo",
-    "technique.slice.how": "¡Desliza largo por dos peces, o por verdura y pez!",
+    "technique.slice.how": "¡Desliza el dedo por dos peces, o por verdura y pez!",
     "technique.slice.call": "¡Corte suave!",
     "level.1.title": "Primeros saltos",
     "level.1.hint": "¡Espera a que se maree y corta por el medio!",
@@ -181,10 +179,10 @@
     "level.16.title": "Nochevieja",
     "level.16.hint": "¡El cuenco se mueve y los peces se esconden detrás!",
     "level.17.title": "Gran inauguración",
-    "level.18.title": "Cena a tope",
+    "level.18.title": "Cena con prisa",
     "level.18.hint": "Noche llena, peces listos. ¡Calma!",
     "level.19.title": "Tres son multitud",
-    "level.19.hint": "Tres a la vez. ¡Ve a por el mareado!",
+    "level.19.hint": "Tres a la vez. ¡Ve por el mareado!",
     "level.20.title": "El gran jefe",
     "level.20.hint": "¡Cuando el jefe se prepare, corta fuerte!",
     "dish.ro-plain": "Perca crujiente",
@@ -194,7 +192,7 @@
     "dish.ho-plain": "Barbo gigante al vapor",
     "dish.ro-hot": "Perca guisada con pimienta",
     "dish.loc-hot": "Cabeza de serpiente con sal y chile",
-    "dish.tre-hot": "Bagre con limoncillo y chile",
+    "dish.tre-hot": "Bagre con hierba limón y chile",
     "dish.chep-hot": "Carpa guisada con galanga",
     "dish.ho-hot": "Olla picante de barbo gigante",
     "dish.ro-sour": "Sopa ácida de perca",
@@ -247,7 +245,7 @@
     "skill.patience.about": "Los combos duran más.",
     "skill.stagger.name": "Aturdir",
     "skill.stagger.about": "Peces acorralados, mareo más largo.",
-    "skill.trickster.name": "Fintero",
+    "skill.trickster.name": "Embaucador",
     "skill.trickster.about": "Cada pez cae en 1 finta más por rango.",
     "skill.glimpse.name": "Vistazo",
     "skill.glimpse.about": "Muestra tenue dónde quiere caer el pez.",
@@ -281,7 +279,7 @@
     "secret.golden.name": "La perca dorada",
     "secret.golden.riddle": "¿Ningún fallo en tus manos? Ve a ver a la perca.",
     "secret.ghost.name": "El bagre fantasma",
-    "secret.ghost.riddle": "Pierde y pierde de noche, y alguien vendrá con lástima.",
+    "secret.ghost.riddle": "Pierde y pierde en el puesto nocturno, y llegará la lástima.",
     "secret.pearl.name": "La carpa perla",
     "secret.pearl.riddle": "Cuatro cortes perfectos y la dama sale en la próxima.",
     "secret.punk.name": "El cabeza de serpiente punk",
@@ -327,7 +325,114 @@
     "secret.tickle.name": "Cosquillas",
     "secret.tickle.riddle": "El pez del menú también tiene cosquillas, ¿sabes?",
     "secret.knock.name": "Llamando a la puerta del jefe",
-    "secret.knock.riddle": "En el libro, toca diez veces la sombra más grande."
+    "secret.knock.riddle": "En el libro, toca diez veces la sombra más grande.",
+    "topping.tomato.name": "Tomate",
+    "topping.tomato.about": "Puntos, y un toque ácido.",
+    "topping.chilli.name": "Chile",
+    "topping.chilli.about": "Los peces se alocan y los puntos se doblan.",
+    "topping.lime.name": "Lima",
+    "topping.lime.about": "Salpica y emborrona un rincón de la pantalla.",
+    "topping.ice.name": "Hielo",
+    "topping.ice.about": "El frío frena a los peces.",
+    "topping.onion.name": "Cebolla",
+    "topping.onion.about": "Las lágrimas nublan el borde de la pantalla.",
+    "topping.sauce.name": "Salsa",
+    "topping.sauce.about": "¡Déjala! Si se derrama, los peces resbalan lejos.",
+    "topping.herbs.name": "Hierbas",
+    "topping.herbs.about": "Un escalón más de combo.",
+    "topping.pepper.name": "Pimienta",
+    "topping.pepper.about": "Los peces estornudan y se marean más rato.",
+    "topping.bowl.name": "Cuenco",
+    "topping.bowl.about": "Frena cuchillo y peces. Un corte fuerte lo rompe.",
+    "topping.chopsticks.name": "Palillos",
+    "topping.chopsticks.about": "Frenan el cuchillo como el cuenco, pero más rato.",
+    "topping.golden.name": "Escama dorada",
+    "topping.golden.about": "¡Rara! Desaparece en un momento.",
+    "topping.cucumber.name": "Pepino",
+    "topping.cucumber.about": "Redondo: rueda si el cuchillo cae a su lado.",
+    "topping.carrot.name": "Zanahoria",
+    "topping.carrot.about": "Dura. Dos cortes normales o uno fuerte.",
+    "topping.lotus.name": "Raíz de loto",
+    "topping.lotus.about": "Dura, pero cada rodaja da puntos.",
+    "topping.okra.name": "Okra",
+    "topping.okra.about": "¡Viscosa! Los peces resbalan lejos y tardan en levantarse.",
+    "topping.taro.name": "Tallo de taro",
+    "topping.taro.about": "Una esponja que absorbe todo el desastre.",
+    "topping.tofu.name": "Tofu",
+    "topping.tofu.about": "Blando. Un pez que resbala lo aplasta.",
+    "topping.lemongrass.name": "Hierba limón",
+    "topping.lemongrass.about": "Su aroma muestra dónde caerán los peces.",
+    "topping.garlic.name": "Ajo",
+    "topping.garlic.about": "A los peces no les gusta el olor y se alejan.",
+    "topping.shallot.name": "Chalota",
+    "topping.shallot.about": "Unas lágrimas y un escalón de combo.",
+    "topping.egg.name": "Huevo",
+    "topping.egg.about": "¡Déjalo! Un huevo roto deja la tabla resbaladiza.",
+    "topping.mushroom.name": "Champiñón",
+    "topping.mushroom.about": "Te devuelve un corte.",
+    "topping.shrimp.name": "Camarón",
+    "topping.shrimp.about": "¡Sigue vivo! Salta si el cuchillo cae cerca.",
+    "topping.noodles.name": "Fideos",
+    "topping.noodles.about": "El pez que cae en ellos se enreda.",
+    "topping.pineapple.name": "Piña",
+    "topping.pineapple.about": "Espinosa. Un corte fuerte la abre y un pez la lame.",
+    "topping.coconut.name": "Coco",
+    "topping.coconut.about": "Pide dos cortes fuertes. Su agua frena a los peces.",
+    "book.foods": "Comida en la tabla",
+    "book.food.unknown": "Aún sin ver",
+    "food.new": "Nuevo: %@",
+    "order.title": "El cliente quiere",
+    "order.misses": {
+      "one": "Máximo %d fallo",
+      "other": "Máximo %d fallos"
+    },
+    "order.chops": {
+      "one": "No más de %d corte",
+      "other": "No más de %d cortes"
+    },
+    "order.time": {
+      "one": "Listo en %d segundo",
+      "other": "Listo en %d segundos"
+    },
+    "order.slices": {
+      "one": "Un pez en %d rodaja",
+      "other": "Un pez en %d rodajas"
+    },
+    "order.neat": {
+      "one": "%d plato de rodajas parejas",
+      "other": "%d platos de rodajas parejas"
+    },
+    "order.cut": "Corta %@ × %d",
+    "order.avoid": "No toques: %@",
+    "order.met": "¡Cliente contento!",
+    "order.broken": "¡No era lo que quería!",
+    "guide.feast": "Se quedó quieto: ¡corta en rodajas parejas!",
+    "guide.order": "¡Haz lo que pide el cliente: una estrella más!",
+    "guide.parry": "Su cuchillo cubre la cabeza. ¡Ve a la cola!",
+    "feast.go": "¡Sigue cortando!",
+    "feast.hint": "Muchas rodajas parejas dan bonus. ¡Si tocas madera vacía, el plato se estropea!",
+    "feast.slices": {
+      "one": "%d rodaja",
+      "other": "%d rodajas"
+    },
+    "feast.neat": "¡Perfectamente parejo!",
+    "feast.spoiled": "¡Plato estropeado!",
+    "call.hard": "¡Duro! ¡Otra vez!",
+    "call.tangled": "¡Enredado!",
+    "call.given": "¡Un corte más!",
+    "call.mashed": "¡Aplastado!",
+    "book.tricks": "Trucos raros",
+    "trick.unknown": "Algunos peces esconden un truco. Véncelo y entra en el libro.",
+    "trick.parry.name": "El cuchillito",
+    "trick.parry.how": "Haz una finta para que corte al aire, rompe el cuchillo con un corte fuerte o ataca la cola.",
+    "trick.parry.call": "¡Clang! ¡Paró el golpe!",
+    "trick.beaten": "¡Truco vencido!",
+    "dish.ro-crisp": "Rollitos de perca frita con pepino",
+    "dish.loc-crisp": "Rollitos de papel de arroz con cabeza de serpiente",
+    "dish.chep-crisp": "Ensalada de carpa y raíz de loto",
+    "dish.tre-noodle": "Sopa de fideos con bagre",
+    "dish.chep-noodle": "Fideos de carpa con eneldo",
+    "dish.ho-noodle": "Gran festín de fideos de barbo"
   },
   "taunts": {
     "ro.near": [
@@ -339,7 +444,7 @@
     "ro.miss": [
       "¡Aquí! ¡Ahora aquí! ¡Ahora aquí!",
       "¡Le ganaste al aire, campeón!",
-      "¡Sitio equivocado! ¡Prueba todos!"
+      "¡Lugar equivocado! ¡Prueba todos!"
     ],
     "ro.streak": [
       "¡%d! ¡Yo cuento más, sigue!",
@@ -354,7 +459,7 @@
       "¡Ni parpadeé! ¡No puedo!"
     ],
     "ro.fooled": [
-      "¡Te pillé! ¡Estaba bien!",
+      "¡Te engañé! ¡Estaba bien!",
       "¡Mejor siesta! ¡Cero minutos!"
     ],
     "ro.bored": [
@@ -375,7 +480,7 @@
     ],
     "ro.hurt": [
       "¡Ay! ¡Qué grosero!",
-      "Vale, ay. ¡Sigo ganando!"
+      "Bueno, ay. ¡Sigo ganando!"
     ],
     "ro.last": [
       "¡Resbalé! ¡No vale!",
@@ -389,7 +494,7 @@
       "¡Un golpe! ¡Uno! ¡Jiji!"
     ],
     "loc.near": [
-      "Buen abanico. ¿Tiene otra velocidad?",
+      "Buen ventilador, jefe. ¿Tienes otra velocidad?",
       "Cortas como quien espanta moscas.",
       "Casi no cuenta. Anótalo.",
       "Casi me tienes. Casi. Apúntalo."
@@ -443,12 +548,12 @@
       "Suerte. Digo suerte."
     ],
     "loc.scratch": [
-      "Un rasguño. Un poco más a la izquierda.",
-      "He tenido peores con una chapa."
+      "Ah, qué rascadita. Un poco más a la izquierda.",
+      "He tenido peores con una tapa de botella."
     ],
     "loc.hurt": [
       "¿Eso es todo?",
-      "Vale, picó. No se lo cuentes a nadie.",
+      "Bueno, picó. No se lo cuentes a nadie.",
       "Colecciono esos. ¿Tienes más?"
     ],
     "loc.last": [
@@ -501,7 +606,7 @@
     ],
     "tre.slow": [
       "%d segundos. El arroz ya está.",
-      "%d segundos. Me he jubilado dos veces."
+      "%d segundos. Ya me jubilé dos veces."
     ],
     "tre.retry": [
       "Intento %d. Admiro tu papeleo.",
@@ -524,8 +629,8 @@
       "¡Clase terminada!"
     ],
     "tre.lost": [
-      "Faltaron %d golpes. A septiembre.",
-      "Suspenso. La biblioteca abre a las nueve."
+      "Faltaron %d golpes. A recuperación.",
+      "Reprobado. La biblioteca abre a las 9."
     ],
     "tre.close": [
       "A un golpe del aprobado. Qué didáctico."
@@ -545,7 +650,7 @@
       "%d fallos. Solo quieres seguir mirando."
     ],
     "chep.again": [
-      "¿Ese truco otra vez? Qué año pasado.",
+      "¿Ese truco otra vez? Qué pasado de moda.",
       "Una colección de una sola pieza. Valiente."
     ],
     "chep.feint": [
@@ -554,7 +659,7 @@
     ],
     "chep.fooled": [
       "¡Y corte! Aplausos, por favor.",
-      "Me desmayé precioso, ¿verdad?"
+      "Me desmayé con mucho estilo, ¿verdad?"
     ],
     "chep.bored": [
       "Mirar es gratis, cariño.",
@@ -584,7 +689,7 @@
       "Mi lado izquierdo... es el bueno..."
     ],
     "chep.lost": [
-      "¡Telón! Han sido un público encantador.",
+      "¡Telón! Qué público tan encantador.",
       "Faltaron %d golpes. Lo bello no se toca."
     ],
     "chep.close": [
@@ -598,7 +703,7 @@
     "ho.miss": [
       "¡Soy grande como una mesa! ¡Una mesa!",
       "¿Cómo se falla todo esto?",
-      "¡Muchachos, vengan! ¡Otra vez!"
+      "¡Todos a mirar! ¡Otra vez!"
     ],
     "ho.streak": [
       "%d fallos. ¡Nuevo récord del mercado!",
@@ -622,7 +727,7 @@
     ],
     "ho.slow": [
       "%d segundos. Me eché una siesta.",
-      "¡Tu estufa ya tiró la toalla!"
+      "¡Tu fogón ya tiró la toalla!"
     ],
     "ho.retry": [
       "¡Intento %d! ¡Tu tarjeta de cliente!",
@@ -644,7 +749,7 @@
     ],
     "ho.last": [
       "Imposible... el campeón... pierde...",
-      "No les cuenten a los muchachos..."
+      "No se lo cuentes a los chicos..."
     ],
     "ho.few": [
       "Quedan %d cortes. ¿Para el invierno?"
@@ -655,7 +760,7 @@
     ],
     "ho.close": [
       "¡Un golpe! ¡Tiemblo... de la risa!",
-      "Me quedaba un aliento. ¿Ya te enfadas?"
+      "Me quedaba un aliento. ¿Ya te molesta?"
     ],
     "any.near": [
       "¡Hasta tus fallos quedan bonitos!",
@@ -681,7 +786,7 @@
       "¿Quién duerme con un ojo abierto? ¡Yo!"
     ],
     "any.bored": [
-      "¿Alguien sostiene un cuchillo por ahí?",
+      "¿Hay alguien con un cuchillo por ahí?",
       "¡Corta ya! ¡Oferta especial!"
     ],
     "any.bowl": [
@@ -719,7 +824,7 @@
       "¡Espera, ponme eso en cámara lenta!"
     ],
     "any.scratch": [
-      "Solo un rasguño. ¡Ahora estoy de morros!",
+      "Solo un rasguño. ¡Ahora me hago el ofendido!",
       "¿Justo en el borde? ¡Quién hace eso!"
     ],
     "any.hurt": [
@@ -754,7 +859,7 @@
     ],
     "any.salad": [
       "¿Fiesta de ensalada? ¡Guárdame un bol!",
-      "¡Los tomates no esquivan, ¿sabes?!"
+      "¡Oye, los tomates no esquivan!"
     ],
     "any.spared": [
       "¿No cortas? ¡Entonces me voy!",
@@ -786,7 +891,7 @@
     "bold.fooled": [
       "¡Una trampa tan grande y entras!",
       "¡También te vendo un puente!",
-      "¡Siesta falsa, caída real!"
+      "¡Siesta falsa, ingenuo de verdad!"
     ],
     "bold.bored": [
       "¿Cuchillo muy pesado? ¡Te lo sostengo!",
@@ -904,6 +1009,39 @@
     ],
     "soft.steal": [
       "¿Puedo comer este trozo?"
+    ],
+    "soft.parry": [
+      "¿Puedo parar este?"
+    ],
+    "soft.parried": [
+      "¡Lo paré! ¡Qué divertido!"
+    ],
+    "soft.disarmed": [
+      "¡Bien jugado, ganas tú!"
+    ],
+    "any.parry": [
+      "¡No eres el único con cuchillo!",
+      "¡Mira lo que traje!"
+    ],
+    "any.parried": [
+      "¡Clang! ¡Qué sonido tan lindo!",
+      "¡Cuchillo chico, gran talento!"
+    ],
+    "any.disarmed": [
+      "¡Oye, ese cuchillo era nuevo!",
+      "¡Espera, aún me queda un tenedor!"
+    ],
+    "bold.parry": [
+      "¡El mío corta más que el tuyo!",
+      "¿Pelea de cuchillos? ¡Con gusto!"
+    ],
+    "bold.parried": [
+      "¡Clang! ¡Vete a afilarlo a casa!",
+      "¡Eso lo hice con una aleta!"
+    ],
+    "bold.disarmed": [
+      "¡Cuchillo barato! ¡Quiero mi dinero!",
+      "¡Suerte! ¡Dame mi cuchillo!"
     ]
   }
 }

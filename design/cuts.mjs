@@ -77,6 +77,10 @@ const STAINS = {
   tomato: ["#E9553B", "seeds", "#FBD27A"], chilli: ["#F07B3A", "seeds", "#FFE9A8"], lime: ["#CFE86B", "drops", "#EAF7A5"],
   ice: ["#CDF2FF", "drops", "#FFFFFF"], onion: ["#EBC6DE", "drops", "#FBE9F4"], herbs: ["#7DB94C", "bits", "#4E8E2E"],
   pepper: ["#8E7760", "specks", "#2E2119"], sauce: ["#7A3512", "drops", "#A9551F"], fish: ["#BFE6EA", "scales", "#EAF9FB"],
+  cucumber: ["#BFE59A", "seeds", "#F6FAD6"], carrot: ["#F58A2C", "bits", "#FFB45E"], lotus: ["#F3DFC0", "drops", "#FFF8EA"], okra: ["#A9D67C", "seeds", "#FBFBE6"],
+  taro: ["#CFE9A8", "drops", "#EDF8D6"], tofu: ["#FFF6DF", "bits", "#EBCB8E"], lemongrass: ["#C5DE7A", "bits", "#E3B4CF"], garlic: ["#FFF6E2", "bits", "#DCC3D6"],
+  shallot: ["#B98CC6", "drops", "#EBD5F1"], egg: ["#FFF3CF", "drops", "#FFB81F"], mushroom: ["#FFF3DC", "bits", "#8C6A47"], shrimp: ["#BFDDE8", "drops", "#F9C9BE"],
+  noodles: ["#FFFDF2", "bits", "#E9DDBF"], pineapple: ["#FFD84A", "drops", "#FFF0A0"], coconut: ["#F4FBFC", "drops", "#FFFFFF"],
 };
 export const STAIN_KINDS = Object.keys(STAINS);
 export function stain(kind) {

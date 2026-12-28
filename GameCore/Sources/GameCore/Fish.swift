@@ -92,11 +92,14 @@ public enum FishPhase: Equatable, Sendable {
     case showingOff(remaining: Double, total: Double)
     /// Scratched off the middle line. It turns its back, then is alert again.
     case sulking(remaining: Double)
-    /// Hit, but not finished. It cannot be hit.
+    /// Hit, but not finished. For this moment it lies pinned, and a second chop
+    /// in another place goes deeper.
     case stunned(remaining: Double)
     /// Only the boss: it glows before it shakes the board. A chop at the end
     /// of the glow stops it.
     case charging(remaining: Double, total: Double)
+    /// Pulls a trick out of nowhere. In the first moment it can still dodge.
+    case tricking(Trick, elapsed: Double)
     case cut
 }
 
@@ -112,6 +115,10 @@ public struct Fish: Identifiable, Sendable {
     /// It needs a moment to see the blade move before it leaves the board.
     static let reaction = 0.02
     static let stamina = 5.0
+    /// Chops that count while it is pinned, with the first one.
+    static let mostWounds = 2
+    /// How far apart they must be. The body is 2 long.
+    static let woundGap = 0.3
     /// Seconds a dizzy fish needs to come round after a blow beside it.
     static let wakeTime = 0.12
 
@@ -169,6 +176,10 @@ public struct Fish: Identifiable, Sendable {
     var openSpot = Vec.zero
     var openAngle = 0.0
     var hasTricked = false
+    /// The player beat its trick, and it still stares at its empty fins.
+    public internal(set) var isStumped = false
+    /// Where the chops of this pin went in.
+    var wounds: [Double] = []
 
     public var isCut: Bool { phase == .cut }
     public var hitsTaken: Int { hits - hitsLeft }
@@ -192,6 +203,7 @@ public struct Fish: Identifiable, Sendable {
         switch phase {
         case .alert, .pretending: true
         case .charging(let remaining, _): remaining > Fish.flashTime
+        case .tricking(_, let elapsed): elapsed < Trick.tell
         default: false
         }
     }
@@ -230,6 +242,7 @@ public struct Fish: Identifiable, Sendable {
         fake = nil
         isWarned = false
         isCornered = false
+        isStumped = false
         calmFor = 0
         lastStyle = plan.style
         stamina -= plan.third != nil ? 1.6 : (plan.second != nil ? 1.3 : 1)

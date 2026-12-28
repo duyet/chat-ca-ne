@@ -53,6 +53,10 @@ public struct Outcome: Sendable {
     public var eaten = 0
     public var firstChop = 0.0
     public var isLeftOnly = false
+    /// The customer got what they ordered.
+    public var isServed = false
+    public var trick: Trick?
+    public var beaten: Trick?
 
     public init(run: UInt64, level: Int, record: Record) {
         self.run = run
@@ -74,6 +78,9 @@ public struct Outcome: Sendable {
         eaten = game.eaten
         firstChop = game.firstChop ?? 0
         isLeftOnly = game.isLeftOnly
+        isServed = game.orderState.isMet
+        trick = game.trick
+        beaten = game.beaten
     }
 }
 
@@ -89,6 +96,8 @@ public struct Reward: Equatable, Sendable {
     public var levelsUp = 0
     public var dish: Dish?
     public var isNewDish = false
+    /// Beaten for the first time.
+    public var newTrick: Trick?
     /// Found for the first time.
     public var secrets: [Secret] = []
 
@@ -131,6 +140,12 @@ public struct Progress: Codable, Equatable, Sendable {
     public private(set) var techniques: Set<String> = []
     public private(set) var tally = Tally()
     public private(set) var secrets: Set<String> = []
+    /// Tricks that came, that the player beat, and the one of the last game.
+    public private(set) var seenTricks: Set<Trick> = []
+    public private(set) var beatenTricks: Set<Trick> = []
+    public private(set) var lastTrick: Trick?
+    /// Lessons that were shown.
+    public private(set) var seenGuides: Set<Guide> = []
     /// What the game before this one was like. Some guests come because of it.
     private var wasFlawless = false
     private var perfectsBefore = 0
@@ -175,6 +190,10 @@ public struct Progress: Codable, Equatable, Sendable {
             techniques = Set(read(.techniques, or: [String]()).filter { Technique(rawValue: $0) != nil })
             tally = read(.tally, or: Tally())
             secrets = Set(read(.secrets, or: [String]()).filter { Secret(rawValue: $0) != nil })
+            seenTricks = Set(read(.seenTricks, or: [String]()).compactMap(Trick.init))
+            beatenTricks = Set(read(.beatenTricks, or: [String]()).compactMap(Trick.init))
+            lastTrick = read(.lastTrick, or: nil)
+            seenGuides = Set(read(.seenGuides, or: [String]()).compactMap(Guide.init))
             wasFlawless = read(.wasFlawless, or: false)
             perfectsBefore = read(.perfectsBefore, or: 0)
             lastRun = read(.lastRun, or: nil)
@@ -231,6 +250,13 @@ public struct Progress: Codable, Equatable, Sendable {
         let perfects = outcome.techniques[.perfect] ?? 0
         for technique in outcome.techniques.keys { techniques.insert(technique.rawValue) }
 
+        lastTrick = outcome.trick
+        if let trick = outcome.trick { seenTricks.insert(trick) }
+        if let trick = outcome.beaten, beatenTricks.insert(trick).inserted {
+            reward.newTrick = trick
+            cook.earn(Secret.scales)
+        }
+
         var xp = 0.0
         if outcome.isWon {
             losses[level.id] = nil
@@ -238,7 +264,7 @@ public struct Progress: Codable, Equatable, Sendable {
             reward.isFirstWin = old == nil || old!.isOld
             reward.isBest = old.map(record.beats) ?? true
             if reward.isBest { if outcome.isHard { hard[level.id] = record } else { best[level.id] = record } }
-            let earned = level.stars(for: record).count { $0 }
+            let earned = level.stars(score: record.score, isServed: outcome.isServed).count { $0 }
             let before = outcome.isHard ? 0 : stars[level.id] ?? 0
             if !outcome.isHard { stars[level.id] = max(before, earned) }
             reward.stars = earned
@@ -318,6 +344,9 @@ public struct Progress: Codable, Equatable, Sendable {
     public func hasCaught(_ kind: FishKind) -> Bool {
         Level.all.contains { best[$0.id] != nil && $0.fish.contains { $0.kind == kind } }
     }
+
+    /// Whether this lesson is new. It is only once.
+    public mutating func learn(_ guide: Guide) -> Bool { seenGuides.insert(guide).inserted }
 
     // MARK: The cook
 

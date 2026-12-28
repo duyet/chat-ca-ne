@@ -5,11 +5,13 @@ import SwiftUI
 struct MenuView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.room) private var room
     @State private var scene: GameScene?
     @State private var pokes = 0
 
     var body: some View {
         GeometryReader { space in
+            let edges = space.window.edges
             ZStack {
                 Color(Palette.tile).ignoresSafeArea()
                 if let scene {
@@ -20,17 +22,23 @@ struct MenuView: View {
                 }
                 // Keeps the title readable over the water and the boat.
                 LinearGradient(
-                    colors: [.black.opacity(0.55), .black.opacity(0.35), .clear], startPoint: .leading,
-                    endPoint: UnitPoint(x: 0.5, y: 0.5)
+                    colors: [.black.opacity(0.55), .black.opacity(0.35), .clear],
+                    startPoint: room.isTall ? .bottom : .leading, endPoint: UnitPoint(x: 0.5, y: 0.5)
                 )
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
-                HStack {
-                    controls(space.size.height).frame(width: space.size.width * 0.37, alignment: .leading)
-                    // The fish can be poked. A little extra, so VoiceOver skips it.
-                    Color.clear.contentShape(.rect).onTapGesture { poke() }.accessibilityHidden(true)
+                if room.isTall {
+                    VStack(spacing: 0) {
+                        picture.frame(height: space.size.height * 0.46)
+                        fittedControls.frame(maxWidth: 460).padding(.horizontal, 16)
+                    }
+                } else {
+                    HStack {
+                        fittedControls.frame(width: Bench.menuColumn(width: space.size.width), alignment: .leading)
+                        picture
+                    }
+                    .padding(.leading, 6)
                 }
-                .padding(.leading, 6)
                 VStack {
                     HStack {
                         Spacer()
@@ -49,11 +57,24 @@ struct MenuView: View {
                 setup.calm = calm
                 setup.role = .attract
                 let scene = GameScene(setup)
-                scene.insets = UIEdgeInsets(space.safeAreaInsets)
+                scene.edges = edges
                 self.scene = scene
             }
-            .onChange(of: space.safeAreaInsets) { _, insets in scene?.insets = UIEdgeInsets(insets) }
+            .onChange(of: edges) { _, edges in scene?.edges = edges }
         }
+    }
+
+    /// The fish can be poked. A little extra, so VoiceOver skips it.
+    private var picture: some View {
+        Color.clear.contentShape(.rect).onTapGesture { poke() }.accessibilityHidden(true)
+    }
+
+    private var fittedControls: some View {
+        ViewThatFits(in: .vertical) {
+            controls
+            ScrollView { controls }
+        }
+        .frame(maxHeight: .infinity)
     }
 
     /// It teases, and now and then lets a clue slip.
@@ -69,8 +90,9 @@ struct MenuView: View {
     }
 
     /// The name shrinks on a low screen, so the last row of buttons stays on it.
-    private func controls(_ height: CGFloat) -> some View {
+    private var controls: some View {
         let next = model.progress.nextLevel
+        let height = room.isTall ? room.width : room.height
         return VStack(alignment: .leading, spacing: height < 400 ? 7 : 9) {
             // "Cá Lóc" and "Lì Đòn" each stay whole when the name takes two lines.
             Text(AppModel.name.replacing("Cá ", with: "Cá\u{A0}").replacing("Lì ", with: "Lì\u{A0}"))
@@ -107,7 +129,8 @@ struct MenuView: View {
         return Button { model.go(to: .cook) } label: {
             HStack(spacing: 8) {
                 Image(systemName: "flame.fill").foregroundStyle(Color.chili)
-                Text(tr("cook.level", cook.level, cook.title)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(tr("cook.level", cook.level, cook.title)).lineLimit(2).minimumScaleFactor(0.7)
+                    .multilineTextAlignment(.leading)
                 if cook.pointsLeft > 0 {
                     Text("+\(cook.pointsLeft)").foregroundStyle(.white).padding(.horizontal, 7)
                         .background(Color.chili, in: .capsule)

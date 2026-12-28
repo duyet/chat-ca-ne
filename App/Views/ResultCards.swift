@@ -3,6 +3,43 @@ import GameCore
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// While the window changes: a countdown, or what to do for more room.
+struct WaitCard: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
+    let session: GameSession
+    let wait: GameSession.Wait
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.3).ignoresSafeArea()
+            switch wait {
+            case .count(let left):
+                Text("\(left)")
+                    .font(.system(size: 120, weight: .black, design: .rounded))
+                    .foregroundStyle(Color(UIColor(hex: 0xFFE14D)))
+                    .shadow(color: .ink, radius: 0, x: 0, y: 5)
+                    .accessibilityIdentifier("countdown")
+            case .noRoom:
+                VStack(spacing: 14) {
+                    Image(systemName: room.isFolded ? "book.fill" : "arrow.up.left.and.arrow.down.right")
+                        .font(.system(size: 38, weight: .black)).foregroundStyle(Color.chili)
+                    Text(tr(room.isFolded ? "wait.folded" : "wait.small"))
+                        .rounded(.title3, .black).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("no-room")
+                    Button(tr("button.menu")) { model.go(to: .menu) }
+                        .buttonStyle(ChunkyButton(color: .cream, ink: .ink)).accessibilityIdentifier("menu")
+                }
+                .padding(24)
+                .frame(maxWidth: 400)
+                .card()
+                .padding(12)
+            }
+        }
+    }
+}
+
 struct PauseCard: View {
     @Environment(AppModel.self) private var model
     let session: GameSession
@@ -14,7 +51,17 @@ struct PauseCard: View {
             VStack(spacing: 14) {
                 Text(tr("pause.title")).rounded(.largeTitle, .black).accessibilityAddTraits(.isHeader)
                 Text(session.hint).rounded(.headline).multilineTextAlignment(.center)
-                HStack(spacing: 12) {
+                if session.play.practice == nil {
+                    Label {
+                        Text(tr("order.title") + ": " + session.level.order.text)
+                    } icon: {
+                        OrderIcon(order: session.level.order).frame(width: 26, height: 26)
+                    }
+                    .rounded(.subheadline, .heavy).multilineTextAlignment(.center)
+                    .accessibilityElement(children: .combine)
+                }
+                if session.level.id <= 6 { Text(tr("feast.hint")).rounded(.footnote).multilineTextAlignment(.center) }
+                Sides {
                     Button(tr("button.resume")) { session.resume() }
                         .buttonStyle(ChunkyButton()).accessibilityIdentifier("resume")
                     Button(tr("button.retry"), action: retry)
@@ -28,6 +75,7 @@ struct PauseCard: View {
             .frame(maxWidth: 620)
             .fixedSize(horizontal: false, vertical: true)
             .card()
+            .padding(.horizontal, 12)
         }
     }
 }
@@ -37,6 +85,7 @@ struct PauseCard: View {
 struct WonCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.room) private var room
     let session: GameSession
     let record: Record
     let reward: Reward
@@ -48,7 +97,7 @@ struct WonCard: View {
         ZStack {
             Color.black.opacity(0.4).ignoresSafeArea()
             VStack(spacing: 9) {
-                HStack(alignment: .top, spacing: 18) {
+                Sides(alignment: .top, spacing: room.isNarrow ? 8 : 18) {
                     left.frame(width: 210)
                     right
                 }
@@ -98,7 +147,7 @@ struct WonCard: View {
 
     private var right: some View {
         VStack(spacing: 8) {
-            StarRow(level: session.level, record: record)
+            StarRow(level: session.level, record: record, isServed: session.order.isMet)
             HStack(spacing: 8) {
                 Chip(icon: "star.fill", text: tr("points.count", record.score))
                 Chip(icon: "clock.fill", text: tr("seconds", record.time.tenths))
@@ -107,11 +156,12 @@ struct WonCard: View {
             techniques
             HStack(spacing: 8) {
                 Text(tr("cook.level", reward.cookLevel, model.progress.cook.title)).rounded(.footnote, .heavy).lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Bar(share: model.progress.cook.towardsNext).frame(width: 90)
-                Text("+\(reward.xp) XP").rounded(.footnote, .heavy)
+                    .minimumScaleFactor(0.6)
+                    .layoutPriority(1)
+                Bar(share: model.progress.cook.towardsNext).frame(minWidth: 40, maxWidth: 90)
+                Text("+\(reward.xp.grouped) XP").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
                 HStack(spacing: 2) {
-                    Text("+\(reward.scales)").rounded(.footnote, .heavy)
+                    Text("+\(reward.scales)").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
                     Art.image("scale").resizable().scaledToFit().frame(width: 17)
                 }
                 .accessibilityElement()
@@ -151,7 +201,7 @@ struct WonCard: View {
     }
 
     private var buttons: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: room.isNarrow ? 6 : 10) {
             if !isLast, !session.play.isHard, session.level.secret == nil {
                 Button(tr("button.next")) { model.go(to: .game(Play(level: session.level.id + 1))) }
                     .buttonStyle(ChunkyButton())
@@ -176,12 +226,13 @@ private struct StarRow: View {
     @Environment(\.accessibilityReduceMotion) private var calm
     let level: Level
     let record: Record
+    let isServed: Bool
     @State private var isShown = false
 
     var body: some View {
-        let earned = level.stars(for: record)
-        let goals = [tr("goal.win"), tr("goal.misses", level.missGoal), tr("goal.score", level.scoreGoal)]
-        HStack(spacing: 18) {
+        let earned = level.stars(score: record.score, isServed: isServed)
+        let goals = [tr("goal.win"), level.order.text, tr("goal.score", level.scoreGoal)]
+        HStack(alignment: .top, spacing: 12) {
             ForEach(0..<3, id: \.self) { i in
                 VStack(spacing: 2) {
                     StarImage(isOn: earned[i])
@@ -189,7 +240,8 @@ private struct StarRow: View {
                         .scaleEffect(isShown ? 1 : 0.1)
                         .rotationEffect(.degrees(isShown ? 0 : -120))
                         .animation(calm ? nil : .spring(duration: 0.4, bounce: 0.5).delay(0.2 + Double(i) * 0.16), value: isShown)
-                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(1).minimumScaleFactor(0.7).opacity(earned[i] ? 1 : 0.6)
+                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(2, reservesSpace: true).multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7).frame(maxWidth: 128).opacity(earned[i] ? 1 : 0.6)
                 }
             }
         }
@@ -207,6 +259,7 @@ private struct StarRow: View {
 /// It lies at the side, so the fish can be seen dancing.
 struct LostCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
     let session: GameSession
     let loss: GameSession.Loss
     let retry: (Bool) -> Void
@@ -215,11 +268,11 @@ struct LostCard: View {
         ZStack {
             Color.black.opacity(0.22).ignoresSafeArea()
             HStack {
-                if loss.isFishLeft { Spacer(minLength: 0) }
+                if loss.isFishLeft, !room.isNarrow { Spacer(minLength: 0) }
                 card
-                if !loss.isFishLeft { Spacer(minLength: 0) }
+                if !loss.isFishLeft, !room.isNarrow { Spacer(minLength: 0) }
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, room.isNarrow ? 10 : 24)
         }
     }
 
@@ -266,7 +319,7 @@ struct LostCard: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
         // The offer of a slower fish needs room for its button.
-        .frame(width: loss.offer == nil ? 330 : 390)
+        .frame(width: min(loss.offer == nil ? 330 : 390, room.width - 20))
         .card()
     }
 }

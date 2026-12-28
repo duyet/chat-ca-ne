@@ -86,6 +86,7 @@ extension Fish {
         let xs = Board.xRange(for: kind)
         if min(spot.x - xs.lowerBound, xs.upperBound - spot.x) < 40 { score -= 0.5 * wits }
         for other in world.others where (other - spot).length < 190 { score -= 0.35 * wits }
+        for smell in world.smells where (smell - spot).length < 210 { score -= 0.7 * wits }
         for old in memory.spots where (old - spot).length < 130 { score -= 0.25 * wits }
         score -= 0.3 * wits * Double(min(3, memory.read[style.rawValue]))
         if let habit = memory.habit, Self.answers(to: habit).contains(style) { score += 0.45 * wits }

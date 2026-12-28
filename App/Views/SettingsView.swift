@@ -3,10 +3,11 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
 
     var body: some View {
         Page(title: tr("settings.title"), setting: .home) {
-            HStack(alignment: .top, spacing: 14) {
+            Sides(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 12) {
                     toggle("music", "music.note", \.musicOn)
                     toggle("sound", "speaker.wave.2.fill", \.soundOn)
@@ -18,7 +19,7 @@ struct SettingsView: View {
                     Text(tr("settings.private")).rounded(.caption, .medium)
                 }
                 .padding(16)
-                .frame(width: 236)
+                .frame(maxWidth: room.isNarrow ? .infinity : 236)
                 .card()
                 VStack(alignment: .leading, spacing: 7) {
                     Text(tr("settings.language")).accessibilityAddTraits(.isHeader)
@@ -36,13 +37,14 @@ struct SettingsView: View {
                 .padding(14)
                 .card()
             }
+            .scrolls(room.isShort)
             .rounded(.headline)
             .tint(.lime)
         }
     }
 
     private var languages: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 5), spacing: 6) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: room.isNarrow ? 3 : (room.width < 650 ? 4 : 5)), spacing: 6) {
             ForEach(Language.allCases, id: \.self) { language in
                 choice(language.name, isOn: Strings.shared.language == language, id: "language-\(language.rawValue)") {
                     model.choose(language)

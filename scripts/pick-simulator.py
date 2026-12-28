@@ -6,8 +6,10 @@ usage: pick-simulator.py [name]
 Reads `xcrun simctl list devices available -j` on stdin. Picks the highest iOS
 runtime, then prefers a Pro iPhone (the 6.3 inch size the screenshots target).
 With a name ("iPhone 17 Pro Max"), picks only that model, on its newest runtime.
+SIM_MAX ("27.1") leaves out runtimes that are newer than Xcode.
 """
 import json
+import os
 import re
 import sys
 
@@ -31,7 +33,8 @@ def main():
     best = None
     for key, items in devices.items():
         version = runtime_version(key)
-        if version is None:
+        newest = tuple(int(x) for x in os.environ.get("SIM_MAX", "99").split("."))
+        if version is None or version[: len(newest)] > newest:
             continue
         for d in items:
             name = d["name"]

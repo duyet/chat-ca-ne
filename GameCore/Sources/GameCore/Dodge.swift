@@ -89,6 +89,8 @@ struct Surroundings {
     var shelter: Vec?
     /// A topping to steal.
     var loot: Vec?
+    /// Garlic. Nobody wants to land there.
+    var smells: [Vec] = []
     /// Where the other fish are or will land.
     var others: [Vec] = []
 }

@@ -48,8 +48,8 @@ Chop these toppings in one won game, level 3 or later.
 
 | Secret | Toppings |
 |---|---|
-| `hotSour` | Tomato, lime and chilli (levels 12 and 18) |
-| `dipping` | Sauce, onion and herbs (levels 17 and 19) |
+| `hotSour` | Tomato, lime and chilli (level 12) |
+| `dipping` | Sauce, onion and herbs (level 17) |
 
 ## Odd behaviour
 

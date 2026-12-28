@@ -148,7 +148,7 @@ import Testing
         var game = board("r r") { $0.atOnce = 2 }
         game.lay(0, at: Vec(500, 130))
         game.lay(1, at: Vec(500, 330))
-        let events = game.land(.slice(from: Vec(500, 40), to: Vec(500, 420)))
+        let events = game.land(.slice(from: Vec(500, 40), to: Vec(500, 420))) + game.dine()
         #expect(events.hits == 2 && events.contains(.twoAtOnce) && events.contains(.won))
         #expect(events.techniques.contains(.slice))
         #expect(game.twins == 1)

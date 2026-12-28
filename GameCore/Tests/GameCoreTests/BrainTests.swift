@@ -171,7 +171,7 @@ import Testing
                 calm[i] = fish.phase == .alert || fish.isCut ? 0 : calm[i] + dt
                 guard calm[i] < 9 else { return "stuck in \(fish.phase)" }
             }
-            let isDone = game.fish.count == level.fish.count && game.fish.allSatisfy(\.isCut)
+            let isDone = game.fish.count == level.fish.count && game.fish.allSatisfy(\.isCut) && game.feasts.isEmpty
             guard game.isWon == isDone || game.isSpared, ends == (game.isOver ? 1 : 0) else { return "wrong end" }
             if game.isOver { return nil }
         }
@@ -258,5 +258,27 @@ import Testing
             }
             #expect(game.isWon == winning && game.isLost != winning)
         }
+    }
+
+    /// The pictures of the little knife need a game where it comes out.
+    @Test(arguments: [5, 8], [true, false]) func aDemoCanShowTheLittleKnife(id: Int, isBeaten: Bool) {
+        let isWanted = { (event: GameEvent) -> Bool in
+            switch event {
+            case .parried: !isBeaten
+            case .trickBeaten: isBeaten
+            default: false
+            }
+        }
+        let seed = AutoPlayer.demoSeed(winning: true, isClumsy: !isBeaten, showing: { event, _ in isWanted(event) }) {
+            Game(level: Level.all[id - 1], seed: $0)
+        }
+        var game = Game(level: Level.all[id - 1], seed: seed)
+        var player = AutoPlayer.demo(winning: true, isClumsy: !isBeaten)
+        var isShown = false
+        while !game.isOver, game.elapsed < 120 {
+            player.act(on: &game)
+            isShown = game.step(1.0 / 120).contains(where: isWanted) || isShown
+        }
+        #expect(isShown && (game.isWon || !isBeaten))
     }
 }

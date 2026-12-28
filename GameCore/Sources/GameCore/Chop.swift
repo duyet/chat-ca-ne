@@ -20,8 +20,9 @@ public struct Chop: Equatable, Sendable {
     public var angle: Double
     /// From the centre to the end of a slice. Zero for the others.
     public var reach: Vec
+    /// Half of the blade's edge, in board units. The knife decides it.
+    public var half = Chop.halfBlade
 
-    /// Half of the blade, in board units.
     public static let halfBlade = 59.0
 
     public init(at point: Vec, force: Force = .plain, angle: Double = 0) {
@@ -52,7 +53,7 @@ public struct Chop: Equatable, Sendable {
 
     /// Both ends of what the blade touches.
     var ends: (Vec, Vec) {
-        let half = force == .slice ? reach + direction * (reach.dot(direction) < 0 ? -20 : 20) : direction * Chop.halfBlade
+        let half = force == .slice ? reach + direction * (reach.dot(direction) < 0 ? -20 : 20) : direction * half
         return (point - half, point + half)
     }
 }
@@ -106,6 +107,8 @@ public struct Kit: Equatable, Sendable {
     public var fallTime = 0.09
     /// Seconds to pull the blade out again.
     public var recoverTime = 0.18
+    /// Half of the edge. A shorter one may not go through a big fish at once.
+    public var blade = Chop.halfBlade
     /// Makes the middle line easier to hit.
     public var aim = 1.0
     /// Seconds after a landing that still count as perfect.

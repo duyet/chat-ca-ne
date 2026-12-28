@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { KINDS, body, defs, eye, tail } from "./fish.mjs";
-import { map } from "./map.mjs";
+import { TALL, map } from "./map.mjs";
 import { STAIN_KINDS, WOODS, crumb, cut, fray, graze, stain, wound } from "./cuts.mjs";
 import { PARTS, icon, knife } from "./parts.mjs";
 import { FINDS, GUISES, guiseBody, guiseTail, guiseWhole } from "./secrets.mjs";
@@ -78,10 +78,11 @@ save("graze", "Cuts", graze, centred(32, 70), 96, 210);
 save("crumb", "Cuts", crumb, centred(24, 16), 48, 32);
 for (const kind of STAIN_KINDS) save(`stain-${kind}`, "Cuts", stain(kind), centred(140, 100), 280, 200);
 for (const [name, scene] of Object.entries(SCENES)) {
-  save(`${name}-back`, null, scene.backdrop(), "0 0 1600 738", 1920, 886);
+  save(`${name}-back`, null, scene.backdrop(), "0 -431 1600 1600", 1920, 1920);
   save(`${name}-board`, null, scene.board(), "-80 0 1440 600", 2592, 1080);
 }
 save("map", null, map(assets), "0 0 1600 738", 1920, 886);
+save("map-tall", null, map(assets, TALL, 900, 1300), "0 0 900 1300", 1260, 1820);
 save("oil", null, oil(), "0 0 1000 460", 1500, 690);
 
 const loc = KINDS.loc, e = eye("loc");

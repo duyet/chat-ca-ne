@@ -74,12 +74,16 @@ private func holes(_ text: String) -> [String] {
         for one in KnifeStyle.allCases { keys += ["name", "about"].map { "knife.\(one.rawValue).\($0)" } }
         for one in Sass.allCases { keys += ["sass.\(one.rawValue)", "sass.\(one.rawValue).about"] }
         keys += Setting.allCases.map { "setting.\($0.rawValue)" }
+        for one in ToppingKind.allCases { keys += ["topping.\(one.rawValue).name", "topping.\(one.rawValue).about"] }
+        for one in Trick.allCases { keys += ["name", "how", "call"].map { "trick.\(one.rawValue).\($0)" } }
+        keys += Guide.allCases.map { "guide.\($0.rawValue)" }
+        keys += (Level.all + Level.hidden).map { "order.\($0.order.name)" }
         keys += Dish.all.map { "dish.\($0.id)" }
         keys += (0...(Cook.mostLevel - 1) / 3).map { "cook.title.\($0)" }
         keys += Skill.allCases.flatMap { ["skill.\($0.rawValue).name", "skill.\($0.rawValue).about"] }
         keys += SkillBranch.allCases.map { "branch.\($0.rawValue)" }
         keys += Secret.allCases.flatMap { ["secret.\($0.rawValue).name", "secret.\($0.rawValue).riddle"] }
-        keys += ["knives.speed", "knives.aim", "knives.power", "knives.trick", "book.fish", "find.duck", "find.bottle"]
+        keys += ["knives.speed", "knives.aim", "knives.power", "knives.trick", "book.fish", "book.foods", "find.duck", "find.bottle"]
         for key in keys { #expect(text[key] != nil, "\(key)") }
     }
 

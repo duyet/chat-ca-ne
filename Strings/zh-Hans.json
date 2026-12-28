@@ -23,6 +23,8 @@
     "practice.locked": "第 %d 关解锁",
     "practice.done": "练过 %d 次",
     "pause.title": "暂停",
+    "wait.small": "砧板需要更多空间，请把窗口拉大。",
+    "wait.folded": "折痕挡住了砧板，请把屏幕展平后继续。",
     "button.resume": "继续",
     "button.retry": "再来",
     "button.menu": "菜单",
@@ -37,7 +39,6 @@
     "won.newDish": "新菜",
     "won.levelUp": "厨师 %d 级：多 1 点技能！",
     "goal.win": "通关",
-    "goal.misses": "失手 ≤ %d",
     "goal.score": "≥ %d 分",
     "lost.close": "就差一刀！",
     "lost.missing": "还差 %d 刀！",
@@ -52,7 +53,7 @@
     "cook.title.0": "洗碗工",
     "cook.title.1": "帮厨",
     "cook.title.2": "刮鳞工",
-    "cook.title.3": "菜市砍手",
+    "cook.title.3": "菜市刀手",
     "cook.title.4": "夜市摊主",
     "cook.title.5": "酸汤大师",
     "cook.title.6": "主厨",
@@ -82,7 +83,7 @@
     "sass.polite.about": "乖乖鱼，只说好话。",
     "sass.cheeky": "皮一下",
     "sass.cheeky.about": "爱逗你的鱼。",
-    "sass.unbearable": "受不了",
+    "sass.unbearable": "毒舌",
     "sass.unbearable.about": "可别说我们没提醒你。",
     "setting.home": "家里",
     "setting.river": "河边菜市",
@@ -141,7 +142,7 @@
     "level.2.title": "灵巧小鲈",
     "level.3.title": "鱼配青菜",
     "level.3.hint": "蔬菜也能砍，有奖励！",
-    "level.4.title": "双鱼麻烦",
+    "level.4.title": "双倍麻烦",
     "level.4.hint": "同时两条。一条一条来！",
     "level.5.title": "长长一滑",
     "level.6.title": "油洒了",
@@ -306,7 +307,96 @@
     "secret.tickle.name": "挠鱼痒",
     "secret.tickle.riddle": "菜单上的鱼可是怕痒的。",
     "secret.knock.name": "敲老板的门",
-    "secret.knock.riddle": "在图鉴里，对最大的影子敲十下。"
+    "secret.knock.riddle": "在图鉴里，对最大的影子敲十下。",
+    "topping.tomato.name": "番茄",
+    "topping.tomato.about": "得分，但味道酸。",
+    "topping.chilli.name": "辣椒",
+    "topping.chilli.about": "鱼狂奔起来，得分翻倍。",
+    "topping.lime.name": "青柠",
+    "topping.lime.about": "汁水四溅，糊住一块屏幕。",
+    "topping.ice.name": "冰块",
+    "topping.ice.about": "冰一冻，鱼就变慢。",
+    "topping.onion.name": "洋葱",
+    "topping.onion.about": "辣出眼泪，屏幕边缘变模糊。",
+    "topping.sauce.name": "蘸酱",
+    "topping.sauce.about": "别砍！洒了鱼会滑得很远。",
+    "topping.herbs.name": "香草",
+    "topping.herbs.about": "连击多一级。",
+    "topping.pepper.name": "胡椒",
+    "topping.pepper.about": "鱼打喷嚏，晕得更久。",
+    "topping.bowl.name": "碗",
+    "topping.bowl.about": "挡住刀和鱼。重砍才能砸碎。",
+    "topping.chopsticks.name": "筷子",
+    "topping.chopsticks.about": "像碗一样挡刀，挡得更久。",
+    "topping.golden.name": "金鳞",
+    "topping.golden.about": "稀有！一闪就没了。",
+    "topping.cucumber.name": "黄瓜",
+    "topping.cucumber.about": "圆的：刀落在旁边它就滚。",
+    "topping.carrot.name": "胡萝卜",
+    "topping.carrot.about": "硬。普通砍两刀，或重砍一刀。",
+    "topping.lotus.name": "莲藕",
+    "topping.lotus.about": "硬，但每片都有分。",
+    "topping.okra.name": "秋葵",
+    "topping.okra.about": "黏糊糊！鱼滑得远，起身慢。",
+    "topping.taro.name": "芋梗",
+    "topping.taro.about": "海绵一块，什么脏乱都吸走。",
+    "topping.tofu.name": "豆腐",
+    "topping.tofu.about": "软。滑来的鱼会把它压烂。",
+    "topping.lemongrass.name": "香茅",
+    "topping.lemongrass.about": "香味指出鱼要落的地方。",
+    "topping.garlic.name": "大蒜",
+    "topping.garlic.about": "鱼嫌味道，躲得远远的。",
+    "topping.shallot.name": "红葱头",
+    "topping.shallot.about": "掉几滴泪，连击多一级。",
+    "topping.egg.name": "鸡蛋",
+    "topping.egg.about": "别砍！蛋碎了砧板打滑。",
+    "topping.mushroom.name": "蘑菇",
+    "topping.mushroom.about": "还你一刀。",
+    "topping.shrimp.name": "虾",
+    "topping.shrimp.about": "还活着！刀落在附近它就蹦。",
+    "topping.noodles.name": "米线",
+    "topping.noodles.about": "鱼落进去就缠住。",
+    "topping.pineapple.name": "菠萝",
+    "topping.pineapple.about": "一身刺。重砍剖开，鱼会来舔。",
+    "topping.coconut.name": "椰子",
+    "topping.coconut.about": "要重砍两刀。椰水让鱼变慢。",
+    "book.foods": "砧板上的食材",
+    "book.food.unknown": "还没见过",
+    "food.new": "新食材：%@",
+    "order.title": "客人要的是",
+    "order.misses": "最多失手 %d 次",
+    "order.chops": "最多砍 %d 刀",
+    "order.time": "%d 秒内完成",
+    "order.slices": "一条鱼切 %d 段",
+    "order.neat": "%d 盘均匀鱼片",
+    "order.cut": "砍 %@ × %d",
+    "order.avoid": "别碰：%@",
+    "order.met": "客人满意！",
+    "order.broken": "不是客人要的！",
+    "guide.feast": "鱼躺平了：接着切成均匀的片！",
+    "guide.order": "照客人说的做，多得一颗星！",
+    "guide.parry": "它举刀护头。砍尾巴！",
+    "feast.go": "接着切！",
+    "feast.hint": "切得均匀的片越多，奖励越多。砍到空木头，这盘就毁了！",
+    "feast.slices": "%d 片",
+    "feast.neat": "切得整整齐齐！",
+    "feast.spoiled": "这盘毁了！",
+    "call.hard": "硬！再来一刀！",
+    "call.tangled": "缠住了！",
+    "call.given": "多一刀！",
+    "call.mashed": "压烂了！",
+    "book.tricks": "怪招",
+    "trick.unknown": "有的鱼藏着一招。破了它，就会记进图鉴。",
+    "trick.parry.name": "小刀",
+    "trick.parry.how": "用假动作让它砍空，重砍折断它的刀，或者攻击尾巴。",
+    "trick.parry.call": "当！挡住了！",
+    "trick.beaten": "破招了！",
+    "dish.ro-crisp": "炸攀鲈黄瓜卷",
+    "dish.loc-crisp": "黑鱼米纸卷",
+    "dish.chep-crisp": "鲤鱼藕片沙拉",
+    "dish.tre-noodle": "鲶鱼米线汤",
+    "dish.chep-noodle": "莳萝鲤鱼米线",
+    "dish.ho-noodle": "大鲃米线盛宴"
   },
   "taunts": {
     "ro.near": [
@@ -321,7 +411,7 @@
       "换个位置！都试试！"
     ],
     "ro.streak": [
-      "%d 次！我数到更大的，来！",
+      "%d 次！我还能数更大的，来！",
       "失手 %d 次！有奖吗？"
     ],
     "ro.again": [
@@ -338,7 +428,7 @@
     ],
     "ro.bored": [
       "喂？还玩不玩？",
-      "你想，我先跑几圈！"
+      "你慢慢想，我先跑几圈！"
     ],
     "ro.steal": [
       "点心时间！现在是我的！",
@@ -346,7 +436,7 @@
     ],
     "ro.retry": [
       "第 %d 轮！我早热身啦！",
-      "你又来啦！开心！不妙！"
+      "你回来啦！好耶！坏主意！"
     ],
     "ro.perfect": [
       "哇！你有第三只手？",
@@ -370,7 +460,7 @@
     "loc.near": [
       "风扇不错，有小档吗？",
       "你这是在赶苍蝇吧。",
-      "离得近，算我客气。"
+      "差一点可不算数，老弟。"
     ],
     "loc.miss": [
       "砧板哪里惹你了？",
@@ -617,7 +707,7 @@
     "ho.hurt": [
       "哎哟！谁准你真砍的？",
       "好！冠军现在才开始！",
-      "这才像样！"
+      "运气！我说是运气！"
     ],
     "ho.last": [
       "不可能……冠军……输了……",
@@ -762,7 +852,7 @@
     ],
     "bold.fooled": [
       "这么大的陷阱，你也跳！",
-      "我还有桥卖给你呢！",
+      "还有座桥，要不要买？",
       "你是自己跳进去的！"
     ],
     "bold.bored": [
@@ -789,7 +879,7 @@
       "还这么自信？喜欢！"
     ],
     "bold.few": [
-      "剩 %d 刀。想念整套吧！"
+      "剩 %d 刀。争取全砍空！"
     ],
     "bold.lost": [
       "被午饭打败！啥感觉？",
@@ -881,6 +971,39 @@
     ],
     "soft.steal": [
       "这块可以给我吗？"
+    ],
+    "soft.parry": [
+      "我可以挡一下这刀吗？"
+    ],
+    "soft.parried": [
+      "挡住啦，好好玩！"
+    ],
+    "soft.disarmed": [
+      "你真厉害，你赢了！"
+    ],
+    "any.parry": [
+      "有刀的可不只你！",
+      "看我带了什么！"
+    ],
+    "any.parried": [
+      "当！声音真好听！",
+      "刀小，本事大！"
+    ],
+    "any.disarmed": [
+      "喂，这刀我刚买的！",
+      "等等，我还有叉子！"
+    ],
+    "bold.parry": [
+      "我的刀比你的锋利！",
+      "比刀？奉陪！"
+    ],
+    "bold.parried": [
+      "当！回家磨刀去！",
+      "我一只鳍就挡住了！"
+    ],
+    "bold.disarmed": [
+      "便宜刀！我要退款！",
+      "纯属运气！还我刀！"
     ]
   }
 }

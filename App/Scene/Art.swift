@@ -53,6 +53,7 @@ enum Art {
         let effects = [
             "pupil", "eyeDizzy", "lid", "tongue", "sweat", "zed", "flag", "line", "starYellow", "shadow", "scale", "aim",
             "hand", "ring", "smoke", "glow", "edge", "splat", "spill", "tip", "wound", "graze", "crumb",
+            "notch", "parry-knife", "parry-broken", "parry-shard", "clang",
         ]
         let toppings = ToppingKind.allCases.map { "top-\($0.rawValue)" }
         SKTexture.preload((parts + effects + toppings).map(texture)) {}
@@ -70,19 +71,29 @@ enum Art {
     }
 
     /// The part of a topping inside the piece's outline, with a pale face where
-    /// a blade went through. Its centre is the centre of the whole topping.
-    static func piece(_ piece: Piece) -> SKSpriteNode {
-        let kind = piece.kind
+    /// a blade went through. Its anchor is the centre of the whole topping.
+    static func piece(_ piece: Piece) -> @Sendable () -> Drawing {
+        let kind = piece.stuff.topping ?? .tomato
         let whole = CGSize(width: 2 * (kind.halfWidth + margin), height: 2 * (kind.halfHeight + margin))
         let picture = UIImage(cgImage: picture("top-\(kind.rawValue)"))
+        return {
+            // Only as big as the piece, because a chop may make many of them.
+            let (xs, ys) = (piece.outline.map(\.x), piece.outline.map(\.y))
+            let box = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+                .insetBy(dx: -3, dy: -3).integral
+            return Drawing(area: box) { draw(piece, kind, picture, whole: whole, box) }
+        }
+    }
+
+    nonisolated private static func draw(_ piece: Piece, _ kind: ToppingKind, _ picture: UIImage, whole: CGSize, _ box: CGRect) -> UIImage {
         // The picture's y goes down.
-        let points = piece.outline.map { CGPoint(x: whole.width / 2 + $0.x, y: whole.height / 2 - $0.y) }
-        let image = UIGraphicsImageRenderer(size: whole, format: .init(for: .init(displayScale: 2))).image { context in
+        let points = piece.outline.map { CGPoint(x: $0.x - box.minX, y: box.maxY - $0.y) }
+        return UIGraphicsImageRenderer(size: box.size, format: .init(for: .init(displayScale: 2))).image { _ in
             let shape = UIBezierPath()
             for (i, point) in points.enumerated() { i == 0 ? shape.move(to: point) : shape.addLine(to: point) }
             shape.close()
             shape.addClip()
-            picture.draw(in: CGRect(origin: .zero, size: whole))
+            picture.draw(in: CGRect(origin: CGPoint(x: -whole.width / 2 - box.minX, y: box.maxY - whole.height / 2), size: whole))
             for i in points.indices {
                 let (a, b) = (piece.outline[i], piece.outline[(i + 1) % points.count])
                 // The skin of the topping is an ellipse; an edge inside it is a cut.
@@ -92,32 +103,40 @@ enum Art {
                 let face = UIBezierPath()
                 face.move(to: points[i])
                 face.addLine(to: points[(i + 1) % points.count])
-                for (width, color) in [(22.0, kind.flesh), (12.0, kind.flesh.lighter), (4.5, Palette.ink)] {
+                let wide = min(22, box.width * 0.6)
+                for (width, color) in [(wide, kind.flesh), (wide * 0.55, kind.flesh.lighter), (4.5, Palette.ink)] {
                     color.setStroke()
                     face.lineWidth = width
                     face.stroke()
                 }
             }
         }
-        return SKSpriteNode(texture: SKTexture(image: image), size: whole)
     }
+
+    /// A blade went in here and not all the way through.
+    static func notch(long: CGFloat) -> SKSpriteNode { sprite("notch", width: 18, height: max(20, long)) }
 
     // MARK: Words
 
-    private static let scale: CGFloat = 2
+    nonisolated private static let scale: CGFloat = 2
 
-    static func font(_ size: CGFloat) -> UIFont {
+    nonisolated static func font(_ size: CGFloat) -> UIFont {
         let base = UIFont.systemFont(ofSize: size, weight: .heavy)
         return base.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? base
     }
 
-    /// A speech bubble in board units, one or two lines.
-    static func bubble(_ text: String) -> SKSpriteNode {
+    /// The words of a speech bubble.
+    nonisolated private static func speech(_ text: String) -> NSAttributedString {
         let style = NSMutableParagraphStyle()
         style.alignment = .center
         style.lineSpacing = -2
-        let words = NSAttributedString(
+        return NSAttributedString(
             string: text, attributes: [.font: font(34), .foregroundColor: Palette.ink, .paragraphStyle: style])
+    }
+
+    /// A speech bubble in board units, one or two lines, and how big it is.
+    static func bubble(_ text: String) -> (size: CGSize, draw: @Sendable () -> UIImage) {
+        let words = speech(text)
         let limit = CGSize(width: Bubble.mostWidth, height: 200)
         var size = words.boundingRect(with: limit, options: [.usesLineFragmentOrigin], context: nil).size
         if size.height > 50 {
@@ -127,9 +146,12 @@ enum Art {
             if other.height <= size.height { size = other }
         }
         let box = CGSize(width: ceil(size.width) + 44, height: ceil(size.height) + 22)
-        let image = UIGraphicsImageRenderer(
-            size: CGSize(width: box.width + 6, height: box.height + 6), format: .init(for: .init(displayScale: scale))
-        ).image { _ in
+        let whole = CGSize(width: box.width + 6, height: box.height + 6)
+        return (whole, { [size] in draw(text, size, box, whole) })
+    }
+
+    nonisolated private static func draw(_ text: String, _ size: CGSize, _ box: CGSize, _ whole: CGSize) -> UIImage {
+        UIGraphicsImageRenderer(size: whole, format: .init(for: .init(displayScale: scale))).image { _ in
             let shape = UIBezierPath(
                 roundedRect: CGRect(origin: CGPoint(x: 3, y: 3), size: box), cornerRadius: min(box.height / 2, 32))
             UIColor.white.setFill()
@@ -137,23 +159,21 @@ enum Art {
             Palette.ink.setStroke()
             shape.lineWidth = 4
             shape.stroke()
-            words.draw(
+            speech(text).draw(
                 with: CGRect(x: 3 + (box.width - size.width) / 2, y: 3 + (box.height - size.height) / 2, width: size.width + 1, height: size.height),
                 options: [.usesLineFragmentOrigin], context: nil)
         }
-        return SKSpriteNode(texture: SKTexture(image: image), size: CGSize(width: box.width + 6, height: box.height + 6))
     }
 
     /// Short words with a dark edge, such as points.
-    static func label(_ text: String, size: CGFloat, color: UIColor) -> SKTexture {
+    nonisolated static func label(_ text: String, size: CGFloat, color: UIColor) -> UIImage {
         let words = NSAttributedString(
             string: text,
             attributes: [.font: font(size), .foregroundColor: color, .strokeColor: Palette.ink, .strokeWidth: -7])
         let box = words.size()
-        let image = UIGraphicsImageRenderer(
+        return UIGraphicsImageRenderer(
             size: CGSize(width: ceil(box.width) + 8, height: ceil(box.height) + 4), format: .init(for: .init(displayScale: scale))
         ).image { _ in words.draw(at: CGPoint(x: 4, y: 2)) }
-        return SKTexture(image: image)
     }
 }
 
@@ -168,7 +188,19 @@ extension ToppingKind {
         case .onion: UIColor(hex: 0xF3D3E6)
         case .herbs: UIColor(hex: 0xA9DB83)
         case .pepper: UIColor(hex: 0xC8B39A)
-        default: UIColor(hex: 0xFFE3B0)
+        case .cucumber: UIColor(hex: 0xD3EDA6)
+        case .carrot: UIColor(hex: 0xFFB45E)
+        case .lotus: UIColor(hex: 0xF7E6CF)
+        case .okra: UIColor(hex: 0xD9EFA8)
+        case .taro: UIColor(hex: 0xE3F2C4)
+        case .tofu, .mushroom, .noodles: UIColor(hex: 0xFFF6E2)
+        case .lemongrass: UIColor(hex: 0xF0EBC0)
+        case .garlic: UIColor(hex: 0xFFF3D6)
+        case .shallot: UIColor(hex: 0xEBC3DA)
+        case .shrimp: UIColor(hex: 0xFFD3C2)
+        case .pineapple: UIColor(hex: 0xFFDF5E)
+        case .coconut: UIColor(hex: 0xFFFFFF)
+        case .sauce, .bowl, .chopsticks, .golden, .egg: UIColor(hex: 0xFFE3B0)
         }
     }
 }

@@ -19,10 +19,24 @@ typealias Saved = GameCore.Progress
         String(decoding: try JSONEncoder().encode(progress), as: UTF8.self)
     }
 
-    private func win(_ level: Int, run: UInt64 = .random(in: 1...UInt64.max), time: Double = 20, misses: Int = 3, score: Int = 500) -> Outcome {
+    private func win(_ level: Int, run: UInt64 = .random(in: 1...UInt64.max), time: Double = 20, misses: Int = 3, score: Int = 500, isServed: Bool = false) -> Outcome {
         var outcome = Outcome(run: run, level: level, record: Record(time: time, misses: misses, score: score))
         outcome.isWon = true
+        outcome.isServed = isServed
         return outcome
+    }
+
+    /// Every lesson comes once in the life of a player, also after a restart.
+    @Test(arguments: Guide.allCases) func aLessonIsNewOnlyOnce(guide: Guide) throws {
+        var progress = GameCore.Progress()
+        let answers = [progress.learn(guide), progress.learn(guide)]
+        #expect(answers == [true, false])
+        #expect(progress.seenGuides == [guide], "and the others are still to come")
+        var saved = try JSONDecoder().decode(GameCore.Progress.self, from: JSONEncoder().encode(progress))
+        let isNewAgain = saved.learn(guide)
+        #expect(!isNewAgain)
+        // The last build saved no lessons.
+        #expect(try JSONDecoder().decode(GameCore.Progress.self, from: Data(#"{"version":2}"#.utf8)).seenGuides.isEmpty)
     }
 
     @Test func finishingALevelOpensTheNext() {
@@ -91,11 +105,11 @@ typealias Saved = GameCore.Progress
 
     @Test func starsNeedAWinFewMissesAndPoints() {
         let level = Level.all[3]
-        #expect(level.stars(for: Record(time: 9, misses: 99, score: 0)) == [true, false, false])
-        #expect(level.stars(for: Record(time: 9, misses: level.missGoal, score: level.scoreGoal - 1)) == [true, true, false])
-        #expect(level.stars(for: Record(time: 9, misses: 99, score: level.scoreGoal)) == [true, false, true])
+        #expect(level.stars(score: 0, isServed: false) == [true, false, false])
+        #expect(level.stars(score: level.scoreGoal - 1, isServed: true) == [true, true, false])
+        #expect(level.stars(score: level.scoreGoal, isServed: false) == [true, false, true])
         var progress = Saved()
-        progress.finish(win(4, misses: 0, score: level.scoreGoal))
+        progress.finish(win(4, misses: 0, score: level.scoreGoal, isServed: true))
         progress.finish(win(4, misses: 99, score: 0))
         #expect(progress.stars[4] == 3, "a level keeps its most stars")
     }
@@ -105,7 +119,7 @@ typealias Saved = GameCore.Progress
         let level = Level.all[id - 1]
         func full(_ skill: AutoPlayer.Skill) -> Int {
             (0..<60).map { play(level, seed: $0, skill) }.count {
-                $0.isWon && $0.misses <= level.missGoal && $0.score >= level.scoreGoal
+                $0.isWon && $0.isServed && $0.score >= level.scoreGoal
             }
         }
         #expect(full(.expert) >= 15, "level \(id)")

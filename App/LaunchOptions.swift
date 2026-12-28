@@ -13,6 +13,11 @@ struct LaunchOptions {
     var loses = false
     /// Slows the game down so a screenshot can catch a moment.
     var timeScale = 1.0
+    /// Stops the game a moment after this happened: "parry", "beaten", "slices",
+    /// "taunt", "dodge", "foods".
+    var freeze: String?
+    /// The lessons come also while the simulated player plays.
+    var guides = true
     /// Leaves the cut fish on screen without the result card.
     var hidesResult = false
     /// Measures frame times and memory.
@@ -32,6 +37,38 @@ struct LaunchOptions {
     /// Starts with this many losses in a row on the opened level.
     var losses = 0
 
+    /// Lays the game out in a window of this size, and later in the next one.
+    var sizes: [Vec] = []
+    /// Seconds between two sizes.
+    var sizeWait = 6.0
+    /// A fold "across" the screen or "down" its middle.
+    var fold: String?
+
+    /// Only a clumsy player chops into the little knife.
+    var isClumsy: Bool { freeze == "parry" }
+
+    /// Whether this is what the picture should show.
+    func wants(_ event: GameEvent, in game: Game) -> Bool {
+        switch (freeze, event) {
+        // Not while the first hint still covers the board.
+        case ("dodge", .dodged): game.elapsed > 2.5
+        case ("foods", .toppingCame): game.elapsed > 3 && game.toppings.count >= 3 && game.chops <= 12 && game.feasts.isEmpty
+        case ("slices", .pieceGone(let piece, let parts)): parts.count > 1 && isNeat(piece, in: game)
+        case ("taunt", .teased(let id, _, _, _)):
+            game.elapsed > 3 && game.feasts.isEmpty && !game.isOver && game.fish.contains { $0.id == id && !$0.isCut }
+        case ("parry", .parried), ("beaten", .trickBeaten): true
+        case ("parry", _), ("beaten", _), ("dodge", _), ("foods", _), ("slices", _), ("taunt", _): false
+        default: true
+        }
+    }
+
+    /// Five slices or more of a fish that lies straight in the middle.
+    private func isNeat(_ piece: Piece, in game: Game) -> Bool {
+        guard game.elapsed > 3, let fish = game.fish.first(where: { $0.id == piece.stuff.fish }) else { return false }
+        return game.pieces.count { $0.stuff.fish == fish.id } >= 5 && abs(fish.angle) < 0.3
+            && abs(fish.position.x - Board.width / 2) < 200 && abs(fish.position.y - 200) < 70
+    }
+
     static let current: LaunchOptions = {
         var options = LaunchOptions()
         #if DEBUG
@@ -48,9 +85,18 @@ struct LaunchOptions {
             options.knife = defaults.string(forKey: "demoKnife").flatMap(KnifeStyle.init)
             options.chops = defaults.integer(forKey: "demoChops")
             options.losses = defaults.integer(forKey: "demoLosses")
+            options.sizes = (defaults.string(forKey: "demoSizes") ?? "").split(separator: ",").compactMap {
+                let sides = $0.split(separator: "x").compactMap { Double($0) }
+                return sides.count == 2 ? Vec(sides[0], sides[1]) : nil
+            }
+            let wait = defaults.double(forKey: "demoSizeWait")
+            options.sizeWait = wait > 0 ? wait : 6
+            options.freeze = defaults.string(forKey: "demoFreeze")
+            options.fold = defaults.string(forKey: "demoFold")
             options.isHard = arguments.contains("--demo-hard")
             options.loses = arguments.contains("--demo-lose")
             options.autoPlay = options.loses || arguments.contains("--demo-auto")
+            options.guides = !options.autoPlay || arguments.contains("--demo-guides")
             options.hidesResult = arguments.contains("--demo-hide-result")
             options.measures = arguments.contains("--demo-measure")
             options.fresh = arguments.contains("--demo-fresh")

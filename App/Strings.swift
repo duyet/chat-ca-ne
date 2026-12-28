@@ -34,7 +34,7 @@ final class Strings {
 
     private(set) var language: Language
     @ObservationIgnored fileprivate var bundle: Bundle
-    @ObservationIgnored fileprivate(set) var locale: Locale
+    fileprivate(set) var locale: Locale
 
     private init() {
         // iOS picked it from the phone's languages, or from the language set for
@@ -87,5 +87,13 @@ extension Double {
     @MainActor var tenths: String {
         _ = Strings.shared.language
         return formatted(.number.precision(.fractionLength(1)).locale(Strings.shared.locale))
+    }
+}
+
+extension Int {
+    /// "1.250" or "1,250".
+    @MainActor var grouped: String {
+        _ = Strings.shared.language
+        return formatted(.number.locale(Strings.shared.locale))
     }
 }

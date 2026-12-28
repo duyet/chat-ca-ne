@@ -41,7 +41,9 @@ public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
             kit.aim = grow(1.08, 1.18)
             kit.strength = grow(1.4, 2)
             kit.breaks = true
+            kit.blade = 66
         case .vang:
+            kit.blade = 53
             kit.fallTime = grow(0.075, 0.066)
             kit.recoverTime = grow(0.155, 0.135)
             kit.aim = grow(0.94, 1.0)
@@ -226,6 +228,8 @@ public struct Cook: Codable, Equatable, Sendable {
 public struct Dish: Hashable, Codable, Sendable {
     public enum Flavour: String, CaseIterable, Codable, Sendable {
         case plain, hot, sour, fresh, rich
+        /// Only for some fish, see `Dish.special`.
+        case crisp, noodle
     }
 
     public var kind: FishKind
@@ -245,21 +249,22 @@ public struct Dish: Hashable, Codable, Sendable {
         self.init(kind: kind, flavour: flavour)
     }
 
-    public static let all = FishKind.allCases.flatMap { kind in Flavour.allCases.map { Dish(kind: kind, flavour: $0) } }
+    /// Only fish that meet the food for it: the album has no page that cannot be filled.
+    static let special = [
+        Dish(kind: .ro, flavour: .crisp), Dish(kind: .loc, flavour: .crisp), Dish(kind: .chep, flavour: .crisp),
+        Dish(kind: .tre, flavour: .noodle), Dish(kind: .chep, flavour: .noodle), Dish(kind: .ho, flavour: .noodle),
+    ]
+    public static let all = FishKind.allCases.flatMap { kind in
+        Flavour.allCases.map { Dish(kind: kind, flavour: $0) }.filter { ![.crisp, .noodle].contains($0.flavour) || special.contains($0) }
+    }
 
     /// The last fish of the level, with the taste of what was chopped most.
     public static func cooked(from kind: FishKind, with toppings: [ToppingKind: Int]) -> Dish {
         var tastes: [Flavour: Int] = [:]
         for (topping, count) in toppings {
-            switch topping {
-            case .chilli, .pepper: tastes[.hot, default: 0] += count
-            case .lime, .ice, .tomato: tastes[.sour, default: 0] += count
-            case .herbs, .onion: tastes[.fresh, default: 0] += count
-            case .sauce, .golden: tastes[.rich, default: 0] += count
-            case .bowl, .chopsticks: break
-            }
+            if let taste = topping.traits.flavour { tastes[taste, default: 0] += count }
         }
-        let best = Flavour.allCases.filter { tastes[$0] != nil }.max { tastes[$0]! < tastes[$1]! }
+        let best = Flavour.allCases.filter { tastes[$0] != nil && all.contains(Dish(kind: kind, flavour: $0)) }.max { tastes[$0]! < tastes[$1]! }
         return Dish(kind: kind, flavour: best ?? .plain)
     }
 }

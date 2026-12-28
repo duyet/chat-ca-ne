@@ -50,6 +50,10 @@ extension Game {
     @discardableResult
     mutating func land(_ point: Vec) -> [GameEvent] { land(Chop(at: point)) }
 
+    /// Waits until the slicing is over.
+    @discardableResult
+    mutating func dine() -> [GameEvent] { run { game, _ in game.feasts.isEmpty } }
+
     /// Lays a fish down dizzy, turned by `angle`.
     mutating func lay(_ i: Int = 0, at place: Vec, angle: Double = 0, window: Double = 3) {
         fish[i].position = place
@@ -168,7 +172,7 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
         var game = board(kinds.first { $0.1 == kind }!.0)
         game.daze()
         game.rest(0.2)
-        let events = game.land(game.fish[0].position)
+        let events = game.land(game.fish[0].position) + game.dine()
         #expect(events.hits == 1 && events.contains(.won) && game.isWon)
         #expect(game.misses == 1, "only the chop that scared it")
     }
@@ -213,7 +217,8 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
         var game = Game(level: Level.all[id - 1], seed: 5, assisted: true)
         var rng = SeededRandom(seed: 6)
         while game.elapsed < 40, !game.isOver {
-            if game.knife.state == .ready, rng.chance(0.02) {
+            // Without a chop left, the knife only waits for the end.
+            if game.knife.state == .ready, game.chopsLeft != 0, rng.chance(0.02) {
                 let point = Vec(.random(in: 0...1000, using: &rng), .random(in: 0...460, using: &rng))
                 game.chop(at: point)
                 let events = game.step(tick)
@@ -236,18 +241,19 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
     @Test func theNextFishComesAndTheWinNeedsAllOfThem() {
         var game = board("r r")
         game.daze()
-        #expect(!game.land(game.fish[0].position).contains(.won))
+        #expect(!(game.land(game.fish[0].position) + game.dine()).contains(.won))
         let events = game.run { $1.contains(.entered(fish: 1)) }
         #expect(!events.contains(.won))
         game.run { game, _ in game.fish[1].phase == .alert }
         game.daze(1)
-        #expect(game.land(game.fish[1].position).contains(.won))
+        #expect((game.land(game.fish[1].position) + game.dine()).contains(.won))
     }
 
     @Test func nothingHappensAfterTheWin() {
         var game = board("r")
         game.daze()
         game.land(game.fish[0].position)
+        game.dine()
         let (time, score) = (game.elapsed, game.score)
         game.chop(at: Vec(10, 10))
         for _ in 0..<200 {
@@ -276,7 +282,7 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
         for _ in 0..<5 { game.land(Vec(20, 20)) }
         #expect(game.chopsLeft == 1)
         game.lay(at: Vec(600, 230))
-        #expect(game.land(Vec(600, 230)).contains(.won))
+        #expect((game.land(Vec(600, 230)) + game.dine()).contains(.won))
     }
 
     @Test func theHelpGrowsWithMissesAndHasACap() {
@@ -325,6 +331,8 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
         for (easy, hard) in zip(Level.all.dropLast(), Level.all.dropLast().dropFirst()) {
             #expect(easy.window >= hard.window)
         }
+        // Quicker than this is no game for people.
+        #expect((Level.all + Level.hidden).allSatisfy { $0.window >= 0.36 })
         #expect(Level.all.prefix(2).allSatisfy { $0.smart == 0 && $0.chopLimit == 0 })
         #expect(Level.all.suffix(4).allSatisfy { $0.smart >= 0.8 })
     }
@@ -333,19 +341,25 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
     @Test func newThingsComeOneAtATime() {
         var techniques: Set<Technique> = []
         var toppings: Set<ToppingKind> = [.tomato, .golden]
-        for level in Level.all {
+        for level in Level.all + Level.hidden {
             if let new = level.teaches { check(techniques.insert(new).inserted) }
             let fresh = Set(level.toppings).subtracting(toppings)
             #expect(fresh.count <= 1, "level \(level.id) brings \(fresh)")
             toppings.formUnion(fresh)
         }
         #expect(techniques.count == Technique.allCases.count)
+        // Hard mode comes after the normal level, with one extra at most.
+        for level in Level.all {
+            let fresh = Set(level.hardToppings).subtracting(toppings)
+            #expect(fresh.count == level.hardToppings.count && fresh.count <= 1)
+            toppings.formUnion(fresh)
+        }
         #expect(toppings == Set(ToppingKind.allCases))
     }
 
     @Test(arguments: Technique.allCases) func thePracticeBoardNeverEnds(technique: Technique) {
         var game = Game(level: .practice(technique), seed: 2)
-        var player = AutoPlayer(seed: 2, skill: technique == .corner ? .only(.corner) : .expert)
+        var player = AutoPlayer(seed: 2, skill: [.corner, .slice].contains(technique) ? .only(technique) : .expert)
         while game.elapsed < 70 {
             player.act(on: &game)
             _ = game.step(tick)

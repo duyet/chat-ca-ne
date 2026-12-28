@@ -26,63 +26,116 @@ public enum ToppingKind: String, CaseIterable, Codable, Sendable {
     /// Only tasty.
     case tomato
 
-    public var isSolid: Bool { self == .bowl || self == .chopsticks }
+    // Only tasty, each in its own way.
+    /// Rolls away from a blade beside it, and so do its slices.
+    case cucumber
+    /// Hard: one plain chop only gets stuck in it.
+    case carrot
+    /// Hard too, and every further slice pays.
+    case lotus
+    /// Slimy: slides go far, but a fish needs longer to get up.
+    case okra
+    /// The stem of elephant ear, a sponge: it soaks up every mess.
+    case taro
+    /// A sliding fish mashes it.
+    case tofu
+    /// Its scent shows where fish will land.
+    case lemongrass
+    /// Fish keep away from the smell.
+    case garlic
+    /// A few tears and a step of combo.
+    case shallot
+    /// The other one to leave alone.
+    case egg
+    /// Gives a chop back.
+    case mushroom
+    /// Still alive: it jumps when a blade lands beside it.
+    case shrimp
+    /// A fish that lands in them is tangled up.
+    case noodles
+    /// Spiky. A heavy chop opens it, and a fish comes to lick.
+    case pineapple
+    /// Takes two heavy chops. The cold water slows the fish.
+    case coconut
+
+    /// How it takes a blade.
+    enum Grip: Sendable {
+        case soft
+        /// The first plain chop gets stuck, the second goes through.
+        case firm
+        /// Stops the blade, and a sliding fish. Only a heavy chop breaks it.
+        case solid
+    }
+
+    struct Traits: Sendable {
+        var halfWidth = 34.0
+        var halfHeight = 30.0
+        /// Points for chopping it.
+        var points = 20
+        /// Seconds an effect lasts.
+        var lasts = 0.0
+        var grip = Grip.soft
+        var flavour: Dish.Flavour?
+        /// 1 is a slice that lies flat. Less rolls further.
+        var drag = 1.0
+    }
+
+    var traits: Traits {
+        switch self {
+        case .chilli: .init(points: 30, lasts: 5, flavour: .hot)
+        case .lime: .init(lasts: 3, flavour: .sour)
+        case .ice: .init(lasts: 4.5, flavour: .sour)
+        case .onion: .init(lasts: 4, flavour: .fresh)
+        case .sauce: .init(halfWidth: 30, halfHeight: 44, points: 0, lasts: 7, flavour: .rich)
+        case .herbs: .init(points: 30, flavour: .fresh)
+        case .pepper: .init(flavour: .hot)
+        case .bowl: .init(halfWidth: 62, halfHeight: 46, points: 0, grip: .solid)
+        case .chopsticks: .init(halfWidth: 85, halfHeight: 16, points: 0, grip: .solid)
+        case .golden: .init(halfWidth: 26, halfHeight: 26, points: 150, flavour: .rich)
+        case .tomato: .init(halfWidth: 38, halfHeight: 36, flavour: .sour)
+        case .cucumber: .init(halfWidth: 74, halfHeight: 20, points: 30, flavour: .crisp, drag: 0.4)
+        case .carrot: .init(halfWidth: 66, halfHeight: 20, points: 40, grip: .firm, flavour: .crisp, drag: 0.6)
+        case .lotus: .init(halfWidth: 60, halfHeight: 27, points: 30, grip: .firm, flavour: .crisp)
+        case .okra: .init(halfWidth: 48, halfHeight: 16, lasts: 5, flavour: .rich)
+        case .taro: .init(halfWidth: 78, halfHeight: 18, flavour: .sour)
+        case .tofu: .init(halfWidth: 44, halfHeight: 34, points: 50, flavour: .rich)
+        case .lemongrass: .init(halfWidth: 86, halfHeight: 13, lasts: 7, grip: .firm, flavour: .hot)
+        case .garlic: .init(halfWidth: 30, halfHeight: 30, flavour: .hot)
+        case .shallot: .init(halfWidth: 26, halfHeight: 26, points: 40, lasts: 1.6, flavour: .fresh)
+        case .egg: .init(halfWidth: 32, halfHeight: 25, points: 0, lasts: 3.5, flavour: .rich)
+        case .mushroom: .init(halfWidth: 36, halfHeight: 32, flavour: .rich)
+        case .shrimp: .init(halfWidth: 38, halfHeight: 26, points: 70, flavour: .rich)
+        case .noodles: .init(halfWidth: 56, halfHeight: 34, flavour: .noodle)
+        case .pineapple: .init(halfWidth: 64, halfHeight: 44, points: 60, grip: .solid, flavour: .sour)
+        case .coconut: .init(halfWidth: 52, halfHeight: 50, points: 60, lasts: 6, grip: .solid, flavour: .rich)
+        }
+    }
+
+    public var halfWidth: Double { traits.halfWidth }
+    public var halfHeight: Double { traits.halfHeight }
+    public var lasts: Double { traits.lasts }
+    public var isSolid: Bool { traits.grip == .solid }
 
     /// Better left alone. The picture carries a warning.
-    public var isTrap: Bool { self == .sauce }
+    public var isTrap: Bool { self == .sauce || self == .egg }
 
-    /// Falls into pieces that stay on the board. A jar and a lost scale do not.
-    public var makesPieces: Bool { !isSolid && self != .sauce && self != .golden }
+    /// Something to eat, that falls into pieces which stay on the board.
+    public var makesPieces: Bool {
+        switch self {
+        case .bowl, .chopsticks, .sauce, .egg, .golden: false
+        default: true
+        }
+    }
+
+    /// Big enough for a fish to hide behind.
+    var isShelter: Bool { isSolid && self != .chopsticks }
 
     /// The edge of the picture around its centre.
     var outline: [Vec] {
-        (0..<16).map { i in
+        let (w, h) = (halfWidth, halfHeight)
+        return (0..<16).map { i in
             let angle = Double(i) / 16 * 2 * .pi
-            return Vec(cos(angle) * halfWidth, sin(angle) * halfHeight)
-        }
-    }
-
-    public var halfWidth: Double {
-        switch self {
-        case .bowl: 62
-        case .chopsticks: 85
-        case .sauce: 30
-        case .golden: 26
-        case .tomato: 38
-        default: 34
-        }
-    }
-
-    public var halfHeight: Double {
-        switch self {
-        case .bowl: 46
-        case .chopsticks: 16
-        case .sauce: 44
-        case .golden: 26
-        case .tomato: 36
-        default: 30
-        }
-    }
-
-    /// Points for chopping it.
-    var points: Int {
-        switch self {
-        case .golden: 150
-        case .herbs, .chilli: 30
-        case .lime, .ice, .onion, .pepper, .tomato: 20
-        case .sauce, .bowl, .chopsticks: 0
-        }
-    }
-
-    /// Seconds an effect lasts.
-    public var lasts: Double {
-        switch self {
-        case .chilli: 5
-        case .lime: 3
-        case .ice: 4.5
-        case .onion: 4
-        case .sauce: 7
-        default: 0
+            return Vec(cos(angle) * w, sin(angle) * h)
         }
     }
 }
@@ -94,6 +147,10 @@ public struct Topping: Identifiable, Equatable, Sendable {
     /// Where a moving bowl swings around.
     var home: Vec
     public internal(set) var age = 0.0
+    /// A chop is in it already: the next one goes through.
+    public internal(set) var isNotched = false
+    /// It rolls or jumps.
+    public internal(set) var velocity = Vec.zero
 
     /// Seconds a golden scale stays.
     static let goldenStay = 5.0
@@ -101,33 +158,28 @@ public struct Topping: Identifiable, Equatable, Sendable {
 
     /// Points for toppings stop after this many, or waiting would pay.
     static let mostPaid = 12
+    /// Chops that mushrooms give back in one game, at most.
+    static let mostGiven = 2
+
+    init(id: Int, kind: ToppingKind, position: Vec, home: Vec) {
+        self.id = id
+        self.kind = kind
+        self.position = position
+        self.home = home
+    }
 
     func isTouched(by chop: Chop) -> Bool { Shape.isCut(kind.outline, at: position, by: chop) }
-}
 
-/// A part of a chopped topping. It can be chopped again.
-public struct Piece: Identifiable, Equatable, Sendable {
-    public let id: Int
-    public let kind: ToppingKind
-    /// Its edge, measured from the centre of the whole topping.
-    public let outline: [Vec]
-    /// The side where the last blade went through: two of the outline's points.
-    public let face: (Vec, Vec)
-    /// Where the centre of the whole topping would be.
-    public internal(set) var position: Vec
-
-    /// More pieces than this and the oldest is swept away.
-    static let most = 24
-    /// Smaller than this share of the whole, it is a crumb and stays as it is.
-    static let crumb = 0.06
-
-    public static func == (a: Piece, b: Piece) -> Bool { a.id == b.id && a.position == b.position }
-
-    /// The middle of the piece on the board.
-    public var middle: Vec { position + outline.reduce(.zero, +) * (1 / Double(outline.count)) }
-    public var area: Double { Shape.area(outline) }
-    /// 1 is the whole topping.
-    public var share: Double { area / Shape.area(kind.outline) }
+    /// Rolls on and slows down. It stays on the board.
+    mutating func roll(_ dt: Double) {
+        guard velocity != .zero else { return }
+        position = Vec(
+            (kind.halfWidth...(Board.width - kind.halfWidth)).clamp(position.x + velocity.x * dt),
+            (kind.halfHeight...(Board.height - kind.halfHeight)).clamp(position.y + velocity.y * dt))
+        let speed = velocity.length
+        let slower = speed - 900 * dt
+        velocity = slower > 0 ? velocity * (slower / speed) : .zero
+    }
 }
 
 /// Cutting convex shapes with a straight blade.
@@ -196,6 +248,8 @@ public struct Effects: Equatable, Sendable {
     public internal(set) var spill = 0.0
     public internal(set) var tears = 0.0
     public internal(set) var juice = 0.0
+    public internal(set) var slime = 0.0
+    public internal(set) var scent = 0.0
     /// Where the lime squirted.
     public internal(set) var juiceSpot = Vec.zero
 
@@ -205,7 +259,14 @@ public struct Effects: Equatable, Sendable {
         spill = max(0, spill - dt)
         tears = max(0, tears - dt)
         juice = max(0, juice - dt)
+        slime = max(0, slime - dt)
+        scent = max(0, scent - dt)
     }
+
+    /// A sponge soaks up what lies on the board and hangs in the air.
+    mutating func soak() { (spill, juice, tears, slime) = (0, 0, 0, 0) }
+
+    var isSlippery: Bool { spill > 0 || slime > 0 }
 
     var speed: Double { (wild > 0 ? 1.22 : 1) * (cold > 0 ? 0.72 : 1) }
 }

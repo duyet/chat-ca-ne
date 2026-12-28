@@ -56,8 +56,13 @@ public struct Level: Identifiable, Sendable {
     public var teaches: Technique?
     /// Never ends: the practice board.
     public var isPractice = false
-    /// Misses allowed for the second star.
-    public var missGoal = 0
+    /// What only comes in hard mode.
+    public var hardToppings: [ToppingKind] = []
+    /// The tricks that may come here, and the one that comes here first.
+    public var tricks: [Trick] = []
+    var debut: Trick?
+    /// What the customer wants, for the second star.
+    public var order = Order.misses(0)
     /// Points for the third star.
     public var scoreGoal = 0
     /// Chops allowed. 0 is no limit: the first two levels only teach.
@@ -85,10 +90,8 @@ public struct Level: Identifiable, Sendable {
         return window + min(Level.mostHelp, Level.helpStep * Double(max(0, streak - Level.missesBeforeHelp + 1)))
     }
 
-    /// What a run earned: winning, few misses, and points.
-    public func stars(for record: Record) -> [Bool] {
-        [true, record.misses <= missGoal, record.score >= scoreGoal]
-    }
+    /// What a run earned: winning, the customer's order, and points.
+    public func stars(score: Int, isServed: Bool) -> [Bool] { [true, isServed, score >= scoreGoal] }
 
     public func tolerance(for kind: FishKind) -> Double { kind.middleTolerance * aimHelp }
 
@@ -155,7 +158,8 @@ public struct Level: Identifiable, Sendable {
             $0.aimHelp = 1.1
             $0.smart = 0.3
             $0.moves = [.dive, .dart, .vault]
-            $0.toppings = [.tomato, .herbs]
+            $0.toppings = [.tomato, .herbs, .cucumber]
+            $0.hardToppings = [.shallot]
         },
         // River: cá lóc slides.
         Level(5, .river, "l l l l") {
@@ -164,6 +168,8 @@ public struct Level: Identifiable, Sendable {
             $0.smart = 0.3
             $0.moves = [.dive]
             $0.teaches = .feint
+            $0.tricks = [.parry]
+            $0.debut = .parry
         },
         Level(6, .river, "l l l2 l l") {
             $0.window = 0.58
@@ -179,6 +185,7 @@ public struct Level: Identifiable, Sendable {
             $0.smart = 0.4
             $0.moves = [.skid, .hide]
             $0.toppings = [.tomato, .bowl]
+            $0.hardToppings = [.okra]
             $0.teaches = .heavy
         },
         Level(8, .river, "l r l2 r l r l2 r") {
@@ -187,7 +194,8 @@ public struct Level: Identifiable, Sendable {
             $0.aimHelp = 1.1
             $0.smart = 0.45
             $0.moves = [.skid, .hide, .bounce, .dive]
-            $0.toppings = [.tomato, .bowl, .herbs, .sauce]
+            $0.toppings = [.cucumber, .bowl, .sauce, .taro]
+            $0.tricks = [.parry]
         },
         // Stall: cá trê hops twice.
         Level(9, .stall, "t t t t2 t") {
@@ -196,20 +204,23 @@ public struct Level: Identifiable, Sendable {
             $0.smart = 0.45
             $0.moves = [.chain]
             $0.teaches = .double
+            $0.toppings = [.noodles]
         },
         Level(10, .stall, "t t t2 t t t2") {
             $0.window = 0.48
             $0.smart = 0.5
             $0.moves = [.chain, .skid]
             $0.steamy = true
-            $0.toppings = [.tomato, .pepper]
+            $0.toppings = [.tomato, .pepper, .noodles]
+            $0.tricks = [.parry]
         },
         Level(11, .stall, "t t2 t t t2 t") {
             $0.window = 0.48
             $0.smart = 0.55
             $0.moves = [.chain, .skid, .dart]
             $0.lure = 0.4
-            $0.toppings = [.tomato, .chilli]
+            $0.toppings = [.tomato, .chilli, .noodles]
+            $0.hardToppings = [.lemongrass]
         },
         Level(12, .stall, "t r t2 r t r2 t r t") {
             $0.atOnce = 2
@@ -218,6 +229,7 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.chain, .dart, .dive, .grab]
             $0.lure = 0.15
             $0.toppings = [.tomato, .lime, .pepper, .chilli]
+            $0.tricks = [.parry]
         },
         // Tết: cá chép shows off and lies at a slant.
         Level(13, .tet, "c c c2 c c c") {
@@ -225,13 +237,15 @@ public struct Level: Identifiable, Sendable {
             $0.smart = 0.55
             $0.moves = [.spin]
             $0.teaches = .angled
+            $0.toppings = [.carrot, .tomato]
         },
         Level(14, .tet, "c c2 c c c2 c c") {
             $0.window = 0.46
             $0.smart = 0.65
             $0.moves = [.spin, .vault]
             $0.bluff = 0.45
-            $0.toppings = [.tomato, .ice]
+            $0.toppings = [.carrot, .ice]
+            $0.hardToppings = [.lotus]
         },
         Level(15, .tet, "c c2 c c2 c c2 c") {
             $0.aimHelp = 0.95
@@ -241,6 +255,7 @@ public struct Level: Identifiable, Sendable {
             $0.bluff = 0.2
             $0.toppings = [.tomato, .chopsticks, .ice]
             $0.teaches = .corner
+            $0.tricks = [.parry]
         },
         Level(16, .tet, "c l c l2 c l c2 l c") {
             $0.atOnce = 2
@@ -250,7 +265,7 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.spin, .roll, .dart, .skid, .hide, .dive]
             $0.bluff = 0.2
             $0.lure = 0.1
-            $0.toppings = [.tomato, .bowl, .ice, .pepper]
+            $0.toppings = [.carrot, .bowl, .ice, .shrimp]
             $0.movingBowl = true
         },
         // Restaurant: everybody, and the boss.
@@ -262,7 +277,8 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.dive, .dart, .vault, .chain, .bounce, .skid, .roll]
             $0.bluff = 0.2
             $0.lure = 0.1
-            $0.toppings = [.tomato, .onion, .sauce, .herbs]
+            $0.toppings = [.cucumber, .onion, .sauce, .herbs]
+            $0.hardToppings = [.egg]
             $0.speed = 1.05
             $0.teaches = .slice
         },
@@ -274,8 +290,9 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.spin, .roll, .chain, .vault, .hide, .dart, .grab]
             $0.bluff = 0.2
             $0.lure = 0.2
-            $0.toppings = [.tomato, .bowl, .pepper, .lime, .chilli]
+            $0.toppings = [.shrimp, .bowl, .pepper, .garlic, .noodles]
             $0.speed = 1.05
+            $0.tricks = [.parry]
         },
         Level(19, .restaurant, "r t l c r t2 l c2 r l t c") {
             $0.atOnce = 3
@@ -285,22 +302,23 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.dive, .dart, .vault, .spin, .roll, .chain, .skid, .bounce, .grab]
             $0.bluff = 0.2
             $0.lure = 0.15
-            $0.toppings = [.tomato, .chilli, .onion, .ice, .sauce, .herbs]
+            $0.toppings = [.tofu, .chilli, .onion, .garlic, .sauce, .shrimp]
             $0.speed = 1.05
+            $0.tricks = [.parry]
         },
         Level(20, .restaurant, "h6 r r l r t r l") {
             $0.aimHelp = 0.95
             $0.atOnce = 2
             $0.moves = [.dive, .dart, .vault, .skid, .chain]
-            $0.window = 0.44
+            $0.window = 0.42
             $0.smart = 0.95
-            $0.toppings = [.tomato, .herbs, .bowl, .chilli, .pepper]
+            $0.toppings = [.coconut, .herbs, .chilli, .pepper, .noodles]
             $0.bluff = 0.15
         },
     ].map { level in
         var level = level
         let goals = goals[level.id - 1]
-        level.missGoal = goals.misses
+        level.order = goals.order
         level.scoreGoal = goals.score
         level.chopLimit = goals.chops
         level.hardLimit = goals.hard
@@ -308,11 +326,11 @@ public struct Level: Identifiable, Sendable {
     }
 
     /// Set from the simulated players in BalanceTests.
-    private static let goals: [(misses: Int, score: Int, chops: Int, hard: Int)] = [
-        (3, 380, 0, 4), (3, 600, 0, 5), (4, 1000, 20, 6), (5, 1700, 18, 8),
-        (3, 850, 12, 6), (4, 1450, 12, 9), (4, 1450, 12, 9), (6, 2400, 15, 13),
-        (5, 1300, 11, 10), (6, 1800, 13, 13), (8, 1800, 15, 14), (8, 3000, 19, 15),
-        (6, 1700, 13, 10), (7, 2200, 14, 11), (8, 2300, 16, 13), (10, 2700, 20, 15),
-        (11, 3000, 23, 17), (12, 3200, 25, 18), (13, 3800, 27, 19), (12, 3600, 24, 20),
+    private static let goals: [(order: Order, score: Int, chops: Int, hard: Int)] = [
+        (.misses(3), 700, 0, 3), (.slices(5), 1100, 0, 5), (.cut(.herbs, 1), 1800, 18, 6), (.cut(.cucumber, 1), 2900, 11, 9),
+        (.chops(7), 1550, 9, 6), (.avoid(.sauce), 2400, 9, 8), (.neat(4), 2200, 10, 8), (.cut(.taro, 1), 3700, 14, 13),
+        (.time(20), 2200, 10, 10), (.slices(6), 3200, 12, 11), (.cut(.chilli, 2), 3500, 13, 12), (.avoid(.lime), 5000, 16, 15),
+        (.neat(6), 3000, 11, 10), (.chops(11), 3800, 13, 12), (.time(30), 3800, 14, 13), (.cut(.shrimp, 1), 4800, 19, 18),
+        (.neat(8), 5100, 20, 19), (.avoid(.garlic), 5200, 21, 20), (.cut(.tofu, 1), 6600, 25, 24), (.time(30), 5700, 20, 18),
     ]
 }

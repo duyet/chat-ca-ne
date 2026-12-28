@@ -1,6 +1,6 @@
 # Cá Lóc Lì Đòn
 
-An iPhone game: a knife chops, the fish dodges.
+A game for iPhone and iPad: a knife chops, the fish dodges.
 
 All art and all sounds are made by code in this repo. The game has no
 ads, accounts, purchases or network use.
@@ -12,6 +12,13 @@ ads, accounts, purchases or network use.
   the blade or cuts along the way.
 - A fish always dodges the first chop. Its eyes and body point where it will go.
 - When it lands it is dizzy for a moment. Chop the middle line of its body then.
+- A fish that was hit lies still for a moment. Every chop then cuts it once
+  more where the blade lands, and even slices earn more.
+- Each customer has an order: a number of slices, no touched chili, a fast hand.
+  The orders give the stars.
+- Fifteen kinds of food lie on the board. Each one is cut, rolls, spills or
+  stops the blade in its own way, and only a chop that lands on it cuts it.
+- Now and then a fish pulls out a little knife of its own.
 - Twenty levels in five places, each once more in hard mode. The fish learn,
   bluff and talk back.
 - Chopping earns fish scales and experience, for better knives and small skills.
