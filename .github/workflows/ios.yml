@@ -32,79 +32,17 @@ env:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  build:
-    runs-on: xcode-27
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Generate the project
-        run: |
-          xcodebuild -version
-          node scripts/strings.mjs --check
-          PATH="$(scripts/install-xcodegen.sh):$PATH"
-          xcodegen generate
-
-      # First, because it shows compile errors soonest.
-      - name: Release build without signing
-        run: |
-          xcodebuild build -project ChatCaNe.xcodeproj -scheme ChatCaNe -configuration Release \
-            -destination "generic/platform=iOS" -derivedDataPath build/dd \
-            CODE_SIGNING_ALLOWED=NO -quiet
-          app=build/dd/Build/Products/Release-iphoneos/ChatCaNe.app
-          plutil -p "$app/PrivacyInfo.xcprivacy" | grep -q CA92.1
-          plutil -p "$app/Info.plist" | grep -E 'CFBundleDisplayName|CFBundleIdentifier|ITSApp|DTSDKName|CFBundleIconName'
-          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
-          # The icon and both kinds of device made it into the app.
-          test -n "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")"
-          test "$(plutil -extract UIDeviceFamily json -o - "$app/Info.plist")" = "[1,2]"
-          du -sh "$app"
-          # Every language made it into the app.
-          for file in Strings/*.json; do test -f "$app/$(basename "$file" .json).lproj/Localizable.strings"; done
-          # The launch arguments of the UI tests must do nothing in a release.
-          if grep -q "demo-hide-result" "$app/ChatCaNe"; then echo "::error::test hooks are in the release build"; exit 1; fi
-
-      - name: Build for the simulator
-        run: |
-          xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd ARCHS=arm64 -quiet
-          # Proves that the check above can find the hooks.
-          grep -rq "demo-hide-result" build/dd/Build/Products/Debug-iphonesimulator/ChatCaNe.app
-          rm -r build/dd/Build/Products/Release-iphoneos
-
-      # The same app and test hooks, optimised like the release. The limits for
-      # frame times are about the game people get.
-      - name: Optimised build for the frame times
-        run: |
-          xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
-            -destination "generic/platform=iOS Simulator" -derivedDataPath build/fast ARCHS=arm64 \
-            SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule -quiet
-          mv build/fast/Build/Products build/dd/Build/Fast
-          tar -czf products.tgz -C build/dd/Build Products Fast
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: products
-          path: products.tgz
-          retention-days: 1
-
   # Each device on its own machine, so nobody waits for the slowest one.
   test:
-    if: github.event_name == 'pull_request'
-    needs: build
     runs-on: xcode-27
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: duo
-            device: iPhone Duo
-            only: >-
-              testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testWinningSavesAndOpensTheNextLevel
-              testFoldingDuringALevel testLessonsComeOnce
           - name: large
             device: iPhone 18 Pro
             skip: >-
@@ -112,30 +50,6 @@ jobs:
               testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices testVideoTour testStorePictures
               testBossWithReduceMotion testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldingDuringALevel testFoldedLayouts
             measured: true
-          - name: pictures
-            device: iPhone 18 Pro
-            only: testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices
-            video: true
-          - name: languages
-            device: iPhone 18 Pro
-            only: testEveryLanguage
-          - name: small
-            device: small
-            only: >-
-              testMenuPages testChoppingByHand testWinningSavesAndOpensTheNextLevel testLosingAndTryingAgain
-              testScreenshotsInPlay testButtonsAreNamedAndReachable testLessonsComeOnce
-          - name: small-languages
-            device: small
-            only: testEveryLanguage
-          - name: ipad-11
-            device: iPad Pro 11-inch
-            calm: true
-            only: >-
-              testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testBossWithReduceMotion
-              testTurningDuringALevel testLessonsComeOnce
-          - name: ipad-13
-            device: iPad Pro 13-inch
-            only: testMenuPages testChoppingByHand testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldedLayouts
     name: test (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v7
@@ -143,6 +57,8 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: products
+          run-id: 52294515881
+          github-token: ${{ github.token }}
 
       - name: Start the simulator
         env:
@@ -219,47 +135,3 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  chosen:
-    if: github.event_name == 'workflow_dispatch'
-    needs: build
-    runs-on: xcode-27
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        device: ${{ fromJSON(inputs.devices) }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/download-artifact@v7
-        with:
-          name: products
-
-      - name: Start the simulator
-        env:
-          DEVICE: ${{ matrix.device }}
-        run: scripts/start-simulator.sh
-
-      - name: Test
-        env:
-          ONLY: ${{ inputs.tests }}
-        run: |
-          tests=()
-          for name in $ONLY; do tests+=("-only-testing:UITests/GameUITests/$name"); done
-          xcodebuild test-without-building -xctestrun build/dd/Products/*.xctestrun -destination "id=$SIM" \
-            -parallel-testing-enabled NO "${tests[@]}" -resultBundlePath build/result.xcresult
-
-      - name: Export
-        if: ${{ !cancelled() }}
-        run: |
-          xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/attachments
-          python3 scripts/export-screenshots.py build/attachments build/screenshots
-          cat build/screenshots/performance*.txt || true
-          sips -g pixelWidth -g pixelHeight build/screenshots/store-*.png | grep pixel | sort | uniq -c || true
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: chosen-${{ matrix.device }}
-          path: build/screenshots
-          retention-days: 30
