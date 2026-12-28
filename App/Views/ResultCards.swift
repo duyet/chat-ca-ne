@@ -160,7 +160,7 @@ struct WonCard: View {
                 Bar(share: model.progress.cook.towardsNext).frame(minWidth: 40, maxWidth: 90)
                 Text("+\(reward.xp) XP").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
                 HStack(spacing: 2) {
-                    Text("+\(reward.scales)").rounded(.footnote, .heavy)
+                    Text("+\(reward.scales)").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
                     Art.image("scale").resizable().scaledToFit().frame(width: 17)
                 }
                 .accessibilityElement()
