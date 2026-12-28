@@ -12,20 +12,20 @@ extension Game {
 @Suite struct ToppingTests {
     private static let soft = ToppingKind.allCases.filter { !$0.isSolid }
 
-    private func chopped(_ kind: ToppingKind, fish: String = "r2") -> (Game, [GameEvent]) {
+    private func chopped(_ kind: ToppingKind, _ force: Chop.Force = .plain, fish: String = "r2") -> (Game, [GameEvent]) {
         var game = board(fish, at: Vec(200, 230))
         game.put(kind, at: Vec(700, 230))
-        let events = game.land(Vec(700, 230))
+        let events = game.land(Chop(at: Vec(700, 230), force: force))
         return (game, events)
     }
 
     /// The player aims at it: that is no miss, breaks no combo and costs no chop.
     @Test(arguments: soft) func choppingAToppingIsAChoice(kind: ToppingKind) {
-        let (game, events) = chopped(kind)
+        let (game, events) = chopped(kind, .heavy)
         #expect(events.contains { if case .toppingChopped(let one) = $0 { one.kind == kind } else { false } })
         #expect(events.misses == 0 && game.misses == 0 && game.spent == 0)
         #expect(game.chopped == [kind: 1] && game.toppings.isEmpty)
-        #expect((game.score > 0) == (kind != .sauce))
+        #expect((game.score > 0) == !kind.isTrap)
         #expect(game.pieces.count == (kind.makesPieces ? 2 : 0))
     }
 
@@ -60,7 +60,8 @@ extension Game {
     /// Every vegetable can be cut, and cut again, and nothing gets lost.
     @Test(arguments: ToppingKind.allCases.filter(\.makesPieces)) func piecesAddUpToTheWhole(kind: ToppingKind) {
         var rng = SeededRandom(seed: 5)
-        var (game, _) = chopped(kind)
+        var (game, _) = chopped(kind, .heavy)
+        if kind == .coconut { game.land(Chop(at: Vec(700, 230), force: .heavy)) }
         let whole = Shape.area(kind.outline)
         for _ in 0..<40 {
             game.rest(0.8)
@@ -168,7 +169,7 @@ extension Game {
         game.put(.sauce, at: Vec(700, 330))
         let events = game.land(Vec(700, 330))
         #expect(game.combo == 0 && events.contains(.comboLost) && game.effects.spill > 0)
-        #expect(ToppingKind.allCases.filter(\.isTrap) == [.sauce])
+        #expect(ToppingKind.allCases.filter(\.isTrap) == [.sauce, .egg])
     }
 
     @Test(arguments: [ToppingKind.bowl, .chopsticks]) func solidThingsStopTheBladeUntilAHeavyChop(kind: ToppingKind) {

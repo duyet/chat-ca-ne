@@ -10,6 +10,7 @@ struct Run {
     var score = 0
     var chops = 0
     var isWon = false
+    var isServed = false
     var techniques: [Technique: Int] = [:]
 }
 
@@ -20,7 +21,7 @@ func play(_ level: Level, seed: Int, _ skill: AutoPlayer.Skill, kit: Kit = Kit()
         player.act(on: &game, dt: tick)
         _ = game.step(tick)
     }
-    return Run(time: game.elapsed, misses: game.misses, score: game.score, chops: game.chops, isWon: game.isWon, techniques: game.techniques)
+    return Run(time: game.elapsed, misses: game.misses, score: game.score, chops: game.chops, isWon: game.isWon, isServed: game.orderState.isMet, techniques: game.techniques)
 }
 
 /// Hits one spot, or random ones, at a steady speed.

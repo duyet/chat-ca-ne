@@ -63,7 +63,7 @@ public enum Secret: String, CaseIterable, Codable, Sendable {
         func has(_ kinds: ToppingKind...) -> Bool { kinds.allSatisfy { run.chopped[$0] != nil } }
         // The first levels are for learning, and stay quiet.
         guard run.level >= 3 else { return found }
-        let vegetables = run.chopped.filter { $0.key != .sauce && $0.key != .golden }.values.reduce(0, +)
+        let vegetables = run.chopped.filter { !$0.key.isTrap && $0.key != .golden }.values.reduce(0, +)
         let tests: [(Secret, Bool)] = [
             (.hotSour, has(.tomato, .lime, .chilli)),
             (.dipping, has(.sauce, .onion, .herbs)),
@@ -94,9 +94,9 @@ extension Level {
             $0.smart = 0.7
             $0.bluff = 0.15
             $0.moves = [.chain, .dart, .dive]
-            $0.toppings = [.tomato, .herbs]
+            $0.toppings = [.tomato, .herbs, .mushroom]
             $0.isDark = true
-            $0.missGoal = 7
+            $0.order = .cut(.mushroom, 2)
             $0.scoreGoal = 2600
             $0.chopLimit = 19
             $0.hardLimit = 15
@@ -109,8 +109,8 @@ extension Level {
             $0.bluff = 0.15
             $0.smart = 0.9
             $0.moves = [.dive, .dart, .vault, .skid, .chain]
-            $0.toppings = [.tomato, .chilli, .ice, .herbs]
-            $0.missGoal = 7
+            $0.toppings = [.pineapple, .chilli, .ice, .herbs]
+            $0.order = .cut(.pineapple, 1)
             $0.scoreGoal = 3200
             $0.chopLimit = 19
             $0.hardLimit = 16

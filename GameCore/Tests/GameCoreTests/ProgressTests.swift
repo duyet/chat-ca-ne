@@ -91,9 +91,9 @@ typealias Saved = GameCore.Progress
 
     @Test func starsNeedAWinFewMissesAndPoints() {
         let level = Level.all[3]
-        #expect(level.stars(for: Record(time: 9, misses: 99, score: 0)) == [true, false, false])
-        #expect(level.stars(for: Record(time: 9, misses: level.missGoal, score: level.scoreGoal - 1)) == [true, true, false])
-        #expect(level.stars(for: Record(time: 9, misses: 99, score: level.scoreGoal)) == [true, false, true])
+        #expect(level.stars(score: 0, isServed: false) == [true, false, false])
+        #expect(level.stars(score: level.scoreGoal - 1, isServed: true) == [true, true, false])
+        #expect(level.stars(score: level.scoreGoal, isServed: false) == [true, false, true])
         var progress = Saved()
         progress.finish(win(4, misses: 0, score: level.scoreGoal))
         progress.finish(win(4, misses: 99, score: 0))
@@ -105,7 +105,7 @@ typealias Saved = GameCore.Progress
         let level = Level.all[id - 1]
         func full(_ skill: AutoPlayer.Skill) -> Int {
             (0..<60).map { play(level, seed: $0, skill) }.count {
-                $0.isWon && $0.misses <= level.missGoal && $0.score >= level.scoreGoal
+                $0.isWon && $0.isServed && $0.score >= level.scoreGoal
             }
         }
         #expect(full(.expert) >= 15, "level \(id)")

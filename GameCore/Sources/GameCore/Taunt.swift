@@ -50,6 +50,12 @@ public enum TauntCause: String, CaseIterable, Codable, Sendable {
     case finally
     /// The player chops vegetables and leaves the fish alone.
     case salad
+    /// It pulls out its own knife.
+    case parry
+    /// Clang.
+    case parried
+    /// The player beat its trick.
+    case disarmed
     /// The player never chopped, and the fish leaves.
     case spared
 

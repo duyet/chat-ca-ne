@@ -81,6 +81,16 @@ public struct AutoPlayer: Sendable {
             if clock >= plan.act { strike(target, &game) }
         case .charging(let remaining, _):
             if remaining < Fish.flashTime - 0.1, clock >= plan.act { chop(.init(at: shaky(target.position)), &game) }
+        case .tricking(.parry, let elapsed):
+            guard elapsed >= Trick.tell, clock >= plan.act else { return }
+            watched = nil
+            // Some see the bare tail, some hit the little knife first.
+            if skill.techniques.contains(.heavy), rng.chance(0.4) {
+                chop(Chop(at: clear(shaky(target.position), game), force: .heavy), &game)
+            } else {
+                let back = rng.chance(0.25 + skill.reads) ? -0.55 : 0
+                chop(Chop(at: shaky(target.position + Vec(back * target.heading * target.kind.halfLength, 0))), &game)
+            }
         case .entering, .sulking, .stunned, .cut: break
         }
     }
@@ -92,6 +102,7 @@ public struct AutoPlayer: Sendable {
         case .dizzy: 2
         case .showingOff: 3
         case .charging: 4
+        case .tricking(_, let elapsed): elapsed < Trick.tell ? 6 : 7
         default: 5
         }
     }

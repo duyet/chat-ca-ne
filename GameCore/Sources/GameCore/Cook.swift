@@ -253,13 +253,7 @@ public struct Dish: Hashable, Codable, Sendable {
     public static func cooked(from kind: FishKind, with toppings: [ToppingKind: Int]) -> Dish {
         var tastes: [Flavour: Int] = [:]
         for (topping, count) in toppings {
-            switch topping {
-            case .chilli, .pepper: tastes[.hot, default: 0] += count
-            case .lime, .ice, .tomato: tastes[.sour, default: 0] += count
-            case .herbs, .onion: tastes[.fresh, default: 0] += count
-            case .sauce, .golden: tastes[.rich, default: 0] += count
-            case .bowl, .chopsticks: break
-            }
+            if let taste = topping.traits.flavour { tastes[taste, default: 0] += count }
         }
         let best = Flavour.allCases.filter { tastes[$0] != nil }.max { tastes[$0]! < tastes[$1]! }
         return Dish(kind: kind, flavour: best ?? .plain)

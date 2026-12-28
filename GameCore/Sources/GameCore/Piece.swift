@@ -233,6 +233,7 @@ struct Physics {
                 continue
             }
             let speed = pieces[i].velocity.length
+            let slip = slip * (pieces[i].stuff.topping?.traits.drag ?? 1)
             let slower = max(0, speed - friction * slip * dt)
             pieces[i].velocity = speed > 0 ? pieces[i].velocity * (slower / speed) : .zero
             let spin = pieces[i].spin

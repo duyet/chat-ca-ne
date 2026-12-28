@@ -98,6 +98,8 @@ public enum FishPhase: Equatable, Sendable {
     /// Only the boss: it glows before it shakes the board. A chop at the end
     /// of the glow stops it.
     case charging(remaining: Double, total: Double)
+    /// Pulls a trick out of nowhere. In the first moment it can still dodge.
+    case tricking(Trick, elapsed: Double)
     case cut
 }
 
@@ -174,6 +176,8 @@ public struct Fish: Identifiable, Sendable {
     var openSpot = Vec.zero
     var openAngle = 0.0
     var hasTricked = false
+    /// The player beat its trick, and it still stares at its empty fins.
+    public internal(set) var isStumped = false
     /// Where the chops of this pin went in.
     var wounds: [Double] = []
 
@@ -199,6 +203,7 @@ public struct Fish: Identifiable, Sendable {
         switch phase {
         case .alert, .pretending: true
         case .charging(let remaining, _): remaining > Fish.flashTime
+        case .tricking(_, let elapsed): elapsed < Trick.tell
         default: false
         }
     }
@@ -237,6 +242,7 @@ public struct Fish: Identifiable, Sendable {
         fake = nil
         isWarned = false
         isCornered = false
+        isStumped = false
         calmFor = 0
         lastStyle = plan.style
         stamina -= plan.third != nil ? 1.6 : (plan.second != nil ? 1.3 : 1)
