@@ -155,9 +155,10 @@ struct WonCard: View {
             techniques
             HStack(spacing: 8) {
                 Text(tr("cook.level", reward.cookLevel, model.progress.cook.title)).rounded(.footnote, .heavy).lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Bar(share: model.progress.cook.towardsNext).frame(width: 90)
-                Text("+\(reward.xp) XP").rounded(.footnote, .heavy)
+                    .minimumScaleFactor(0.6)
+                    .layoutPriority(1)
+                Bar(share: model.progress.cook.towardsNext).frame(minWidth: 40, maxWidth: 90)
+                Text("+\(reward.xp) XP").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
                 HStack(spacing: 2) {
                     Text("+\(reward.scales)").rounded(.footnote, .heavy)
                     Art.image("scale").resizable().scaledToFit().frame(width: 17)

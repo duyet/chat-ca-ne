@@ -26,11 +26,11 @@ struct CookView: View {
         let cook = model.progress.cook
         return Sides(spacing: room.isNarrow ? 6 : 12) {
             Text(tr("cook.level", cook.level, cook.title)).rounded(.headline, .black).lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.5)
                 .layoutPriority(1)
-            Bar(share: cook.towardsNext).frame(minWidth: 70)
+            Bar(share: cook.towardsNext).frame(minWidth: 50)
             Text(cook.level < Cook.mostLevel ? "\(cook.xp)/\(Cook.xp(for: cook.level + 1)) XP" : "\(cook.xp) XP")
-                .rounded(.footnote, .heavy).monospacedDigit().lineLimit(1)
+                .rounded(.footnote, .heavy).monospacedDigit().lineLimit(1).fixedSize()
             Chip(
                 icon: "sparkles", text: tr("skill.points", cook.pointsLeft),
                 color: cook.pointsLeft > 0 ? Color(UIColor(hex: 0xFFE27A)) : .cream

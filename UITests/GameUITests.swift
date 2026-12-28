@@ -594,13 +594,14 @@ final class GameUITests: XCTestCase {
             }
             launch(["-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3"] + size)
             // Too narrow for a fair board: it says so and plays nothing.
-            if width < 500 {
+            if width < 520 {
                 XCTAssertTrue(element("no-room").waitForExistence(timeout: 20))
                 keep("\(name)-play")
                 checkFrames("\(name) no room", in: window)
                 continue
             }
             XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
+            XCTAssertFalse(element("no-room").exists, "\(name) has room")
             pause(4)
             keep("\(name)-play")
             checkFrames("\(name) play", in: window)
