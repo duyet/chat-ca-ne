@@ -356,7 +356,21 @@ extension Game {
         #expect(Dish.cooked(from: .loc, with: [:]).flavour == .plain)
         #expect(Dish.cooked(from: .loc, with: [.chilli: 2, .lime: 1]).id == "loc-hot")
         #expect(Dish.cooked(from: .ro, with: [.tomato: 1, .lime: 1, .chilli: 1]).flavour == .sour)
-        #expect(Dish.all.count == 25 && Set(Dish.all.map(\.id)).count == 25)
+        #expect(Dish.all.count == 31 && Set(Dish.all.map(\.id)).count == 31)
         for dish in Dish.all { #expect(Dish(id: dish.id) == dish) }
+        // A taste that this fish has no dish for gives way to the next one.
+        #expect(Dish.cooked(from: .loc, with: [.noodles: 2, .lime: 1]).flavour == .sour)
+        #expect(Dish.cooked(from: .tre, with: [.noodles: 1]).id == "tre-noodle")
+    }
+
+    /// Some level can end with this fish after this food was chopped.
+    @Test func everyDishCanBeCooked() {
+        for dish in Dish.all where dish.flavour != .plain {
+            let isThere = (Level.all + Level.hidden).contains { level in
+                let last = level.fish.contains { $0.kind == .ho } ? [.ho] : level.fish.suffix(level.atOnce).map(\.kind)
+                return last.contains(dish.kind) && level.toppings.contains { $0.traits.flavour == dish.flavour }
+            }
+            #expect(isThere, "\(dish.id)")
+        }
     }
 }

@@ -228,6 +228,8 @@ public struct Cook: Codable, Equatable, Sendable {
 public struct Dish: Hashable, Codable, Sendable {
     public enum Flavour: String, CaseIterable, Codable, Sendable {
         case plain, hot, sour, fresh, rich
+        /// Only for some fish, see `Dish.special`.
+        case crisp, noodle
     }
 
     public var kind: FishKind
@@ -247,7 +249,14 @@ public struct Dish: Hashable, Codable, Sendable {
         self.init(kind: kind, flavour: flavour)
     }
 
-    public static let all = FishKind.allCases.flatMap { kind in Flavour.allCases.map { Dish(kind: kind, flavour: $0) } }
+    /// Only fish that meet the food for it: the album has no page that cannot be filled.
+    static let special = [
+        Dish(kind: .ro, flavour: .crisp), Dish(kind: .loc, flavour: .crisp), Dish(kind: .chep, flavour: .crisp),
+        Dish(kind: .tre, flavour: .noodle), Dish(kind: .chep, flavour: .noodle), Dish(kind: .ho, flavour: .noodle),
+    ]
+    public static let all = FishKind.allCases.flatMap { kind in
+        Flavour.allCases.map { Dish(kind: kind, flavour: $0) }.filter { ![.crisp, .noodle].contains($0.flavour) || special.contains($0) }
+    }
 
     /// The last fish of the level, with the taste of what was chopped most.
     public static func cooked(from kind: FishKind, with toppings: [ToppingKind: Int]) -> Dish {
@@ -255,7 +264,7 @@ public struct Dish: Hashable, Codable, Sendable {
         for (topping, count) in toppings {
             if let taste = topping.traits.flavour { tastes[taste, default: 0] += count }
         }
-        let best = Flavour.allCases.filter { tastes[$0] != nil }.max { tastes[$0]! < tastes[$1]! }
+        let best = Flavour.allCases.filter { tastes[$0] != nil && all.contains(Dish(kind: kind, flavour: $0)) }.max { tastes[$0]! < tastes[$1]! }
         return Dish(kind: kind, flavour: best ?? .plain)
     }
 }
