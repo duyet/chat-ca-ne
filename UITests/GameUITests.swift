@@ -626,7 +626,9 @@ final class GameUITests: XCTestCase {
     /// Turning the device stops the clock, counts down and goes on with the
     /// same numbers.
     func testTurningDuringALevel() {
-        launch("-demoLevel", "1")
+        // Slow enough for the test to see the short countdown: looking for it
+        // can take a second on a busy simulator.
+        launch("-demoLevel", "1", "-demoTimeScale", "0.4")
         startAndMiss()
         XCUIDevice.shared.orientation = .portrait
         checkCountdown("62-turned")
