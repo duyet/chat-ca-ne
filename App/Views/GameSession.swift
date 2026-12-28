@@ -52,26 +52,30 @@ final class GameSession {
         self.play = play
         self.model = model
         self.isAssisted = isAssisted
-        level = play.practice.map(Level.practice) ?? Level.all[play.level - 1]
+        level = play.practice.map(Level.practice) ?? Level.find(play.level) ?? Level.all[0]
         losses = play.practice == nil ? model.progress.losses[play.level] ?? 0 : 0
         var setup = GameScene.Setup(level: level)
         setup.knife = model.progress.knife
+        setup.upgrades = model.progress.cook.upgrades(of: model.progress.knife)
         setup.kit = model.progress.kit
         setup.isHard = play.isHard
         setup.isAssisted = isAssisted
         setup.losses = losses
+        if play.practice == nil { setup.guest = model.progress.guest(at: level, isHard: play.isHard) }
         setup.calm = calm
         #if DEBUG
+            if let knife = LaunchOptions.current.knife { setup.knife = knife }
             if LaunchOptions.current.autoPlay {
                 let copy = setup
                 setup.seed = AutoPlayer.demoSeed(winning: !LaunchOptions.current.loses) { seed in
                     Game(
                         level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
-                        losses: copy.losses)
+                        losses: copy.losses, guest: copy.guest)
                 }
             }
         #endif
         scene = GameScene(setup)
+        model.feedback.knife = setup.knife
         chopsLeft = scene.game.chopsLeft
         model.shuffleTaunts()
         let isNew = model.progress.best[play.level] == nil && !play.isHard
@@ -143,12 +147,12 @@ final class GameSession {
         case .landed: feedback.play(.dizzy)
         case .cornered: feedback.play(.boing)
         case .sneezed: feedback.play(.sneeze)
-        case .missed: feedback.play(.chop)
+        case .missed: feedback.play(.chop, pitch: chopPitch)
         case .nearly: feedback.play(.near)
         case .scratched: feedback.play(.scratch)
         case .teased(let fish, let cause, _, let number): say(fish, cause, number: number)
-        case .hit: feedback.play(.bossHit)
-        case .cut: feedback.play(.cut)
+        case .hit: feedback.play(.bossHit, pitch: chopPitch)
+        case .cut: feedback.play(.cut, pitch: chopPitch)
         case .technique(let technique): praise(technique)
         case .scored(_, let combo, _): if combo > 1 { feedback.play(.combo, pitch: Float(1 + 0.12 * Double(min(combo, 8)))) }
         case .comboLost: feedback.play(.comboLost)
@@ -171,6 +175,28 @@ final class GameSession {
         case .lost: lose()
         case .startled, .woke, .twoAtOnce, .entered, .spared: break
         }
+    }
+
+    /// The cleaver booms and the fruit knife clicks, a wet board sounds duller,
+    /// and no two chops are quite the same.
+    private var chopPitch: Float {
+        let knife: Float =
+            switch model.progress.knife {
+            case .thep: 1
+            case .tre: 0.8
+            case .vang: 1.22
+            // Stiff and hollow.
+            case .kho: 0.7
+            }
+        let wood: Float =
+            switch level.setting {
+            case .home: 1
+            case .river: 0.93
+            case .stall: 0.88
+            case .tet: 1.04
+            case .restaurant: 1.1
+            }
+        return knife * wood * .random(in: 0.95...1.05)
     }
 
     /// Lets a fish say a line. The body language is up to the scene.
@@ -217,6 +243,14 @@ final class GameSession {
         var reward = Reward()
         let outcome = Outcome(scene.game, run: .random(in: 1...UInt64.max))
         model.update { reward = $0.finish(outcome) }
+        if !reward.secrets.isEmpty {
+            let secrets = reward.secrets
+            Task {
+                // First the end of the game, then the surprise.
+                try? await Task.sleep(for: .seconds(1.6))
+                model.celebrate(secrets)
+            }
+        }
         return reward
     }
 

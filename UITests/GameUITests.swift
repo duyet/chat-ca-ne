@@ -41,7 +41,7 @@ final class GameUITests: XCTestCase {
     }
 
     func testMenuPages() {
-        launch("-demoLevelsDone", "6")
+        launch("-demoLevelsDone", "6", "-demoSecrets", "9")
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         pause(2)
         keep("01-menu")
@@ -78,6 +78,20 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["???"].waitForExistence(timeout: 5))
         pause(0.6)
         keep("03-book-unknown")
+        app.buttons["book-dishes"].tap()
+        XCTAssertTrue(element("dishes").waitForExistence(timeout: 5))
+        pause(0.4)
+        keep("03-book-dishes")
+        app.buttons["book-secrets"].tap()
+        XCTAssertTrue(element("secrets").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("secrets").label.contains("9"))
+        pause(0.4)
+        keep("03-book-secrets")
+        back()
+        app.buttons["cook"].tap()
+        XCTAssertTrue(app.buttons["skill-focus"].waitForExistence(timeout: 5))
+        pause(0.4)
+        keep("03-cook")
         back()
         openSettings()
         pause(0.4)
@@ -137,6 +151,75 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["pause"].isHittable)
         // Mostly the time XCTest itself takes.
         XCTAssertLessThan(Date().timeIntervalSince(began), 4)
+    }
+
+    /// Scales make the knife better, and points teach a skill. Both stay.
+    func testUpgradingAndLearning() {
+        launch("-demoLevelsDone", "6")
+        XCTAssertTrue(app.buttons["knives"].waitForExistence(timeout: 20))
+        app.buttons["knives"].tap()
+        XCTAssertTrue(element("scales").waitForExistence(timeout: 5))
+        let before = element("scales").label
+        app.buttons["upgrade"].tap()
+        pause(0.6)
+        XCTAssertNotEqual(element("scales").label, before)
+        keep("12-upgraded")
+        let after = element("scales").label
+        back()
+        app.buttons["cook"].tap()
+        XCTAssertTrue(element("points").waitForExistence(timeout: 5))
+        let points = element("points").label
+        app.buttons["skill-steady"].tap()
+        app.buttons["train"].tap()
+        XCTAssertNotEqual(element("points").label, points)
+        keep("12-learned")
+        relaunch()
+        XCTAssertTrue(app.buttons["knives"].waitForExistence(timeout: 20))
+        app.buttons["knives"].tap()
+        XCTAssertTrue(element("scales").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("scales").label, after)
+    }
+
+    /// Poking the duck three times is a secret, and it is told once.
+    func testFindingASecret() {
+        launch("-demoLevelsDone", "4")
+        XCTAssertTrue(app.buttons["levels"].waitForExistence(timeout: 20))
+        app.buttons["levels"].tap()
+        XCTAssertTrue(app.buttons["duck"].waitForExistence(timeout: 5))
+        for _ in 0..<3 { app.buttons["duck"].tap() }
+        XCTAssertTrue(element("secret").waitForExistence(timeout: 3))
+        keep("13-secret")
+        XCTAssertTrue(element("secret").waitForNonExistence(timeout: 6))
+        app.buttons["duck"].tap()
+        XCTAssertFalse(element("secret").waitForExistence(timeout: 1))
+        back()
+        app.buttons["book"].tap()
+        app.buttons["book-secrets"].tap()
+        XCTAssertTrue(element("secrets").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("secrets").label.contains("1"))
+    }
+
+    /// The hidden levels, and what the knives leave on each board.
+    func testHiddenLevelsAndMarks() {
+        for level in [101, 102] {
+            launch("-demoLevel", "\(level)", "--demo-auto", "-demoTimeScale", "0.3")
+            XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
+            pause(4)
+            keep("14-hidden-\(level)")
+        }
+        for (i, level) in [3, 8, 11, 14, 17].enumerated() {
+            let knife = ["thep", "tre", "vang", "kho", "thep"][i]
+            launch("-demoLevel", "\(level)", "-demoKnife", knife, "-demoChops", "36", "--demo-hide-result")
+            XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
+            pause(1.5)
+            keep("15-marks-\(level)-\(knife)")
+        }
+    }
+
+    /// 500 chops on one board must stay as light as the first ones.
+    func testFrameTimesAfter500Chops() {
+        launch("-demoLevel", "17", "-demoChops", "500", "--demo-auto", "--demo-measure")
+        checkFrames("performance-500-chops")
     }
 
     /// The practice board takes real gestures and never ends.
@@ -210,10 +293,14 @@ final class GameUITests: XCTestCase {
     /// Simulator numbers. They say nothing certain about a real iPhone.
     func testFrameTimes() {
         launch("-demoLevel", "19", "--demo-auto", "--demo-measure")
+        checkFrames("performance")
+    }
+
+    private func checkFrames(_ name: String) {
         let measured = element("measured")
         XCTAssertTrue(measured.waitForExistence(timeout: 120))
         let text = XCTAttachment(string: measured.label)
-        text.name = "performance"
+        text.name = name
         text.lifetime = .keepAlways
         add(text)
         let values = Dictionary(
@@ -340,7 +427,7 @@ final class GameUITests: XCTestCase {
         launch("-demoLevelsDone", "10")
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         try checkButtons("menu")
-        for page in ["levels", "practice", "knives", "book", "settings"] {
+        for page in ["levels", "practice", "knives", "cook", "book", "settings"] {
             app.buttons[page].tap()
             XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
             try checkButtons(page)

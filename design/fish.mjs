@@ -145,33 +145,3 @@ const skin = (k) => fill(bodyPath(k), "url(#skin)") + `<g clip-path="url(#body)"
 
 /** Everything but the tail, the pupil and the other eye states. */
 export const body = (k) => fins(k) + skin(k) + face(k) + hat(k);
-
-const cutFace = (k, x) => {
-  const h = halfAt(k, x);
-  const w = h * 0.34;
-  return `<ellipse cx="${x}" cy="0" rx="${w}" ry="${h}" fill="url(#flesh)" stroke="${INK}" stroke-width="5"/><ellipse cx="${x}" cy="0" rx="${w * 0.55}" ry="${h * 0.6}" fill="none" stroke="#F7AE95" stroke-width="3"/><ellipse cx="${x}" cy="0" rx="${w * 0.24}" ry="${h * 0.16}" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
-};
-export function head(k) {
-  const { L, H } = KINDS[k];
-  const x = 0.42 * L;
-  const e = eye(k);
-  const closed = `<circle cx="${e.x}" cy="${e.y}" r="${e.r}" fill="#fff" stroke="${INK}" stroke-width="5"/>` + line(`M${e.x - e.r * 0.55} ${e.y + e.r * 0.2}Q${e.x} ${e.y - e.r * 0.7} ${e.x + e.r * 0.55} ${e.y + e.r * 0.2}`, 5);
-  return `<clipPath id="h"><rect x="${x}" y="${-2 * H}" width="${2 * L}" height="${4 * H}"/></clipPath><g clip-path="url(#h)">${skin(k)}${face(k)}</g>` + closed + cutFace(k, x) + hat(k);
-}
-export function rump(k) {
-  const { L, H } = KINDS[k];
-  const x = -0.34 * L;
-  return `<g transform="translate(${-0.62 * L} 0)">${tail(k)}</g><clipPath id="r"><rect x="${-2 * L}" y="${-2 * H}" width="${2 * L + x}" height="${4 * H}"/></clipPath><g clip-path="url(#r)">${skin(k)}</g>` + cutFace(k, x);
-}
-/** A round slice, a little from the side, like a wooden toy. */
-export function slice(k) {
-  const { H, back, mid } = KINDS[k];
-  const r = H * 0.8;
-  return `<path d="M${-r * 0.2} ${-r}H${r * 0.12}A${r * 0.86} ${r} 0 0 1 ${r * 0.12} ${r}H${-r * 0.2}Z" fill="${back}" stroke="${INK}" stroke-width="5"/>
-<ellipse cx="${-r * 0.12}" cy="0" rx="${r * 0.86}" ry="${r}" fill="${mid}" stroke="${INK}" stroke-width="5"/>
-<ellipse cx="${-r * 0.12}" cy="0" rx="${r * 0.68}" ry="${r * 0.81}" fill="url(#flesh)"/>
-<ellipse cx="${-r * 0.12}" cy="0" rx="${r * 0.42}" ry="${r * 0.5}" fill="none" stroke="#F7AE95" stroke-width="4"/>
-<path d="M${-r * 0.12} ${-r * 0.72}V${-r * 0.2}M${-r * 0.12} ${r * 0.2}V${r * 0.72}" stroke="#F7AE95" stroke-width="3" stroke-linecap="round"/>
-<circle cx="${-r * 0.12}" cy="0" r="${r * 0.15}" fill="#fff" stroke="${INK}" stroke-width="3"/>
-<path d="M${-r * 0.62} ${-r * 0.4}Q${-r * 0.5} ${-r * 0.66} ${-r * 0.3} ${-r * 0.74}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`;
-}

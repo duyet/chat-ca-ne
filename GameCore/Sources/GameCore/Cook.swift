@@ -6,6 +6,9 @@ public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
     case tre
     /// The fruit knife: quick and narrow. Fools fish.
     case vang
+    /// A dried fish, hard as wood. A secret: no cook level opens it, and the
+    /// fish cannot stop laughing.
+    case kho
 
     public static let mostUpgrades = 5
     /// Scales for each upgrade.
@@ -17,6 +20,7 @@ public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
         case .thep: 1
         case .tre: 3
         case .vang: 6
+        case .kho: .max
         }
     }
 
@@ -42,6 +46,12 @@ public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
             kit.recoverTime = grow(0.155, 0.135)
             kit.aim = grow(0.94, 1.0)
             kit.feints = 3 + Int(share * 2)
+        case .kho:
+            kit.fallTime = grow(0.088, 0.078)
+            kit.recoverTime = grow(0.175, 0.155)
+            kit.aim = grow(1.0, 1.1)
+            kit.strength = grow(1.1, 1.5)
+            kit.charm = grow(0.2, 0.5)
         }
         return kit
     }

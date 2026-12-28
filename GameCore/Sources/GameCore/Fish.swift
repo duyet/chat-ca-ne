@@ -118,6 +118,8 @@ public struct Fish: Identifiable, Sendable {
     public let id: Int
     public let kind: FishKind
     public let hits: Int
+    /// A secret guest.
+    public internal(set) var guise: Guise?
     public internal(set) var position: Vec
     /// Height above the board during a jump.
     public internal(set) var height = 0.0

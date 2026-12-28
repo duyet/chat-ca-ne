@@ -5,9 +5,11 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { KINDS, body, defs, eye, head, rump, slice, tail } from "./fish.mjs";
+import { KINDS, body, defs, eye, tail } from "./fish.mjs";
 import { map } from "./map.mjs";
+import { STAIN_KINDS, WOODS, crumb, cut, fray, graze, stain, wound } from "./cuts.mjs";
 import { PARTS, icon, knife } from "./parts.mjs";
+import { FINDS, GUISES, guiseBody, guiseTail, guiseWhole } from "./secrets.mjs";
 import { SCENES, oil } from "./scenes.mjs";
 import { EXTRAS, TOPPINGS, topping } from "./toppings.mjs";
 
@@ -41,7 +43,7 @@ for (const k of Object.keys(KINDS)) {
   const { L, H } = KINDS[k];
   const [w, h] = [2.7 * L, 3.6 * H];
   const px = k === "ho" ? 2 : 2.4;
-  for (const [part, draw] of Object.entries({ body, tail, head, rump, slice })) save(`${k}-${part}`, "Fish", defs(k) + draw(k), centred(w, h), w * px, h * px);
+  for (const [part, draw] of Object.entries({ body, tail })) save(`${k}-${part}`, "Fish", defs(k) + draw(k), centred(w, h), w * px, h * px);
 }
 /** The whole fish in one picture, for menus. */
 const whole = (k) => {
@@ -49,13 +51,32 @@ const whole = (k) => {
   return `${defs(k)}<g transform="translate(${-0.62 * KINDS[k].L} 0)">${tail(k)}</g>${body(k)}<g transform="translate(${e.x + e.r * 0.25} ${e.y}) scale(${e.r / 50})">${PARTS.pupil[2]}</g>`;
 };
 for (const [k, { L, H }] of Object.entries(KINDS)) save(`${k}-whole`, null, whole(k), centred(2.5 * L, 3.5 * H), (2.5 * L * 480) / (2.5 * L), (3.5 * H * 480) / (2.5 * L));
+for (const [name, [k]] of Object.entries(GUISES)) {
+  const { L, H } = KINDS[k];
+  save(`${k}-${name}-body`, "Fish", guiseBody(name), centred(2.7 * L, 3.6 * H), 2.7 * L * 2.4, 3.6 * H * 2.4);
+  save(`${k}-${name}-tail`, "Fish", guiseTail(name), centred(2.7 * L, 3.6 * H), 2.7 * L * 2.4, 3.6 * H * 2.4);
+  save(`${k}-${name}-whole`, null, guiseWhole(name), centred(2.5 * L, 3.5 * H), 480, (3.5 * H * 480) / (2.5 * L));
+}
 for (const kind of Object.keys(TOPPINGS)) {
   // ToppingNode in GameScene.swift uses the same margin of 12.
   const { width, height, svg } = topping(kind);
   save(`top-${kind}`, "Toppings", svg, centred(width, height), width * 2.5, height * 2.5);
 }
-for (const [name, [w, h, svg]] of Object.entries({ ...PARTS, ...EXTRAS })) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
-for (const style of ["thep", "tre", "vang"]) save(`knife-${style}`, "Effects", knife(style), "0 0 132 350", 264, 700);
+for (const [name, [w, h, svg]] of Object.entries({ ...PARTS, ...EXTRAS, ...FINDS })) save(name, "Effects", svg, centred(w, h), w * 2, h * 2);
+for (const style of ["thep", "tre", "vang", "kho"]) {
+  // Three upgrades change the look, and five change it again.
+  ["", "-3", "-5"].forEach((grade, i) => save(`knife-${style}${grade}`, "Effects", knife(style, i), "0 0 132 350", 264, 700));
+}
+// CutMarks.swift uses the same canvas: 40 by 130, and 40 by 440 for a slice.
+for (const wood of Object.keys(WOODS)) {
+  for (const style of ["thep", "tre", "vang"]) for (const n of [0, 1, 2]) save(`cut-${wood}-${style}-${n}`, "Cuts", cut(wood, style, n), centred(40, 130), 100, 325);
+  for (const style of ["thep", "tre", "vang"]) save(`cut-${wood}-${style}-long`, "Cuts", cut(wood, style, 0, true), centred(40, 440), 80, 880);
+  for (const n of [0, 1, 2]) save(`fray-${wood}-${n}`, "Cuts", fray(wood, n), centred(64, 44), 160, 110);
+}
+save("wound", "Cuts", wound, centred(32, 130), 96, 390);
+save("graze", "Cuts", graze, centred(32, 70), 96, 210);
+save("crumb", "Cuts", crumb, centred(24, 16), 48, 32);
+for (const kind of STAIN_KINDS) save(`stain-${kind}`, "Cuts", stain(kind), centred(140, 100), 280, 200);
 for (const [name, scene] of Object.entries(SCENES)) {
   save(`${name}-back`, null, scene.backdrop(), "0 0 1600 738", 1920, 886);
   save(`${name}-board`, null, scene.board(), "-80 0 1440 600", 2592, 1080);

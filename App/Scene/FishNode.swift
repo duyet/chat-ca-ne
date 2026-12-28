@@ -5,6 +5,8 @@ import SpriteKit
 /// picture faces right and is mirrored when the fish turns.
 final class FishNode: SKNode {
     private let kind: FishKind
+    /// The start of its pictures' names.
+    private let look: String
     private let length: CGFloat
     private let high: CGFloat
     private let eyeSpot: CGPoint
@@ -26,9 +28,11 @@ final class FishNode: SKNode {
     private let zeds: [SKSpriteNode]
     private var hat: SKSpriteNode?
     private var wears: ToppingKind?
-    /// Rump, three slices and the head: for the end, and to play cut in half.
+    /// The tail half and the head half: for the end, and to play cut in half.
     private let pieces = SKNode()
-    private var parts: [SKSpriteNode] = []
+    private var halves: [FishCut.Half] = []
+    /// Marks of earlier chops. They stay on the halves too.
+    private var scars: [FishCut.Scar] = []
     /// The one open eye when it plays cut in half.
     private let peek: SKSpriteNode
     private var dances = 0
@@ -37,25 +41,18 @@ final class FishNode: SKNode {
     private var tongueUntil = 0.0
     private var slapUntil = 0.0
 
-    init(kind: FishKind) {
+    init(kind: FishKind, guise: Guise? = nil) {
         self.kind = kind
+        let look = guise?.look ?? kind.rawValue
+        self.look = look
         length = kind.halfLength
         high = kind.halfHeight
-        // The same numbers as eye() in design/fish.mjs.
-        let radius: CGFloat =
-            switch kind {
-            case .ro: 0.36
-            case .loc: 0.46
-            case .tre: 0.38
-            case .chep: 0.32
-            case .ho: 0.27
-            }
-        eyeRadius = radius * high
+        eyeRadius = kind.eyeShare * high
         eyeSpot = CGPoint(x: 0.62 * length, y: 0.28 * high)
         // Every part is drawn on the same canvas, 2.7 by 3.6 half sizes.
         let canvas = CGSize(width: 2.7 * length, height: 3.6 * high)
         func part(_ name: String) -> SKSpriteNode {
-            Art.sprite("\(kind.rawValue)-\(name)", width: canvas.width, height: canvas.height)
+            Art.sprite("\(look)-\(name)", width: canvas.width, height: canvas.height)
         }
         shadow = Art.sprite("shadow", width: length * 2, height: high * 1.05)
         tail = part("tail")
@@ -73,6 +70,7 @@ final class FishNode: SKNode {
         peek = Art.sprite("pupil", width: eyeRadius * 1.1, height: eyeRadius * 1.1)
         super.init()
 
+        if guise == .ghost { alpha = 0.82 }
         shadow.zPosition = -0.5
         addChild(shadow)
         aura.zPosition = -0.4
@@ -92,7 +90,7 @@ final class FishNode: SKNode {
             node.zPosition = z
             body.addChild(node)
         }
-        lid.color = kind.skin
+        lid.color = guise?.skin ?? kind.skin
         lid.colorBlendFactor = 1
         sweat.position = CGPoint(x: 0.36 * length, y: 0.9 * high)
         sweat.zPosition = 0.3
@@ -112,15 +110,8 @@ final class FishNode: SKNode {
         }
 
         addChild(pieces)
-        for (index, name) in ["rump", "slice", "slice", "slice", "head"].enumerated() {
-            let piece = part(name)
-            piece.zPosition = CGFloat(index) * 0.1
-            pieces.addChild(piece)
-            parts.append(piece)
-        }
-        peek.position = eyeSpot
-        peek.zPosition = 0.05
-        parts[4].addChild(peek)
+        peek.zPosition = 0.3
+        pieces.addChild(peek)
         for node in [aura, tongue, dizzyEye, lid, sweat, flag, line, pieces] { node.isHidden = true }
         for node in stars + zeds { node.isHidden = true }
     }
@@ -384,11 +375,21 @@ final class FishNode: SKNode {
         pieces.isHidden = !isHalved
         guard isHalved else { return }
         pieces.xScale = heading
-        for (index, part) in parts.enumerated() { part.isHidden = index != 0 && index != 4 }
-        parts[0].position = CGPoint(x: -0.16 * length, y: -5)
-        parts[4].position = CGPoint(x: -0.1 * length, y: 5)
-        parts[4].zRotation = -0.08
-        peek.position = CGPoint(x: eyeSpot.x + gaze.x * eyeRadius, y: eyeSpot.y + gaze.y * eyeRadius)
+        if halves.isEmpty { cut(at: 0.05, lean: 0) }
+        halves[0].node.position = CGPoint(x: -0.08 * length, y: -5)
+        halves[1].node.position = CGPoint(x: 0.12 * length, y: 5)
+        halves[1].node.zRotation = -0.08
+        peek.isHidden = false
+        peek.position = CGPoint(x: eyeSpot.x + 0.14 * length + gaze.x * eyeRadius, y: eyeSpot.y + gaze.y * eyeRadius)
+    }
+
+    private func cut(at offset: CGFloat, lean: CGFloat) {
+        for half in halves { half.node.removeFromParent() }
+        halves = FishCut.halves(of: kind, look: look, offset: offset, lean: lean, scars: scars)
+        for (i, half) in halves.enumerated() {
+            half.node.zPosition = CGFloat(i) * 0.1
+            pieces.addChild(half.node)
+        }
     }
 
     /// The boss glows before it shakes the board, and flashes when a chop
@@ -535,15 +536,20 @@ final class FishNode: SKNode {
 
     // MARK: Being hit
 
-    /// A mark that stays. A scratch is short; a cut goes through the middle.
+    /// A mark that stays. A graze lifts scales; a deep cut shows pale flesh.
     func addScar(at offset: Double, side: Double, lean: Double, isDeep: Bool) {
-        let scar = Art.sprite("mark", width: isDeep ? 16 : 11, height: high * (isDeep ? 1.5 : 0.7))
-        scar.position = CGPoint(x: offset * length, y: isDeep ? 0 : side * high * 0.42)
-        scar.zRotation = -lean
-        scar.zPosition = 0.15
-        scar.color = UIColor(hex: 0x7A2B1C)
-        scar.colorBlendFactor = 0.5
-        body.addChild(scar)
+        let scar = FishCut.Scar(
+            isDeep: isDeep, place: CGPoint(x: offset * length, y: isDeep ? 0 : side * high * 0.42),
+            size: CGSize(width: isDeep ? 16 + high * 0.16 : 24, height: high * (isDeep ? 1.62 : 0.8)), angle: -lean)
+        scars.append(scar)
+        let node = Art.sprite(isDeep ? "wound" : "graze", width: scar.size.width, height: scar.size.height)
+        node.position = scar.place
+        node.zRotation = scar.angle
+        node.zPosition = 0.15
+        body.addChild(node)
+        // The next time it plays cut in half, the mark is there.
+        for half in halves { half.node.removeFromParent() }
+        halves = []
     }
 
     func puff() {
@@ -555,48 +561,43 @@ final class FishNode: SKNode {
         cloud.run(.sequence([.group([.scale(to: 1.3, duration: 0.35), .fadeOut(withDuration: 0.4)]), .removeFromParent()]))
     }
 
-    /// Swaps the fish for toy pieces that hop apart from where the blade landed.
-    func split(at offset: Double, heading: Double, calm: Bool) {
+    /// Two halves come apart exactly along the blade. The lighter one flies
+    /// further and higher; the heavy one drops with a thud.
+    func split(at offset: Double, lean: Double, heading: Double, calm: Bool) {
         stopActing()
+        cut(at: offset, lean: lean)
         for node in [body, line, shadow, aura, peek] as [SKNode] { node.isHidden = true }
         for node in stars + zeds { node.isHidden = true }
         pieces.isHidden = false
         pieces.xScale = CGFloat(heading)
-        // How the pieces fall: a hop, a row of dominoes, a roll, a fountain, a thud.
-        let (jump, delay, turns, squash): (CGFloat, Double, CGFloat, CGFloat) =
+        let jump: CGFloat =
             switch kind {
-            case .ro: (30, 0.025, 0, 0.86)
-            case .loc: (16, 0.07, 0, 0.9)
-            case .tre: (34, 0.03, 1, 0.9)
-            case .chep: (92, 0.045, 0, 0.8)
-            case .ho: (26, 0.05, 0, 0.7)
+            case .ro: 34
+            case .loc: 24
+            case .tre: 40
+            case .chep: 84
+            case .ho: 26
             }
-        // Where each piece starts and how far it slides, tail to nose.
-        let starts = [0, -0.2, 0.05, 0.28, 0] as [CGFloat]
-        let spots = [-0.6, -0.28, 0.05, 0.38, 0.7] as [CGFloat]
-        for (index, piece) in parts.enumerated() {
-            piece.isHidden = false
-            piece.zRotation = 0
-            piece.position = CGPoint(x: starts[index] * length, y: 0)
-            let side: CGFloat = spots[index] < offset ? -1 : 1
+        for (i, half) in halves.enumerated() {
+            let side: CGFloat = i == 0 ? -1 : 1
+            let light = 1 - half.share
+            let node = half.node
+            // Away from the blade, not from the fish.
             let slide = SKAction.moveBy(
-                x: CGFloat(index - 2) * high * 0.62 + side * high * 0.16, y: 0, duration: calm ? 0.01 : 0.3)
+                x: side * cos(lean) * high * (0.3 + 0.95 * light), y: -side * sin(lean) * high * (0.3 + 0.6 * light),
+                duration: calm ? 0.01 : 0.3)
             slide.timingMode = .easeOut
-            piece.run(slide)
+            node.run(slide)
             guard !calm else { continue }
-            let up = SKAction.moveBy(x: 0, y: jump + CGFloat(index % 3) * jump / 2, duration: 0.1 + jump / 600)
+            let up = SKAction.moveBy(x: 0, y: jump * (0.35 + light), duration: 0.08 + 0.09 * light)
             up.timingMode = .easeOut
             let down = up.reversed()
             down.timingMode = .easeIn
-            piece.run(
-                .sequence([
-                    .wait(forDuration: Double(index) * delay), up, down,
-                    .scaleY(to: squash, duration: 0.05), .scaleY(to: 1, duration: 0.09),
-                ]))
-            let roll = CGFloat(index - 2) * 0.05
-            // The head and the tail stay upright.
-            let spin = (1...3).contains(index) ? turns * 2 * .pi : 0
-            piece.run(.rotate(byAngle: -roll - spin, duration: 0.3))
+            let settle = SKAction.moveBy(x: 0, y: 5, duration: 0.05)
+            node.run(.sequence([
+                up, down, .scaleY(to: 0.9 - 0.08 * half.share, duration: 0.04), .scaleY(to: 1, duration: 0.08), settle, settle.reversed(),
+            ]))
+            node.run(.rotate(byAngle: -side * (0.05 + 0.3 * light * light), duration: 0.3))
         }
         // Makes room for the next fish.
         run(.sequence([.wait(forDuration: 1.6), .fadeOut(withDuration: 0.4)]), withKey: "leave")
@@ -604,6 +605,20 @@ final class FishNode: SKNode {
 
     /// The last fish of a level stays for the picture.
     func stay() { removeAction(forKey: "leave") }
+}
+
+extension Guise {
+    /// The start of its pictures' names, as in design/secrets.mjs.
+    var look: String { "\(kind.rawValue)-\(rawValue)" }
+
+    fileprivate var skin: UIColor {
+        switch self {
+        case .golden: UIColor(hex: 0xE5AE28)
+        case .ghost: UIColor(hex: 0xC2DAE8)
+        case .pearl: UIColor(hex: 0xECB8D0)
+        case .punk: UIColor(hex: 0x64459C)
+        }
+    }
 }
 
 extension FishKind {

@@ -59,8 +59,8 @@ private struct GameHud: View {
                     HudPractice(session: session)
                 } else {
                     Pill(
-                        icon: session.play.isHard ? "flame.fill" : nil, text: tr("level.number", session.level.id),
-                        label: tr("level.number", session.level.id), id: "level")
+                        icon: session.play.isHard ? "flame.fill" : nil, text: session.level.label,
+                        label: session.level.label, id: "level")
                     Spacer()
                     HudScore(session: session)
                     HudClock(session: session)

@@ -35,6 +35,57 @@
     }
    }
   },
+  "book.dish.unknown": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not cooked yet"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chưa nấu"
+     }
+    }
+   }
+  },
+  "book.dishes": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dishes"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Món đã nấu"
+     }
+    }
+   }
+  },
+  "book.dishes.count": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d of %d dishes cooked"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đã nấu %d trên %d món"
+     }
+    }
+   }
+  },
   "book.dodge": {
    "extractionState": "manual",
    "localizations": {
@@ -48,6 +99,23 @@
      "stringUnit": {
       "state": "translated",
       "value": "Chiêu né"
+     }
+    }
+   }
+  },
+  "book.fish": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Các loại cá"
      }
     }
    }
@@ -82,6 +150,40 @@
      "stringUnit": {
       "state": "translated",
       "value": "Chặt trúng nó một lần để biết nó né kiểu gì."
+     }
+    }
+   }
+  },
+  "book.secrets": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The ??? page"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trang ???"
+     }
+    }
+   }
+  },
+  "book.secrets.count": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d of %d secrets found"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đã khám phá %d trên %d bí mật"
      }
     }
    }
@@ -133,6 +235,57 @@
      "stringUnit": {
       "state": "translated",
       "value": "Cá chưa bắt được"
+     }
+    }
+   }
+  },
+  "branch.eyes": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eyes"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mắt"
+     }
+    }
+   }
+  },
+  "branch.hands": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hands"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tay"
+     }
+    }
+   }
+  },
+  "branch.kitchen": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kitchen"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp"
      }
     }
    }
@@ -298,6 +451,23 @@
      "stringUnit": {
       "state": "translated",
       "value": "Bếp cấp %d · %@"
+     }
+    }
+   }
+  },
+  "cook.page": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cook"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tay nghề"
      }
     }
    }
@@ -897,6 +1067,40 @@
     }
    }
   },
+  "find.bottle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A bottle with a letter"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chai thư trôi sông"
+     }
+    }
+   }
+  },
+  "find.duck": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rubber duck"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vịt cao su"
+     }
+    }
+   }
+  },
   "fish.chep.dodge": {
    "extractionState": "manual",
    "localizations": {
@@ -1334,6 +1538,40 @@
     }
    }
   },
+  "knife.kho.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A fish to chop fish. They laugh too hard to dodge."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lấy cá chặt cá. Tụi nó cười quên né."
+     }
+    }
+   }
+  },
+  "knife.kho.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dried-fish knife"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao cá khô"
+     }
+    }
+   }
+  },
   "knife.thep.about": {
    "extractionState": "manual",
    "localizations": {
@@ -1436,6 +1674,40 @@
     }
    }
   },
+  "knives.aim": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aim"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dễ trúng"
+     }
+    }
+   }
+  },
+  "knives.best": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As good as it gets!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết cỡ rồi!"
+     }
+    }
+   }
+  },
   "knives.choose": {
    "extractionState": "manual",
    "localizations": {
@@ -1487,19 +1759,104 @@
     }
    }
   },
+  "knives.power": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Power"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nặng tay"
+     }
+    }
+   }
+  },
+  "knives.speed": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Speed"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhanh"
+     }
+    }
+   }
+  },
   "knives.title": {
    "extractionState": "manual",
    "localizations": {
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Knives"
+      "value": "Knife workshop"
      }
     },
     "vi": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chọn dao"
+      "value": "Lò rèn dao"
+     }
+    }
+   }
+  },
+  "knives.trick": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fake-outs"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhá dao"
+     }
+    }
+   }
+  },
+  "knives.upgrade": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Upgrade"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rèn"
+     }
+    }
+   }
+  },
+  "knives.upgrades": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d of %d upgrades"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đã rèn %d trên %d lần"
      }
     }
    }
@@ -1568,6 +1925,74 @@
      "stringUnit": {
       "state": "translated",
       "value": "Quán mù khói"
+     }
+    }
+   }
+  },
+  "level.101.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So dark! The light follows your knife."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tối thui! Đèn đi theo dao của bạn."
+     }
+    }
+   }
+  },
+  "level.101.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The midnight kitchen"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp lúc nửa đêm"
+     }
+    }
+   }
+  },
+  "level.102.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Two bosses, one board. Good luck!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai trùm, một thớt. Ráng lên!"
+     }
+    }
+   }
+  },
+  "level.102.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feast of two bosses"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đại tiệc hai trùm"
      }
     }
    }
@@ -2190,13 +2615,13 @@
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Knives"
+      "value": "Workshop"
      }
     },
     "vi": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dao"
+      "value": "Lò rèn"
      }
     }
    }
@@ -2379,6 +2804,23 @@
      "stringUnit": {
       "state": "translated",
       "value": "Tạm dừng"
+     }
+    }
+   }
+  },
+  "percent": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d percent"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d phần trăm"
      }
     }
    }
@@ -2619,6 +3061,890 @@
      "stringUnit": {
       "state": "translated",
       "value": "%@ giây"
+     }
+    }
+   }
+  },
+  "secret.bossMercy.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The other ending"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kết thúc thứ hai"
+     }
+    }
+   }
+  },
+  "secret.bossMercy.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The boss has a heart too. Must you really chop?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm cũng có trái tim. Đâu nhất thiết phải chặt."
+     }
+    }
+   }
+  },
+  "secret.bottle.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A letter from the river"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lá thư trôi sông"
+     }
+    }
+   }
+  },
+  "secret.bottle.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The river sent you a letter. Have you opened it?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dòng sông có gửi thư. Bạn mở ra chưa?"
+     }
+    }
+   }
+  },
+  "secret.comeback.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tougher than the fish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lì hơn cá lóc"
+     }
+    }
+   }
+  },
+  "secret.comeback.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lose one level ten times in a row, then win it."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thua mười lần liền một màn mà vẫn quay lại thắng."
+     }
+    }
+   }
+  },
+  "secret.dipping.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The family dip"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chén nước chấm gia truyền"
+     }
+    }
+   }
+  },
+  "secret.dipping.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The forbidden jar, some onion, some herbs. Tasty!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hũ cấm chặt, thêm hành, thêm rau. Ngon bất ngờ!"
+     }
+    }
+   }
+  },
+  "secret.driedFish.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The dried-fish knife"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao cá khô"
+     }
+    }
+   }
+  },
+  "secret.driedFish.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Let the fish eat three bites, then win. They remember."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cho cá ăn ba miếng rau rồi hãy thắng. Nó nhớ ơn đó."
+     }
+    }
+   }
+  },
+  "secret.duck.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Friend of the duck"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạn của vịt"
+     }
+    }
+   }
+  },
+  "secret.duck.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Someone drifts by the map, and nobody ever pokes them."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trên bản đồ có đứa trôi hoài mà không ai chọc."
+     }
+    }
+   }
+  },
+  "secret.feast.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feast of two bosses"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đại tiệc hai trùm"
+     }
+    }
+   }
+  },
+  "secret.feast.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beat the boss the Tough way, and there will be a feast."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hạ trùm theo kiểu Lì Đòn, bà con sẽ mở tiệc."
+     }
+    }
+   }
+  },
+  "secret.flawless.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The magic hand"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bàn tay ma thuật"
+     }
+    }
+   }
+  },
+  "secret.flawless.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "From level 10 on, does anyone never miss?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Từ màn 10 trở đi, có ai không hụt nhát nào không?"
+     }
+    }
+   }
+  },
+  "secret.found": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Secret: %@"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bí mật: %@"
+     }
+    }
+   }
+  },
+  "secret.ghost.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The ghost catfish"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ma cá trê"
+     }
+    }
+   }
+  },
+  "secret.ghost.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lose and lose at the night stall, and pity comes by."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thua hoài một quán đêm, có người thương tình ghé thăm."
+     }
+    }
+   }
+  },
+  "secret.golden.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The golden perch"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô vàng"
+     }
+    }
+   }
+  },
+  "secret.golden.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not one miss on your hands? Go and see the perch."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tay sạch không dính một nhát hụt, tới xóm cá rô nha."
+     }
+    }
+   }
+  },
+  "secret.hotSour.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The sour soup recipe"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bí kíp canh chua"
+     }
+    }
+   }
+  },
+  "secret.hotSour.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomato, lime, chilli: miss one and it is no soup."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cà chua, chanh, ớt: thiếu một thứ là chưa ra canh."
+     }
+    }
+   }
+  },
+  "secret.knock.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Knocking on the boss's door"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gõ cửa nhà trùm"
+     }
+    }
+   }
+  },
+  "secret.knock.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In the book, knock ten times on the biggest shadow."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trong sổ cá, gõ cái bóng đen lớn nhất mười lần coi."
+     }
+    }
+   }
+  },
+  "secret.lastChop.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The very last chop"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhát cuối cùng"
+     }
+    }
+   }
+  },
+  "secret.lastChop.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Win with nothing left. What a heart-stopper!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hết sạch nhát mới chịu thắng. Đứng tim!"
+     }
+    }
+   }
+  },
+  "secret.lefty.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Team left"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phe cánh trái"
+     }
+    }
+   }
+  },
+  "secret.lefty.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Who needs the right half of the board? Not you."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nửa thớt bên phải để làm gì? Khỏi cần luôn."
+     }
+    }
+   }
+  },
+  "secret.lightning.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lightning"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tia chớp"
+     }
+    }
+   }
+  },
+  "secret.lightning.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "From level 9, be done in under 9 seconds."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Từ màn 9, xong trước khi nước sôi: chưa tới 9 giây."
+     }
+    }
+   }
+  },
+  "secret.lumberjack.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The lumberjack"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiều phu"
+     }
+    }
+   }
+  },
+  "secret.lumberjack.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eight chops in a row hit only wood. And still you win!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tám nhát liền toàn trúng gỗ, vậy mà vẫn thắng!"
+     }
+    }
+   }
+  },
+  "secret.mercy.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A heart of gold"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tấm lòng vàng"
+     }
+    }
+   }
+  },
+  "secret.mercy.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What if the knife just lies still for a long, long time?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nếu con dao cứ nằm yên thiệt lâu thì sao ta?"
+     }
+    }
+   }
+  },
+  "secret.midnight.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The midnight kitchen"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp lúc nửa đêm"
+     }
+    }
+   }
+  },
+  "secret.midnight.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Collect eight secrets and a dark kitchen opens."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gom đủ tám bí mật, một căn bếp tối om sẽ mở cửa."
+     }
+    }
+   }
+  },
+  "secret.monk.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The zen master"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thiền sư"
+     }
+    }
+   }
+  },
+  "secret.monk.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Breathe for thirty seconds. Then your first chop."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ba mươi giây ngồi thở rồi mới ra nhát đầu tiên."
+     }
+    }
+   }
+  },
+  "secret.pearl.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The pearl carp"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chép ngọc trai"
+     }
+    }
+   }
+  },
+  "secret.pearl.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Four perfect chops, and next game the lady appears."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bốn nhát đúng nhịp liền ván trước, tiểu thư mới chịu ra."
+     }
+    }
+   }
+  },
+  "secret.punk.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The punk snakehead"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc chịu chơi"
+     }
+    }
+   }
+  },
+  "secret.punk.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A rebel at the river market only comes out for the Tough."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ở chợ nổi có tay chơi chỉ xuất hiện khi bạn Lì Đòn."
+     }
+    }
+   }
+  },
+  "secret.reward": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "+%d XP, +%d scales"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "+%d XP, +%d vảy"
+     }
+    }
+   }
+  },
+  "secret.salad.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The salad chef"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm rau trộn"
+     }
+    }
+   }
+  },
+  "secret.salad.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What do you call a fish cook who chops six veggies?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đi chặt cá mà sáu lần chặt rau thì gọi là gì?"
+     }
+    }
+   }
+  },
+  "secret.showman.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The showman"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đầu bếp biểu diễn"
+     }
+    }
+   }
+  },
+  "secret.showman.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Five different tricks in one game. Applause!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Năm chiêu khác nhau trong một ván. Khán giả vỗ tay!"
+     }
+    }
+   }
+  },
+  "secret.spiller.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The sauce spiller"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vua đổ nước chấm"
+     }
+    }
+   }
+  },
+  "secret.spiller.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The jar says no. Who chops three of them?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hũ đã dán giấy cấm mà còn chặt tới ba hũ!"
+     }
+    }
+   }
+  },
+  "secret.tickle.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish tickler"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thọc lét cá lóc"
+     }
+    }
+   }
+  },
+  "secret.tickle.riddle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The fish on the menu is ticklish, you know."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá ngoài menu cũng biết nhột đó nha."
      }
     }
    }
@@ -2891,6 +4217,596 @@
      "stringUnit": {
       "state": "translated",
       "value": "Xong màn %d, được %d điểm!"
+     }
+    }
+   }
+  },
+  "skill.charm.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish show off longer, so they are easier to hit."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá khoe lâu hơn, dễ chặt hơn."
+     }
+    }
+   }
+  },
+  "skill.charm.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tease back"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khích cá"
+     }
+    }
+   }
+  },
+  "skill.flavour.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4% more points per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thêm 4% điểm mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.flavour.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Flavour"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đậm đà"
+     }
+    }
+   }
+  },
+  "skill.focus.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A little more time for a perfect chop."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhát đúng nhịp dễ canh hơn chút xíu."
+     }
+    }
+   }
+  },
+  "skill.focus.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Focus"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tập trung"
+     }
+    }
+   }
+  },
+  "skill.forget": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start over"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Học lại"
+     }
+    }
+   }
+  },
+  "skill.glimpse.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Shows faintly where the fish wants to land."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thấy mờ mờ chỗ cá định đáp."
+     }
+    }
+   }
+  },
+  "skill.glimpse.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Glimpse"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhìn trước"
+     }
+    }
+   }
+  },
+  "skill.luck.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Golden scales turn up more often."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vảy vàng hiện ra nhiều hơn."
+     }
+    }
+   }
+  },
+  "skill.luck.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lucky"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mát tay"
+     }
+    }
+   }
+  },
+  "skill.nimble.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pulls the blade out 4% faster per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rút dao khỏi thớt nhanh hơn 4% mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.nimble.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nimble"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rút lẹ"
+     }
+    }
+   }
+  },
+  "skill.patience.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Combos last longer."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Combo giữ lâu hơn."
+     }
+    }
+   }
+  },
+  "skill.patience.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Patience"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bình tĩnh"
+     }
+    }
+   }
+  },
+  "skill.points": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d point"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d points"
+        }
+       }
+      }
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d điểm"
+     }
+    }
+   }
+  },
+  "skill.quick.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The blade falls 2% faster per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao rơi nhanh hơn 2% mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.quick.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quick"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lẹ tay"
+     }
+    }
+   }
+  },
+  "skill.rank": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "rank %d of %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "bậc %d trên %d"
+     }
+    }
+   }
+  },
+  "skill.saver.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Upgrades cost 6% less per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rèn dao rẻ hơn 6% mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.saver.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haggler"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trả giá"
+     }
+    }
+   }
+  },
+  "skill.scholar.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "6% more XP per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thêm 6% kinh nghiệm mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.scholar.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scholar"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ham học"
+     }
+    }
+   }
+  },
+  "skill.spare.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 more chop per level for each rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mỗi màn thêm 1 nhát cho mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.spare.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spare chop"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dư nhát"
+     }
+    }
+   }
+  },
+  "skill.stagger.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cornered fish stay dizzy longer."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá bị dồn góc choáng lâu hơn."
+     }
+    }
+   }
+  },
+  "skill.stagger.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stagger"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hù choáng"
+     }
+    }
+   }
+  },
+  "skill.steady.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The middle line is 3% wider per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đường giữa dễ trúng hơn 3% mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.steady.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Steady"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chắc tay"
+     }
+    }
+   }
+  },
+  "skill.strong.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heavy chops come down faster."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt mạnh lẹ hơn."
+     }
+    }
+   }
+  },
+  "skill.strong.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Strong"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khỏe tay"
+     }
+    }
+   }
+  },
+  "skill.train": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Learn"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Học"
+     }
+    }
+   }
+  },
+  "skill.trickster.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Each fish falls for 1 more fake-out per rank."
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mỗi con cá mắc lừa thêm 1 lần cho mỗi bậc."
+     }
+    }
+   }
+  },
+  "skill.trickster.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trickster"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bậc thầy nhá dao"
      }
     }
    }
@@ -8212,6 +10128,23 @@
      "stringUnit": {
       "state": "translated",
       "value": "Lên bếp cấp %d, thêm 1 điểm kỹ năng!"
+     }
+    }
+   }
+  },
+  "won.mercy": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The boss bows to thank you"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trùm cúi đầu cảm ơn bạn"
      }
     }
    }

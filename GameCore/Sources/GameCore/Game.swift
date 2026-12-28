@@ -121,6 +121,18 @@ public struct Game: Sendable {
     /// The toppings the player chopped, for the dish.
     public private(set) var chopped: [ToppingKind: Int] = [:]
     public private(set) var twins = 0
+    /// Who may come in place of a normal fish of its kind.
+    public let guest: Guise?
+    /// The guest, once it is cut.
+    public private(set) var caught: Guise?
+    /// Pieces that fish ate.
+    public private(set) var eaten = 0
+    /// Seconds before the first touch. They do not count as playing time.
+    private var waited = 0.0
+    /// How long the cook held back before the first chop.
+    public private(set) var firstChop: Double?
+    /// Every chop was on the left half of the board.
+    public private(set) var isLeftOnly = true
     /// The hits still needed when the chops ran out.
     public var hitsMissing: Int {
         level.totalHits - fish.reduce(0) { $0 + $1.hitsTaken }
@@ -152,12 +164,14 @@ public struct Game: Sendable {
     static let manyLosses = 4
 
     public init(
-        level: Level, seed: UInt64, kit: Kit = Kit(), hard: Bool = false, assisted: Bool = false, losses: Int = 0
+        level: Level, seed: UInt64, kit: Kit = Kit(), hard: Bool = false, assisted: Bool = false, losses: Int = 0,
+        guest: Guise? = nil
     ) {
         var level = level
         if hard { level.smart = 1 }
         isAssisted = assisted && !hard
         self.losses = losses
+        self.guest = guest
         if isAssisted { level.window += Level.assistWindow }
         let limit = hard ? level.hardLimit : level.chopLimit
         let extra = limit > 0 && !hard ? kit.extraChops : 0
@@ -179,9 +193,14 @@ public struct Game: Sendable {
 
     private func makeFish(at place: Vec) -> Fish {
         let spawn = level.fish[fish.count]
-        return Fish(
+        var new = Fish(
             id: fish.count, kind: spawn.kind, hits: spawn.hits, position: place,
             heading: place.x > Board.width / 2 ? -1 : 1)
+        // The guest is the last of its kind to come.
+        if let guest, guest.kind == spawn.kind, level.fish.lastIndex(where: { $0.kind == spawn.kind }) == fish.count {
+            new.guise = guest
+        }
+        return new
     }
 
     // MARK: The finger
@@ -222,7 +241,7 @@ public struct Game: Sendable {
     public mutating func step(_ dt: Double) -> [GameEvent] {
         guard !isOver else { return [] }
         var events: [GameEvent] = []
-        if hasStarted { passTime(dt, &events) }
+        if hasStarted { passTime(dt, &events) } else { wait(dt, &events) }
         guard !isOver else { return events }
         effects.pass(dt)
         moveFish(dt, &events)
@@ -255,8 +274,24 @@ public struct Game: Sendable {
         knife.state = .falling(remaining: time, total: time)
         chops += 1
         spent += 1
+        if firstChop == nil { firstChop = waited + elapsed }
+        if chop.point.x > Board.width / 2 { isLeftOnly = false }
         quietFor = 0
         events.append(.chopStarted(chop))
+    }
+
+    /// Nobody touched the board yet. In the first levels a new player may just
+    /// be reading, so there it means nothing.
+    private mutating func wait(_ dt: Double, _ events: inout [GameEvent]) {
+        waited += dt
+        if waited >= Self.spareTime, level.id >= 3 { spare(&events) }
+    }
+
+    private mutating func spare(_ events: inout [GameEvent]) {
+        isWon = true
+        isSpared = true
+        if let one = fish.first { events.append(.teased(fish: one.id, .spared, nil, number: 0)) }
+        events += [.spared, .won]
     }
 
     private mutating func passTime(_ dt: Double, _ events: inout [GameEvent]) {
@@ -270,13 +305,7 @@ public struct Game: Sendable {
             nextFishIn -= dt
             if nextFishIn <= 0 { addFish(&events) }
         }
-        if chops == 0, elapsed >= Self.spareTime, !level.isPractice {
-            isWon = true
-            isSpared = true
-            if let one = fish.first { events.append(.teased(fish: one.id, .spared, nil, number: 0)) }
-            events += [.spared, .won]
-            return
-        }
+        if chops == 0, waited + elapsed >= Self.spareTime, !level.isPractice { return spare(&events) }
         if !saidSlow, elapsed > 45, !level.isPractice, let joker = joker(near: knife.position) {
             saidSlow = true
             events.append(.teased(fish: joker, .slow, .yawn, number: Int(elapsed)))
@@ -614,6 +643,7 @@ public struct Game: Sendable {
     private mutating func eat(_ i: Int, _ events: inout [GameEvent]) {
         let reach = fish[i].kind.halfLength + 90
         guard let p = pieces.firstIndex(where: { ($0.middle - fish[i].position).length < reach }) else { return }
+        eaten += 1
         events.append(.ate(fish: fish[i].id, pieces.remove(at: p)))
     }
 
@@ -824,6 +854,7 @@ public struct Game: Sendable {
             let isRelief = losses >= Self.manyLosses && fish.count == level.fish.count && hitsMissing == 0
             tease(i, isRelief ? .finally : (how == .perfect ? .perfect : .last), nil, &events)
             fish[i].phase = .cut
+            caught = fish[i].guise ?? caught
             nextFishIn = 0.7
             events.append(.cut(fish: fish[i].id, cut))
         } else {

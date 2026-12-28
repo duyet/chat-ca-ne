@@ -65,7 +65,7 @@ struct WonCard: View {
     }
 
     private var title: String {
-        if session.scene.game.isSpared { return tr("won.spared") }
+        if session.scene.game.isSpared { return tr(isLast ? "won.mercy" : "won.spared") }
         if isLast, !session.play.isHard { return tr("won.last") }
         if reward.isBest, !reward.isFirstWin { return tr("won.record") }
         return tr("won.title")
@@ -80,9 +80,13 @@ struct WonCard: View {
                 .minimumScaleFactor(0.7)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            Image("\((session.level.fish.last?.kind ?? .ro).rawValue)-whole")
-                .resizable().scaledToFit().frame(width: 130, height: 74)
-                .accessibilityHidden(true)
+            if let dish = reward.dish {
+                DishPicture(dish: dish).frame(width: 132, height: 88)
+            } else {
+                Image("\((session.level.fish.last?.kind ?? .ro).rawValue)-whole")
+                    .resizable().scaledToFit().frame(width: 130, height: 74)
+                    .accessibilityHidden(true)
+            }
             if let dish = reward.dish {
                 Text(dish.name).rounded(.subheadline, .heavy).multilineTextAlignment(.center).lineLimit(2)
                     .minimumScaleFactor(0.8)
@@ -112,6 +116,7 @@ struct WonCard: View {
                 }
                 .accessibilityElement()
                 .accessibilityLabel(tr("scales.count", reward.scales))
+                .accessibilityAddTraits(.isStaticText)
             }
             if reward.levelsUp > 0 {
                 Chip(icon: "flame.fill", text: tr("won.levelUp", reward.cookLevel), color: Color(UIColor(hex: 0xFFE27A)))
@@ -135,7 +140,7 @@ struct WonCard: View {
 
     private var buttons: some View {
         HStack(spacing: 10) {
-            if !isLast, !session.play.isHard {
+            if !isLast, !session.play.isHard, session.level.secret == nil {
                 Button(tr("button.next")) { model.go(to: .game(Play(level: session.level.id + 1))) }
                     .buttonStyle(ChunkyButton())
                     .accessibilityIdentifier("next")
@@ -147,7 +152,7 @@ struct WonCard: View {
                 .accessibilityIdentifier("menu")
             ShareButton(
                 picture: ResultPicture(
-                    title: tr("share.won", session.level.id, record.score),
+                    title: session.level.secret == nil ? tr("share.won", session.level.id, record.score) : session.level.title,
                     detail: tr("share.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak),
                     kind: session.level.fish.last?.kind ?? .ro, stars: reward.stars))
         }
@@ -179,6 +184,7 @@ private struct StarRow: View {
         .onAppear { isShown = true }
         .accessibilityElement()
         .accessibilityLabel(tr("stars.count", earned.count { $0 }, 3))
+        .accessibilityAddTraits(.isStaticText)
         .accessibilityIdentifier("stars")
     }
 }

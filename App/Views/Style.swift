@@ -215,10 +215,16 @@ extension Technique {
 
 extension Level {
     @MainActor var title: String { tr("level.\(id).title") }
+    /// "Level 5", or the name of a hidden one.
+    @MainActor var label: String { secret == nil ? tr("level.number", id) : title }
 }
 
 extension Dish {
     @MainActor var name: String { tr("dish.\(id)") }
+}
+
+extension Secret {
+    @MainActor var name: String { tr("secret.\(rawValue).name") }
 }
 
 extension Cook {

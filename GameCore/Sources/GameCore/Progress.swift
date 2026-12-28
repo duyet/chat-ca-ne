@@ -47,6 +47,12 @@ public struct Outcome: Sendable {
     public var techniques: [Technique: Int] = [:]
     public var chopped: [ToppingKind: Int] = [:]
     public var worstStreak = 0
+    /// Nil when the level has no limit.
+    public var chopsLeft: Int?
+    public var caught: Guise?
+    public var eaten = 0
+    public var firstChop = 0.0
+    public var isLeftOnly = false
 
     public init(run: UInt64, level: Int, record: Record) {
         self.run = run
@@ -63,6 +69,11 @@ public struct Outcome: Sendable {
         techniques = game.techniques
         chopped = game.chopped
         worstStreak = game.worstStreak
+        chopsLeft = game.chopsLeft
+        caught = game.caught
+        eaten = game.eaten
+        firstChop = game.firstChop ?? 0
+        isLeftOnly = game.isLeftOnly
     }
 }
 
@@ -78,6 +89,8 @@ public struct Reward: Equatable, Sendable {
     public var levelsUp = 0
     public var dish: Dish?
     public var isNewDish = false
+    /// Found for the first time.
+    public var secrets: [Secret] = []
 
     public init() {}
 }
@@ -117,6 +130,10 @@ public struct Progress: Codable, Equatable, Sendable {
     /// Techniques that worked at least once.
     public private(set) var techniques: Set<String> = []
     public private(set) var tally = Tally()
+    public private(set) var secrets: Set<String> = []
+    /// What the game before this one was like. Some guests come because of it.
+    private var wasFlawless = false
+    private var perfectsBefore = 0
     private var lastRun: UInt64?
     private var version = Progress.version
     public var sass = Sass.cheeky
@@ -138,7 +155,7 @@ public struct Progress: Codable, Equatable, Sendable {
             // One broken record must not take the others along.
             read(key, or: [Int: Lenient<Record>]()).compactMapValues(\.value).filter { $1.isPossible }
         }
-        let known = Set(Level.all.map(\.id))
+        let known = Set((Level.all + Level.hidden).map(\.id))
         let saved = read(.stars, or: [Int: Int]())
         soundOn = read(.soundOn, or: true)
         musicOn = read(.musicOn, or: true)
@@ -157,6 +174,9 @@ public struct Progress: Codable, Equatable, Sendable {
             dishes = Set(read(.dishes, or: [String]()).filter { Dish(id: $0) != nil })
             techniques = Set(read(.techniques, or: [String]()).filter { Technique(rawValue: $0) != nil })
             tally = read(.tally, or: Tally())
+            secrets = Set(read(.secrets, or: [String]()).filter { Secret(rawValue: $0) != nil })
+            wasFlawless = read(.wasFlawless, or: false)
+            perfectsBefore = read(.perfectsBefore, or: 0)
             lastRun = read(.lastRun, or: nil)
         }
         choose(read(.knife, or: .thep))
@@ -180,12 +200,17 @@ public struct Progress: Codable, Equatable, Sendable {
 
     // MARK: Levels
 
-    public var levelsDone: Int { best.count }
-    private var highest: Int { best.keys.max() ?? 0 }
+    public var levelsDone: Int { best.keys.count { $0 <= Level.all.count } }
+    private var highest: Int { best.keys.filter { $0 <= Level.all.count }.max() ?? 0 }
+    /// Stars on the map, without the hidden levels.
+    public var starCount: Int { stars.filter { $0.key <= Level.all.count }.values.reduce(0, +) }
     public var hasFinishedGame: Bool { best[Level.all.count] != nil }
 
     /// Everything up to one after the highest finished level is open.
-    public func isUnlocked(level: Int) -> Bool { level <= highest + 1 }
+    public func isUnlocked(level: Int) -> Bool {
+        if let secret = Level.find(level)?.secret { return hasFound(secret) }
+        return level <= highest + 1
+    }
 
     /// The first open level that is not finished yet, or the last one.
     public var nextLevel: Int { Level.all.first { best[$0.id] == nil }?.id ?? Level.all.count }
@@ -195,9 +220,10 @@ public struct Progress: Codable, Equatable, Sendable {
     public mutating func finish(_ outcome: Outcome) -> Reward {
         var reward = Reward()
         reward.cookLevel = cook.level
-        guard outcome.run != lastRun, let level = Level.all.first(where: { $0.id == outcome.level }) else { return reward }
+        guard outcome.run != lastRun, let level = Level.find(outcome.level) else { return reward }
         lastRun = outcome.run
         count(outcome)
+        let found = Secret.found(in: outcome, losses: losses[level.id] ?? 0)
         var record = outcome.record
         record.knife = outcome.isHard ? nil : knife
         record.cookLevel = cook.level
@@ -224,7 +250,7 @@ public struct Progress: Codable, Equatable, Sendable {
             if outcome.isHard { xp *= 1.5 }
             reward.scales = Int(Double(10 + level.id / 2 + 4 * earned) * (reward.isFirstWin ? 1 : 0.5))
             if !outcome.isSpared, let last = level.fish.last {
-                let dish = Dish.cooked(from: level.id == Level.all.count ? .ho : last.kind, with: outcome.chopped)
+                let dish = Dish.cooked(from: level.fish.contains { $0.kind == .ho } ? .ho : last.kind, with: outcome.chopped)
                 reward.dish = dish
                 reward.isNewDish = dishes.insert(dish.id).inserted
                 if reward.isNewDish { xp += 40 }
@@ -236,11 +262,42 @@ public struct Progress: Codable, Equatable, Sendable {
         }
         reward.scales += 10 * (outcome.chopped[.golden] ?? 0)
         reward.xp = Int((xp * (1 + 0.06 * Double(cook.rank(.scholar)))).rounded())
+        wasFlawless = outcome.isWon && outcome.record.misses == 0
+        perfectsBefore = perfects
         cook.learn(reward.xp)
         cook.earn(reward.scales)
+        for secret in found { reward.secrets += discover(secret) }
         reward.levelsUp = cook.level - reward.cookLevel
         reward.cookLevel = cook.level
         return reward
+    }
+
+    // MARK: Secrets
+
+    public func hasFound(_ secret: Secret) -> Bool { secrets.contains(secret.rawValue) }
+
+    /// Books a secret once, and says which ones are new: finding enough of them
+    /// is one too.
+    @discardableResult
+    public mutating func discover(_ secret: Secret) -> [Secret] {
+        guard secrets.insert(secret.rawValue).inserted else { return [] }
+        cook.learn(Secret.xp)
+        cook.earn(Secret.scales)
+        if secret == .driedFish { cook.gift(.kho) }
+        return [secret] + (secrets.count >= Secret.forMidnight ? discover(.midnight) : [])
+    }
+
+    /// The guest that comes to this level now. Always for a reason.
+    public func guest(at level: Level, isHard: Bool) -> Guise? {
+        guard level.id >= 3, level.secret == nil else { return nil }
+        func lives(_ guise: Guise) -> Bool { level.fish.contains { $0.kind == guise.kind } }
+        if isHard, level.setting == .river { return .punk }
+        // It pities whoever keeps losing.
+        if lives(.ghost), (losses[level.id] ?? 0) >= 5 { return .ghost }
+        // Good knife work attracts the vain ones.
+        if lives(.pearl), perfectsBefore >= 4 { return .pearl }
+        if lives(.golden), wasFlawless { return .golden }
+        return nil
     }
 
     private mutating func count(_ outcome: Outcome) {

@@ -4,8 +4,30 @@ import { flower } from "./scenes.mjs";
 
 const line = (d, w, c = INK, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 
-/** 132 x 350, the blade's centre is at 66,110. */
-export function knife(style) {
+/** What three and five upgrades add to a knife. */
+const TRIM = {
+  thep: [
+    `${line("M66 74q-9 12 0 24q9 -12 0 -24M66 112q-9 12 0 24q9 -12 0 -24M66 150q-9 12 0 24q9 -12 0 -24", 3.2, "#3E7FA6")}<rect x="44" y="206" width="44" height="24" rx="8" fill="#4FA3C7" stroke="${INK}" stroke-width="4.5"/>`,
+    `${line("M54 46V210M78 46V210", 4, "#7FE3FF")}<path d="M66 206L80 218L66 232L52 218Z" fill="#7FE3FF" stroke="${INK}" stroke-width="4"/><path d="M59 211L66 206" stroke="#fff" stroke-width="3"/><path d="M50 334Q30 340 34 318M82 334Q102 340 98 318" fill="none" stroke="#4FA3C7" stroke-width="7" stroke-linecap="round"/>`,
+  ],
+  tre: [
+    `${line("M50 190Q58 168 50 150Q66 156 62 132Q80 146 72 168Q86 160 84 142Q96 168 86 190", 4, "#D8562B")}<rect x="40" y="206" width="52" height="24" rx="8" fill="#D8562B" stroke="${INK}" stroke-width="4.5"/>`,
+    `<path d="M50 190Q58 168 50 150Q66 156 62 132Q80 146 72 168Q86 160 84 142Q96 168 86 190Z" fill="#FFB03B" stroke="#D8562B" stroke-width="4" stroke-linejoin="round"/>${line("M42 34V182", 5, "#FFB03B")}<path d="M44 240L88 262M44 262L88 240M44 284L88 306M44 306L88 284" stroke="#D8562B" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="36" r="11" fill="#FFB03B" stroke="${INK}" stroke-width="4"/>`,
+  ],
+  vang: [
+    `<circle cx="66" cy="222" r="10" fill="#3FBF7F" stroke="${INK}" stroke-width="4"/><circle cx="63" cy="219" r="3" fill="#fff"/>${line("M80 40Q74 80 79 120", 4, "#fff")}`,
+    `${[70, 110, 150, 188].map((y) => `<circle cx="${y < 100 ? 68 : 67}" cy="${y}" r="6" fill="#E4412B" stroke="${INK}" stroke-width="3"/>`).join("")}<path d="M34 222Q14 212 12 190Q32 192 42 210M98 222Q118 212 120 190Q100 192 90 210" fill="#FFF3B0" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,
+  ],
+  kho: [
+    `<path d="M40 208H92V228H40Z" fill="#E4412B" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>${line("M50 212V224M62 212V224M74 212V224M86 212V224", 3, "#FFD45A")}`,
+    `${line("M66 30V196", 4, "#FFE27A")}${[60, 100, 140, 178].map((y) => line(`M46 ${y + 10}L66 ${y}L86 ${y + 10}`, 4, "#FFE27A")).join("")}<path d="M40 218Q18 206 16 182Q38 186 46 206M92 218Q114 206 116 182Q94 186 86 206" fill="#D92B1E" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,
+  ],
+};
+
+/** 132 x 350, the blade's centre is at 66,110. `grade` is 0, 1 or 2. */
+export const knife = (style, grade = 0) => plain(style) + TRIM[style].slice(0, grade).join("");
+
+function plain(style) {
   const metal = (b, a, d) => `<linearGradient id="bl"><stop offset="0" stop-color="${b}"/><stop offset=".28" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset=".52" stop-color="${d}"/><stop offset="1" stop-color="${d}"/></linearGradient>`;
   const wood = (a, b) => `<linearGradient id="ha"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   const ring = (c, w = 40) => `<rect x="${66 - w / 2}" y="208" width="${w}" height="20" rx="7" fill="${c}" stroke="${INK}" stroke-width="4.5"/>`;
@@ -17,6 +39,12 @@ export function knife(style) {
   if (style === "tre") return `<defs><linearGradient id="bl"><stop offset="0" stop-color="#F4FBFF"/><stop offset=".16" stop-color="#F4FBFF"/><stop offset=".18" stop-color="#B7C6CD"/><stop offset=".8" stop-color="#92A4AD"/><stop offset="1" stop-color="#6E808A"/></linearGradient>${wood("#E6D06C", "#A3882F")}</defs>
 <path d="M36 26Q34 12 48 12L90 16Q102 17 102 30V190Q102 206 88 206H50Q38 206 38 192Z" fill="url(#bl)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="86" cy="36" r="7.5" fill="#5B4632" stroke="${INK}" stroke-width="3.5"/>${line("M60 60V180", 4, "#fff", 'opacity=".45"')}${line("M92 70V176", 3, "#5C6E78", 'opacity=".6"')}
 <rect x="48" y="222" width="36" height="120" rx="12" fill="url(#ha)" stroke="${INK}" stroke-width="5"/>${[252, 284, 316].map((y) => line(`M50 ${y}Q66 ${y + 7} 82 ${y}`, 5, "#8A7022")).join("")}<path d="M84 270q20 -14 26 4q-14 10 -26 2Z" fill="#7DB34A" stroke="${INK}" stroke-width="3.5"/>${ring("#7FA63B", 46)}`;
+  // A dried fish: flat, stiff and salty. Its tail is the handle.
+  if (style === "kho") return `<defs><linearGradient id="bl"><stop offset="0" stop-color="#E9B66A"/><stop offset=".5" stop-color="#C98A3C"/><stop offset="1" stop-color="#8E5722"/></linearGradient></defs>
+<path d="M66 4Q92 22 96 78Q98 150 82 214Q78 250 80 276L104 338Q66 322 28 338L52 276Q54 250 50 214Q34 150 36 78Q40 22 66 4Z" fill="url(#bl)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M96 96L112 120L95 144M36 96L20 120L37 144" fill="#A9682A" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+${line("M66 74V262", 4, "#7A4718")}${[92, 114, 136, 158, 180].map((y) => line(`M47 ${y + 9}L66 ${y}L85 ${y + 9}`, 3.4, "#7A4718", 'opacity=".75"')).join("")}${line("M40 60Q66 76 92 60", 4, "#7A4718")}
+${line("M50 34L60 44M60 34L50 44", 4.5)}${line("M58 16Q66 22 74 16", 3.5)}${line("M44 324L56 290M66 318V288M88 324L76 290", 3.4, "#7A4718")}${[[78, 50], [56, 128], [80, 168], [58, 200], [74, 238]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff" opacity=".9"/>`).join("")}`;
   // The festival sabre: a gold curve with clouds, and a red tassel.
   return `<defs>${metal("#FFDD66", "#FFF9D2", "#E0A222")}${wood("#D23A30", "#8B171B")}</defs>
 <path d="M66 316Q50 326 56 346M66 316Q66 330 66 349M66 316Q82 326 76 346" fill="none" stroke="#E4412B" stroke-width="6" stroke-linecap="round"/>
@@ -36,7 +64,6 @@ export const PARTS = {
   shadow: [256, 128, `<defs><radialGradient id="s"><stop offset="0" stop-color="#1B0D06" stop-opacity=".75"/><stop offset=".6" stop-color="#1B0D06" stop-opacity=".55"/><stop offset="1" stop-color="#1B0D06" stop-opacity="0"/></radialGradient></defs><ellipse rx="126" ry="62" fill="url(#s)"/>`],
   glow: [256, 256, `<defs><radialGradient id="s"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle r="126" fill="url(#s)"/>`],
   smoke: [256, 256, `<defs><radialGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="-34" cy="14" r="84" fill="url(#s)"/><circle cx="38" cy="22" r="80" fill="url(#s)"/><circle cx="4" cy="-32" r="86" fill="url(#s)"/>`],
-  mark: [28, 128, `<path d="M0 -60Q9 0 0 60Q-9 0 0 -60Z" fill="#5C3216" opacity=".85"/><path d="M4 -52Q12 0 4 52" fill="none" stroke="#FFE9BF" stroke-width="3" stroke-linecap="round" opacity=".8"/>`],
   scale: [36, 36, `<path d="M-13 -6Q0 -18 13 -6Q15 12 0 15Q-15 12 -13 -6Z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-6 -4Q0 -9 6 -4" fill="none" stroke="#0003" stroke-width="3" stroke-linecap="round"/>`],
   petal: [36, 36, `<path d="M0 15Q-15 0 -8 -13Q0 -19 8 -13Q15 0 0 15Z" fill="#FFD23C" stroke="#D98E14" stroke-width="2.4"/>`],
   flower: [72, 72, flower()],
