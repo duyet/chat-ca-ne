@@ -17,7 +17,7 @@ fi
 echo "SIM=$device" >> "$GITHUB_ENV"
 xcrun simctl boot "$device"
 xcrun simctl bootstatus "$device" -b
-if [ "$CALM" = true ]; then
+if [ "${CALM:-}" = true ]; then
   xcrun simctl spawn "$device" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
 fi
 scripts/settle.sh
