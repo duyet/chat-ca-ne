@@ -32,9 +32,11 @@ env:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
+    if: github.event_name == 'pull_request'
     runs-on: xcode-27
     timeout-minutes: 40
     steps:
@@ -191,7 +193,6 @@ jobs:
 
   chosen:
     if: github.event_name == 'workflow_dispatch'
-    needs: build
     runs-on: xcode-27
     timeout-minutes: 90
     strategy:
@@ -204,6 +205,8 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: products
+          run-id: 52260654271
+          github-token: ${{ github.token }}
 
       - name: Start the simulator
         env:
