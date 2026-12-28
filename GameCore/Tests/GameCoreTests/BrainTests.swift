@@ -171,7 +171,7 @@ import Testing
                 calm[i] = fish.phase == .alert || fish.isCut ? 0 : calm[i] + dt
                 guard calm[i] < 9 else { return "stuck in \(fish.phase)" }
             }
-            let isDone = game.fish.count == level.fish.count && game.fish.allSatisfy(\.isCut)
+            let isDone = game.fish.count == level.fish.count && game.fish.allSatisfy(\.isCut) && game.feasts.isEmpty
             guard game.isWon == isDone || game.isSpared, ends == (game.isOver ? 1 : 0) else { return "wrong end" }
             if game.isOver { return nil }
         }

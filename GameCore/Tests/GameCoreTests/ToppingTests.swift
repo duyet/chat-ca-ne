@@ -40,12 +40,14 @@ extension Game {
                 Topping(id: 3, kind: .bowl, position: Vec(830, 200), home: .zero),
             ]
             game.land(Vec(420, 120))
+            // The pieces slide apart first.
+            game.rest(0.8)
             let before = game
             // Beside everything, sometimes by a hair.
             let point = Vec(.random(in: 300...950, using: &rng), .random(in: 0...460, using: &rng))
             let blow = Chop(at: point)
             let isClear = !before.toppings.contains { $0.isTouched(by: blow) }
-                && !before.pieces.contains { Shape.isCut($0.outline, at: $0.position, by: blow) }
+                && !before.pieces.contains { $0.isTouched(by: blow) }
             guard isClear else { continue }
             let events = game.land(blow)
             #expect(events.misses == 1)
@@ -61,6 +63,7 @@ extension Game {
         var (game, _) = chopped(kind)
         let whole = Shape.area(kind.outline)
         for _ in 0..<40 {
+            game.rest(0.8)
             let sum = game.pieces.reduce(0) { $0 + $1.area }
             #expect(abs(sum - whole) < 1e-6 * whole)
             let count = game.pieces.count
@@ -80,7 +83,8 @@ extension Game {
         game.put(.tomato, at: Vec(700, 230))
         game.land(Vec(715, 230))
         for piece in game.pieces {
-            #expect(abs(piece.face.0.x - 15) < 1e-9 && abs(piece.face.1.x - 15) < 1e-9)
+            #expect(piece.faces.count == 1)
+            #expect(abs(piece.faces[0].0.x - 15) < 1e-9 && abs(piece.faces[0].1.x - 15) < 1e-9)
         }
         #expect(game.pieces.map(\.share).min()! < 0.35)
     }

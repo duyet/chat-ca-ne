@@ -14,22 +14,25 @@ public struct AutoPlayer: Sendable {
         /// How often it waits for the landing with the finger ready.
         var reads: Double
         var techniques: Set<Technique>
+        /// How many slices it tries to make of a fish. 0 leaves it alone.
+        var slices = 0
 
         /// Slow, imprecise and in a hurry.
         public static let beginner = Skill(
-            aimError: 38, delay: 0.28...0.55, pause: 0.6...1.6, hurry: 0.20, reads: 0, techniques: [])
+            aimError: 38, delay: 0.28...0.55, pause: 0.6...1.6, hurry: 0.20, reads: 0, techniques: [], slices: 3)
         /// Knows most techniques, and uses them now and then.
         public static let average = Skill(
             aimError: 28, delay: 0.20...0.42, pause: 0.5...1.3, hurry: 0.15, reads: 0.20,
-            techniques: [.perfect, .heavy, .feint])
+            techniques: [.perfect, .heavy, .feint], slices: 5)
         public static let expert = Skill(
             aimError: 12, delay: 0.12...0.22, pause: 0.25...0.7, hurry: 0.02, reads: 0.75,
-            techniques: Set(Technique.allCases))
+            techniques: Set(Technique.allCases), slices: 8)
 
         /// Good hands, one trick.
         public static func only(_ technique: Technique) -> Skill {
             var skill = Skill.expert
             skill.techniques = [technique]
+            skill.slices = 0
             if technique != .perfect { skill.reads = 0 }
             return skill
         }
@@ -59,6 +62,7 @@ public struct AutoPlayer: Sendable {
             return
         }
         guard clock >= readyAt, !game.isOver, game.knife.state == .ready, game.knife.queued == nil else { return }
+        if carve(&game) { return }
         guard let target = pick(game) else { return }
         let stage = Self.stage(target.phase)
         if watched?.fish != target.id || watched?.phase != stage {
@@ -101,6 +105,32 @@ public struct AutoPlayer: Sendable {
             (Self.stage($0.phase), ($0.position - game.knife.position).length)
                 < (Self.stage($1.phase), ($1.position - game.knife.position).length)
         }
+    }
+
+    /// Slices the fish that lies open: the biggest piece through its middle,
+    /// until the slices are as small as this player dares.
+    private mutating func carve(_ game: inout Game) -> Bool {
+        if skill.slices > 0, let feast = game.feasts.first {
+            guard feast.remaining > game.kit.fall(.plain) else { return true }
+            let own = game.pieces.filter { $0.stuff.fish == feast.fish && $0.share > 1.5 / Double(skill.slices) }
+            guard let piece = own.max(by: { $0.area < $1.area }) else { return false }
+            let wobble = skill.aimError * 0.4
+            readyAt = clock + .random(in: skill.delay, using: &rng) * 0.5
+            let blow = Chop(at: piece.middle + Vec(.random(in: -wobble...wobble, using: &rng), 0))
+            // It does not risk the plate on a bowl.
+            if !game.toppings.contains(where: { $0.kind.isSolid && $0.isTouched(by: blow) }) { chop(blow, &game) }
+            return true
+        }
+        // A second chop into a pinned fish.
+        if skill.slices > 4, let fish = game.fish.first(where: { if case .stunned = $0.phase { true } else { false } }),
+            fish.wounds.count < Fish.mostWounds, fish.hitsLeft > 1
+        {
+            let side = (fish.wounds.first ?? 0) * fish.heading > 0 ? -1.0 : 1.0
+            readyAt = clock + .random(in: skill.delay, using: &rng)
+            chop(Chop(at: shaky(fish.position + Vec(side * fish.kind.halfLength * 0.5, 0))), &game)
+            return true
+        }
+        return false
     }
 
     /// Makes a calm fish jump.

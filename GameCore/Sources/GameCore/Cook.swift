@@ -41,7 +41,9 @@ public enum KnifeStyle: String, CaseIterable, Codable, Sendable {
             kit.aim = grow(1.08, 1.18)
             kit.strength = grow(1.4, 2)
             kit.breaks = true
+            kit.blade = 66
         case .vang:
+            kit.blade = 53
             kit.fallTime = grow(0.075, 0.066)
             kit.recoverTime = grow(0.155, 0.135)
             kit.aim = grow(0.94, 1.0)

@@ -50,6 +50,10 @@ extension Game {
     @discardableResult
     mutating func land(_ point: Vec) -> [GameEvent] { land(Chop(at: point)) }
 
+    /// Waits until the slicing is over.
+    @discardableResult
+    mutating func dine() -> [GameEvent] { run { game, _ in game.feasts.isEmpty } }
+
     /// Lays a fish down dizzy, turned by `angle`.
     mutating func lay(_ i: Int = 0, at place: Vec, angle: Double = 0, window: Double = 3) {
         fish[i].position = place
@@ -168,7 +172,7 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
         var game = board(kinds.first { $0.1 == kind }!.0)
         game.daze()
         game.rest(0.2)
-        let events = game.land(game.fish[0].position)
+        let events = game.land(game.fish[0].position) + game.dine()
         #expect(events.hits == 1 && events.contains(.won) && game.isWon)
         #expect(game.misses == 1, "only the chop that scared it")
     }
@@ -236,18 +240,19 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
     @Test func theNextFishComesAndTheWinNeedsAllOfThem() {
         var game = board("r r")
         game.daze()
-        #expect(!game.land(game.fish[0].position).contains(.won))
+        #expect(!(game.land(game.fish[0].position) + game.dine()).contains(.won))
         let events = game.run { $1.contains(.entered(fish: 1)) }
         #expect(!events.contains(.won))
         game.run { game, _ in game.fish[1].phase == .alert }
         game.daze(1)
-        #expect(game.land(game.fish[1].position).contains(.won))
+        #expect((game.land(game.fish[1].position) + game.dine()).contains(.won))
     }
 
     @Test func nothingHappensAfterTheWin() {
         var game = board("r")
         game.daze()
         game.land(game.fish[0].position)
+        game.dine()
         let (time, score) = (game.elapsed, game.score)
         game.chop(at: Vec(10, 10))
         for _ in 0..<200 {
@@ -276,7 +281,7 @@ private let kinds: [(String, FishKind)] = [("r", .ro), ("l", .loc), ("t", .tre),
         for _ in 0..<5 { game.land(Vec(20, 20)) }
         #expect(game.chopsLeft == 1)
         game.lay(at: Vec(600, 230))
-        #expect(game.land(Vec(600, 230)).contains(.won))
+        #expect((game.land(Vec(600, 230)) + game.dine()).contains(.won))
     }
 
     @Test func theHelpGrowsWithMissesAndHasACap() {

@@ -33,7 +33,15 @@ public enum GameEvent: Equatable, Sendable {
     case toppingChopped(Topping)
     /// A piece became two, or was swept away or eaten when `into` is empty.
     case pieceGone(Piece, into: [Int])
+    /// The edge was too short for this piece. One more chop there finishes the cut.
+    case notched(Piece)
     case ate(fish: Int, Piece)
+    /// The last hit: now it can be sliced as often as the player likes.
+    case feastBegan(fish: Int)
+    /// A greedy blade on bare wood ended it.
+    case feastSpoiled(fish: Int)
+    /// The slices go to the plate.
+    case served(fish: Int, Feast.Plate)
     case toppingLeft(Topping)
     case toppingStolen(Topping, by: Int)
     case blocked(Topping)
@@ -94,7 +102,11 @@ public struct Game: Sendable {
     /// The fish that came so far. A cut one stays in the list.
     public internal(set) var fish: [Fish] = []
     public internal(set) var toppings: [Topping] = []
-    /// What is left of chopped toppings.
+    /// The fish that are being sliced now.
+    public internal(set) var feasts: [Feast] = []
+    /// What the player made of each fish so far.
+    public private(set) var plates: [Feast.Plate] = []
+    /// What is left of chopped toppings and fish.
     public internal(set) var pieces: [Piece] = []
     public internal(set) var effects = Effects()
     public internal(set) var knife = Knife(position: Board.centre)
@@ -246,6 +258,9 @@ public struct Game: Sendable {
         effects.pass(dt)
         moveFish(dt, &events)
         moveToppings(dt, &events)
+        movePieces(dt)
+        passFeasts(dt, &events)
+        guard !isOver else { return events }
         if case .recovering(let remaining, let total) = knife.state {
             knife.state = remaining > dt ? .recovering(remaining: remaining - dt, total: total) : .ready
         }
@@ -255,7 +270,7 @@ public struct Game: Sendable {
         if case .falling(let remaining, let total) = knife.state {
             knife.state = .falling(remaining: remaining - dt, total: total)
             fallen = remaining - dt <= 0
-        } else if knife.state == .ready, let chop = knife.queued, chopsLeft != 0 {
+        } else if knife.state == .ready, let chop = knife.queued, chopsLeft != 0 || feast(near: chop) != nil {
             start(chop, &events)
         }
         aimFish(dt)
@@ -269,8 +284,9 @@ public struct Game: Sendable {
         knife.position = chop.point
         knife.angle = chop.angle
         knife.chop = chop
+        knife.chop?.half = kit.blade + (chop.force == .heavy ? 15 : 0)
         knife.scared = false
-        let time = kit.fall(chop.force)
+        let time = kit.fall(chop.force) * (feast(near: chop) != nil ? Feast.haste.fall : 1)
         knife.state = .falling(remaining: time, total: time)
         chops += 1
         spent += 1
@@ -301,7 +317,7 @@ public struct Game: Sendable {
             comboLeft -= dt
             if comboLeft <= 0 { loseCombo(&events) }
         }
-        if fish.count < level.fish.count, fish.count(where: { !$0.isCut }) < level.atOnce {
+        if feasts.isEmpty, fish.count < level.fish.count, fish.count(where: { !$0.isCut }) < level.atOnce {
             nextFishIn -= dt
             if nextFishIn <= 0 { addFish(&events) }
         }
@@ -310,7 +326,7 @@ public struct Game: Sendable {
             saidSlow = true
             events.append(.teased(fish: joker, .slow, .yawn, number: Int(elapsed)))
         }
-        if chopsLeft == 0, !knife.isFalling {
+        if chopsLeft == 0, !knife.isFalling, feasts.isEmpty {
             // The last blade has landed and it was not enough.
             isLost = true
             if let joker = fish.first(where: { !$0.isCut }) {
@@ -642,39 +658,147 @@ public struct Game: Sendable {
     /// Left in peace, a fish helps itself to a piece beside it.
     private mutating func eat(_ i: Int, _ events: inout [GameEvent]) {
         let reach = fish[i].kind.halfLength + 90
-        guard let p = pieces.firstIndex(where: { ($0.middle - fish[i].position).length < reach }) else { return }
+        guard let p = pieces.firstIndex(where: { $0.stuff.topping != nil && ($0.middle - fish[i].position).length < reach }) else { return }
         eaten += 1
         events.append(.ate(fish: fish[i].id, pieces.remove(at: p)))
     }
 
-    /// Two pieces from one shape, a little apart. Exactly where the blade went.
-    private mutating func split(_ outline: [Vec], of kind: ToppingKind, at place: Vec, by chop: Chop) -> [Piece] {
-        guard let (left, right, face) = Shape.split(outline, at: place, by: chop) else { return [] }
-        let apart = Vec(chop.direction.y, -chop.direction.x) * 7
-        return [(left, apart * -1), (right, apart)].map { part, shift in
-            pieceCount += 1
-            return Piece(id: pieceCount, kind: kind, outline: part, face: face, position: place + shift)
+    // MARK: Pieces
+
+    private mutating func newPiece(_ stuff: Stuff, _ outline: [Vec], faces: [(Vec, Vec)], at place: Vec, angle: Double = 0) -> Piece {
+        pieceCount += 1
+        return Piece(id: pieceCount, stuff: stuff, outline: outline, faces: faces, position: place, angle: angle)
+    }
+
+    /// Two pieces out of one, exactly where the blade went. Nil when it did not
+    /// go all the way; then the piece may have a new notch.
+    private mutating func slice(_ piece: Piece, _ chop: Chop, isThrough: Bool = false, _ events: inout [GameEvent]) -> [Piece]? {
+        switch Shape.slice(piece, by: chop, isThrough: isThrough) {
+        case .scraped: return nil
+        case .partly(let notch):
+            var piece = piece
+            piece.notches.append(notch)
+            events.append(.notched(piece))
+            return [piece]
+        case .through(let left, let right, let face):
+            return [left, right].map { outline in
+                var part = newPiece(piece.stuff, outline, faces: piece.faces + [face], at: piece.position, angle: piece.angle)
+                Physics.part(&part, from: piece, by: chop, face: face, weight: kit.blade / Chop.halfBlade)
+                return part
+            }
         }
     }
 
     /// Cuts the pieces under the blade once more. Returns whether there were any.
     private mutating func cutPieces(_ chop: Chop, _ events: inout [GameEvent]) -> Bool {
         var wasCut = false
-        for piece in pieces where piece.share > Piece.crumb && Shape.isCut(piece.outline, at: piece.position, by: chop) {
-            let parts = split(piece.outline, of: piece.kind, at: piece.position, by: chop)
-            guard !parts.isEmpty else { continue }
-            pieces.removeAll { $0.id == piece.id }
-            pieces += parts
-            events.append(.pieceGone(piece, into: parts.map(\.id)))
-            wasCut = true
+        for piece in pieces where piece.isTouched(by: chop) {
+            let feast = feasts.firstIndex { $0.fish == piece.stuff.fish }
+            guard let i = pieces.firstIndex(where: { $0.id == piece.id }) else { continue }
+            if piece.share > Piece.crumb, let parts = slice(piece, chop, &events) {
+                pieces.replaceSubrange(i...i, with: parts)
+                if parts.count > 1 {
+                    if let feast { feasts[feast].cuts += 1 }
+                    events.append(.pieceGone(piece, into: parts.map(\.id)))
+                }
+                wasCut = true
+            } else if let feast {
+                // Mashed: it is on the fish, but it makes the plate ugly.
+                feasts[feast].ragged += 1
+                wasCut = true
+            }
         }
         return wasCut
+    }
+
+    private mutating func movePieces(_ dt: Double) {
+        guard pieces.contains(where: \.isMoving) else { return }
+        let walls = toppings.filter(\.kind.isSolid).map { one in one.kind.outline.map { $0 + one.position } }
+        Physics.step(&pieces, dt, slip: level.oily || effects.spill > 0 ? 0.45 : 1, walls: walls)
+    }
+
+    /// After the end nothing is decided any more, but the slices still come to rest.
+    public mutating func settle(_ dt: Double) {
+        if isOver { movePieces(dt) }
+    }
+
+    // MARK: The feast
+
+    /// The fish being sliced that this chop is meant for.
+    private func feast(near chop: Chop) -> Int? {
+        feasts.first { feast in
+            pieces.contains { $0.stuff.fish == feast.fish && ($0.place - chop.point).length < Feast.reach + $0.radius }
+        }?.fish
+    }
+
+    /// The last hit goes all the way through, and then it is the player's turn.
+    private mutating func open(_ fish: Fish, angle: Double, _ chop: Chop, isPerfect: Bool, _ events: inout [GameEvent]) {
+        let stuff = Stuff.fish(fish.id, fish.kind, heading: fish.heading)
+        let body = newPiece(stuff, stuff.outline, faces: [], at: fish.position, angle: angle)
+        pieces += slice(body, chop, isThrough: true, &events) ?? [body]
+        let time =
+            Feast.time + (isPerfect ? 0.35 : 0) + (chop.force == .heavy ? 0.2 : 0) + (fish.kind == .ho ? 0.5 : 0)
+            + kit.stagger + kit.patience * 0.1
+        feasts.append(Feast(fish: fish.id, remaining: time, total: time))
+    }
+
+    private mutating func passFeasts(_ dt: Double, _ events: inout [GameEvent]) {
+        for i in feasts.indices.reversed() {
+            feasts[i].remaining -= dt
+            // A blade on its way still counts.
+            if feasts[i].remaining <= 0, !knife.isFalling { serve(i, &events) }
+        }
+    }
+
+    private mutating func spoil(_ id: Int, _ events: inout [GameEvent]) {
+        guard let i = feasts.firstIndex(where: { $0.fish == id }) else { return }
+        feasts[i].isSpoiled = true
+        events.append(.feastSpoiled(fish: id))
+        serve(i, &events)
+    }
+
+    private mutating func serve(_ i: Int, _ events: inout [GameEvent]) {
+        let feast = feasts.remove(at: i)
+        let plate = Feast.Plate(
+            areas: pieces.filter { $0.stuff.fish == feast.fish }.map(\.area), ragged: feast.ragged, isSpoiled: feast.isSpoiled)
+        plates.append(plate)
+        nextFishIn = 0.35
+        if plate.points > 0, let one = fish.first(where: { $0.id == feast.fish }) { award(plate.points, at: one.position, &events) }
+        events.append(.served(fish: feast.fish, plate))
+        checkWin(&events)
+        // The board is free for the next fish. The last one stays to be looked at.
+        if !isWon { pieces.removeAll { $0.stuff.fish == feast.fish } }
+    }
+
+    /// More chops while a tough fish is pinned. A second one well away from the
+    /// first goes a layer deeper; beside it, it only makes a mess.
+    private mutating func follow(_ i: Int, with chop: Chop, _ remaining: Double, _ events: inout [GameEvent]) -> Bool? {
+        let tolerance = level.tolerance(for: fish[i].kind) * kit.aim
+        guard case .hit(let offset, let lean, _) = fish[i].contact(with: chop, tolerance: tolerance) else { return nil }
+        guard fish[i].wounds.count < Fish.mostWounds, fish[i].wounds.allSatisfy({ abs($0 - offset) >= Fish.woundGap }) else { return false }
+        fish[i].wounds.append(offset)
+        let cut = Cut(offset: offset, lean: lean, force: chop.force)
+        award(50, at: fish[i].position, &events)
+        // The last layer is only for a blow at an open fish.
+        if fish[i].hitsLeft > 1 {
+            let phase = fish[i].bossPhase
+            fish[i].hitsLeft -= 1
+            if fish[i].bossPhase != phase {
+                events.append(.bossPhase(fish: fish[i].id, fish[i].bossPhase))
+                sweepToppings(&events)
+            }
+        }
+        events.append(.hit(fish: fish[i].id, hitsLeft: fish[i].hitsLeft, cut))
+        return true
     }
 
     /// The effect of a chopped topping.
     private mutating func use(_ topping: Topping, _ chop: Chop, _ events: inout [GameEvent]) {
         chopped[topping.kind, default: 0] += 1
-        if topping.kind.makesPieces { pieces += split(topping.kind.outline, of: topping.kind, at: topping.position, by: chop) }
+        if topping.kind.makesPieces {
+            let whole = newPiece(.topping(topping.kind), topping.kind.outline, faces: [], at: topping.position)
+            pieces += slice(whole, chop, &events) ?? [whole]
+        }
         events.append(.toppingChopped(topping))
         let lasts = topping.kind.lasts
         switch topping.kind {
@@ -705,8 +829,12 @@ public struct Game: Sendable {
 
     private mutating func landBlade(_ events: inout [GameEvent]) {
         guard let chop = knife.chop else { return }
-        let rest = kit.recover(chop.force)
-        knife.state = .recovering(remaining: rest, total: rest)
+        let feast = self.feast(near: chop)
+        defer {
+            // Quick when a feast goes on, or has just begun.
+            let rest = kit.recover(chop.force) * (self.feast(near: chop) == nil ? 1 : Feast.haste.recover)
+            knife.state = .recovering(remaining: rest, total: rest)
+        }
 
         // Bowls first: they stop the blade.
         let touched = toppings.filter { $0.isTouched(by: chop) }
@@ -718,21 +846,40 @@ public struct Game: Sendable {
             } else {
                 events.append(.blocked(topping))
                 if let joker = joker(near: chop.point) { tease(joker, .bowl, .slap, &events) }
-                miss(chop, &events)
+                if let feast = self.feast(near: chop) {
+                    spent -= 1
+                    spoil(feast, &events)
+                } else {
+                    miss(chop, &events)
+                }
                 return
             }
         }
         // The old pieces first, so a fresh cut is not cut twice.
-        let didCook = cutPieces(chop, &events) || !touched.isEmpty
+        let sliced = cutPieces(chop, &events)
+        let didCook = sliced || !touched.isEmpty
         for topping in touched where !topping.kind.isSolid {
             toppings.removeAll { $0.id == topping.id }
             use(topping, chop, &events)
         }
-        while pieces.count > Piece.most { events.append(.pieceGone(pieces.removeFirst(), into: [])) }
+        while pieces.count > Piece.most {
+            // Never a slice of the fish that is being cut now.
+            let oldest = pieces.firstIndex { piece in !feasts.contains { $0.fish == piece.stuff.fish } } ?? 0
+            events.append(.pieceGone(pieces.remove(at: oldest), into: []))
+        }
 
         var hits = 0
         var grazed = false
+        var pinned = false
         for i in fish.indices {
+            if case .stunned(let remaining) = fish[i].phase {
+                switch follow(i, with: chop, remaining, &events) {
+                case true?: pinned = true
+                case false?: grazed = true
+                case nil: break
+                }
+                continue
+            }
             switch strike(i, with: chop, &events) {
             case true?: hits += 1
             case false?: grazed = true
@@ -747,9 +894,12 @@ public struct Game: Sendable {
         if chop.force == .slice, hits > 1 || (hits == 1 && didCook) { count(.slice, &events) }
         if hits > 0 {
             streak = 0
-            checkWin(&events)
-        } else if didCook, !grazed {
-            // Chopped a topping on purpose: no miss, and no chop lost.
+        } else if let feast, !sliced, !pinned, !grazed {
+            // Greedy: the blade hit bare wood beside the slices.
+            spent -= 1
+            if touched.isEmpty { spoil(feast, &events) }
+        } else if pinned || (didCook && !grazed) {
+            // On purpose: no miss, and no chop lost.
             spent -= 1
             memory.saw(chopAt: chop.point)
         } else {
@@ -845,8 +995,10 @@ public struct Game: Sendable {
         let phase = fish[i].bossPhase
         // A heavy chop goes through two layers, except on the boss.
         fish[i].hitsLeft = max(0, fish[i].hitsLeft - (chop.force == .heavy && fish[i].kind != .ho ? 2 : 1))
+        let angle = fish[i].angle
         fish[i].angle = 0
         if fish[i].hitsLeft == 0 {
+            open(fish[i], angle: angle, chop, isPerfect: how == .perfect, &events)
             if let loot = fish[i].loot {
                 fish[i].loot = nil
                 chopped[loot, default: 0] += 1
@@ -855,10 +1007,12 @@ public struct Game: Sendable {
             tease(i, isRelief ? .finally : (how == .perfect ? .perfect : .last), nil, &events)
             fish[i].phase = .cut
             caught = fish[i].guise ?? caught
-            nextFishIn = 0.7
             events.append(.cut(fish: fish[i].id, cut))
+            events.append(.feastBegan(fish: fish[i].id))
         } else {
-            fish[i].phase = .stunned(remaining: Fish.stunTime)
+            fish[i].phase = .stunned(
+                remaining: Fish.stunTime + (how == .perfect ? 0.2 : 0) + (chop.force == .heavy ? 0.15 : 0) + kit.stagger)
+            fish[i].wounds = [cut.offset]
             fish[i].mood = .scared
             fish[i].stamina = Fish.stamina
             events.append(.hit(fish: fish[i].id, hitsLeft: fish[i].hitsLeft, cut))
@@ -872,7 +1026,7 @@ public struct Game: Sendable {
     }
 
     private mutating func checkWin(_ events: inout [GameEvent]) {
-        guard fish.count == level.fish.count, fish.allSatisfy(\.isCut) else { return }
+        guard feasts.isEmpty, fish.count == level.fish.count, fish.allSatisfy(\.isCut) else { return }
         isWon = true
         events.append(.won)
     }

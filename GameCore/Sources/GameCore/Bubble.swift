@@ -32,7 +32,7 @@ public enum Bubble {
             switch fish.phase {
             case .cut:
                 // The halves lie a little apart.
-                if isDone || fish.id == speaker { boxes.append(Box(fish.position, half: half + Vec(40, 0))) }
+                if isDone || fish.id == speaker || game.feasts.contains(where: { $0.fish == fish.id }) { boxes.append(Box(fish.position, half: half + Vec(40, 0))) }
             case .entering(let from, _):
                 // Where it is going, not where it comes from.
                 boxes.append(Box(Vec(from.x < 0 ? 210 : 790, from.y), half: half))

@@ -105,31 +105,6 @@ public struct Topping: Identifiable, Equatable, Sendable {
     func isTouched(by chop: Chop) -> Bool { Shape.isCut(kind.outline, at: position, by: chop) }
 }
 
-/// A part of a chopped topping. It can be chopped again.
-public struct Piece: Identifiable, Equatable, Sendable {
-    public let id: Int
-    public let kind: ToppingKind
-    /// Its edge, measured from the centre of the whole topping.
-    public let outline: [Vec]
-    /// The side where the last blade went through: two of the outline's points.
-    public let face: (Vec, Vec)
-    /// Where the centre of the whole topping would be.
-    public internal(set) var position: Vec
-
-    /// More pieces than this and the oldest is swept away.
-    static let most = 24
-    /// Smaller than this share of the whole, it is a crumb and stays as it is.
-    static let crumb = 0.06
-
-    public static func == (a: Piece, b: Piece) -> Bool { a.id == b.id && a.position == b.position }
-
-    /// The middle of the piece on the board.
-    public var middle: Vec { position + outline.reduce(.zero, +) * (1 / Double(outline.count)) }
-    public var area: Double { Shape.area(outline) }
-    /// 1 is the whole topping.
-    public var share: Double { area / Shape.area(kind.outline) }
-}
-
 /// Cutting convex shapes with a straight blade.
 enum Shape {
     static func area(_ points: [Vec]) -> Double {
