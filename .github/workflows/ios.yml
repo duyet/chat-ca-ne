@@ -3,8 +3,14 @@ name: ios
 # Builds the app and runs it on simulators. Uses no secrets, so a pull request
 # from a fork cannot reach any.
 on:
-  # By hand: pictures for the App Store instead of the tests.
+  # By hand: a few tests on a few devices, or the pictures for the App Store.
   workflow_dispatch:
+    inputs:
+      tests:
+        default: testStorePictures
+      devices:
+        description: As JSON
+        default: '["iPhone 18 Pro Max", "iPhone Duo", "iPad Pro 13-inch"]'
   pull_request:
     paths:
       - "App/**"
@@ -183,15 +189,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  store:
+  chosen:
     if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        device: [iPhone 18 Pro Max, iPhone Duo, iPad Pro 13-inch]
+        device: ${{ fromJSON(inputs.devices) }}
     steps:
       - uses: actions/checkout@v7
 
@@ -204,22 +210,26 @@ jobs:
           DEVICE: ${{ matrix.device }}
         run: scripts/start-simulator.sh
 
-      - name: Take the pictures
+      - name: Test
+        env:
+          ONLY: ${{ inputs.tests }}
         run: |
+          tests=()
+          for name in $ONLY; do tests+=("-only-testing:UITests/GameUITests/$name"); done
           xcodebuild test-without-building -xctestrun build/dd/Products/*.xctestrun -destination "id=$SIM" \
-            -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testStorePictures \
-            -resultBundlePath build/result.xcresult
+            -parallel-testing-enabled NO "${tests[@]}" -resultBundlePath build/result.xcresult
 
       - name: Export
         if: ${{ !cancelled() }}
         run: |
           xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/attachments
           python3 scripts/export-screenshots.py build/attachments build/screenshots
-          sips -g pixelWidth -g pixelHeight build/screenshots/store-*.png | grep pixel | sort | uniq -c
+          cat build/screenshots/performance*.txt || true
+          sips -g pixelWidth -g pixelHeight build/screenshots/store-*.png | grep pixel | sort | uniq -c || true
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: store-${{ matrix.device }}
+          name: chosen-${{ matrix.device }}
           path: build/screenshots
           retention-days: 30
