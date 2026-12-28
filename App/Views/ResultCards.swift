@@ -58,6 +58,7 @@ struct PauseCard: View {
                         OrderIcon(order: session.level.order).frame(width: 26, height: 26)
                     }
                     .rounded(.subheadline, .heavy).multilineTextAlignment(.center)
+                    .accessibilityElement(children: .combine)
                 }
                 if session.level.id <= 6 { Text(tr("feast.hint")).rounded(.footnote).multilineTextAlignment(.center) }
                 Sides {

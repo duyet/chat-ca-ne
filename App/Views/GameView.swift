@@ -298,6 +298,9 @@ private struct HudWish: View {
         .opacity(session.showsHint ? 1 : 0)
         .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsHint)
         .allowsHitTesting(false)
+        .accessibilityElement()
+        .accessibilityLabel(tr("order.title") + ": " + session.level.order.text)
+        .accessibilityAddTraits(.isStaticText)
         .accessibilityHidden(!session.showsHint)
         .accessibilityIdentifier("wish")
     }
