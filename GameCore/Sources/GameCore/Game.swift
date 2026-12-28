@@ -183,6 +183,8 @@ public struct Game: Sendable {
     private var quietFor = 0.0
     private var saidSlow = false
     private var saidFew = false
+    /// The player never sliced a fish before.
+    private var isFirstFeast: Bool
 
     static let comboTime = 6.0
     static let mostCombo = 8
@@ -200,7 +202,7 @@ public struct Game: Sendable {
 
     public init(
         level: Level, seed: UInt64, kit: Kit = Kit(), hard: Bool = false, assisted: Bool = false, losses: Int = 0,
-        guest: Guise? = nil, lastTrick: Trick? = nil, seenTricks: Set<Trick> = []
+        guest: Guise? = nil, lastTrick: Trick? = nil, seenTricks: Set<Trick> = [], isFirstFeast: Bool = false
     ) {
         var level = level
         if hard {
@@ -210,6 +212,7 @@ public struct Game: Sendable {
         isAssisted = assisted && !hard
         self.losses = losses
         self.guest = guest
+        self.isFirstFeast = isFirstFeast
         if isAssisted { level.window += Level.assistWindow }
         let limit = hard ? level.hardLimit : level.chopLimit
         let extra = limit > 0 && !hard ? kit.extraChops : 0
@@ -876,9 +879,11 @@ public struct Game: Sendable {
         let stuff = Stuff.fish(fish.id, fish.kind, heading: fish.heading)
         let body = newPiece(stuff, stuff.outline, faces: [], at: fish.position, angle: angle)
         pieces += slice(body, chop, isThrough: true, &events) ?? [body]
-        let time =
+        let usual =
             Feast.time + (isPerfect ? 0.35 : 0) + (chop.force == .heavy ? 0.2 : 0) + (fish.kind == .ho ? 0.5 : 0)
             + kit.stagger + kit.patience * 0.1
+        let time = isFirstFeast ? max(usual, Feast.firstTime) : usual
+        isFirstFeast = false
         feasts.append(Feast(fish: fish.id, remaining: time, total: time))
     }
 

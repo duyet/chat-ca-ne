@@ -279,7 +279,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d plats cuisinés sur %d"
+      "value": "Plats cuisinés : %d sur %d"
      }
     },
     "id": {
@@ -693,7 +693,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Acerte uma vez para aprender como ele desvia."
+      "value": "Pegue uma vez para aprender como ele desvia."
      }
     },
     "th": {
@@ -799,7 +799,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d secrets trouvés sur %d"
+      "value": "Secrets trouvés : %d sur %d"
      }
     },
     "id": {
@@ -1644,7 +1644,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Revanche !"
+      "value": "Revanche !"
      }
     },
     "id": {
@@ -1774,7 +1774,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup de plus !"
+      "value": "Un coup de plus !"
      }
     },
     "id": {
@@ -1839,7 +1839,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dur ! Encore !"
+      "value": "Dur ! Encore !"
      }
     },
     "id": {
@@ -1904,7 +1904,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Écrasé !"
+      "value": "Écrasé !"
      }
     },
     "id": {
@@ -1969,7 +1969,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Emmêlé !"
+      "value": "Emmêlé !"
      }
     },
     "id": {
@@ -2514,7 +2514,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "菜市砍手"
+      "value": "菜市刀手"
      }
     }
    }
@@ -2626,7 +2626,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mestre do caldo azedo"
+      "value": "Mestre da sopa azeda"
      }
     },
     "th": {
@@ -2797,7 +2797,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cauchemar du serpent"
+      "value": "Cauchemar des têtes-de-serpent"
      }
     },
     "id": {
@@ -3447,7 +3447,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fondue pimentée au barbeau"
+      "value": "Marmite pimentée au barbeau"
      }
     },
     "id": {
@@ -3471,7 +3471,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Panelada picante de barbo"
+      "value": "Caldeirada picante de barbo"
      }
     },
     "th": {
@@ -3707,7 +3707,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fondue aigre au barbeau"
+      "value": "Marmite aigre au barbeau"
      }
     },
     "id": {
@@ -3731,7 +3731,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Panelada azeda de barbo"
+      "value": "Caldeirada azeda de barbo"
      }
     },
     "th": {
@@ -3837,7 +3837,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Congee serpent aux herbes"
+      "value": "Congee de tête-de-serpent aux herbes"
      }
     },
     "id": {
@@ -4097,7 +4097,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Soupe aigre de serpent"
+      "value": "Soupe aigre de tête-de-serpent"
      }
     },
     "id": {
@@ -4611,7 +4611,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bagre con limoncillo y chile"
+      "value": "Bagre con hierba limón y chile"
      }
     },
     "fr": {
@@ -4942,7 +4942,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Continue à trancher !"
+      "value": "Continue à trancher !"
      }
     },
     "id": {
@@ -5007,7 +5007,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Beaucoup de tranches égales donnent un bonus. Du bois nu et l’assiette est gâchée !"
+      "value": "Beaucoup de tranches égales donnent un bonus. Du bois nu et l’assiette est gâchée !"
      }
     },
     "id": {
@@ -5031,7 +5031,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Muitas fatias iguais dão bônus. Acertar madeira nua estraga o prato!"
+      "value": "Muitas fatias iguais dão bônus. Acertar madeira vazia estraga o prato!"
      }
     },
     "th": {
@@ -5072,7 +5072,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Parfaitement égal !"
+      "value": "Parfaitement égales !"
      }
     },
     "id": {
@@ -5146,13 +5146,13 @@
        "one": {
         "stringUnit": {
          "state": "translated",
-         "value": "%d trozo"
+         "value": "%d rodaja"
         }
        },
        "other": {
         "stringUnit": {
          "state": "translated",
-         "value": "%d trozos"
+         "value": "%d rodajas"
         }
        }
       }
@@ -5250,7 +5250,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Assiette gâchée !"
+      "value": "Assiette gâchée !"
      }
     },
     "id": {
@@ -6154,7 +6154,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Duro como una roca. Sonríe con una curita puesta."
+      "value": "Duro como una roca. Sonríe hasta con una venda puesta."
      }
     },
     "fr": {
@@ -6745,7 +6745,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nouveau : %@"
+      "value": "Nouveau : %@"
      }
     },
     "id": {
@@ -6922,6 +6922,201 @@
     }
    }
   },
+  "guide.feast": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It lies still: keep chopping, in even slices!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se quedó quieto: ¡corta en rodajas parejas!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il ne bouge plus : tranche en parts égales !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ikan diam: terus tebas jadi irisan rata!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "魚が止まった！同じ幅に切ろう！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "물고기가 멈췄어요! 고르게 썰어요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele ficou quieto: corte em fatias iguais!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลานิ่งแล้ว: สับต่อเป็นชิ้นเท่าๆ กัน!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá nằm im rồi: chặt tiếp thành khúc đều nhau!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鱼躺平了：接着切成均匀的片！"
+     }
+    }
+   }
+  },
+  "guide.order": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Do what the customer wants for one more star!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Haz lo que pide el cliente: una estrella más!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Contente le client pour une étoile de plus !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Turuti maunya pelanggan, tambah satu bintang!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お客さんの注文どおりで、星がもう1つ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "손님 주문대로 하면 별이 하나 더!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faça o que o cliente pede: mais uma estrela!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ทำตามที่ลูกค้าขอ ได้เพิ่มอีกหนึ่งดาว!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Làm đúng lời khách dặn thì thêm một sao!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "照客人说的做，多得一颗星！"
+     }
+    }
+   }
+  },
+  "guide.parry": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Its knife covers the head. Chop near the tail!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Su cuchillo cubre la cabeza. ¡Ve a la cola!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Son couteau protège la tête. Vise la queue !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pisaunya menutupi kepala. Tebas dekat ekor!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "包丁で頭をガード。尾を切ろう！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "칼로 머리를 막아요. 꼬리를 쳐요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A faca cobre a cabeça. Corte perto da cauda!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มีดมันบังหัวอยู่ สับตรงหางสิ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nó cầm dao che đầu. Chặt phía đuôi!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它举刀护头。砍尾巴！"
+     }
+    }
+   }
+  },
   "hard.about": {
    "extractionState": "manual",
    "localizations": {
@@ -7029,7 +7224,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Casca-grossa"
+      "value": "Durão"
      }
     },
     "th": {
@@ -7413,7 +7608,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "대나무 도끼칼"
+      "value": "대나무 중식도"
      }
     },
     "pt-BR": {
@@ -7478,7 +7673,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "빠르고 날씬해요. 속임수에 강해요."
+      "value": "빠르고 날씬해요. 속임수를 더 자주 써요."
      }
     },
     "pt-BR": {
@@ -7614,7 +7809,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mira"
+      "value": "Pontaria"
      }
     },
     "th": {
@@ -7655,7 +7850,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Au top !"
+      "value": "Au top !"
      }
     },
     "id": {
@@ -7738,7 +7933,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "이걸로 할래"
+      "value": "이 칼 쓰기"
      }
     },
     "pt-BR": {
@@ -7850,7 +8045,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dès le cuistot niveau %d"
+      "value": "Dès le niveau %d de cuistot"
      }
     },
     "id": {
@@ -8240,7 +8435,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d améliorations sur %d"
+      "value": "Améliorations : %d sur %d"
      }
     },
     "id": {
@@ -8305,7 +8500,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Attends qu’il ait le tournis, puis tranche au milieu !"
+      "value": "Attends qu’il ait le tournis, puis tranche au milieu !"
      }
     },
     "id": {
@@ -8565,7 +8760,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quel noir ! La lumière suit ton couteau."
+      "value": "Qu’il fait noir ! La lumière suit ton couteau."
      }
     },
     "id": {
@@ -8695,7 +8890,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Deux patrons, une planche. Bonne chance !"
+      "value": "Deux patrons, une planche. Bonne chance !"
      }
     },
     "id": {
@@ -8825,7 +9020,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Méfie-toi des fausses siestes ! Un œil est ouvert."
+      "value": "Méfie-toi des fausses siestes ! Un œil est ouvert."
      }
     },
     "id": {
@@ -8955,7 +9150,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Certains poissons volent tes garnitures !"
+      "value": "Certains poissons volent tes garnitures !"
      }
     },
     "id": {
@@ -9345,7 +9540,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le bol bouge, et les poissons se cachent derrière !"
+      "value": "Le bol bouge, et les poissons se cachent derrière !"
      }
     },
     "id": {
@@ -9540,7 +9735,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Soir de rush, poissons malins. Du calme !"
+      "value": "Soir de rush, poissons malins. Du calme !"
      }
     },
     "id": {
@@ -9599,7 +9794,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cena a tope"
+      "value": "Cena con prisa"
      }
     },
     "fr": {
@@ -9664,13 +9859,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tres a la vez. ¡Ve a por el mareado!"
+      "value": "Tres a la vez. ¡Ve por el mareado!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Trois à la fois. Vise celui qui a le tournis !"
+      "value": "Trois à la fois. Vise celui qui a le tournis !"
      }
     },
     "id": {
@@ -9694,7 +9889,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Três de uma vez. Vá no tonto!"
+      "value": "Três de uma vez. Vá no que está tonto!"
      }
     },
     "th": {
@@ -9735,7 +9930,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Jamais deux sans trois"
+      "value": "Trois, c’est trop"
      }
     },
     "id": {
@@ -9865,7 +10060,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quand le patron se prépare, tranche fort !"
+      "value": "Quand le patron se prépare, tranche fort !"
      }
     },
     "id": {
@@ -9995,7 +10190,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tranche aussi les légumes, c’est un bonus !"
+      "value": "Tranche aussi les légumes, c’est un bonus !"
      }
     },
     "id": {
@@ -10125,7 +10320,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Deux à la fois. Un par un !"
+      "value": "Deux à la fois. Un par un !"
      }
     },
     "id": {
@@ -10190,7 +10385,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Double ennui"
+      "value": "Double galère"
      }
     },
     "id": {
@@ -10232,7 +10427,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "双鱼麻烦"
+      "value": "双倍麻烦"
      }
     }
    }
@@ -10320,7 +10515,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ça glisse ! Et ne tranche pas le pot de sauce !"
+      "value": "Ça glisse ! Et ne tranche pas le pot de sauce !"
      }
     },
     "id": {
@@ -10385,7 +10580,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Marée d’huile"
+      "value": "Nappe d’huile"
      }
     },
     "id": {
@@ -10515,7 +10710,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "L’un bondit, l’autre glisse. Garde l’œil ouvert !"
+      "value": "L’un bondit, l’autre glisse. Garde l’œil ouvert !"
      }
     },
     "id": {
@@ -10580,7 +10775,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Coup de feu"
+      "value": "Heure de pointe"
      }
     },
     "id": {
@@ -10905,7 +11100,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup de moins !"
+      "value": "Il manque un coup !"
      }
     },
     "id": {
@@ -10970,7 +11165,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il manque %d coups !"
+      "value": "Il manque %d coups !"
      }
     },
     "id": {
@@ -11035,7 +11230,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ratés : %d · Plus longue série de défaites : %d"
+      "value": "Ratés : %d · Plus longue série de défaites : %d"
      }
     },
     "id": {
@@ -11425,7 +11620,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tranche-moi si tu peux !"
+      "value": "Tranche-moi si tu peux !"
      }
     },
     "id": {
@@ -11449,7 +11644,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Corte-me se puder!"
+      "value": "Me corte se puder!"
      }
     },
     "th": {
@@ -11863,7 +12058,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ne touche pas : %@"
+      "value": "Ne touche pas : %@"
      }
     },
     "id": {
@@ -11928,7 +12123,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pas ce qu’il voulait !"
+      "value": "Pas ce qu’il voulait !"
      }
     },
     "id": {
@@ -12171,7 +12366,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Client content !"
+      "value": "Client content !"
      }
     },
     "id": {
@@ -12439,7 +12634,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d 盘均匀的片"
+      "value": "%d 盘均匀鱼片"
      }
     }
    }
@@ -12471,13 +12666,13 @@
        "one": {
         "stringUnit": {
          "state": "translated",
-         "value": "Un pez en %d trozo"
+         "value": "Un pez en %d rodaja"
         }
        },
        "other": {
         "stringUnit": {
          "state": "translated",
-         "value": "Un pez en %d trozos"
+         "value": "Un pez en %d rodajas"
         }
        }
       }
@@ -13257,7 +13452,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "능청"
+      "value": "얄밉게"
      }
     },
     "pt-BR": {
@@ -13511,13 +13706,13 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "耐えられない"
+      "value": "毒舌"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "못 참아"
+      "value": "독설"
      }
     },
     "pt-BR": {
@@ -13541,7 +13736,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "受不了"
+      "value": "毒舌"
      }
     }
    }
@@ -13582,7 +13777,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "경고했다고 안 했다고 하지 마요."
+      "value": "경고 안 했다고 하지 마요."
      }
     },
     "pt-BR": {
@@ -13872,7 +14067,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le patron a un cœur aussi. Faut-il vraiment trancher ?"
+      "value": "Le patron a un cœur aussi. Faut-il vraiment trancher ?"
      }
     },
     "id": {
@@ -14002,7 +14197,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le fleuve t’a écrit. L’as-tu ouverte ?"
+      "value": "Le fleuve t’a écrit. L’as-tu ouverte ?"
      }
     },
     "id": {
@@ -14262,7 +14457,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le pot interdit, un peu d’oignon, quelques herbes. Miam !"
+      "value": "Le pot interdit, un peu d’oignon, quelques herbes. Miam !"
      }
     },
     "id": {
@@ -14398,7 +14593,7 @@
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Biarkan ikan makan tiga gigit, lalu menanglah. Mereka ingat."
+      "value": "Biarkan ikan makan tiga gigitan, lalu menanglah. Mereka ingat."
      }
     },
     "ja": {
@@ -14676,7 +14871,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vença o chefão no modo Casca-grossa e haverá banquete."
+      "value": "Vença o chefão no modo Durão e haverá banquete."
      }
     },
     "th": {
@@ -14782,7 +14977,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dès le niveau 10, quelqu’un ne rate-t-il jamais ?"
+      "value": "Dès le niveau 10, quelqu’un ne rate-t-il jamais ?"
      }
     },
     "id": {
@@ -14847,7 +15042,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Secret : %@"
+      "value": "Secret : %@"
      }
     },
     "id": {
@@ -14971,7 +15166,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pierde y pierde de noche, y alguien vendrá con lástima."
+      "value": "Pierde y pierde en el puesto nocturno, y llegará la lástima."
      }
     },
     "fr": {
@@ -15001,7 +15196,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Perca e perca de noite, e a pena aparece."
+      "value": "Perder e perder na barraca noturna, e a pena aparece."
      }
     },
     "th": {
@@ -15107,7 +15302,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pas un seul raté ? Va voir la perche."
+      "value": "Pas un seul raté ? Va voir la perche."
      }
     },
     "id": {
@@ -15196,7 +15391,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "A receita do caldo azedo"
+      "value": "A receita da sopa azeda"
      }
     },
     "th": {
@@ -15237,7 +15432,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tomate, citron vert, piment : un manque et ce n’est plus soupe."
+      "value": "Tomate, citron vert, piment : un oubli et ce n’est plus une soupe."
      }
     },
     "id": {
@@ -15497,7 +15692,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Gagne sans rien en réserve. Quel suspense !"
+      "value": "Gagne sans rien en réserve. Quel suspense !"
      }
     },
     "id": {
@@ -15627,7 +15822,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Qui a besoin de la moitié droite de la planche ? Pas toi."
+      "value": "Qui a besoin de la moitié droite de la planche ? Pas toi."
      }
     },
     "id": {
@@ -15887,7 +16082,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Huit coups de suite, que du bois. Et tu gagnes !"
+      "value": "Huit coups de suite, que du bois. Et tu gagnes !"
      }
     },
     "id": {
@@ -16017,7 +16212,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Et si le couteau restait immobile très, très longtemps ?"
+      "value": "Et si le couteau restait immobile très, très longtemps ?"
      }
     },
     "id": {
@@ -16407,7 +16602,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quatre coups parfaits, et la dame paraît à la partie suivante."
+      "value": "Quatre coups parfaits, et la dame apparaît à la partie suivante."
      }
     },
     "id": {
@@ -16472,7 +16667,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le serpent punk"
+      "value": "La tête-de-serpent punk"
      }
     },
     "id": {
@@ -16537,7 +16732,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un rebelle du marché flottant ne sort que pour les Coriaces."
+      "value": "Une rebelle du marché flottant ne sort que pour les Coriaces."
      }
     },
     "id": {
@@ -16561,7 +16756,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Um rebelde do mercado do rio só sai no modo Casca-grossa."
+      "value": "Um rebelde do mercado do rio só sai no modo Durão."
      }
     },
     "th": {
@@ -16732,7 +16927,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Comment appelle-t-on un cuistot qui tranche six légumes ?"
+      "value": "Comment appelle-t-on un cuistot qui tranche six légumes ?"
      }
     },
     "id": {
@@ -16862,7 +17057,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cinq tours différents en une partie. Bravo !"
+      "value": "Cinq tours différents en une partie. Bravo !"
      }
     },
     "id": {
@@ -16992,7 +17187,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le pot dit non. Qui en tranche trois ?"
+      "value": "Le pot dit non. Qui en tranche trois ?"
      }
     },
     "id": {
@@ -17772,7 +17967,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Comment parlent les poissons ?"
+      "value": "Comment parlent les poissons ?"
      }
     },
     "id": {
@@ -18097,7 +18292,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ratés : %d · Plus longue série de défaites : %d"
+      "value": "Ratés : %d · Plus longue série de défaites : %d"
      }
     },
     "id": {
@@ -18162,7 +18357,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Niveau %d battu avec %d points !"
+      "value": "Niveau %d battu avec %d points !"
      }
     },
     "id": {
@@ -18227,7 +18422,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les poissons frimeront plus longtemps, donc plus faciles à toucher."
+      "value": "Les poissons friment plus longtemps : ils sont plus faciles à toucher."
      }
     },
     "id": {
@@ -18357,7 +18552,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "4 % de points en plus par rang."
+      "value": "4 % de points en plus par rang."
      }
     },
     "id": {
@@ -18942,7 +19137,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Retire la lame 4 % plus vite par rang."
+      "value": "Retire la lame 4 % plus vite par rang."
      }
     },
     "id": {
@@ -19072,7 +19267,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Combos plus longs."
+      "value": "Les combos durent plus longtemps."
      }
     },
     "id": {
@@ -19315,7 +19510,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "La lame tombe 2 % plus vite par rang."
+      "value": "La lame tombe 2 % plus vite par rang."
      }
     },
     "id": {
@@ -19463,7 +19658,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d/%d 랭크"
+      "value": "랭크 %d/%d"
      }
     },
     "pt-BR": {
@@ -19510,7 +19705,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les améliorations coûtent 6 % de moins par rang."
+      "value": "Les améliorations coûtent 6 % de moins par rang."
      }
     },
     "id": {
@@ -19640,7 +19835,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "6 % d’XP en plus par rang."
+      "value": "6 % d’XP en plus par rang."
      }
     },
     "id": {
@@ -19782,7 +19977,7 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "ランクごとに1レベル1回ぶん増える。"
+      "value": "ランクごとに、各レベルの回数が1回増える。"
      }
     },
     "ko": {
@@ -19900,7 +20095,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Poissons acculés étourdis plus longtemps."
+      "value": "Les poissons acculés restent étourdis plus longtemps."
      }
     },
     "id": {
@@ -20030,7 +20225,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "La ligne du milieu est 3 % plus large par rang."
+      "value": "La ligne du milieu est 3 % plus large par rang."
      }
     },
     "id": {
@@ -20414,7 +20609,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fintero"
+      "value": "Embaucador"
      }
     },
     "fr": {
@@ -20432,13 +20627,13 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "ペテン師"
+      "value": "フェイント名人"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "사기꾼"
+      "value": "속임수 달인"
      }
     },
     "pt-BR": {
@@ -20485,7 +20680,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d étoiles sur %d"
+      "value": "%d sur %d étoiles"
      }
     },
     "id": {
@@ -20550,7 +20745,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je le sentais venir !"
+      "value": "Je le sentais venir !"
      }
     },
     "id": {
@@ -20615,7 +20810,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Même tour, même résultat !"
+      "value": "Même tour, même résultat !"
      }
     },
     "id": {
@@ -20680,7 +20875,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "T’étais où ? Planqué ?"
+      "value": "T’étais où ? Planqué ?"
      }
     },
     "id": {
@@ -20745,7 +20940,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je te croyais enfui !"
+      "value": "Je te croyais enfui !"
      }
     },
     "id": {
@@ -20810,7 +21005,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bonne pause ? Parfait. Rate encore !"
+      "value": "Bonne pause ? Parfait. Rate encore !"
      }
     },
     "id": {
@@ -20869,13 +21064,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¿Alguien sostiene un cuchillo por ahí?"
+      "value": "¿Hay alguien con un cuchillo por ahí?"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quelqu’un tient un couteau, là ?"
+      "value": "Quelqu’un tient un couteau, là ?"
      }
     },
     "id": {
@@ -20893,7 +21088,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "칼 든 분 계세요?"
+      "value": "칼 든 사람 있어?"
      }
     },
     "pt-BR": {
@@ -20940,7 +21135,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tranche ! Offre spéciale !"
+      "value": "Tranche ! Offre spéciale !"
      }
     },
     "id": {
@@ -20958,7 +21153,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "지금 치세요! 한정 특가!"
+      "value": "지금 쳐! 한정 특가!"
      }
     },
     "pt-BR": {
@@ -21005,7 +21200,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Clonc ! Le bol gagne !"
+      "value": "Clonc ! Le bol gagne !"
      }
     },
     "id": {
@@ -21070,7 +21265,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bol un, couteau zéro !"
+      "value": "Bol un, couteau zéro !"
      }
     },
     "id": {
@@ -21135,7 +21330,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup de moins ! Quel drame !"
+      "value": "Il manquait un coup ! Quel drame !"
      }
     },
     "id": {
@@ -21200,7 +21395,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un seul coup d’écart ! Hihi !"
+      "value": "Un seul coup d’écart ! Hihi !"
      }
     },
     "id": {
@@ -21265,7 +21460,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hé, je viens d’acheter ce couteau !"
+      "value": "Hé, je viens d’acheter ce couteau !"
      }
     },
     "id": {
@@ -21330,7 +21525,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Attends, il me reste une fourchette !"
+      "value": "Attends, il me reste une fourchette !"
      }
     },
     "id": {
@@ -21395,7 +21590,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je ne marche pas !"
+      "value": "Je ne marche pas !"
      }
     },
     "id": {
@@ -21460,7 +21655,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Que du geste, zéro coup !"
+      "value": "Que du geste, zéro coup !"
      }
     },
     "id": {
@@ -21525,7 +21720,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Coups restants : %d. Nerveux ?"
+      "value": "Coups restants : %d. Nerveux ?"
      }
     },
     "id": {
@@ -21590,7 +21785,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Compte à rebours ! Coups restants : %d !"
+      "value": "Compte à rebours ! Coups restants : %d !"
      }
     },
     "id": {
@@ -21655,7 +21850,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hein ? Tu m’as touché ? Qui a fait ça ?"
+      "value": "Hein ? Tu m’as touché ? Qui a fait ça ?"
      }
     },
     "id": {
@@ -21720,7 +21915,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Non... pas possible... refais-le !"
+      "value": "Non... pas possible... refais-le !"
      }
     },
     "id": {
@@ -21797,7 +21992,7 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "やっと！こっちがハラハラしたよ！"
+      "value": "……"
      }
     },
     "ko": {
@@ -21850,7 +22045,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Trop facile !"
+      "value": "Trop facile !"
      }
     },
     "id": {
@@ -21915,7 +22110,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Qui dort d’un œil ? Moi !"
+      "value": "Qui dort d’un œil ? Moi !"
      }
     },
     "id": {
@@ -21933,7 +22128,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "한 눈 뜨고 자는 게 나야!"
+      "value": "한쪽 눈 뜨고 자는 게 누구게? 나!"
      }
     },
     "pt-BR": {
@@ -21980,7 +22175,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je nage un peu plus doucement ?"
+      "value": "Je nage un peu plus doucement ?"
      }
     },
     "id": {
@@ -22045,7 +22240,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aww. Je te laisse gagner ?"
+      "value": "Aww. Je te laisse gagner ?"
      }
     },
     "id": {
@@ -22110,7 +22305,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Une bouée ? C’est gratuit !"
+      "value": "Une bouée ? C’est gratuit !"
      }
     },
     "id": {
@@ -22175,7 +22370,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aïe ! Coup de chance !"
+      "value": "Aïe ! Coup de chance !"
      }
     },
     "id": {
@@ -22240,7 +22435,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ça a vraiment fait mal !"
+      "value": "Ça a vraiment fait mal !"
      }
     },
     "id": {
@@ -22435,7 +22630,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plus de coups ! Il en fallait %d !"
+      "value": "Plus de coups ! Il en fallait %d !"
      }
     },
     "id": {
@@ -22500,7 +22695,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Va laver la planche. Fin du spectacle !"
+      "value": "Va laver la planche. Fin du spectacle !"
      }
     },
     "id": {
@@ -22565,7 +22760,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "En plein dans la planche !"
+      "value": "En plein dans la planche !"
      }
     },
     "id": {
@@ -22630,7 +22825,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Personne au bout du couteau !"
+      "value": "Personne au bout du couteau !"
      }
     },
     "id": {
@@ -22648,7 +22843,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "거기 아무도 없어요!"
+      "value": "거기 아무도 없어!"
      }
     },
     "pt-BR": {
@@ -22695,7 +22890,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Même tes ratés sont jolis !"
+      "value": "Même tes ratés sont jolis !"
      }
     },
     "id": {
@@ -22760,7 +22955,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ce couteau a peur de l’eau ?"
+      "value": "Ce couteau a peur de l’eau ?"
      }
     },
     "id": {
@@ -22825,7 +23020,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Clang ! Quel joli son !"
+      "value": "Clang ! Quel joli son !"
      }
     },
     "id": {
@@ -22890,7 +23085,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Petit couteau, grand talent !"
+      "value": "Petit couteau, grand talent !"
      }
     },
     "id": {
@@ -22955,7 +23150,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu n’es pas le seul à avoir un couteau !"
+      "value": "Tu n’es pas le seul à avoir un couteau !"
      }
     },
     "id": {
@@ -23020,7 +23215,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Regarde ce que j’ai apporté !"
+      "value": "Regarde ce que j’ai apporté !"
      }
     },
     "id": {
@@ -23085,7 +23280,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Euh... c’était voulu ?"
+      "value": "Euh... c’était voulu ?"
      }
     },
     "id": {
@@ -23150,7 +23345,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Attends, remets-moi ça au ralenti !"
+      "value": "Attends, remets-moi ça au ralenti !"
      }
     },
     "id": {
@@ -23215,7 +23410,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Manche %d ! Échauffé ?"
+      "value": "Manche %d ! Échauffé ?"
      }
     },
     "id": {
@@ -23280,7 +23475,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu n’as pas assez perdu ?"
+      "value": "Tu n’as pas assez perdu ?"
      }
     },
     "id": {
@@ -23345,7 +23540,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fête de la salade ? Gardez-moi un bol !"
+      "value": "Fête de la salade ? Garde-moi un bol !"
      }
     },
     "id": {
@@ -23363,7 +23558,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "샐러드 파티? 한 그릇 남겨요!"
+      "value": "샐러드 파티? 한 그릇 남겨 줘!"
      }
     },
     "pt-BR": {
@@ -23404,13 +23599,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Los tomates no esquivan, ¿sabes?!"
+      "value": "¡Oye, los tomates no esquivan!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les tomates, ça n’esquive pas !"
+      "value": "Les tomates, ça n’esquive pas !"
      }
     },
     "id": {
@@ -23428,7 +23623,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "토마토는 안 피해요!"
+      "value": "토마토는 안 피해!"
      }
     },
     "pt-BR": {
@@ -23469,13 +23664,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solo un rasguño. ¡Ahora estoy de morros!"
+      "value": "Solo un rasguño. ¡Ahora me hago el ofendido!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Juste une égratignure. Je boude !"
+      "value": "Juste une égratignure. Je boude !"
      }
     },
     "id": {
@@ -23540,13 +23735,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "En plein sur le bord ? Qui fait ça !"
+      "value": "En plein sur le bord ? Qui fait ça !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pas di pinggir? Siapa begitu!"
+      "value": "Pas di pinggir? Yang benar saja!"
      }
     },
     "ja": {
@@ -23605,7 +23800,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d secondes. Les invités sont partis !"
+      "value": "%d secondes. Les invités sont partis !"
      }
     },
     "id": {
@@ -23623,7 +23818,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d초! 손님 다 갔어요!"
+      "value": "%d초! 손님 다 갔어!"
      }
     },
     "pt-BR": {
@@ -23670,7 +23865,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vite, l’eau s’est évaporée !"
+      "value": "Vite, l’eau s’est évaporée !"
      }
     },
     "id": {
@@ -23688,7 +23883,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "서두르세요, 물 다 졸았어요!"
+      "value": "서둘러, 물 다 졸았어!"
      }
     },
     "pt-BR": {
@@ -23735,7 +23930,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu ne tranches pas ? Je file, alors !"
+      "value": "Tu ne tranches pas ? Je file, alors !"
      }
     },
     "id": {
@@ -23800,7 +23995,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu es gentil ! On nage ensemble un jour !"
+      "value": "Tu es adorable ! On nage ensemble un jour !"
      }
     },
     "id": {
@@ -23865,7 +24060,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "La bonne sauce ! Quel monstre !"
+      "value": "La bonne sauce ! Quel monstre !"
      }
     },
     "id": {
@@ -23930,7 +24125,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ça sent bon ! Et c’est une patinoire !"
+      "value": "Ça sent bon ! Et c’est une patinoire !"
      }
     },
     "id": {
@@ -23995,7 +24190,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Miam ! Il y en a encore ?"
+      "value": "Miam ! Il y en a encore ?"
      }
     },
     "id": {
@@ -24060,7 +24255,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Disons que c’est ma taxe d’esquive !"
+      "value": "Disons que c’est ma taxe d’esquive !"
      }
     },
     "id": {
@@ -24143,7 +24338,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "헛칼 %d번. 칼 안전하게 쥐세요."
+      "value": "헛칼 %d번. 칼 조심해서 쥐어!"
      }
     },
     "pt-BR": {
@@ -24190,7 +24385,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "J’avais le tournis et tu as raté. Merci !"
+      "value": "J’avais le tournis et tu as raté. Merci !"
      }
     },
     "id": {
@@ -24255,7 +24450,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je suis debout ! Il est bruyant, ton couteau !"
+      "value": "Je suis debout ! Il est bruyant, ton couteau !"
      }
     },
     "id": {
@@ -24320,7 +24515,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Trop tôt ! Je suis réveillé !"
+      "value": "Trop tôt ! Je suis réveillé !"
      }
     },
     "id": {
@@ -24332,7 +24527,7 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "ぐっすり寝た、次は僕の番！"
+      "value": "ちょっと早い！もう目が覚めたよ！"
      }
     },
     "ko": {
@@ -24385,7 +24580,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plus d’idées ? Tu peux le dire !"
+      "value": "Plus d’idées ? Tu peux le dire !"
      }
     },
     "id": {
@@ -24450,7 +24645,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Même bouton encore ? Adorable !"
+      "value": "Même bouton encore ? Adorable !"
      }
     },
     "id": {
@@ -24515,7 +24710,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Couteau trop lourd ? Je le tiens !"
+      "value": "Couteau trop lourd ? Je le tiens !"
      }
     },
     "id": {
@@ -24580,7 +24775,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je me retourne. Tu rateras quand même !"
+      "value": "Je me retourne. Tu rateras quand même !"
      }
     },
     "id": {
@@ -24645,7 +24840,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu cherches de l’or là-dedans ?"
+      "value": "Tu cherches de l’or là-dedans ?"
      }
     },
     "id": {
@@ -24710,13 +24905,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu touches mieux les bols que les poissons !"
+      "value": "Tu touches mieux les bols que les poissons !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Kamu lebih jago kena mangkuk dari ikan!"
+      "value": "Lebih jago kena mangkuk daripada ikan!"
      }
     },
     "ja": {
@@ -24775,7 +24970,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup ! Personne ne te croira !"
+      "value": "Un coup ! Personne ne te croira !"
      }
     },
     "id": {
@@ -24840,7 +25035,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup ! Pense à moi ce soir !"
+      "value": "Un coup ! Pense à moi ce soir !"
      }
     },
     "id": {
@@ -24905,7 +25100,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Couteau bas de gamme ! Je veux mon argent !"
+      "value": "Couteau en toc ! Rembourse-moi !"
      }
     },
     "id": {
@@ -24970,7 +25165,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chance ! Rends-moi mon couteau !"
+      "value": "Chance ! Rends-moi mon couteau !"
      }
     },
     "id": {
@@ -25100,7 +25295,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les crevettes se moquent de toi !"
+      "value": "Les crevettes se moquent de toi !"
      }
     },
     "id": {
@@ -25165,13 +25360,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Coups restants : %d. Tu rates le lot !"
+      "value": "Coups restants : %d. Tu rates le lot !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sisa tebasan: %d. Kangen yang lengkap!"
+      "value": "Sisa %d tebasan. Meleset semua, ya!"
      }
     },
     "ja": {
@@ -25207,7 +25402,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "剩 %d 刀。想念整套吧！"
+      "value": "剩 %d 刀。争取全砍空！"
      }
     }
    }
@@ -25230,7 +25425,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un piège si gros, et tu y sautes !"
+      "value": "Un piège si gros, et tu y sautes !"
      }
     },
     "id": {
@@ -25295,25 +25490,25 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je te vends aussi un pont !"
+      "value": "Je te vends aussi un pont !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aku juga jual jembatan, mau?"
+      "value": "Segampang itu percaya? Kujual Monas!"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "橋も売ってあげようか！"
+      "value": "この調子だと、壺を買わされるよ！"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "너한테 다리도 하나 팔게!"
+      "value": "그렇게 잘 속으면 사기당하기 딱 좋겠다!"
      }
     },
     "pt-BR": {
@@ -25325,7 +25520,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "ฉันมีสะพานจะขายเธอด้วย!"
+      "value": "เชื่อง่ายแบบนี้ เดี๋ยวขายตึกให้เลย!"
      }
     },
     "vi": {
@@ -25337,7 +25532,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "我还有桥卖给你呢！"
+      "value": "还有座桥，要不要买？"
      }
     }
    }
@@ -25354,13 +25549,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Siesta falsa, caída real!"
+      "value": "¡Siesta falsa, ingenuo de verdad!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fausse sieste, vraie surprise !"
+      "value": "Fausse sieste, vrai pigeon !"
      }
     },
     "id": {
@@ -25372,7 +25567,7 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "自分から跳んだね！"
+      "value": "寝たふりに、本物のカモ！"
      }
     },
     "ko": {
@@ -25425,7 +25620,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Battu par le déjeuner ! Ça fait quoi ?"
+      "value": "Battu par le déjeuner ! Ça fait quoi ?"
      }
     },
     "id": {
@@ -25490,7 +25685,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je ferais un meilleur chef que toi !"
+      "value": "Je ferais un meilleur chef que toi !"
      }
     },
     "id": {
@@ -25508,7 +25703,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "내가 너보다 요리사 하겠다!"
+      "value": "내가 너보다 훨씬 나은 요리사겠다!"
      }
     },
     "pt-BR": {
@@ -25555,7 +25750,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il t’en fallait %d de plus. Si près ?"
+      "value": "Il t’en fallait %d de plus. Si près ?"
      }
     },
     "id": {
@@ -25685,7 +25880,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "La planche perd, toi aussi !"
+      "value": "La planche perd, toi aussi !"
      }
     },
     "id": {
@@ -25750,7 +25945,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Même la salade s’enfuirait !"
+      "value": "Même la salade s’enfuirait !"
      }
     },
     "id": {
@@ -25762,7 +25957,7 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "狙うのは魚だよ、机じゃなくて！"
+      "value": "狙うのは魚、まな板じゃないよ！"
      }
     },
     "ko": {
@@ -25815,13 +26010,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tout ce viser pour ça ?"
+      "value": "Tout ce temps à viser pour ça ?"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sudah membidik lama, begitu hasilnya?"
+      "value": "Bidik lama-lama, cuma segitu?"
      }
     },
     "ja": {
@@ -25880,7 +26075,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Esquivé en plein bâillement !"
+      "value": "Esquivé en plein bâillement !"
      }
     },
     "id": {
@@ -25945,7 +26140,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Utilise-le pour tartiner du pain !"
+      "value": "Utilise-le pour tartiner du pain !"
      }
     },
     "id": {
@@ -26010,7 +26205,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Clang ! Rentre l’aiguiser !"
+      "value": "Clang ! Rentre l’aiguiser !"
      }
     },
     "id": {
@@ -26075,7 +26270,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "J’ai fait ça avec une seule nageoire !"
+      "value": "J’ai fait ça avec une seule nageoire !"
      }
     },
     "id": {
@@ -26140,7 +26335,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le mien est plus tranchant que le tien !"
+      "value": "Le mien est plus tranchant que le tien !"
      }
     },
     "id": {
@@ -26205,7 +26400,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un duel au couteau ? Avec plaisir !"
+      "value": "Un duel au couteau ? Avec plaisir !"
      }
     },
     "id": {
@@ -26270,7 +26465,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Essai %d. La planche demande congé !"
+      "value": "Essai %d. La planche demande congé !"
      }
     },
     "id": {
@@ -26335,7 +26530,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Toujours aussi sûr de toi ? J’adore !"
+      "value": "Toujours aussi sûr de toi ? J’adore !"
      }
     },
     "id": {
@@ -26400,7 +26595,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu t’en prends aux légumes, maintenant ?"
+      "value": "Tu t’en prends aux légumes, maintenant ?"
      }
     },
     "id": {
@@ -26465,7 +26660,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d secondes ! J’aurais pondu !"
+      "value": "%d secondes ! J’aurais pondu !"
      }
     },
     "id": {
@@ -26489,7 +26684,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d segundos! Eu poria ovos!"
+      "value": "%d segundos! Eu já teria posto ovos!"
      }
     },
     "th": {
@@ -26530,7 +26725,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tes invités sont partis manger une pizza !"
+      "value": "Tes invités sont partis manger une pizza !"
      }
     },
     "id": {
@@ -26542,19 +26737,19 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d秒！お客はピザ屋だ！"
+      "value": "お客さん、ラーメン屋に行っちゃった！"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "손님들 피자 먹으러 갔다!"
+      "value": "손님들 치킨 먹으러 갔다!"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Seus convidados foram de pizza!"
+      "value": "Seus convidados foram atrás de pizza!"
      }
     },
     "th": {
@@ -26595,7 +26790,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Assaisonner la planche ? Assaisonne-moi !"
+      "value": "Tu sales la planche ? Et moi alors ?"
      }
     },
     "id": {
@@ -26660,7 +26855,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d ! Le bois de chauffage est prêt ?"
+      "value": "%d ! Le bois de chauffage est prêt ?"
      }
     },
     "id": {
@@ -26725,13 +26920,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d ratés. Encadre-les, accroche-les !"
+      "value": "%d ratés. Encadre-les, accroche-les !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d meleset. Pigura, lalu pajang!"
+      "value": "%d meleset. Bingkai, lalu pajang!"
      }
     },
     "ja": {
@@ -26790,7 +26985,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Raté n°%d, aussi nul que le premier !"
+      "value": "Raté n°%d, aussi nul que le premier !"
      }
     },
     "id": {
@@ -26855,7 +27050,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Servi sur un plateau, et tu le lâches !"
+      "value": "Servi sur un plateau, et tu le lâches !"
      }
     },
     "id": {
@@ -26920,7 +27115,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "J’étais couché ! Et tu as raté !"
+      "value": "J’étais couché ! Et tu as raté !"
      }
     },
     "id": {
@@ -26979,13 +27174,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¿Ese truco otra vez? Qué año pasado."
+      "value": "¿Ese truco otra vez? Qué pasado de moda."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ce tour ? Tellement l’an dernier."
+      "value": "Ce tour ? Tellement l’an dernier."
      }
     },
     "id": {
@@ -27115,7 +27310,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Regarder est gratuit, chéri."
+      "value": "Regarder est gratuit, mon chou."
      }
     },
     "id": {
@@ -27245,7 +27440,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup ! Comme une glace qui tombe !"
+      "value": "Un coup ! Comme une glace qui tombe !"
      }
     },
     "id": {
@@ -27310,7 +27505,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "C’était un coup ou un salut ?"
+      "value": "C’était un coup ou un salut ?"
      }
     },
     "id": {
@@ -27375,7 +27570,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aucune grâce. Reprenez du début."
+      "value": "Aucune grâce. Reprends du début."
      }
     },
     "id": {
@@ -27440,7 +27635,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Et rideau ! Applaudissez, voyons."
+      "value": "Et rideau ! Applaudis, voyons."
      }
     },
     "id": {
@@ -27499,13 +27694,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Me desmayé precioso, ¿verdad?"
+      "value": "Me desmayé con mucho estilo, ¿verdad?"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "J’ai joué l’évanouie à merveille, non ?"
+      "value": "J’ai joué l’évanouie à merveille, non ?"
      }
     },
     "id": {
@@ -27570,7 +27765,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ah ! Pas le visage !"
+      "value": "Ah ! Pas le visage !"
      }
     },
     "id": {
@@ -27635,7 +27830,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mon styliste en entendra parler !"
+      "value": "Mon styliste en entendra parler !"
      }
     },
     "id": {
@@ -27665,7 +27860,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "จะฟ้องช่างแต่งตัวฉัน!"
+      "value": "เดี๋ยวช่างแต่งตัวฉันรู้เรื่องแน่!"
      }
     },
     "vi": {
@@ -27700,7 +27895,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Servez-moi sur du joli..."
+      "value": "Mets-moi sur une jolie assiette..."
      }
     },
     "id": {
@@ -27824,13 +28019,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Telón! Han sido un público encantador."
+      "value": "¡Telón! Qué público tan encantador."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Rideau ! Vous étiez un public adorable."
+      "value": "Rideau ! Merci, public adorable."
      }
     },
     "id": {
@@ -27854,7 +28049,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cortinas! Que público lindo."
+      "value": "Cai o pano! Que público lindo."
      }
     },
     "th": {
@@ -27960,7 +28155,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ébloui, hein ? Ça arrive."
+      "value": "Ébloui, hein ? Ça arrive."
      }
     },
     "id": {
@@ -28025,7 +28220,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ne lancez pas de couteaux sur l’artiste."
+      "value": "Ne lance pas de couteaux sur l’artiste."
      }
     },
     "id": {
@@ -28090,7 +28285,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu as un billet pour ce coup ?"
+      "value": "Tu as un billet pour ce coup ?"
      }
     },
     "id": {
@@ -28155,13 +28350,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Attention ! Mes écailles sortent du salon !"
+      "value": "Attention ! Mes écailles sortent du salon !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hati-hati! Sisikku baru disalon!"
+      "value": "Hati-hati! Sisikku baru dari salon!"
      }
     },
     "ja": {
@@ -28220,7 +28415,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chéri, tu me décoiffes la queue."
+      "value": "Mon chou, tu me décoiffes la queue."
      }
     },
     "id": {
@@ -28238,7 +28433,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "자기, 꼬리 헝클어지잖아."
+      "value": "자기, 꼬리 헝클어지잖아요."
      }
     },
     "pt-BR": {
@@ -28368,7 +28563,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "드디어 취향 있는 칼질이네."
+      "value": "드디어 취향 있는 칼질이네요."
      }
     },
     "pt-BR": {
@@ -28433,7 +28628,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "이제야 나다운 칼질이야."
+      "value": "이제야 나다운 칼질이네요."
      }
     },
     "pt-BR": {
@@ -28480,7 +28675,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mon plus grand fan, visite n°%d !"
+      "value": "Mon plus grand fan, visite n°%d !"
      }
     },
     "id": {
@@ -28545,7 +28740,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Retour pour le rappel ? Évidemment."
+      "value": "Retour pour le rappel ? Évidemment."
      }
     },
     "id": {
@@ -28610,7 +28805,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mes écailles ! Le vernis, vite !"
+      "value": "Mes écailles ! Le vernis, vite !"
      }
     },
     "id": {
@@ -28675,7 +28870,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "C’était de la haute couture, brute !"
+      "value": "C’était de la haute couture, brute !"
      }
     },
     "id": {
@@ -28823,7 +29018,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d번 헛쳤는데 수염 하나 안 흐트러졌네."
+      "value": "%d번 헛쳤는데 수염 하나 안 흐트러졌어요."
      }
     },
     "pt-BR": {
@@ -29000,7 +29195,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Du neuf ? Le champion bâille."
+      "value": "Du neuf ? Le champion bâille."
      }
     },
     "id": {
@@ -29065,7 +29260,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Peur ? Moi aussi, à ta place."
+      "value": "Peur ? Moi aussi, à ta place."
      }
     },
     "id": {
@@ -29195,13 +29390,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup ! Je tremble... de rire !"
+      "value": "Un coup ! Je tremble... de rire !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Satu pukulan! Gemetar... ketawa!"
+      "value": "Satu pukulan! Gemetar... karena ketawa!"
      }
     },
     "ja": {
@@ -29254,13 +29449,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Me quedaba un aliento. ¿Ya te enfadas?"
+      "value": "Me quedaba un aliento. ¿Ya te molesta?"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il me restait un souffle. Vexé ?"
+      "value": "Il me restait un souffle. Vexé ?"
      }
     },
     "id": {
@@ -29325,7 +29520,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Me faire peur ? J’effraie la mer !"
+      "value": "Me faire peur ? J’effraie la mer !"
      }
     },
     "id": {
@@ -29455,7 +29650,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d coups restants. Pour l’hiver ?"
+      "value": "%d coups restants. Pour l’hiver ?"
      }
     },
     "id": {
@@ -29520,7 +29715,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Moi ? Fatigué ? Rêve !"
+      "value": "Moi ? Fatigué ? Rêve !"
      }
     },
     "id": {
@@ -29585,7 +29780,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mon drapeau blanc, c’est mon mouchoir !"
+      "value": "Mon drapeau blanc, c’est mon mouchoir !"
      }
     },
     "id": {
@@ -29650,7 +29845,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aïe ! Qui t’a dit de trancher pour de vrai ?"
+      "value": "Aïe ! Qui t’a dit de trancher pour de vrai ?"
      }
     },
     "id": {
@@ -29715,7 +29910,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bien ! MAINTENANT le champion commence !"
+      "value": "Bien ! MAINTENANT le champion commence !"
      }
     },
     "id": {
@@ -29780,7 +29975,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Du bol ! Je dis que c’est du bol !"
+      "value": "Du bol ! Je dis que c’est du bol !"
      }
     },
     "id": {
@@ -29822,7 +30017,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "这才像样！"
+      "value": "运气！我说是运气！"
      }
     }
    }
@@ -29904,13 +30099,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "No les cuenten a los muchachos..."
+      "value": "No se lo cuentes a los chicos..."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ne dites rien aux gars..."
+      "value": "Ne dis rien aux gars..."
      }
     },
     "id": {
@@ -29975,7 +30170,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Toujours champion ! Bravo, non ?"
+      "value": "Toujours champion ! Bravo, non ?"
      }
     },
     "id": {
@@ -30040,7 +30235,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il manquait %d coups. Tout un océan !"
+      "value": "Il manquait %d coups. Tout un océan !"
      }
     },
     "id": {
@@ -30105,7 +30300,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je suis grand comme une table ! Une table !"
+      "value": "Je suis grand comme une table ! Une table !"
      }
     },
     "id": {
@@ -30170,7 +30365,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Comment on rate tout ça ?"
+      "value": "Comment on rate tout ça ?"
      }
     },
     "id": {
@@ -30229,13 +30424,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Muchachos, vengan! ¡Otra vez!"
+      "value": "¡Todos a mirar! ¡Otra vez!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les gars, venez voir ! Ça recommence !"
+      "value": "Les gars, venez voir ! Ça recommence !"
      }
     },
     "id": {
@@ -30300,7 +30495,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Couteau ou cure-dent ?"
+      "value": "Couteau ou cure-dent ?"
      }
     },
     "id": {
@@ -30430,7 +30625,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Esquivé avec la moitié d’une nageoire !"
+      "value": "Esquivé avec la moitié d’une nageoire !"
      }
     },
     "id": {
@@ -30495,13 +30690,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quoi ? D’où ça sort ?"
+      "value": "Quoi ? D’où ça sort ?"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tunggu! Dari mana itu datang?"
+      "value": "Tunggu! Itu tadi dari mana?"
      }
     },
     "ja": {
@@ -30625,7 +30820,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Essai %d ! Voici ta carte de fidélité !"
+      "value": "Essai %d ! Voici ta carte de fidélité !"
      }
     },
     "id": {
@@ -30690,7 +30885,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ta place est encore chaude. Assieds-toi !"
+      "value": "Ta place est encore chaude. Assieds-toi !"
      }
     },
     "id": {
@@ -30755,7 +30950,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Encore un couteau pour moi ! Gentil !"
+      "value": "Encore un couteau pour moi ! Gentil !"
      }
     },
     "id": {
@@ -30820,7 +31015,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un massage ? Plus fort, s’il te plaît !"
+      "value": "Un massage ? Plus fort, s’il te plaît !"
      }
     },
     "id": {
@@ -31009,13 +31204,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Tu estufa ya tiró la toalla!"
+      "value": "¡Tu fogón ya tiró la toalla!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ton fourneau a rendu les armes !"
+      "value": "Ton fourneau a rendu les armes !"
      }
     },
     "id": {
@@ -31080,7 +31275,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d ratés. Record du marché !"
+      "value": "%d ratés. Record du marché !"
      }
     },
     "id": {
@@ -31210,7 +31405,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le même tour ? Je l’ai déjà."
+      "value": "Le même tour ? Je l’ai déjà."
      }
     },
     "id": {
@@ -31228,7 +31423,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "같은 수? 그 티셔츠 있어."
+      "value": "같은 수? 그건 이미 졸업했어."
      }
     },
     "pt-BR": {
@@ -31305,7 +31500,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "ท่าเดียว เรานับเลขหมดแล้ว"
+      "value": "มีท่าเดียว เราจับทางได้แล้ว"
      }
     },
     "vi": {
@@ -31435,7 +31630,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "ไม่ต้องรีบ เราแก่ตัวเองก็ได้"
+      "value": "ไม่ต้องรีบนะ เราแก่ไปเรื่อยๆ"
      }
     },
     "vi": {
@@ -31535,7 +31730,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je monte tout seul dans l’assiette ?"
+      "value": "Je monte toute seule dans l’assiette ?"
      }
     },
     "id": {
@@ -31730,7 +31925,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup de moins ! Bonne nuit !"
+      "value": "Il manquait un coup ! Bonne nuit !"
      }
     },
     "id": {
@@ -31860,7 +32055,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ça devait me faire peur ?"
+      "value": "Ça devait me faire peur ?"
      }
     },
     "id": {
@@ -32120,7 +32315,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu as marché ? Tu as marché !"
+      "value": "Tu as marché ? Tu as marché !"
      }
     },
     "id": {
@@ -32250,7 +32445,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "C’est tout ce que t’as ?"
+      "value": "C’est tout ce que t’as ?"
      }
     },
     "id": {
@@ -32309,7 +32504,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vale, picó. No se lo cuentes a nadie."
+      "value": "Bueno, picó. No se lo cuentes a nadie."
      }
     },
     "fr": {
@@ -32380,7 +32575,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je les collectionne. T’en as d’autres ?"
+      "value": "Je les collectionne. T’en as d’autres ?"
      }
     },
     "id": {
@@ -32770,7 +32965,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Que t’a fait cette planche ?"
+      "value": "Que t’a fait cette planche ?"
      }
     },
     "id": {
@@ -32835,7 +33030,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu signes ton nom là-bas ?"
+      "value": "Tu signes ton nom là-bas ?"
      }
     },
     "id": {
@@ -32974,6 +33169,18 @@
       "value": "Berani juga menebas lantai."
      }
     },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大胆な作戦だ。まな板を切るとは。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대담한 작전이네. 도마를 썰다니."
+     }
+    },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
@@ -33000,13 +33207,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Buen abanico. ¿Tiene otra velocidad?"
+      "value": "Buen ventilador, jefe. ¿Tienes otra velocidad?"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Beau coup d’éventail. Un cran en dessous ?"
+      "value": "Beau coup d’éventail. Un cran en dessous ?"
      }
     },
     "id": {
@@ -33030,7 +33237,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Belo abano. Tem velocidade menor?"
+      "value": "Belo ventilador, chefe. Tem velocidade menor?"
      }
     },
     "th": {
@@ -33178,7 +33385,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "离得近，算我客气。"
+      "value": "差一点可不算数，老弟。"
      }
     }
    }
@@ -33208,6 +33415,18 @@
      "stringUnit": {
       "state": "translated",
       "value": "Hampir kena. Hampir. Catat itu."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "惜しかったな。惜しいだけだが。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "거의 맞힐 뻔했지. 뻔했을 뿐."
      }
     },
     "pt-BR": {
@@ -33242,7 +33461,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dis donc, qui t’a appris ça ?"
+      "value": "Dis donc, qui t’a appris ça ?"
      }
     },
     "id": {
@@ -33307,7 +33526,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chance. Je dis : chance."
+      "value": "Chance. Je dis : chance."
      }
     },
     "id": {
@@ -33437,7 +33656,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Retour pour un autographe ?"
+      "value": "Retour pour un autographe ?"
      }
     },
     "id": {
@@ -33502,13 +33721,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Toi encore ! Raté ? Oui. À chaque fois."
+      "value": "Toi encore ! Raté ? Oui. À chaque fois."
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Kamu lagi! Meleset? Ya. Terus."
+      "value": "Kamu lagi! Kangen? Meleset terus sih."
      }
     },
     "ja": {
@@ -33567,7 +33786,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Belle salade. Je repasse plus tard ?"
+      "value": "Belle salade. Je repasse plus tard ?"
      }
     },
     "id": {
@@ -33632,7 +33851,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Alors tu es le gars salade, maintenant ?"
+      "value": "Alors tu es le gars salade, maintenant ?"
      }
     },
     "id": {
@@ -33691,7 +33910,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un rasguño. Un poco más a la izquierda."
+      "value": "Ah, qué rascadita. Un poco más a la izquierda."
      }
     },
     "fr": {
@@ -33721,7 +33940,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Um arranhão. Um pouco mais pra esquerda."
+      "value": "Ah, coçadinha. Um pouco pra esquerda."
      }
     },
     "th": {
@@ -33756,7 +33975,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "He tenido peores con una chapa."
+      "value": "He tenido peores con una tapa de botella."
      }
     },
     "fr": {
@@ -34022,7 +34241,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d de suite ! Un appareil photo ?"
+      "value": "%d de suite ! Qui prend la photo ?"
      }
     },
     "id": {
@@ -34152,7 +34371,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Déjà vu ! Suivant !"
+      "value": "Déjà vu ! Suivant !"
      }
     },
     "id": {
@@ -34217,7 +34436,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Rediffusion ! Bouh !"
+      "value": "Rediffusion ! Bouh !"
      }
     },
     "id": {
@@ -34282,7 +34501,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Allô ? On joue encore ?"
+      "value": "Allô ? On joue encore ?"
      }
     },
     "id": {
@@ -34347,7 +34566,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je fais des tours en attendant !"
+      "value": "Je fais des tours en attendant !"
      }
     },
     "id": {
@@ -34389,7 +34608,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "你想，我先跑几圈！"
+      "value": "你慢慢想，我先跑几圈！"
      }
     }
    }
@@ -34412,7 +34631,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un coup de moins ! Un ! Hihi !"
+      "value": "Il manquait un coup ! Un ! Hihi !"
      }
     },
     "id": {
@@ -34477,7 +34696,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Faux ! Archi-faux !"
+      "value": "Faux ! Archi-faux !"
      }
     },
     "id": {
@@ -34495,7 +34714,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "속임수래요~ 낚일 사람?"
+      "value": "가짜! 가짜가짜!"
      }
     },
     "pt-BR": {
@@ -34542,13 +34761,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Même pas cligné ! Je sais pas !"
+      "value": "Même pas cligné ! Pas de paupières !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aku kedip pun nggak!"
+      "value": "Aku nggak kedip. Nggak bisa!"
      }
     },
     "ja": {
@@ -34601,13 +34820,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Te pillé! ¡Estaba bien!"
+      "value": "¡Te engañé! ¡Estaba bien!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Eh ben ! J’étais réveillé !"
+      "value": "Gagné ! J’étais bien réveillée !"
      }
     },
     "id": {
@@ -34672,7 +34891,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Meilleure sieste ! Zéro minute !"
+      "value": "Meilleure sieste ! Zéro minute !"
      }
     },
     "id": {
@@ -34737,7 +34956,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aïe ! Pas gentil !"
+      "value": "Aïe ! Pas gentil !"
      }
     },
     "id": {
@@ -34796,13 +35015,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vale, ay. ¡Sigo ganando!"
+      "value": "Bueno, ay. ¡Sigo ganando!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bon, aïe. Je gagne quand même !"
+      "value": "Bon, aïe. Je gagne quand même !"
      }
     },
     "id": {
@@ -34867,7 +35086,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "J’ai glissé ! Ça compte pas !"
+      "value": "J’ai glissé ! Ça compte pas !"
      }
     },
     "id": {
@@ -34932,7 +35151,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Attends, au meilleur des trois ?"
+      "value": "Attends, au meilleur des trois ?"
      }
     },
     "id": {
@@ -34997,7 +35216,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "J’ai gagné ! Gagné ! Gagné !"
+      "value": "J’ai gagné ! Gagné ! Gagné !"
      }
     },
     "id": {
@@ -35062,7 +35281,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Encore %d coups et c’était bon !"
+      "value": "Encore %d coups et c’était gagné !"
      }
     },
     "id": {
@@ -35127,7 +35346,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je suis là ! Là ! Là !"
+      "value": "Je suis là ! Là ! Là !"
      }
     },
     "id": {
@@ -35192,7 +35411,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bravo, l’air est vaincu !"
+      "value": "Bravo, l’air est vaincu !"
      }
     },
     "id": {
@@ -35251,13 +35470,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Sitio equivocado! ¡Prueba todos!"
+      "value": "¡Lugar equivocado! ¡Prueba todos!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mauvaise case ! Essaie les autres !"
+      "value": "Mauvaise case ! Essaie les autres !"
      }
     },
     "id": {
@@ -35322,7 +35541,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Raté ! Trop lent !"
+      "value": "Raté ! Trop lent !"
      }
     },
     "id": {
@@ -35346,7 +35565,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nada! Muito lento!"
+      "value": "Nem perto! Muito lento!"
      }
     },
     "th": {
@@ -35387,7 +35606,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hihi, ça chatouille !"
+      "value": "Hihi, ça chatouille !"
      }
     },
     "id": {
@@ -35452,7 +35671,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Si près ! Quel dommage !"
+      "value": "Si près ! Quel dommage !"
      }
     },
     "id": {
@@ -35517,7 +35736,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ooh, un petit courant d’air !"
+      "value": "Ooh, un petit courant d’air !"
      }
     },
     "id": {
@@ -35530,6 +35749,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "わっ、風だ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "휙~ 바람이네!"
      }
     },
     "pt-BR": {
@@ -35570,7 +35795,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ouah ! Tu as trois mains ?"
+      "value": "Ouah ! Tu as trois mains ?"
      }
     },
     "id": {
@@ -35635,7 +35860,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hé ! J’avais pas fini de rire !"
+      "value": "Hé ! J’avais pas fini de rire !"
      }
     },
     "id": {
@@ -35700,7 +35925,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Manche %d ! Je suis échauffé !"
+      "value": "Manche %d ! Je suis échauffée !"
      }
     },
     "id": {
@@ -35765,13 +35990,13 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu reviens ! Youpi ! Mauvaise idée !"
+      "value": "Tu reviens ! Youpi ! Mauvaise idée !"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Kamu balik! Hore! ide buruk!"
+      "value": "Kamu balik! Hore! Ide buruk!"
      }
     },
     "ja": {
@@ -35783,7 +36008,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "또 왔네! 신난다! 큰일났네!"
+      "value": "또 왔네! 신난다! 큰일 났네!"
      }
     },
     "pt-BR": {
@@ -35795,7 +36020,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "กลับมาแล้ว! เย้! ไม่ดีเลย!"
+      "value": "กลับมาแล้ว! เย้! ความคิดแย่นะ!"
      }
     },
     "vi": {
@@ -35807,7 +36032,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "你又来啦！开心！不妙！"
+      "value": "你回来啦！好耶！坏主意！"
      }
     }
    }
@@ -35830,7 +36055,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Goûter ! Ton bout est à moi !"
+      "value": "Goûter ! Ton bout est à moi !"
      }
     },
     "id": {
@@ -35895,7 +36120,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Premier croqué, premier servi !"
+      "value": "Premier croqué, premier servi !"
      }
     },
     "id": {
@@ -35960,7 +36185,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Déjà %d ! Je sais compter plus loin !"
+      "value": "Déjà %d ! Je sais compter plus loin !"
      }
     },
     "id": {
@@ -36002,7 +36227,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d 次！我数到更大的，来！"
+      "value": "%d 次！我还能数更大的，来！"
      }
     }
    }
@@ -36025,7 +36250,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d ratés ! Y a un cadeau ?"
+      "value": "%d ratés ! Y a un cadeau ?"
      }
     },
     "id": {
@@ -36090,7 +36315,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Essaie un autre tour !"
+      "value": "Essaie un autre tour !"
      }
     },
     "id": {
@@ -36155,7 +36380,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bon retour !"
+      "value": "Bon retour !"
      }
     },
     "id": {
@@ -36185,7 +36410,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "ยินดีต้อนรับกลับ!"
+      "value": "ยินดีต้อนรับกลับมา!"
      }
     },
     "vi": {
@@ -36220,7 +36445,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Après toi !"
+      "value": "Après toi !"
      }
     },
     "id": {
@@ -36285,7 +36510,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Attention au bol !"
+      "value": "Attention au bol !"
      }
     },
     "id": {
@@ -36350,7 +36575,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un seul coup de moins !"
+      "value": "Il manquait un seul coup !"
      }
     },
     "id": {
@@ -36415,7 +36640,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bien joué, tu gagnes !"
+      "value": "Bien joué, tu gagnes !"
      }
     },
     "id": {
@@ -36480,7 +36705,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pas encore peur !"
+      "value": "Pas encore peur !"
      }
     },
     "id": {
@@ -36545,7 +36770,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Coups restants : %d !"
+      "value": "Coups restants : %d !"
      }
     },
     "id": {
@@ -36610,7 +36835,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu as réussi !"
+      "value": "Tu as réussi !"
      }
     },
     "id": {
@@ -36675,7 +36900,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je faisais semblant !"
+      "value": "Je faisais semblant !"
      }
     },
     "id": {
@@ -36740,7 +36965,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je nage un peu plus lentement ?"
+      "value": "Je nage un peu plus lentement ?"
      }
     },
     "id": {
@@ -36805,7 +37030,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aïe, bien touché !"
+      "value": "Aïe, bien touché !"
      }
     },
     "id": {
@@ -36870,7 +37095,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu es très fort !"
+      "value": "Tu as vraiment du talent !"
      }
     },
     "id": {
@@ -36935,7 +37160,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il manque encore %d coups !"
+      "value": "Il manque encore %d coups !"
      }
     },
     "id": {
@@ -37000,7 +37225,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Par ici !"
+      "value": "Par ici !"
      }
     },
     "id": {
@@ -37065,7 +37290,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Réessaie !"
+      "value": "Réessaie !"
      }
     },
     "id": {
@@ -37130,7 +37355,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Presque !"
+      "value": "Presque !"
      }
     },
     "id": {
@@ -37195,7 +37420,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Si près !"
+      "value": "Si près !"
      }
     },
     "id": {
@@ -37254,13 +37479,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Parado! ¡Qué divertido!"
+      "value": "¡Lo paré! ¡Qué divertido!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Paré ! C’était amusant !"
+      "value": "Paré ! C’était amusant !"
      }
     },
     "id": {
@@ -37325,7 +37550,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je peux parer celui-là ?"
+      "value": "Je peux parer celui-là ?"
      }
     },
     "id": {
@@ -37390,7 +37615,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Magnifique !"
+      "value": "Magnifique !"
      }
     },
     "id": {
@@ -37455,7 +37680,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Superbe !"
+      "value": "Superbe !"
      }
     },
     "id": {
@@ -37520,7 +37745,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "On y retourne !"
+      "value": "On y retourne !"
      }
     },
     "id": {
@@ -37585,7 +37810,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cette fois sera meilleure !"
+      "value": "Cette fois sera meilleure !"
      }
     },
     "id": {
@@ -37650,7 +37875,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Beaux légumes !"
+      "value": "Beaux légumes !"
      }
     },
     "id": {
@@ -37715,7 +37940,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vise le milieu !"
+      "value": "Vise le milieu !"
      }
     },
     "id": {
@@ -37780,7 +38005,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Prends ton temps !"
+      "value": "Prends ton temps !"
      }
     },
     "id": {
@@ -37845,7 +38070,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Merci de m’avoir relâché !"
+      "value": "Merci de m’avoir relâché !"
      }
     },
     "id": {
@@ -37910,7 +38135,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Oups, la sauce !"
+      "value": "Oups, la sauce !"
      }
     },
     "id": {
@@ -37975,7 +38200,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je peux prendre ce morceau ?"
+      "value": "Je peux prendre ce morceau ?"
      }
     },
     "id": {
@@ -38040,7 +38265,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Doucement. Attends que j’atterrisse !"
+      "value": "Doucement. Attends que j’atterrisse !"
      }
     },
     "id": {
@@ -38105,7 +38330,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Me revoilà réveillé !"
+      "value": "Me revoilà réveillé !"
      }
     },
     "id": {
@@ -38300,7 +38525,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "On rend une copie blanche, donc ?"
+      "value": "On rend une copie blanche, donc ?"
      }
     },
     "id": {
@@ -38365,7 +38590,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Réveillez-moi quand l’examen commence."
+      "value": "Réveille-moi quand l’examen commence."
      }
     },
     "id": {
@@ -38430,7 +38655,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Des questions ? Des coups ?"
+      "value": "Des questions ? Des coups ?"
      }
     },
     "id": {
@@ -38590,7 +38815,7 @@
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "ครูมีบำเหน็จ ไม่สะดุ้ง"
+      "value": "ครูบรรจุแล้ว ไม่สะดุ้งหรอก"
      }
     },
     "vi": {
@@ -38690,7 +38915,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sujet du jour : ne crois jamais un poisson."
+      "value": "Sujet du jour : ne crois jamais un poisson."
      }
     },
     "id": {
@@ -38820,7 +39045,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aïe ! Hors programme !"
+      "value": "Aïe ! Hors programme !"
      }
     },
     "id": {
@@ -39015,7 +39240,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le cours est terminé !"
+      "value": "Le cours est terminé !"
      }
     },
     "id": {
@@ -39074,7 +39299,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Faltaron %d golpes. A septiembre."
+      "value": "Faltaron %d golpes. A recuperación."
      }
     },
     "fr": {
@@ -39139,7 +39364,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Suspenso. La biblioteca abre a las nueve."
+      "value": "Reprobado. La biblioteca abre a las 9."
      }
     },
     "fr": {
@@ -39210,7 +39435,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Leçon un : tranche où est le poisson."
+      "value": "Leçon un : tranche où est le poisson."
      }
     },
     "id": {
@@ -39340,7 +39565,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu as encore sauté la lecture ?"
+      "value": "Tu as encore sauté la lecture ?"
      }
     },
     "id": {
@@ -39405,7 +39630,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Près est un mot poli pour faux."
+      "value": "« Presque » est un mot poli pour « faux »."
      }
     },
     "id": {
@@ -39535,7 +39760,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pour la classe : pas de poisson là."
+      "value": "Pour la classe : pas de poisson là."
      }
     },
     "id": {
@@ -39600,7 +39825,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hm. Exact. Qui as-tu copié ?"
+      "value": "Hm. Exact. Qui as-tu copié ?"
      }
     },
     "id": {
@@ -40049,7 +40274,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d segundos. Me he jubilado dos veces."
+      "value": "%d segundos. Ya me jubilé dos veces."
      }
     },
     "fr": {
@@ -40191,7 +40416,7 @@
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d meleset. Nilai saya kurva. Kurva curam."
+      "value": "%d meleset. Nilainya pakai kurva. Curam."
      }
     },
     "ja": {
@@ -40203,13 +40428,13 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d번 헛침. 곡선 채점일세. 가파른."
+      "value": "%d번 헛칼. 곡선 채점일세. 가파른."
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "%d erros. Corrijo em curva. Bem íngreme."
+      "value": "%d erros. Dou nota na curva. Bem íngreme."
      }
     },
     "th": {
@@ -40261,7 +40486,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Joli angle !"
+      "value": "Joli angle !"
      }
     },
     "id": {
@@ -40320,13 +40545,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¿Pez torcido? ¡Desliza el dedo a lo ancho de su cuerpo!"
+      "value": "¿Pez ladeado? ¡Desliza el dedo a lo ancho de su cuerpo!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Poisson de travers ? Glisse en travers de son corps !"
+      "value": "Poisson de travers ? Glisse en travers de son corps !"
      }
     },
     "id": {
@@ -40456,7 +40681,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plus d’issue !"
+      "value": "Plus d’issue !"
      }
     },
     "id": {
@@ -40521,7 +40746,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pousse le poisson au bord. Plus d’issue !"
+      "value": "Pousse le poisson au bord. Plus d’issue !"
      }
     },
     "id": {
@@ -40645,13 +40870,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Pillado en el aire!"
+      "value": "¡Cazado en el aire!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pris au rebond !"
+      "value": "Pris au rebond !"
      }
     },
     "id": {
@@ -40710,13 +40935,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Salta dos veces: corta en el toque de en medio!"
+      "value": "¡Salta dos veces: corta entre un toque y otro!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il saute deux fois : tranche à l’appui entre les deux !"
+      "value": "Il saute deux fois : tranche entre les deux atterrissages !"
      }
     },
     "id": {
@@ -40775,7 +41000,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pillar el bote"
+      "value": "Cazar el rebote"
      }
     },
     "fr": {
@@ -40846,7 +41071,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bien feinté !"
+      "value": "Bien feinté !"
      }
     },
     "id": {
@@ -40905,13 +41130,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Lanza el cuchillo al pez, pero no lo sueltes!"
+      "value": "¡Embiste con el cuchillo contra el pez, pero no sueltes!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fonce sur le poisson avec le couteau, mais ne lâche pas !"
+      "value": "Fonce sur le poisson avec le couteau, mais ne lâche pas !"
      }
     },
     "id": {
@@ -40935,7 +41160,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Jogue a faca em direção ao peixe, mas não solte!"
+      "value": "Avance com a faca no peixe, mas não solte!"
      }
     },
     "th": {
@@ -41041,7 +41266,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Coup lourd !"
+      "value": "Coup lourd !"
      }
     },
     "id": {
@@ -41100,13 +41325,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Mantén hasta que el aro se cierre y suelta!"
+      "value": "¡Mantén pulsado hasta que el aro se cierre y suelta!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Maintiens jusqu’à la fermeture du cercle, puis lâche !"
+      "value": "Maintiens jusqu’à la fermeture du cercle, puis lâche !"
      }
     },
     "id": {
@@ -41236,7 +41461,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Parfait !"
+      "value": "Parfait !"
      }
     },
     "id": {
@@ -41301,7 +41526,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tranche au moment où le poisson retombe !"
+      "value": "Tranche au moment où le poisson retombe !"
      }
     },
     "id": {
@@ -41431,7 +41656,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tranche nette !"
+      "value": "Tranche nette !"
      }
     },
     "id": {
@@ -41490,13 +41715,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Desliza largo por dos peces, o por verdura y pez!"
+      "value": "¡Desliza el dedo por dos peces, o por verdura y pez!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Glisse long à travers deux poissons, ou légume et poisson !"
+      "value": "Un long trait à travers deux poissons, ou un légume et un poisson !"
      }
     },
     "id": {
@@ -41520,7 +41745,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Deslize longe por dois peixes, ou por legume e peixe!"
+      "value": "Deslize o dedo por dois peixes, ou por legume e peixe!"
      }
     },
     "th": {
@@ -42034,7 +42259,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "그릇처럼 칼을 막는데 더 오래가요."
+      "value": "그릇처럼 칼을 막는데 더 길어요."
      }
     },
     "pt-BR": {
@@ -42276,7 +42501,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Rond : il roule si la lame tombe à côté."
+      "value": "Rond : il roule si la lame tombe à côté."
      }
     },
     "id": {
@@ -42406,7 +42631,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Laisse-le ! Un œuf cassé rend la planche glissante."
+      "value": "Laisse-le ! Un œuf cassé rend la planche glissante."
      }
     },
     "id": {
@@ -42666,7 +42891,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Rare ! Elle disparaît en un instant."
+      "value": "Rare ! Elle disparaît en un instant."
      }
     },
     "id": {
@@ -43115,7 +43340,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Limoncillo"
+      "value": "Hierba limón"
      }
     },
     "fr": {
@@ -43505,7 +43730,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Seta"
+      "value": "Champiñón"
      }
     },
     "fr": {
@@ -43700,13 +43925,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Babosa! Los peces resbalan lejos y tardan en alzarse."
+      "value": "¡Viscosa! Los peces resbalan lejos y tardan en levantarse."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Gluant ! Les poissons glissent loin et se relèvent mal."
+      "value": "Gluant ! Les poissons glissent loin et se relèvent mal."
      }
     },
     "id": {
@@ -43730,7 +43955,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Baba! Os peixes deslizam longe e levantam devagar."
+      "value": "Gosmento! Os peixes deslizam longe e levantam devagar."
      }
     },
     "th": {
@@ -44090,19 +44315,19 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pinchuda. Un corte fuerte la abre y un pez la lame."
+      "value": "Espinosa. Un corte fuerte la abre y un pez la lame."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Piquant. Un coup lourd l’ouvre, un poisson le lèche."
+      "value": "Piquant. Un coup lourd l’ouvre, et un poisson vient le lécher."
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Berduri. Tebasan berat membukanya, ikan menjilat."
+      "value": "Berduri. Tebasan berat membukanya, lalu ikan datang menjilati isinya."
      }
     },
     "ja": {
@@ -44226,7 +44451,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Laisse-la ! Renversée, elle fait glisser les poissons."
+      "value": "Laisse-la ! Renversée, elle fait glisser les poissons."
      }
     },
     "id": {
@@ -44486,7 +44711,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Encore vivante ! Elle saute si la lame tombe près."
+      "value": "Encore vivante ! Elle saute si la lame tombe près."
      }
     },
     "id": {
@@ -45006,7 +45231,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tour battu !"
+      "value": "Tour déjoué !"
      }
     },
     "id": {
@@ -45065,13 +45290,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Clang! ¡Parado!"
+      "value": "¡Clang! ¡Paró el golpe!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Clang ! Paré !"
+      "value": "Clang ! Paré !"
      }
     },
     "id": {
@@ -45095,7 +45320,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Clang! Defendido!"
+      "value": "Clang! Defendeu!"
      }
     },
     "th": {
@@ -45130,7 +45355,7 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Finta para que corte al aire, rompe el cuchillo con un corte fuerte o ataca la cola."
+      "value": "Haz una finta para que corte al aire, rompe el cuchillo con un corte fuerte o ataca la cola."
      }
     },
     "fr": {
@@ -45266,7 +45491,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Certains poissons cachent un tour. Bats-le et il entre dans le livre."
+      "value": "Certains poissons cachent un tour. Déjoue-le et il entre dans le livre."
      }
     },
     "id": {
@@ -45331,7 +45556,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le pli gêne. Ouvrez l’écran à plat pour continuer."
+      "value": "Le pli gêne. Ouvre l’écran à plat pour continuer."
      }
     },
     "id": {
@@ -45373,7 +45598,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "折痕挡住了案板，请把屏幕展平后继续。"
+      "value": "折痕挡住了砧板，请把屏幕展平后继续。"
      }
     }
    }
@@ -45390,13 +45615,13 @@
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "La tabla necesita más sitio. Agranda la ventana."
+      "value": "La tabla necesita más espacio. Agranda la ventana."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "La planche manque de place. Agrandissez la fenêtre."
+      "value": "La planche manque de place. Agrandis la fenêtre."
      }
     },
     "id": {
@@ -45438,7 +45663,7 @@
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "案板需要更多空间，请把窗口拉大。"
+      "value": "砧板需要更多空间，请把窗口拉大。"
      }
     }
    }
@@ -45461,7 +45686,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Un vrai chef !"
+      "value": "Un vrai chef !"
      }
     },
     "id": {
@@ -45526,7 +45751,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cuistot niveau %d : 1 point de plus !"
+      "value": "Cuistot niveau %d : 1 point de plus !"
      }
     },
     "id": {
@@ -45721,7 +45946,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nouveau record !"
+      "value": "Nouveau record !"
      }
     },
     "id": {
@@ -45786,7 +46011,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu as relâché le poisson !"
+      "value": "Tu as relâché le poisson !"
      }
     },
     "id": {
@@ -45851,7 +46076,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Touché !"
+      "value": "Touché !"
      }
     },
     "id": {

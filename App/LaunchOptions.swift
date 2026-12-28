@@ -15,6 +15,8 @@ struct LaunchOptions {
     var timeScale = 1.0
     /// Stops the game a moment after this happened: "parry", "beaten", "slices".
     var freeze: String?
+    /// The lessons come also while the simulated player plays.
+    var guides = true
     /// Leaves the cut fish on screen without the result card.
     var hidesResult = false
     /// Measures frame times and memory.
@@ -80,6 +82,7 @@ struct LaunchOptions {
             options.isHard = arguments.contains("--demo-hard")
             options.loses = arguments.contains("--demo-lose")
             options.autoPlay = options.loses || arguments.contains("--demo-auto")
+            options.guides = !options.autoPlay || arguments.contains("--demo-guides")
             options.hidesResult = arguments.contains("--demo-hide-result")
             options.measures = arguments.contains("--demo-measure")
             options.fresh = arguments.contains("--demo-fresh")

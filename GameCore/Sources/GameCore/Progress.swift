@@ -144,6 +144,8 @@ public struct Progress: Codable, Equatable, Sendable {
     public private(set) var seenTricks: Set<Trick> = []
     public private(set) var beatenTricks: Set<Trick> = []
     public private(set) var lastTrick: Trick?
+    /// Lessons that were shown.
+    public private(set) var seenGuides: Set<Guide> = []
     /// What the game before this one was like. Some guests come because of it.
     private var wasFlawless = false
     private var perfectsBefore = 0
@@ -191,6 +193,7 @@ public struct Progress: Codable, Equatable, Sendable {
             seenTricks = Set(read(.seenTricks, or: [String]()).compactMap(Trick.init))
             beatenTricks = Set(read(.beatenTricks, or: [String]()).compactMap(Trick.init))
             lastTrick = read(.lastTrick, or: nil)
+            seenGuides = Set(read(.seenGuides, or: [String]()).compactMap(Guide.init))
             wasFlawless = read(.wasFlawless, or: false)
             perfectsBefore = read(.perfectsBefore, or: 0)
             lastRun = read(.lastRun, or: nil)
@@ -341,6 +344,9 @@ public struct Progress: Codable, Equatable, Sendable {
     public func hasCaught(_ kind: FishKind) -> Bool {
         Level.all.contains { best[$0.id] != nil && $0.fish.contains { $0.kind == kind } }
     }
+
+    /// Whether this lesson is new. It is only once.
+    public mutating func learn(_ guide: Guide) -> Bool { seenGuides.insert(guide).inserted }
 
     // MARK: The cook
 

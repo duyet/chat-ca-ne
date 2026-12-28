@@ -406,6 +406,9 @@
     "order.avoid": "Do not touch: %@",
     "order.met": "The customer is happy!",
     "order.broken": "Not what they wanted!",
+    "guide.feast": "It lies still: keep chopping, in even slices!",
+    "guide.order": "Do what the customer wants for one more star!",
+    "guide.parry": "Its knife covers the head. Chop near the tail!",
     "feast.go": "Keep slicing!",
     "feast.hint": "Many even slices pay a bonus. Hit bare wood and the plate is spoiled!",
     "feast.slices": {

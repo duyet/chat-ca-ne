@@ -29,7 +29,7 @@ struct CookView: View {
                 .minimumScaleFactor(0.5)
                 .layoutPriority(1)
             Bar(share: cook.towardsNext).frame(minWidth: 50)
-            Text(cook.level < Cook.mostLevel ? "\(cook.xp)/\(Cook.xp(for: cook.level + 1)) XP" : "\(cook.xp) XP")
+            Text(cook.level < Cook.mostLevel ? "\(cook.xp.grouped)/\(Cook.xp(for: cook.level + 1).grouped) XP" : "\(cook.xp.grouped) XP")
                 .rounded(.footnote, .heavy).monospacedDigit().lineLimit(1).fixedSize()
             Chip(
                 icon: "sparkles", text: tr("skill.points", cook.pointsLeft),

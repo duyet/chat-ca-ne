@@ -106,12 +106,16 @@ struct FoodPage: View {
             }
             .padding(.horizontal, 14)
             .padding(.top, 12)
-            row(tr("feast.go"), tr("feast.hint"), Image("loc-whole"), isKnown: true).padding(.horizontal, 14)
+            Group {
+                row(tr("feast.go"), tr("feast.hint"), Image("loc-whole"), isKnown: true)
+                row(tr("order.title"), tr("guide.order"), Image(systemName: "star.bubble.fill"), isKnown: true)
+            }
+            .padding(.horizontal, 14)
             Text(tr("book.tricks")).rounded(.headline, .black).padding(.top, 8).accessibilityAddTraits(.isHeader)
             ForEach(Trick.allCases, id: \.self) { trick in
                 let isKnown = model.progress.beatenTricks.contains(trick)
                 row(
-                    isKnown ? tr("trick.\(trick.rawValue).name") : "???", tr(isKnown ? "trick.\(trick.rawValue).how" : "trick.unknown"),
+                    isKnown ? tr("trick.\(trick.rawValue).name") : "???", tr(isKnown ? "trick.\(trick.rawValue).how" : (model.progress.seenGuides.contains(.parry) ? "guide.parry" : "trick.unknown")),
                     Art.image("parry-knife"), isKnown: isKnown)
             }
             .padding(.horizontal, 14)

@@ -181,12 +181,19 @@ private struct HudOrder: View {
         .foregroundStyle(Color.ink)
         .padding(.horizontal, 10)
         .frame(height: 40)
-        .background(isMet ? Color(UIColor(hex: 0xC5E88A)) : (state.isBroken ? Color(UIColor(hex: 0xFFB3A1)) : .cream), in: .capsule)
+        .background(color(isMet: isMet, isBroken: state.isBroken), in: .capsule)
         .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
         .fixedSize()
         .accessibilityElement()
         .accessibilityLabel("\(session.level.order.text). \(state.done)/\(state.goal)")
         .accessibilityIdentifier("order")
+    }
+
+    private func color(isMet: Bool, isBroken: Bool) -> Color {
+        if isMet { return Color(UIColor(hex: 0xC5E88A)) }
+        if isBroken { return Color(UIColor(hex: 0xFFB3A1)) }
+        // The same yellow as the wish, while a lesson speaks of it.
+        return session.guide == .order ? Color(UIColor(hex: 0xFFE27A)) : .cream
     }
 }
 
@@ -273,7 +280,7 @@ private struct HudHint: View {
             .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsHint)
             .allowsHitTesting(false)
             .accessibilityHidden(!session.showsHint)
-            .accessibilityIdentifier("hint")
+            .accessibilityIdentifier(session.guide.map { "guide-\($0.rawValue)" } ?? "hint")
     }
 }
 
@@ -295,13 +302,13 @@ private struct HudWish: View {
         .padding(.vertical, 6)
         .background(Color(UIColor(hex: 0xFFE9A8)), in: .capsule)
         .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
-        .opacity(session.showsHint ? 1 : 0)
-        .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsHint)
+        .opacity(session.showsWish ? 1 : 0)
+        .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsWish)
         .allowsHitTesting(false)
         .accessibilityElement()
         .accessibilityLabel(tr("order.title") + ": " + session.level.order.text)
         .accessibilityAddTraits(.isStaticText)
-        .accessibilityHidden(!session.showsHint)
+        .accessibilityHidden(!session.showsWish)
         .accessibilityIdentifier("wish")
     }
 }

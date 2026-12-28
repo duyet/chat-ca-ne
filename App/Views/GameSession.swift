@@ -1,6 +1,6 @@
 import GameCore
 import Observation
-import UIKit
+import SwiftUI
 
 /// One try at a level: the scene, the numbers above it and what covers them.
 @MainActor @Observable
@@ -53,6 +53,10 @@ final class GameSession {
     /// How often the technique of the practice board worked.
     private(set) var practised = 0
     private(set) var showsHint = true
+    /// What this level wants to teach, or a lesson.
+    private(set) var hint: String
+    /// The lesson in the place of the hint, so there is only one at a time.
+    private(set) var guide: Guide?
     /// The words over the board about what just happened.
     private(set) var call: Call?
     /// How far the customer's order is.
@@ -60,6 +64,8 @@ final class GameSession {
     private(set) var measured: String?
     @ObservationIgnored private let model: AppModel
     @ObservationIgnored private let losses: Int
+    @ObservationIgnored private let teaches: Bool
+    @ObservationIgnored private let levelHint: String
     @ObservationIgnored private var hintTask: Task<Void, Never>?
     @ObservationIgnored private var callTask: Task<Void, Never>?
     @ObservationIgnored private var countTask: Task<Void, Never>?
@@ -84,6 +90,8 @@ final class GameSession {
         setup.lastTrick = model.progress.lastTrick
         setup.seenTricks = model.progress.seenTricks
         if play.practice == nil { setup.guest = model.progress.guest(at: level, isHard: play.isHard) }
+        teaches = play.practice == nil && LaunchOptions.current.guides
+        setup.isFirstFeast = teaches && !model.progress.seenGuides.contains(.feast)
         setup.calm = calm
         #if DEBUG
             if let knife = LaunchOptions.current.knife { setup.knife = knife }
@@ -95,7 +103,8 @@ final class GameSession {
                 ) { seed in
                     Game(
                         level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
-                        losses: copy.losses, guest: copy.guest, lastTrick: copy.lastTrick, seenTricks: copy.seenTricks)
+                        losses: copy.losses, guest: copy.guest, lastTrick: copy.lastTrick, seenTricks: copy.seenTricks,
+                        isFirstFeast: copy.isFirstFeast)
                 }
             }
         #endif
@@ -103,11 +112,20 @@ final class GameSession {
         model.feedback.knife = setup.knife
         chopsLeft = scene.game.chopsLeft
         order = scene.game.orderState
+        let lesson = setup.level.teaches
+        levelHint = tr(lesson.map { "technique.\($0.rawValue).how" } ?? "level.\(setup.level.id).hint")
+        hint = levelHint
         model.shuffleTaunts()
         let isNew = model.progress.best[play.level] == nil && !play.isHard
         // The hand shows how, until the level has been won once.
         scene.showsHand = play.practice != nil || (isNew && (play.level == 1 || (level.teaches != nil && losses != 1)))
         scene.hasHint = true
+        scene.hasWish = play.practice == nil
+        // The first level that has nothing else to say.
+        if teaches, level.teaches == nil, model.progress.levelsDone > 0, !model.progress.seenGuides.contains(.order) {
+            guide = .order
+            hint = tr("guide.order")
+        }
         scene.onEvent = { [weak self] in self?.handle($0) }
         scene.onTick = { [weak self] in self?.tick($0) }
         scene.onFirstTouch = { [weak self] in self?.start() }
@@ -115,11 +133,8 @@ final class GameSession {
         scene.onMeasured = { [weak self] in self?.measured = $0 }
     }
 
-    /// What this level wants to teach.
-    var hint: String {
-        if let technique = level.teaches { return tr("technique.\(technique.rawValue).how") }
-        return tr("level.\(level.id).hint")
-    }
+    /// The wish of the customer comes with the first hint.
+    var showsWish: Bool { showsHint && (guide == nil || guide == .order) }
 
     /// Late levels and hard mode have bolder fish.
     private var isLate: Bool { play.isHard || level.id >= 13 }
@@ -176,7 +191,8 @@ final class GameSession {
     }
 
     private func start() {
-        hideHint(after: level.teaches == nil ? 1.2 : 2.6)
+        if guide == .order { model.update { _ = $0.learn(.order) } }
+        hideHint(after: level.teaches == nil && guide == nil ? 1.2 : 2.6)
         guard losses > 0, let fish = scene.game.fish.first else { return }
         say(fish.id, .retry, number: losses + 1)
     }
@@ -195,11 +211,28 @@ final class GameSession {
     private func hideHint(after seconds: Double) {
         hintTask?.cancel()
         hintTask = Task {
-            try? await Task.sleep(for: .seconds(seconds))
+            try? await Task.sleep(for: .seconds(seconds / LaunchOptions.current.timeScale))
             guard !Task.isCancelled else { return }
             showsHint = false
+            guide = nil
+            scene.teachesSlicing = false
             scene.hasHint = call != nil
+            scene.hasWish = false
         }
+    }
+
+    /// Says something once in the life of the player, and the game goes on.
+    private func teach(_ new: Guide) {
+        guard teaches, guide == nil, !model.progress.seenGuides.contains(new) else { return }
+        model.update { _ = $0.learn(new) }
+        guide = new
+        hint = tr("guide.\(new.rawValue)")
+        showsHint = true
+        scene.hasHint = true
+        scene.hasWish = false
+        scene.teachesSlicing = new == .feast
+        AccessibilityNotification.Announcement(hint).post()
+        hideHint(after: 3.4)
     }
 
     // MARK: Events
@@ -219,7 +252,9 @@ final class GameSession {
         case .teased(let fish, let cause, _, let number): say(fish, cause, number: number)
         case .hit: feedback.play(.bossHit, pitch: chopPitch)
         case .cut: feedback.play(.cut, pitch: chopPitch)
-        case .feastBegan: if level.id <= 6 || play.practice != nil { show(Call(text: tr("feast.go"), icon: "scissors")) }
+        case .feastBegan:
+            teach(.feast)
+            if level.id <= 6 || play.practice != nil { show(Call(text: tr("feast.go"), icon: "scissors")) }
         case .technique(let technique): praise(technique)
         case .scored(_, let combo, _): if combo > 1 { feedback.play(.combo, pitch: Float(1 + 0.12 * Double(min(combo, 8)))) }
         case .comboLost: feedback.play(.comboLost)
@@ -233,10 +268,16 @@ final class GameSession {
         case .tangled: feedback.play(.squash, pitch: 0.8)
         case .chopGiven: show(Call(text: tr("call.given"), icon: "plus.circle.fill"), with: .shine)
         case .feastSpoiled: feedback.play(.spoiled)
-        case .served(_, let plate): if plate.points > 0 { feedback.play(.served, pitch: plate.isNeat ? 1.2 : 1) }
-        case .trickBegan: feedback.play(.draw)
+        case .served(_, let plate):
+            if guide == .feast { hideHint(after: 0.3) }
+            if plate.points > 0 { feedback.play(.served, pitch: plate.isNeat ? 1.2 : 1) }
+        case .trickBegan:
+            feedback.play(.draw)
+            teach(.parry)
         case .parried: feedback.play(.parry)
-        case .trickBeaten: show(Call(text: tr("trick.beaten"), icon: "sparkles"), with: .stopped)
+        case .trickBeaten:
+            if guide == .parry { hideHint(after: 0) }
+            show(Call(text: tr("trick.beaten"), icon: "sparkles"), with: .stopped)
         case .orderMet: show(Call(text: tr("order.met"), icon: "hand.thumbsup.fill"), with: .orderMet)
         case .orderBroken: show(Call(text: tr("order.broken"), icon: "hand.thumbsdown.fill", isGood: false), with: .orderBroken)
         case .ate: feedback.play(.munch)
@@ -246,9 +287,12 @@ final class GameSession {
         case .blocked: feedback.play(.clank)
         case .broke: feedback.play(.smash)
         case .needsHelp:
+            guard guide == nil else { break }
+            hint = levelHint
             scene.showsHand = true
             showsHint = true
             scene.hasHint = true
+            scene.hasWish = play.practice == nil
             hideHint(after: 3.5)
         case .won: finish()
         case .lost: lose()

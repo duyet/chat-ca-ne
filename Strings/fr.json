@@ -2,7 +2,7 @@
   "text": {
     "back": "Retour",
     "board.label": "Planche à découper. Touche pour trancher, glisse pour bouger le couteau.",
-    "menu.subtitle": "Tranche-moi si tu peux !",
+    "menu.subtitle": "Tranche-moi si tu peux !",
     "menu.play": "Jouer au niveau %d",
     "menu.levels": "Niveaux",
     "menu.practice": "Entraînement",
@@ -13,7 +13,7 @@
     "level.locked": "verrouillé",
     "hard.name": "Coriace",
     "hard.about": "Moins de coups, poissons plus rapides",
-    "stars.count": "%d étoiles sur %d",
+    "stars.count": "%d sur %d étoiles",
     "points.count": {
       "one": "%d point",
       "other": "%d points"
@@ -38,28 +38,28 @@
       "other": "Travaillé %d fois"
     },
     "pause.title": "Pause",
-    "wait.small": "La planche manque de place. Agrandissez la fenêtre.",
-    "wait.folded": "Le pli gêne. Ouvrez l’écran à plat pour continuer.",
+    "wait.small": "La planche manque de place. Agrandis la fenêtre.",
+    "wait.folded": "Le pli gêne. Ouvre l’écran à plat pour continuer.",
     "button.resume": "Reprendre",
     "button.retry": "Rejouer",
     "button.menu": "Menu",
     "button.next": "Niveau suivant",
-    "button.revenge": "Revanche !",
+    "button.revenge": "Revanche !",
     "button.help": "Poissons lents",
     "button.share": "Partager",
-    "won.title": "Touché !",
-    "won.record": "Nouveau record !",
-    "won.last": "Un vrai chef !",
-    "won.spared": "Tu as relâché le poisson !",
+    "won.title": "Touché !",
+    "won.record": "Nouveau record !",
+    "won.last": "Un vrai chef !",
+    "won.spared": "Tu as relâché le poisson !",
     "won.newDish": "Nouveau plat",
-    "won.levelUp": "Cuistot niveau %d : 1 point de plus !",
+    "won.levelUp": "Cuistot niveau %d : 1 point de plus !",
     "goal.win": "Terminer",
     "goal.score": "≥ %d points",
-    "lost.close": "Un coup de moins !",
-    "lost.missing": "Il manque %d coups !",
-    "lost.tally": "Ratés : %d · Plus longue série de défaites : %d",
-    "share.won": "Niveau %d battu avec %d points !",
-    "share.tally": "Ratés : %d · Plus longue série de défaites : %d",
+    "lost.close": "Il manque un coup !",
+    "lost.missing": "Il manque %d coups !",
+    "lost.tally": "Ratés : %d · Plus longue série de défaites : %d",
+    "share.won": "Niveau %d battu avec %d points !",
+    "share.tally": "Ratés : %d · Plus longue série de défaites : %d",
     "near.gap": "raté de %d mm",
     "near.off": "à %d mm du centre",
     "near.late": "en retard de %@ s",
@@ -73,12 +73,12 @@
     "cook.title.5": "Maître de la soupe aigre",
     "cook.title.6": "Chef de cuisine",
     "cook.title.7": "Patron des fourneaux",
-    "cook.title.8": "Cauchemar du serpent",
+    "cook.title.8": "Cauchemar des têtes-de-serpent",
     "cook.title.9": "Légende du fleuve",
     "knives.title": "Atelier des couteaux",
     "knives.chosen": "Utilisé",
     "knives.choose": "Prendre celui-ci",
-    "knives.locked": "Dès le cuistot niveau %d",
+    "knives.locked": "Dès le niveau %d de cuistot",
     "knife.thep.name": "Couteau d’acier",
     "knife.thep.about": "Équilibré. Idéal pour les coups parfaits.",
     "knife.tre.name": "Hachoir de bambou",
@@ -91,7 +91,7 @@
     "settings.voices": "Voix des poissons",
     "settings.haptics": "Vibrations",
     "settings.language": "Langue",
-    "settings.sass": "Comment parlent les poissons ?",
+    "settings.sass": "Comment parlent les poissons ?",
     "settings.private": "Tout reste sur cet appareil. Pas de réseau, pas de pub.",
     "settings.saveFailed": "Sauvegarde impossible. Vérifie l’espace libre.",
     "sass.polite": "Poli",
@@ -132,59 +132,59 @@
     "fish.ho.dodge": "Tous les tours, plus un coup de queue qui secoue la planche.",
     "fish.ho.tip": "Quand il se prépare, arrête-le d’un coup lourd.",
     "technique.feint.name": "Feinte",
-    "technique.feint.how": "Fonce sur le poisson avec le couteau, mais ne lâche pas !",
-    "technique.feint.call": "Bien feinté !",
+    "technique.feint.how": "Fonce sur le poisson avec le couteau, mais ne lâche pas !",
+    "technique.feint.call": "Bien feinté !",
     "technique.perfect.name": "Coup parfait",
-    "technique.perfect.how": "Tranche au moment où le poisson retombe !",
-    "technique.perfect.call": "Parfait !",
+    "technique.perfect.how": "Tranche au moment où le poisson retombe !",
+    "technique.perfect.call": "Parfait !",
     "technique.angled.name": "Coup en biais",
-    "technique.angled.how": "Poisson de travers ? Glisse en travers de son corps !",
-    "technique.angled.call": "Joli angle !",
+    "technique.angled.how": "Poisson de travers ? Glisse en travers de son corps !",
+    "technique.angled.call": "Joli angle !",
     "technique.heavy.name": "Coup lourd",
-    "technique.heavy.how": "Maintiens jusqu’à la fermeture du cercle, puis lâche !",
-    "technique.heavy.call": "Coup lourd !",
+    "technique.heavy.how": "Maintiens jusqu’à la fermeture du cercle, puis lâche !",
+    "technique.heavy.call": "Coup lourd !",
     "technique.double.name": "Au rebond",
-    "technique.double.how": "Il saute deux fois : tranche à l’appui entre les deux !",
-    "technique.double.call": "Pris au rebond !",
+    "technique.double.how": "Il saute deux fois : tranche entre les deux atterrissages !",
+    "technique.double.call": "Pris au rebond !",
     "technique.corner.name": "Acculé",
-    "technique.corner.how": "Pousse le poisson au bord. Plus d’issue !",
-    "technique.corner.call": "Plus d’issue !",
+    "technique.corner.how": "Pousse le poisson au bord. Plus d’issue !",
+    "technique.corner.call": "Plus d’issue !",
     "technique.slice.name": "Longue tranche",
-    "technique.slice.how": "Glisse long à travers deux poissons, ou légume et poisson !",
-    "technique.slice.call": "Tranche nette !",
+    "technique.slice.how": "Un long trait à travers deux poissons, ou un légume et un poisson !",
+    "technique.slice.call": "Tranche nette !",
     "level.1.title": "Premiers bonds",
-    "level.1.hint": "Attends qu’il ait le tournis, puis tranche au milieu !",
+    "level.1.hint": "Attends qu’il ait le tournis, puis tranche au milieu !",
     "level.2.title": "Petite perche vive",
     "level.3.title": "Poisson et verdure",
-    "level.3.hint": "Tranche aussi les légumes, c’est un bonus !",
-    "level.4.title": "Double ennui",
-    "level.4.hint": "Deux à la fois. Un par un !",
+    "level.3.hint": "Tranche aussi les légumes, c’est un bonus !",
+    "level.4.title": "Double galère",
+    "level.4.hint": "Deux à la fois. Un par un !",
     "level.5.title": "La longue glissade",
-    "level.6.title": "Marée d’huile",
-    "level.6.hint": "Ça glisse ! Et ne tranche pas le pot de sauce !",
+    "level.6.title": "Nappe d’huile",
+    "level.6.hint": "Ça glisse ! Et ne tranche pas le pot de sauce !",
     "level.7.title": "Cache-cache",
-    "level.8.title": "Coup de feu",
-    "level.8.hint": "L’un bondit, l’autre glisse. Garde l’œil ouvert !",
+    "level.8.title": "Heure de pointe",
+    "level.8.hint": "L’un bondit, l’autre glisse. Garde l’œil ouvert !",
     "level.9.title": "Saute, saute",
     "level.10.title": "Fumée et nageoires",
     "level.10.hint": "Suis l’ombre à travers la fumée.",
     "level.11.title": "Le grand comédien",
-    "level.11.hint": "Méfie-toi des fausses siestes ! Un œil est ouvert.",
+    "level.11.hint": "Méfie-toi des fausses siestes ! Un œil est ouvert.",
     "level.12.title": "Le voleur de légumes",
-    "level.12.hint": "Certains poissons volent tes garnitures !",
+    "level.12.hint": "Certains poissons volent tes garnitures !",
     "level.13.title": "Le danseur",
     "level.14.title": "Le bluffeur",
     "level.14.hint": "Il regarde d’un côté et saute de l’autre.",
     "level.15.title": "Pas d’issue",
     "level.16.title": "Réveillon",
-    "level.16.hint": "Le bol bouge, et les poissons se cachent derrière !",
+    "level.16.hint": "Le bol bouge, et les poissons se cachent derrière !",
     "level.17.title": "Grande ouverture",
     "level.18.title": "Coup de feu du soir",
-    "level.18.hint": "Soir de rush, poissons malins. Du calme !",
-    "level.19.title": "Jamais deux sans trois",
-    "level.19.hint": "Trois à la fois. Vise celui qui a le tournis !",
+    "level.18.hint": "Soir de rush, poissons malins. Du calme !",
+    "level.19.title": "Trois, c’est trop",
+    "level.19.hint": "Trois à la fois. Vise celui qui a le tournis !",
     "level.20.title": "Le grand patron",
-    "level.20.hint": "Quand le patron se prépare, tranche fort !",
+    "level.20.hint": "Quand le patron se prépare, tranche fort !",
     "dish.ro-plain": "Perche croustillante",
     "dish.loc-plain": "Tête-de-serpent grillée",
     "dish.tre-plain": "Silure grillé",
@@ -194,14 +194,14 @@
     "dish.loc-hot": "Tête-de-serpent sel-piment",
     "dish.tre-hot": "Silure citronnelle-piment",
     "dish.chep-hot": "Carpe braisée au galanga",
-    "dish.ho-hot": "Fondue pimentée au barbeau",
+    "dish.ho-hot": "Marmite pimentée au barbeau",
     "dish.ro-sour": "Soupe aigre de perche",
-    "dish.loc-sour": "Soupe aigre de serpent",
+    "dish.loc-sour": "Soupe aigre de tête-de-serpent",
     "dish.tre-sour": "Soupe aigre de silure",
     "dish.chep-sour": "Carpe aux légumes saumurés",
-    "dish.ho-sour": "Fondue aigre au barbeau",
+    "dish.ho-sour": "Marmite aigre au barbeau",
     "dish.ro-fresh": "Soupe perche-verdure",
-    "dish.loc-fresh": "Congee serpent aux herbes",
+    "dish.loc-fresh": "Congee de tête-de-serpent aux herbes",
     "dish.tre-fresh": "Salade de silure",
     "dish.chep-fresh": "Congee carpe-aneth",
     "dish.ho-fresh": "Barbeau gingembre-oignon",
@@ -210,9 +210,9 @@
     "dish.tre-rich": "Silure sauce gingembre",
     "dish.chep-rich": "Carpe sauce soja fermenté",
     "dish.ho-rich": "Barbeau braisé coco",
-    "knives.upgrades": "%d améliorations sur %d",
+    "knives.upgrades": "Améliorations : %d sur %d",
     "knives.upgrade": "Améliorer",
-    "knives.best": "Au top !",
+    "knives.best": "Au top !",
     "knives.speed": "Vitesse",
     "knives.aim": "Visée",
     "knives.power": "Force",
@@ -230,64 +230,64 @@
     "branch.eyes": "Yeux",
     "branch.kitchen": "Cuisine",
     "skill.quick.name": "Vif",
-    "skill.quick.about": "La lame tombe 2 % plus vite par rang.",
+    "skill.quick.about": "La lame tombe 2 % plus vite par rang.",
     "skill.steady.name": "Posé",
-    "skill.steady.about": "La ligne du milieu est 3 % plus large par rang.",
+    "skill.steady.about": "La ligne du milieu est 3 % plus large par rang.",
     "skill.strong.name": "Costaud",
     "skill.strong.about": "Les coups lourds tombent plus vite.",
     "skill.nimble.name": "Agile",
-    "skill.nimble.about": "Retire la lame 4 % plus vite par rang.",
+    "skill.nimble.about": "Retire la lame 4 % plus vite par rang.",
     "skill.spare.name": "Coup de réserve",
     "skill.spare.about": "1 coup de plus par niveau à chaque rang.",
     "skill.focus.name": "Concentration",
     "skill.focus.about": "Un peu plus de temps pour un coup parfait.",
     "skill.patience.name": "Patience",
-    "skill.patience.about": "Combos plus longs.",
+    "skill.patience.about": "Les combos durent plus longtemps.",
     "skill.stagger.name": "Vertige",
-    "skill.stagger.about": "Poissons acculés étourdis plus longtemps.",
+    "skill.stagger.about": "Les poissons acculés restent étourdis plus longtemps.",
     "skill.trickster.name": "Filou",
     "skill.trickster.about": "Chaque poisson tombe dans 1 feinte de plus par rang.",
     "skill.glimpse.name": "Coup d’œil",
     "skill.glimpse.about": "Montre vaguement où le poisson veut retomber.",
     "skill.flavour.name": "Saveur",
-    "skill.flavour.about": "4 % de points en plus par rang.",
+    "skill.flavour.about": "4 % de points en plus par rang.",
     "skill.saver.name": "Marchandeur",
-    "skill.saver.about": "Les améliorations coûtent 6 % de moins par rang.",
+    "skill.saver.about": "Les améliorations coûtent 6 % de moins par rang.",
     "skill.scholar.name": "Bûcheur",
-    "skill.scholar.about": "6 % d’XP en plus par rang.",
+    "skill.scholar.about": "6 % d’XP en plus par rang.",
     "skill.luck.name": "Veinard",
     "skill.luck.about": "Les écailles dorées apparaissent plus souvent.",
     "skill.charm.name": "Rendre la pareille",
-    "skill.charm.about": "Les poissons frimeront plus longtemps, donc plus faciles à toucher.",
+    "skill.charm.about": "Les poissons friment plus longtemps : ils sont plus faciles à toucher.",
     "level.101.title": "La cuisine de minuit",
-    "level.101.hint": "Quel noir ! La lumière suit ton couteau.",
+    "level.101.hint": "Qu’il fait noir ! La lumière suit ton couteau.",
     "level.102.title": "Festin des deux patrons",
-    "level.102.hint": "Deux patrons, une planche. Bonne chance !",
+    "level.102.hint": "Deux patrons, une planche. Bonne chance !",
     "knife.kho.name": "Couteau de poisson séché",
     "knife.kho.about": "Un poisson pour trancher les poissons. Ils rient trop pour esquiver.",
     "find.duck": "Canard en plastique",
     "find.bottle": "Une bouteille avec une lettre",
     "book.fish": "Poissons",
     "book.dishes": "Plats",
-    "book.dishes.count": "%d plats cuisinés sur %d",
+    "book.dishes.count": "Plats cuisinés : %d sur %d",
     "book.dish.unknown": "Pas encore cuisiné",
     "book.secrets": "La page ???",
-    "book.secrets.count": "%d secrets trouvés sur %d",
-    "secret.found": "Secret : %@",
+    "book.secrets.count": "Secrets trouvés : %d sur %d",
+    "secret.found": "Secret : %@",
     "secret.reward": "+%d XP, +%d écailles",
     "won.mercy": "Le patron s’incline pour te remercier",
     "secret.golden.name": "La perche dorée",
-    "secret.golden.riddle": "Pas un seul raté ? Va voir la perche.",
+    "secret.golden.riddle": "Pas un seul raté ? Va voir la perche.",
     "secret.ghost.name": "Le silure fantôme",
     "secret.ghost.riddle": "Perds et reperds au stand de nuit, et la pitié passe te voir.",
     "secret.pearl.name": "La carpe perlée",
-    "secret.pearl.riddle": "Quatre coups parfaits, et la dame paraît à la partie suivante.",
-    "secret.punk.name": "Le serpent punk",
-    "secret.punk.riddle": "Un rebelle du marché flottant ne sort que pour les Coriaces.",
+    "secret.pearl.riddle": "Quatre coups parfaits, et la dame apparaît à la partie suivante.",
+    "secret.punk.name": "La tête-de-serpent punk",
+    "secret.punk.riddle": "Une rebelle du marché flottant ne sort que pour les Coriaces.",
     "secret.mercy.name": "Un cœur d’or",
-    "secret.mercy.riddle": "Et si le couteau restait immobile très, très longtemps ?",
+    "secret.mercy.riddle": "Et si le couteau restait immobile très, très longtemps ?",
     "secret.bossMercy.name": "L’autre fin",
-    "secret.bossMercy.riddle": "Le patron a un cœur aussi. Faut-il vraiment trancher ?",
+    "secret.bossMercy.riddle": "Le patron a un cœur aussi. Faut-il vraiment trancher ?",
     "secret.midnight.name": "La cuisine de minuit",
     "secret.midnight.riddle": "Trouve huit secrets et une cuisine sombre s’ouvre.",
     "secret.feast.name": "Festin des deux patrons",
@@ -295,25 +295,25 @@
     "secret.driedFish.name": "Le couteau de poisson séché",
     "secret.driedFish.riddle": "Trois bouchées pour les poissons, puis gagne. Ils n’oublient pas.",
     "secret.hotSour.name": "La recette de soupe aigre",
-    "secret.hotSour.riddle": "Tomate, citron vert, piment : un manque et ce n’est plus soupe.",
+    "secret.hotSour.riddle": "Tomate, citron vert, piment : un oubli et ce n’est plus une soupe.",
     "secret.dipping.name": "La sauce de famille",
-    "secret.dipping.riddle": "Le pot interdit, un peu d’oignon, quelques herbes. Miam !",
+    "secret.dipping.riddle": "Le pot interdit, un peu d’oignon, quelques herbes. Miam !",
     "secret.salad.name": "Le chef salade",
-    "secret.salad.riddle": "Comment appelle-t-on un cuistot qui tranche six légumes ?",
+    "secret.salad.riddle": "Comment appelle-t-on un cuistot qui tranche six légumes ?",
     "secret.lumberjack.name": "Le bûcheron",
-    "secret.lumberjack.riddle": "Huit coups de suite, que du bois. Et tu gagnes !",
+    "secret.lumberjack.riddle": "Huit coups de suite, que du bois. Et tu gagnes !",
     "secret.lastChop.name": "Le tout dernier coup",
-    "secret.lastChop.riddle": "Gagne sans rien en réserve. Quel suspense !",
+    "secret.lastChop.riddle": "Gagne sans rien en réserve. Quel suspense !",
     "secret.flawless.name": "La main magique",
-    "secret.flawless.riddle": "Dès le niveau 10, quelqu’un ne rate-t-il jamais ?",
+    "secret.flawless.riddle": "Dès le niveau 10, quelqu’un ne rate-t-il jamais ?",
     "secret.lightning.name": "Éclair",
     "secret.lightning.riddle": "Dès le niveau 9, finis en moins de 9 secondes.",
     "secret.showman.name": "Le showman",
-    "secret.showman.riddle": "Cinq tours différents en une partie. Bravo !",
+    "secret.showman.riddle": "Cinq tours différents en une partie. Bravo !",
     "secret.spiller.name": "Le renverseur de sauce",
-    "secret.spiller.riddle": "Le pot dit non. Qui en tranche trois ?",
+    "secret.spiller.riddle": "Le pot dit non. Qui en tranche trois ?",
     "secret.lefty.name": "Équipe gauche",
-    "secret.lefty.riddle": "Qui a besoin de la moitié droite de la planche ? Pas toi.",
+    "secret.lefty.riddle": "Qui a besoin de la moitié droite de la planche ? Pas toi.",
     "secret.monk.name": "Le maître zen",
     "secret.monk.riddle": "Respire trente secondes. Puis ton premier coup.",
     "secret.comeback.name": "Plus coriace que le poisson",
@@ -321,7 +321,7 @@
     "secret.duck.name": "L’ami du canard",
     "secret.duck.riddle": "Quelqu’un dérive sur la carte, et personne ne le touche jamais.",
     "secret.bottle.name": "Une lettre du fleuve",
-    "secret.bottle.riddle": "Le fleuve t’a écrit. L’as-tu ouverte ?",
+    "secret.bottle.riddle": "Le fleuve t’a écrit. L’as-tu ouverte ?",
     "secret.tickle.name": "Chatouilleur",
     "secret.tickle.riddle": "Le poisson du menu est chatouilleux, tu sais.",
     "secret.knock.name": "Toc toc chez le patron",
@@ -337,7 +337,7 @@
     "topping.onion.name": "Oignon",
     "topping.onion.about": "Les larmes brouillent le bord de l’écran.",
     "topping.sauce.name": "Sauce à tremper",
-    "topping.sauce.about": "Laisse-la ! Renversée, elle fait glisser les poissons.",
+    "topping.sauce.about": "Laisse-la ! Renversée, elle fait glisser les poissons.",
     "topping.herbs.name": "Herbes",
     "topping.herbs.about": "Un cran de combo en plus.",
     "topping.pepper.name": "Poivre",
@@ -347,15 +347,15 @@
     "topping.chopsticks.name": "Baguettes",
     "topping.chopsticks.about": "Arrêtent la lame comme un bol, en plus long.",
     "topping.golden.name": "Écaille dorée",
-    "topping.golden.about": "Rare ! Elle disparaît en un instant.",
+    "topping.golden.about": "Rare ! Elle disparaît en un instant.",
     "topping.cucumber.name": "Concombre",
-    "topping.cucumber.about": "Rond : il roule si la lame tombe à côté.",
+    "topping.cucumber.about": "Rond : il roule si la lame tombe à côté.",
     "topping.carrot.name": "Carotte",
     "topping.carrot.about": "Dure. Deux coups simples ou un coup lourd.",
     "topping.lotus.name": "Racine de lotus",
     "topping.lotus.about": "Dure, mais chaque tranche rapporte.",
     "topping.okra.name": "Gombo",
-    "topping.okra.about": "Gluant ! Les poissons glissent loin et se relèvent mal.",
+    "topping.okra.about": "Gluant ! Les poissons glissent loin et se relèvent mal.",
     "topping.taro.name": "Tige de taro",
     "topping.taro.about": "Une éponge qui boit tous les dégâts.",
     "topping.tofu.name": "Tofu",
@@ -367,20 +367,20 @@
     "topping.shallot.name": "Échalote",
     "topping.shallot.about": "Quelques larmes et un cran de combo.",
     "topping.egg.name": "Œuf",
-    "topping.egg.about": "Laisse-le ! Un œuf cassé rend la planche glissante.",
+    "topping.egg.about": "Laisse-le ! Un œuf cassé rend la planche glissante.",
     "topping.mushroom.name": "Champignon",
     "topping.mushroom.about": "Te rend un coup.",
     "topping.shrimp.name": "Crevette",
-    "topping.shrimp.about": "Encore vivante ! Elle saute si la lame tombe près.",
+    "topping.shrimp.about": "Encore vivante ! Elle saute si la lame tombe près.",
     "topping.noodles.name": "Nouilles",
     "topping.noodles.about": "Un poisson qui y tombe s’emmêle.",
     "topping.pineapple.name": "Ananas",
-    "topping.pineapple.about": "Piquant. Un coup lourd l’ouvre, un poisson le lèche.",
+    "topping.pineapple.about": "Piquant. Un coup lourd l’ouvre, et un poisson vient le lécher.",
     "topping.coconut.name": "Noix de coco",
     "topping.coconut.about": "Deux coups lourds. Son eau ralentit les poissons.",
     "book.foods": "Nourriture sur la planche",
     "book.food.unknown": "Pas encore vu",
-    "food.new": "Nouveau : %@",
+    "food.new": "Nouveau : %@",
     "order.title": "Le client veut",
     "order.misses": {
       "one": "Au plus %d raté",
@@ -403,27 +403,30 @@
       "other": "%d assiettes de tranches égales"
     },
     "order.cut": "Tranche %@ × %d",
-    "order.avoid": "Ne touche pas : %@",
-    "order.met": "Client content !",
-    "order.broken": "Pas ce qu’il voulait !",
-    "feast.go": "Continue à trancher !",
-    "feast.hint": "Beaucoup de tranches égales donnent un bonus. Du bois nu et l’assiette est gâchée !",
+    "order.avoid": "Ne touche pas : %@",
+    "order.met": "Client content !",
+    "order.broken": "Pas ce qu’il voulait !",
+    "guide.feast": "Il ne bouge plus : tranche en parts égales !",
+    "guide.order": "Contente le client pour une étoile de plus !",
+    "guide.parry": "Son couteau protège la tête. Vise la queue !",
+    "feast.go": "Continue à trancher !",
+    "feast.hint": "Beaucoup de tranches égales donnent un bonus. Du bois nu et l’assiette est gâchée !",
     "feast.slices": {
       "one": "%d tranche",
       "other": "%d tranches"
     },
-    "feast.neat": "Parfaitement égal !",
-    "feast.spoiled": "Assiette gâchée !",
-    "call.hard": "Dur ! Encore !",
-    "call.tangled": "Emmêlé !",
-    "call.given": "Un coup de plus !",
-    "call.mashed": "Écrasé !",
+    "feast.neat": "Parfaitement égales !",
+    "feast.spoiled": "Assiette gâchée !",
+    "call.hard": "Dur ! Encore !",
+    "call.tangled": "Emmêlé !",
+    "call.given": "Un coup de plus !",
+    "call.mashed": "Écrasé !",
     "book.tricks": "Drôles de tours",
-    "trick.unknown": "Certains poissons cachent un tour. Bats-le et il entre dans le livre.",
+    "trick.unknown": "Certains poissons cachent un tour. Déjoue-le et il entre dans le livre.",
     "trick.parry.name": "Le petit couteau",
     "trick.parry.how": "Feinte pour qu’il frappe dans le vide, casse son couteau d’un coup lourd, ou vise la queue.",
-    "trick.parry.call": "Clang ! Paré !",
-    "trick.beaten": "Tour battu !",
+    "trick.parry.call": "Clang ! Paré !",
+    "trick.beaten": "Tour déjoué !",
     "dish.ro-crisp": "Rouleaux de perche frite au concombre",
     "dish.loc-crisp": "Rouleaux de riz à la tête-de-serpent",
     "dish.chep-crisp": "Salade de carpe à la racine de lotus",
@@ -433,99 +436,99 @@
   },
   "taunts": {
     "ro.near": [
-      "Raté ! Trop lent !",
-      "Hihi, ça chatouille !",
-      "Si près ! Quel dommage !",
-      "Ooh, un petit courant d’air !"
+      "Raté ! Trop lent !",
+      "Hihi, ça chatouille !",
+      "Si près ! Quel dommage !",
+      "Ooh, un petit courant d’air !"
     ],
     "ro.miss": [
-      "Je suis là ! Là ! Là !",
-      "Bravo, l’air est vaincu !",
-      "Mauvaise case ! Essaie les autres !"
+      "Je suis là ! Là ! Là !",
+      "Bravo, l’air est vaincu !",
+      "Mauvaise case ! Essaie les autres !"
     ],
     "ro.streak": [
-      "Déjà %d ! Je sais compter plus loin !",
-      "%d ratés ! Y a un cadeau ?"
+      "Déjà %d ! Je sais compter plus loin !",
+      "%d ratés ! Y a un cadeau ?"
     ],
     "ro.again": [
-      "Déjà vu ! Suivant !",
-      "Rediffusion ! Bouh !"
+      "Déjà vu ! Suivant !",
+      "Rediffusion ! Bouh !"
     ],
     "ro.feint": [
-      "Faux ! Archi-faux !",
-      "Même pas cligné ! Je sais pas !"
+      "Faux ! Archi-faux !",
+      "Même pas cligné ! Pas de paupières !"
     ],
     "ro.fooled": [
-      "Eh ben ! J’étais réveillé !",
-      "Meilleure sieste ! Zéro minute !"
+      "Gagné ! J’étais bien réveillée !",
+      "Meilleure sieste ! Zéro minute !"
     ],
     "ro.bored": [
-      "Allô ? On joue encore ?",
-      "Je fais des tours en attendant !"
+      "Allô ? On joue encore ?",
+      "Je fais des tours en attendant !"
     ],
     "ro.steal": [
-      "Goûter ! Ton bout est à moi !",
-      "Premier croqué, premier servi !"
+      "Goûter ! Ton bout est à moi !",
+      "Premier croqué, premier servi !"
     ],
     "ro.retry": [
-      "Manche %d ! Je suis échauffé !",
-      "Tu reviens ! Youpi ! Mauvaise idée !"
+      "Manche %d ! Je suis échauffée !",
+      "Tu reviens ! Youpi ! Mauvaise idée !"
     ],
     "ro.perfect": [
-      "Ouah ! Tu as trois mains ?",
-      "Hé ! J’avais pas fini de rire !"
+      "Ouah ! Tu as trois mains ?",
+      "Hé ! J’avais pas fini de rire !"
     ],
     "ro.hurt": [
-      "Aïe ! Pas gentil !",
-      "Bon, aïe. Je gagne quand même !"
+      "Aïe ! Pas gentil !",
+      "Bon, aïe. Je gagne quand même !"
     ],
     "ro.last": [
-      "J’ai glissé ! Ça compte pas !",
-      "Attends, au meilleur des trois ?"
+      "J’ai glissé ! Ça compte pas !",
+      "Attends, au meilleur des trois ?"
     ],
     "ro.lost": [
-      "J’ai gagné ! Gagné ! Gagné !",
-      "Encore %d coups et c’était bon !"
+      "J’ai gagné ! Gagné ! Gagné !",
+      "Encore %d coups et c’était gagné !"
     ],
     "ro.close": [
-      "Un coup de moins ! Un ! Hihi !"
+      "Il manquait un coup ! Un ! Hihi !"
     ],
     "loc.near": [
-      "Beau coup d’éventail. Un cran en dessous ?",
+      "Beau coup d’éventail. Un cran en dessous ?",
       "Tu tranches comme on chasse les mouches.",
       "Presque, ça compte pas, mon grand.",
       "À un poil. Un poil. Note-le."
     ],
     "loc.miss": [
-      "Que t’a fait cette planche ?",
-      "Tu signes ton nom là-bas ?",
+      "Que t’a fait cette planche ?",
+      "Tu signes ton nom là-bas ?",
       "Je bouge pas, et tu rates quand même.",
       "Oser trancher la table, chapeau."
     ],
     "loc.streak": [
       "%d ratés. C’est pas la malchance, mon grand.",
-      "%d de suite ! Un appareil photo ?",
+      "%d de suite ! Qui prend la photo ?",
       "Déjà %d. La planche veut un avocat."
     ],
     "loc.again": [
-      "Le même tour ? Je l’ai déjà.",
+      "Le même tour ? Je l’ai déjà.",
       "Une seule botte, et je te connais déjà.",
       "Je l’avais dit. Essaie l’autre main."
     ],
     "loc.feint": [
-      "Ça devait me faire peur ?",
+      "Ça devait me faire peur ?",
       "J’ai vu des cuillères plus féroces.",
       "Arrête d’agiter, commence à trancher."
     ],
     "loc.fooled": [
       "Je devrais faire payer le spectacle.",
-      "Tu as marché ? Tu as marché !",
+      "Tu as marché ? Tu as marché !",
       "Ne fais jamais confiance au poisson."
     ],
     "loc.bored": [
       "Prends ton temps. Je vieillis, c’est tout.",
       "À ce rythme, je finis en poisson séché.",
-      "Je monte tout seul dans l’assiette ?"
+      "Je monte toute seule dans l’assiette ?"
     ],
     "loc.bowl": [
       "Casse-le, tu le paies.",
@@ -537,21 +540,21 @@
     ],
     "loc.retry": [
       "Essai %d. Tu es plus têtu que moi.",
-      "Retour pour un autographe ?",
-      "Toi encore ! Raté ? Oui. À chaque fois."
+      "Retour pour un autographe ?",
+      "Toi encore ! Raté ? Oui. À chaque fois."
     ],
     "loc.perfect": [
-      "Dis donc, qui t’a appris ça ?",
-      "Chance. Je dis : chance."
+      "Dis donc, qui t’a appris ça ?",
+      "Chance. Je dis : chance."
     ],
     "loc.scratch": [
       "Un gratouillis. Un peu plus à gauche.",
       "Un bouchon de bouteille fait pire."
     ],
     "loc.hurt": [
-      "C’est tout ce que t’as ?",
+      "C’est tout ce que t’as ?",
       "Bon, ça a piqué. Pas un mot.",
-      "Je les collectionne. T’en as d’autres ?"
+      "Je les collectionne. T’en as d’autres ?"
     ],
     "loc.last": [
       "Bon, tu gagnes. Ne le poste pas.",
@@ -563,22 +566,22 @@
       "La maison gagne. La maison, c’est moi."
     ],
     "loc.close": [
-      "Un coup de moins ! Bonne nuit !",
+      "Il manquait un coup ! Bonne nuit !",
       "Un. Seul. Coup. Aïe, ça fait mal."
     ],
     "loc.salad": [
-      "Belle salade. Je repasse plus tard ?",
-      "Alors tu es le gars salade, maintenant ?"
+      "Belle salade. Je repasse plus tard ?",
+      "Alors tu es le gars salade, maintenant ?"
     ],
     "tre.near": [
-      "Près est un mot poli pour faux.",
+      "« Presque » est un mot poli pour « faux ».",
       "Ta visée mérite une note de bas de page.",
-      "Pour la classe : pas de poisson là."
+      "Pour la classe : pas de poisson là."
     ],
     "tre.miss": [
-      "Leçon un : tranche où est le poisson.",
+      "Leçon un : tranche où est le poisson.",
       "Théorie intéressante. Mais fausse.",
-      "Tu as encore sauté la lecture ?"
+      "Tu as encore sauté la lecture ?"
     ],
     "tre.streak": [
       "%d fautes. Il y avait deux choix.",
@@ -593,13 +596,13 @@
       "La moitié des points pour le jeu d’acteur."
     ],
     "tre.fooled": [
-      "Sujet du jour : ne crois jamais un poisson.",
+      "Sujet du jour : ne crois jamais un poisson.",
       "C’était une interro surprise. Tu as flanché."
     ],
     "tre.bored": [
-      "On rend une copie blanche, donc ?",
-      "Réveillez-moi quand l’examen commence.",
-      "Des questions ? Des coups ?"
+      "On rend une copie blanche, donc ?",
+      "Réveille-moi quand l’examen commence.",
+      "Des questions ? Des coups ?"
     ],
     "tre.slow": [
       "%d secondes. Le riz est cuit.",
@@ -610,7 +613,7 @@
       "Retour en classe. Premier rang."
     ],
     "tre.perfect": [
-      "Hm. Exact. Qui as-tu copié ?",
+      "Hm. Exact. Qui as-tu copié ?",
       "Note maximale. Cela me coûte."
     ],
     "tre.scratch": [
@@ -618,12 +621,12 @@
       "La ligne du milieu est au milieu."
     ],
     "tre.hurt": [
-      "Aïe ! Hors programme !",
+      "Aïe ! Hors programme !",
       "Exact. Montre ta démarche."
     ],
     "tre.last": [
       "L’élève dépasse le maître... insolent...",
-      "Le cours est terminé !"
+      "Le cours est terminé !"
     ],
     "tre.lost": [
       "Il manquait %d points. Rattrapage cet été.",
@@ -633,412 +636,412 @@
       "Un point sous la moyenne. Instructif."
     ],
     "chep.near": [
-      "Attention ! Mes écailles sortent du salon !",
-      "Chéri, tu me décoiffes la queue.",
+      "Attention ! Mes écailles sortent du salon !",
+      "Mon chou, tu me décoiffes la queue.",
       "Photos, oui. Toucher, non."
     ],
     "chep.miss": [
-      "Ébloui, hein ? Ça arrive.",
-      "Ne lancez pas de couteaux sur l’artiste.",
-      "Tu as un billet pour ce coup ?"
+      "Ébloui, hein ? Ça arrive.",
+      "Ne lance pas de couteaux sur l’artiste.",
+      "Tu as un billet pour ce coup ?"
     ],
     "chep.streak": [
       "%d ratés et pas une écaille décalée.",
       "%d ratés. Tu veux juste continuer à me regarder."
     ],
     "chep.again": [
-      "Ce tour ? Tellement l’an dernier.",
+      "Ce tour ? Tellement l’an dernier.",
       "Une collection d’une pièce. Courageux."
     ],
     "chep.feint": [
-      "C’était un coup ou un salut ?",
-      "Aucune grâce. Reprenez du début."
+      "C’était un coup ou un salut ?",
+      "Aucune grâce. Reprends du début."
     ],
     "chep.fooled": [
-      "Et rideau ! Applaudissez, voyons.",
-      "J’ai joué l’évanouie à merveille, non ?"
+      "Et rideau ! Applaudis, voyons.",
+      "J’ai joué l’évanouie à merveille, non ?"
     ],
     "chep.bored": [
-      "Regarder est gratuit, chéri.",
+      "Regarder est gratuit, mon chou.",
       "Je danse en attendant que tu sois prêt."
     ],
     "chep.steal": [
       "Un peu de déco pour la star."
     ],
     "chep.retry": [
-      "Mon plus grand fan, visite n°%d !",
-      "Retour pour le rappel ? Évidemment."
+      "Mon plus grand fan, visite n°%d !",
+      "Retour pour le rappel ? Évidemment."
     ],
     "chep.perfect": [
       "Enfin un coup de goût.",
       "Voilà qui est digne de moi."
     ],
     "chep.scratch": [
-      "Mes écailles ! Le vernis, vite !",
-      "C’était de la haute couture, brute !"
+      "Mes écailles ! Le vernis, vite !",
+      "C’était de la haute couture, brute !"
     ],
     "chep.hurt": [
-      "Ah ! Pas le visage !",
-      "Mon styliste en entendra parler !"
+      "Ah ! Pas le visage !",
+      "Mon styliste en entendra parler !"
     ],
     "chep.last": [
-      "Servez-moi sur du joli...",
+      "Mets-moi sur une jolie assiette...",
       "Mon côté gauche... est mon meilleur..."
     ],
     "chep.lost": [
-      "Rideau ! Vous étiez un public adorable.",
+      "Rideau ! Merci, public adorable.",
       "Il manquait %d coups. La beauté se mérite."
     ],
     "chep.close": [
-      "Un coup ! Comme une glace qui tombe !"
+      "Un coup ! Comme une glace qui tombe !"
     ],
     "ho.near": [
-      "Couteau ou cure-dent ?",
+      "Couteau ou cure-dent ?",
       "Joli petit vent. Le champion approuve.",
-      "Esquivé avec la moitié d’une nageoire !"
+      "Esquivé avec la moitié d’une nageoire !"
     ],
     "ho.miss": [
-      "Je suis grand comme une table ! Une table !",
-      "Comment on rate tout ça ?",
-      "Les gars, venez voir ! Ça recommence !"
+      "Je suis grand comme une table ! Une table !",
+      "Comment on rate tout ça ?",
+      "Les gars, venez voir ! Ça recommence !"
     ],
     "ho.streak": [
-      "%d ratés. Record du marché !",
+      "%d ratés. Record du marché !",
       "Je peux rester planté %d fois de plus."
     ],
     "ho.again": [
       "J’ai vendu ce tour à une sardine.",
-      "Du neuf ? Le champion bâille."
+      "Du neuf ? Le champion bâille."
     ],
     "ho.feint": [
-      "Me faire peur ? J’effraie la mer !",
+      "Me faire peur ? J’effraie la mer !",
       "Faux couteau, faux chef."
     ],
     "ho.fooled": [
-      "Moi ? Fatigué ? Rêve !",
-      "Mon drapeau blanc, c’est mon mouchoir !"
+      "Moi ? Fatigué ? Rêve !",
+      "Mon drapeau blanc, c’est mon mouchoir !"
     ],
     "ho.bored": [
-      "Peur ? Moi aussi, à ta place.",
+      "Peur ? Moi aussi, à ta place.",
       "Je compte jusqu’à trois. Un... flemme."
     ],
     "ho.slow": [
       "%d secondes. J’ai fait une belle sieste.",
-      "Ton fourneau a rendu les armes !"
+      "Ton fourneau a rendu les armes !"
     ],
     "ho.retry": [
-      "Essai %d ! Voici ta carte de fidélité !",
-      "Ta place est encore chaude. Assieds-toi !",
-      "Encore un couteau pour moi ! Gentil !"
+      "Essai %d ! Voici ta carte de fidélité !",
+      "Ta place est encore chaude. Assieds-toi !",
+      "Encore un couteau pour moi ! Gentil !"
     ],
     "ho.perfect": [
-      "Quoi ? D’où ça sort ?",
+      "Quoi ? D’où ça sort ?",
       "Hmph. Le champion se souviendra de toi."
     ],
     "ho.scratch": [
-      "Un massage ? Plus fort, s’il te plaît !",
+      "Un massage ? Plus fort, s’il te plaît !",
       "Prends une écaille. J’en ai des milliers."
     ],
     "ho.hurt": [
-      "Aïe ! Qui t’a dit de trancher pour de vrai ?",
-      "Bien ! MAINTENANT le champion commence !",
-      "Du bol ! Je dis que c’est du bol !"
+      "Aïe ! Qui t’a dit de trancher pour de vrai ?",
+      "Bien ! MAINTENANT le champion commence !",
+      "Du bol ! Je dis que c’est du bol !"
     ],
     "ho.last": [
       "Impossible... le champion... perd...",
-      "Ne dites rien aux gars..."
+      "Ne dis rien aux gars..."
     ],
     "ho.few": [
-      "%d coups restants. Pour l’hiver ?"
+      "%d coups restants. Pour l’hiver ?"
     ],
     "ho.lost": [
-      "Toujours champion ! Bravo, non ?",
-      "Il manquait %d coups. Tout un océan !"
+      "Toujours champion ! Bravo, non ?",
+      "Il manquait %d coups. Tout un océan !"
     ],
     "ho.close": [
-      "Un coup ! Je tremble... de rire !",
-      "Il me restait un souffle. Vexé ?"
+      "Un coup ! Je tremble... de rire !",
+      "Il me restait un souffle. Vexé ?"
     ],
     "any.near": [
-      "Même tes ratés sont jolis !",
-      "Ce couteau a peur de l’eau ?"
+      "Même tes ratés sont jolis !",
+      "Ce couteau a peur de l’eau ?"
     ],
     "any.miss": [
-      "En plein dans la planche !",
-      "Personne au bout du couteau !"
+      "En plein dans la planche !",
+      "Personne au bout du couteau !"
     ],
     "any.streak": [
       "%d ratés. Tiens bien ton couteau."
     ],
     "any.again": [
-      "Je le sentais venir !",
-      "Même tour, même résultat !"
+      "Je le sentais venir !",
+      "Même tour, même résultat !"
     ],
     "any.feint": [
-      "Je ne marche pas !",
-      "Que du geste, zéro coup !"
+      "Je ne marche pas !",
+      "Que du geste, zéro coup !"
     ],
     "any.fooled": [
-      "Trop facile !",
-      "Qui dort d’un œil ? Moi !"
+      "Trop facile !",
+      "Qui dort d’un œil ? Moi !"
     ],
     "any.bored": [
-      "Quelqu’un tient un couteau, là ?",
-      "Tranche ! Offre spéciale !"
+      "Quelqu’un tient un couteau, là ?",
+      "Tranche ! Offre spéciale !"
     ],
     "any.bowl": [
-      "Clonc ! Le bol gagne !",
-      "Bol un, couteau zéro !"
+      "Clonc ! Le bol gagne !",
+      "Bol un, couteau zéro !"
     ],
     "any.spill": [
-      "La bonne sauce ! Quel monstre !",
-      "Ça sent bon ! Et c’est une patinoire !"
+      "La bonne sauce ! Quel monstre !",
+      "Ça sent bon ! Et c’est une patinoire !"
     ],
     "any.slow": [
-      "%d secondes. Les invités sont partis !",
-      "Vite, l’eau s’est évaporée !"
+      "%d secondes. Les invités sont partis !",
+      "Vite, l’eau s’est évaporée !"
     ],
     "any.woke": [
-      "J’avais le tournis et tu as raté. Merci !",
-      "Je suis debout ! Il est bruyant, ton couteau !",
-      "Trop tôt ! Je suis réveillé !"
+      "J’avais le tournis et tu as raté. Merci !",
+      "Je suis debout ! Il est bruyant, ton couteau !",
+      "Trop tôt ! Je suis réveillé !"
     ],
     "any.steal": [
-      "Miam ! Il y en a encore ?",
-      "Disons que c’est ma taxe d’esquive !"
+      "Miam ! Il y en a encore ?",
+      "Disons que c’est ma taxe d’esquive !"
     ],
     "any.retry": [
-      "Manche %d ! Échauffé ?",
-      "Tu n’as pas assez perdu ?"
+      "Manche %d ! Échauffé ?",
+      "Tu n’as pas assez perdu ?"
     ],
     "any.back": [
-      "T’étais où ? Planqué ?",
-      "Je te croyais enfui !",
-      "Bonne pause ? Parfait. Rate encore !"
+      "T’étais où ? Planqué ?",
+      "Je te croyais enfui !",
+      "Bonne pause ? Parfait. Rate encore !"
     ],
     "any.perfect": [
-      "Euh... c’était voulu ?",
-      "Attends, remets-moi ça au ralenti !"
+      "Euh... c’était voulu ?",
+      "Attends, remets-moi ça au ralenti !"
     ],
     "any.scratch": [
-      "Juste une égratignure. Je boude !",
-      "En plein sur le bord ? Qui fait ça !"
+      "Juste une égratignure. Je boude !",
+      "En plein sur le bord ? Qui fait ça !"
     ],
     "any.hurt": [
-      "Aïe ! Coup de chance !",
-      "Ça a vraiment fait mal !"
+      "Aïe ! Coup de chance !",
+      "Ça a vraiment fait mal !"
     ],
     "any.last": [
       "J’aurais dû être poisson d’aquarium...",
       "Doucement sur le sel, s’il te plaît..."
     ],
     "any.few": [
-      "Coups restants : %d. Nerveux ?",
-      "Compte à rebours ! Coups restants : %d !"
+      "Coups restants : %d. Nerveux ?",
+      "Compte à rebours ! Coups restants : %d !"
     ],
     "any.lost": [
-      "Plus de coups ! Il en fallait %d !",
-      "Va laver la planche. Fin du spectacle !"
+      "Plus de coups ! Il en fallait %d !",
+      "Va laver la planche. Fin du spectacle !"
     ],
     "any.close": [
-      "Un coup de moins ! Quel drame !",
-      "Un seul coup d’écart ! Hihi !"
+      "Il manquait un coup ! Quel drame !",
+      "Un seul coup d’écart ! Hihi !"
     ],
     "any.help": [
-      "Je nage un peu plus doucement ?",
-      "Aww. Je te laisse gagner ?",
-      "Une bouée ? C’est gratuit !"
+      "Je nage un peu plus doucement ?",
+      "Aww. Je te laisse gagner ?",
+      "Une bouée ? C’est gratuit !"
     ],
     "any.finally": [
-      "Hein ? Tu m’as touché ? Qui a fait ça ?",
-      "Non... pas possible... refais-le !",
+      "Hein ? Tu m’as touché ? Qui a fait ça ?",
+      "Non... pas possible... refais-le !",
       "..."
     ],
     "any.salad": [
-      "Fête de la salade ? Gardez-moi un bol !",
-      "Les tomates, ça n’esquive pas !"
+      "Fête de la salade ? Garde-moi un bol !",
+      "Les tomates, ça n’esquive pas !"
     ],
     "any.spared": [
-      "Tu ne tranches pas ? Je file, alors !",
-      "Tu es gentil ! On nage ensemble un jour !"
+      "Tu ne tranches pas ? Je file, alors !",
+      "Tu es adorable ! On nage ensemble un jour !"
     ],
     "bold.near": [
-      "Tout ce viser pour ça ?",
-      "Esquivé en plein bâillement !",
-      "Utilise-le pour tartiner du pain !"
+      "Tout ce temps à viser pour ça ?",
+      "Esquivé en plein bâillement !",
+      "Utilise-le pour tartiner du pain !"
     ],
     "bold.miss": [
       "Vends le couteau. Achète des nouilles.",
-      "La planche perd, toi aussi !",
-      "Même la salade s’enfuirait !"
+      "La planche perd, toi aussi !",
+      "Même la salade s’enfuirait !"
     ],
     "bold.streak": [
-      "%d ! Le bois de chauffage est prêt ?",
-      "%d ratés. Encadre-les, accroche-les !",
-      "Raté n°%d, aussi nul que le premier !"
+      "%d ! Le bois de chauffage est prêt ?",
+      "%d ratés. Encadre-les, accroche-les !",
+      "Raté n°%d, aussi nul que le premier !"
     ],
     "bold.again": [
-      "Plus d’idées ? Tu peux le dire !",
-      "Même bouton encore ? Adorable !"
+      "Plus d’idées ? Tu peux le dire !",
+      "Même bouton encore ? Adorable !"
     ],
     "bold.feint": [
       "Quel drame. Quelle salle vide.",
-      "Les crevettes se moquent de toi !"
+      "Les crevettes se moquent de toi !"
     ],
     "bold.fooled": [
-      "Un piège si gros, et tu y sautes !",
-      "Je te vends aussi un pont !",
-      "Fausse sieste, vraie surprise !"
+      "Un piège si gros, et tu y sautes !",
+      "Je te vends aussi un pont !",
+      "Fausse sieste, vrai pigeon !"
     ],
     "bold.bored": [
-      "Couteau trop lourd ? Je le tiens !",
-      "Je me retourne. Tu rateras quand même !"
+      "Couteau trop lourd ? Je le tiens !",
+      "Je me retourne. Tu rateras quand même !"
     ],
     "bold.bowl": [
-      "Tu cherches de l’or là-dedans ?",
-      "Tu touches mieux les bols que les poissons !"
+      "Tu cherches de l’or là-dedans ?",
+      "Tu touches mieux les bols que les poissons !"
     ],
     "bold.spill": [
-      "Assaisonner la planche ? Assaisonne-moi !"
+      "Tu sales la planche ? Et moi alors ?"
     ],
     "bold.slow": [
-      "%d secondes ! J’aurais pondu !",
-      "Tes invités sont partis manger une pizza !"
+      "%d secondes ! J’aurais pondu !",
+      "Tes invités sont partis manger une pizza !"
     ],
     "bold.woke": [
-      "Servi sur un plateau, et tu le lâches !",
-      "J’étais couché ! Et tu as raté !"
+      "Servi sur un plateau, et tu le lâches !",
+      "J’étais couché ! Et tu as raté !"
     ],
     "bold.retry": [
-      "Essai %d. La planche demande congé !",
-      "Toujours aussi sûr de toi ? J’adore !"
+      "Essai %d. La planche demande congé !",
+      "Toujours aussi sûr de toi ? J’adore !"
     ],
     "bold.few": [
-      "Coups restants : %d. Tu rates le lot !"
+      "Coups restants : %d. Tu rates le lot !"
     ],
     "bold.lost": [
-      "Battu par le déjeuner ! Ça fait quoi ?",
-      "Je ferais un meilleur chef que toi !",
-      "Il t’en fallait %d de plus. Si près ?"
+      "Battu par le déjeuner ! Ça fait quoi ?",
+      "Je ferais un meilleur chef que toi !",
+      "Il t’en fallait %d de plus. Si près ?"
     ],
     "bold.close": [
-      "Un coup ! Personne ne te croira !",
-      "Un coup ! Pense à moi ce soir !"
+      "Un coup ! Personne ne te croira !",
+      "Un coup ! Pense à moi ce soir !"
     ],
     "bold.salad": [
-      "Tu t’en prends aux légumes, maintenant ?"
+      "Tu t’en prends aux légumes, maintenant ?"
     ],
     "soft.near": [
-      "Presque !",
-      "Si près !"
+      "Presque !",
+      "Si près !"
     ],
     "soft.miss": [
-      "Par ici !",
-      "Réessaie !"
+      "Par ici !",
+      "Réessaie !"
     ],
     "soft.streak": [
-      "Doucement. Attends que j’atterrisse !"
+      "Doucement. Attends que j’atterrisse !"
     ],
     "soft.again": [
-      "Essaie un autre tour !"
+      "Essaie un autre tour !"
     ],
     "soft.feint": [
-      "Pas encore peur !"
+      "Pas encore peur !"
     ],
     "soft.fooled": [
-      "Je faisais semblant !"
+      "Je faisais semblant !"
     ],
     "soft.bored": [
-      "Après toi !"
+      "Après toi !"
     ],
     "soft.bowl": [
-      "Attention au bol !"
+      "Attention au bol !"
     ],
     "soft.spill": [
-      "Oups, la sauce !"
+      "Oups, la sauce !"
     ],
     "soft.slow": [
-      "Prends ton temps !"
+      "Prends ton temps !"
     ],
     "soft.woke": [
-      "Me revoilà réveillé !"
+      "Me revoilà réveillé !"
     ],
     "soft.retry": [
-      "On y retourne !",
-      "Cette fois sera meilleure !"
+      "On y retourne !",
+      "Cette fois sera meilleure !"
     ],
     "soft.back": [
-      "Bon retour !"
+      "Bon retour !"
     ],
     "soft.perfect": [
-      "Magnifique !",
-      "Superbe !"
+      "Magnifique !",
+      "Superbe !"
     ],
     "soft.scratch": [
-      "Vise le milieu !"
+      "Vise le milieu !"
     ],
     "soft.hurt": [
-      "Aïe, bien touché !"
+      "Aïe, bien touché !"
     ],
     "soft.last": [
-      "Tu es très fort !"
+      "Tu as vraiment du talent !"
     ],
     "soft.few": [
-      "Coups restants : %d !"
+      "Coups restants : %d !"
     ],
     "soft.lost": [
-      "Il manque encore %d coups !"
+      "Il manque encore %d coups !"
     ],
     "soft.close": [
-      "Un seul coup de moins !"
+      "Il manquait un seul coup !"
     ],
     "soft.help": [
-      "Je nage un peu plus lentement ?"
+      "Je nage un peu plus lentement ?"
     ],
     "soft.finally": [
-      "Tu as réussi !"
+      "Tu as réussi !"
     ],
     "soft.salad": [
-      "Beaux légumes !"
+      "Beaux légumes !"
     ],
     "soft.spared": [
-      "Merci de m’avoir relâché !"
+      "Merci de m’avoir relâché !"
     ],
     "soft.steal": [
-      "Je peux prendre ce morceau ?"
+      "Je peux prendre ce morceau ?"
     ],
     "soft.parry": [
-      "Je peux parer celui-là ?"
+      "Je peux parer celui-là ?"
     ],
     "soft.parried": [
-      "Paré ! C’était amusant !"
+      "Paré ! C’était amusant !"
     ],
     "soft.disarmed": [
-      "Bien joué, tu gagnes !"
+      "Bien joué, tu gagnes !"
     ],
     "any.parry": [
-      "Tu n’es pas le seul à avoir un couteau !",
-      "Regarde ce que j’ai apporté !"
+      "Tu n’es pas le seul à avoir un couteau !",
+      "Regarde ce que j’ai apporté !"
     ],
     "any.parried": [
-      "Clang ! Quel joli son !",
-      "Petit couteau, grand talent !"
+      "Clang ! Quel joli son !",
+      "Petit couteau, grand talent !"
     ],
     "any.disarmed": [
-      "Hé, je viens d’acheter ce couteau !",
-      "Attends, il me reste une fourchette !"
+      "Hé, je viens d’acheter ce couteau !",
+      "Attends, il me reste une fourchette !"
     ],
     "bold.parry": [
-      "Le mien est plus tranchant que le tien !",
-      "Un duel au couteau ? Avec plaisir !"
+      "Le mien est plus tranchant que le tien !",
+      "Un duel au couteau ? Avec plaisir !"
     ],
     "bold.parried": [
-      "Clang ! Rentre l’aiguiser !",
-      "J’ai fait ça avec une seule nageoire !"
+      "Clang ! Rentre l’aiguiser !",
+      "J’ai fait ça avec une seule nageoire !"
     ],
     "bold.disarmed": [
-      "Couteau bas de gamme ! Je veux mon argent !",
-      "Chance ! Rends-moi mon couteau !"
+      "Couteau en toc ! Rembourse-moi !",
+      "Chance ! Rends-moi mon couteau !"
     ]
   }
 }

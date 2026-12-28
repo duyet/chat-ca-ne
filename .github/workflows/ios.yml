@@ -95,7 +95,7 @@ jobs:
             device: iPhone Duo
             only: >-
               testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testWinningSavesAndOpensTheNextLevel
-              testFoldingDuringALevel
+              testFoldingDuringALevel testLessonsComeOnce
           - name: large
             device: iPhone 18 Pro
             skip: >-
@@ -112,7 +112,7 @@ jobs:
             device: small
             only: >-
               testMenuPages testChoppingByHand testWinningSavesAndOpensTheNextLevel testLosingAndTryingAgain
-              testScreenshotsInPlay testButtonsAreNamedAndReachable
+              testScreenshotsInPlay testButtonsAreNamedAndReachable testLessonsComeOnce
           - name: small-languages
             device: small
             only: testEveryLanguage
@@ -121,7 +121,7 @@ jobs:
             calm: true
             only: >-
               testMenuPages testChoppingByHand testButtonsAreNamedAndReachable testBossWithReduceMotion
-              testTurningDuringALevel
+              testTurningDuringALevel testLessonsComeOnce
           - name: ipad-13
             device: iPad Pro 13-inch
             only: testMenuPages testChoppingByHand testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldedLayouts

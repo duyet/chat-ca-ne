@@ -26,6 +26,19 @@ typealias Saved = GameCore.Progress
         return outcome
     }
 
+    /// Every lesson comes once in the life of a player, also after a restart.
+    @Test(arguments: Guide.allCases) func aLessonIsNewOnlyOnce(guide: Guide) throws {
+        var progress = GameCore.Progress()
+        let answers = [progress.learn(guide), progress.learn(guide)]
+        #expect(answers == [true, false])
+        #expect(progress.seenGuides == [guide], "and the others are still to come")
+        var saved = try JSONDecoder().decode(GameCore.Progress.self, from: JSONEncoder().encode(progress))
+        let isNewAgain = saved.learn(guide)
+        #expect(!isNewAgain)
+        // The last build saved no lessons.
+        #expect(try JSONDecoder().decode(GameCore.Progress.self, from: Data(#"{"version":2}"#.utf8)).seenGuides.isEmpty)
+    }
+
     @Test func finishingALevelOpensTheNext() {
         var progress = Saved()
         #expect(progress.isUnlocked(level: 1) && !progress.isUnlocked(level: 2))

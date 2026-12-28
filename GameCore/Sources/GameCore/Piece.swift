@@ -315,6 +315,8 @@ public struct Feast: Equatable, Sendable {
     public internal(set) var isSpoiled = false
 
     static let time = 1.1
+    /// The very first one is long enough to read what to do.
+    static let firstTime = 3.2
     /// The blade is quicker while the fish lies still.
     static let haste = (fall: 0.7, recover: 0.35)
     /// A chop this close to a slice is meant for it.

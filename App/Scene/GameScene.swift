@@ -21,6 +21,7 @@ final class GameScene: SKScene {
         var guest: Guise?
         var lastTrick: Trick?
         var seenTricks: Set<Trick> = []
+        var isFirstFeast = false
         var calm = false
         var seed = UInt64.random(in: 0...UInt64.max)
         var role = Role.play
@@ -39,8 +40,12 @@ final class GameScene: SKScene {
     }
     /// Shows a hand that does the right thing at the right moment.
     var showsHand = false
+    /// The hand shows where to go on cutting.
+    var teachesSlicing = false
     /// The hint is on the screen, and bubbles must keep off it.
     var hasHint = false
+    /// The wish of the customer too.
+    var hasWish = false
     /// What the device takes of the window at each side.
     var edges = Edges() {
         didSet { if edges != oldValue { layOut() } }
@@ -116,7 +121,8 @@ final class GameScene: SKScene {
     init(_ setup: Setup) {
         game = Game(
             level: setup.level, seed: setup.seed, kit: setup.kit, hard: setup.isHard, assisted: setup.isAssisted,
-            losses: setup.losses, guest: setup.guest, lastTrick: setup.lastTrick, seenTricks: setup.seenTricks)
+            losses: setup.losses, guest: setup.guest, lastTrick: setup.lastTrick, seenTricks: setup.seenTricks,
+            isFirstFeast: setup.isFirstFeast)
         role = setup.role
         calm = setup.calm
         if role == .play, LaunchOptions.current.autoPlay {
@@ -530,6 +536,14 @@ final class GameScene: SKScene {
 
     /// Shows what to do, when it is the right moment to do it.
     private func moveHand() {
+        if teachesSlicing, finger == nil, let feast = game.feasts.first,
+            let biggest = game.pieces.filter({ $0.stuff.fish == feast.fish }).max(by: { $0.share < $1.share })
+        {
+            hand.isHidden = false
+            hand.position = CGPoint(x: biggest.place.x, y: biggest.place.y)
+            hand.setScale(calm ? 1 : 1 + 0.14 * max(0, sin(clock * 3 * .pi)))
+            return
+        }
         guard showsHand, !game.isOver, finger == nil, let fish = game.fish.first(where: { !$0.isCut }) else {
             hand.isHidden = true
             return
@@ -866,7 +880,7 @@ final class GameScene: SKScene {
         let words = Art.bubble(text)
         let size = Vec(words.size.width, words.size.height)
         guard let fish = game.fish.first(where: { $0.id == id }),
-            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint)
+            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint, wish: hasWish)
         else { return false }
         bubble?.node.removeFromParent()
         let node = SKNode()
@@ -912,7 +926,7 @@ final class GameScene: SKScene {
     /// A bubble goes when its time is up, or when a fish needs the place.
     private func watchBubble(_ passed: Double) {
         guard let (fish, node, box, left) = bubble else { return }
-        guard left > passed, Bubble.isClear(box, in: game, hint: hasHint) else {
+        guard left > passed, Bubble.isClear(box, in: game, hint: hasHint, wish: hasWish) else {
             node.run(.sequence([.fadeOut(withDuration: calm ? 0 : 0.07), .removeFromParent()]))
             bubble = nil
             return

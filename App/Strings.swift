@@ -89,3 +89,11 @@ extension Double {
         return formatted(.number.precision(.fractionLength(1)).locale(Strings.shared.locale))
     }
 }
+
+extension Int {
+    /// "1.250" or "1,250".
+    @MainActor var grouped: String {
+        _ = Strings.shared.language
+        return formatted(.number.locale(Strings.shared.locale))
+    }
+}

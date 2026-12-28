@@ -2,7 +2,7 @@
   "text": {
     "back": "Voltar",
     "board.label": "Tábua de corte. Toque para cortar, arraste para mover a faca.",
-    "menu.subtitle": "Corte-me se puder!",
+    "menu.subtitle": "Me corte se puder!",
     "menu.play": "Jogar fase %d",
     "menu.levels": "Fases",
     "menu.practice": "Treino",
@@ -11,7 +11,7 @@
     "levels.title": "Fases",
     "level.number": "Fase %d",
     "level.locked": "bloqueada",
-    "hard.name": "Casca-grossa",
+    "hard.name": "Durão",
     "hard.about": "Menos cortes, peixes mais rápidos",
     "stars.count": "%d de %d estrelas",
     "points.count": {
@@ -70,7 +70,7 @@
     "cook.title.2": "Raspador de escamas",
     "cook.title.3": "Cortador do mercado",
     "cook.title.4": "Cozinheiro de barraca",
-    "cook.title.5": "Mestre do caldo azedo",
+    "cook.title.5": "Mestre da sopa azeda",
     "cook.title.6": "Chef de cozinha",
     "cook.title.7": "Chefão da cozinha",
     "cook.title.8": "Pesadelo da cabeça-de-cobra",
@@ -109,7 +109,7 @@
     "book.dodge": "Como desvia",
     "book.tip": "Dica",
     "book.unknown": "Ainda não pego",
-    "book.locked": "Acerte uma vez para aprender como ele desvia.",
+    "book.locked": "Pegue uma vez para aprender como ele desvia.",
     "book.levels": "Visto nas fases %@",
     "fish.ro.name": "Perca-trepadora",
     "fish.ro.who": "Pequena, rápida e nunca parada.",
@@ -132,7 +132,7 @@
     "fish.ho.dodge": "Todos os truques, e uma rabanada que sacode a tábua.",
     "fish.ho.tip": "Quando ele se preparar, pare com um corte forte.",
     "technique.feint.name": "Finta",
-    "technique.feint.how": "Jogue a faca em direção ao peixe, mas não solte!",
+    "technique.feint.how": "Avance com a faca no peixe, mas não solte!",
     "technique.feint.call": "Enganou o peixe!",
     "technique.perfect.name": "Corte perfeito",
     "technique.perfect.how": "Corte assim que o peixe tocar a tábua!",
@@ -150,7 +150,7 @@
     "technique.corner.how": "Leve o peixe até a beirada. Sem saída!",
     "technique.corner.call": "Sem saída!",
     "technique.slice.name": "Corte longo",
-    "technique.slice.how": "Deslize longe por dois peixes, ou por legume e peixe!",
+    "technique.slice.how": "Deslize o dedo por dois peixes, ou por legume e peixe!",
     "technique.slice.call": "Corte suave!",
     "level.1.title": "Primeiros pulos",
     "level.1.hint": "Espere ele ficar tonto e corte no meio!",
@@ -182,7 +182,7 @@
     "level.18.title": "Casa cheia",
     "level.18.hint": "Noite cheia, peixes espertos. Calma!",
     "level.19.title": "Três é demais",
-    "level.19.hint": "Três de uma vez. Vá no tonto!",
+    "level.19.hint": "Três de uma vez. Vá no que está tonto!",
     "level.20.title": "O grande chefão",
     "level.20.hint": "Quando o chefão se preparar, corte forte!",
     "dish.ro-plain": "Perca crocante",
@@ -194,12 +194,12 @@
     "dish.loc-hot": "Cabeça-de-cobra com sal e pimenta",
     "dish.tre-hot": "Bagre com capim-limão e pimenta",
     "dish.chep-hot": "Carpa refogada com galanga",
-    "dish.ho-hot": "Panelada picante de barbo",
+    "dish.ho-hot": "Caldeirada picante de barbo",
     "dish.ro-sour": "Sopa azeda de perca",
     "dish.loc-sour": "Sopa azeda de cabeça-de-cobra",
     "dish.tre-sour": "Sopa azeda de bagre",
     "dish.chep-sour": "Carpa com picles",
-    "dish.ho-sour": "Panelada azeda de barbo",
+    "dish.ho-sour": "Caldeirada azeda de barbo",
     "dish.ro-fresh": "Sopa de perca com verduras",
     "dish.loc-fresh": "Mingau de cabeça-de-cobra",
     "dish.tre-fresh": "Salada de bagre",
@@ -214,7 +214,7 @@
     "knives.upgrade": "Melhorar",
     "knives.best": "No máximo!",
     "knives.speed": "Velocidade",
-    "knives.aim": "Mira",
+    "knives.aim": "Pontaria",
     "knives.power": "Força",
     "knives.trick": "Fintas",
     "percent": "%d por cento",
@@ -279,11 +279,11 @@
     "secret.golden.name": "A perca dourada",
     "secret.golden.riddle": "Nenhum erro nas suas mãos? Vá ver a perca.",
     "secret.ghost.name": "O bagre fantasma",
-    "secret.ghost.riddle": "Perca e perca de noite, e a pena aparece.",
+    "secret.ghost.riddle": "Perder e perder na barraca noturna, e a pena aparece.",
     "secret.pearl.name": "A carpa pérola",
     "secret.pearl.riddle": "Quatro cortes perfeitos e a dama surge no próximo jogo.",
     "secret.punk.name": "A cabeça-de-cobra punk",
-    "secret.punk.riddle": "Um rebelde do mercado do rio só sai no modo Casca-grossa.",
+    "secret.punk.riddle": "Um rebelde do mercado do rio só sai no modo Durão.",
     "secret.mercy.name": "Coração de ouro",
     "secret.mercy.riddle": "E se a faca ficar parada por muito, muito tempo?",
     "secret.bossMercy.name": "O outro final",
@@ -291,10 +291,10 @@
     "secret.midnight.name": "Cozinha da meia-noite",
     "secret.midnight.riddle": "Junte oito segredos e uma cozinha escura se abre.",
     "secret.feast.name": "Banquete de dois chefões",
-    "secret.feast.riddle": "Vença o chefão no modo Casca-grossa e haverá banquete.",
+    "secret.feast.riddle": "Vença o chefão no modo Durão e haverá banquete.",
     "secret.driedFish.name": "A faca de peixe seco",
     "secret.driedFish.riddle": "Deixe o peixe dar três mordidas e então vença. Eles lembram.",
-    "secret.hotSour.name": "A receita do caldo azedo",
+    "secret.hotSour.name": "A receita da sopa azeda",
     "secret.hotSour.riddle": "Tomate, limão, pimenta: faltou um e não é sopa.",
     "secret.dipping.name": "O molho da família",
     "secret.dipping.riddle": "O pote proibido, um pouco de cebola, ervas. Delícia!",
@@ -355,7 +355,7 @@
     "topping.lotus.name": "Raiz de lótus",
     "topping.lotus.about": "Dura, mas toda fatia vale pontos.",
     "topping.okra.name": "Quiabo",
-    "topping.okra.about": "Baba! Os peixes deslizam longe e levantam devagar.",
+    "topping.okra.about": "Gosmento! Os peixes deslizam longe e levantam devagar.",
     "topping.taro.name": "Talo de taro",
     "topping.taro.about": "Uma esponja que absorve toda a bagunça.",
     "topping.tofu.name": "Tofu",
@@ -406,8 +406,11 @@
     "order.avoid": "Não toque em: %@",
     "order.met": "Cliente feliz!",
     "order.broken": "Não era isso que ele queria!",
+    "guide.feast": "Ele ficou quieto: corte em fatias iguais!",
+    "guide.order": "Faça o que o cliente pede: mais uma estrela!",
+    "guide.parry": "A faca cobre a cabeça. Corte perto da cauda!",
     "feast.go": "Continue cortando!",
-    "feast.hint": "Muitas fatias iguais dão bônus. Acertar madeira nua estraga o prato!",
+    "feast.hint": "Muitas fatias iguais dão bônus. Acertar madeira vazia estraga o prato!",
     "feast.slices": {
       "one": "%d fatia",
       "other": "%d fatias"
@@ -422,7 +425,7 @@
     "trick.unknown": "Alguns peixes escondem um truque. Vença e ele entra no livro.",
     "trick.parry.name": "A facazinha",
     "trick.parry.how": "Faça uma finta para ele cortar o ar, quebre a faca com um corte forte ou mire na cauda.",
-    "trick.parry.call": "Clang! Defendido!",
+    "trick.parry.call": "Clang! Defendeu!",
     "trick.beaten": "Truque vencido!",
     "dish.ro-crisp": "Rolinhos de perca frita com pepino",
     "dish.loc-crisp": "Rolinhos de papel de arroz com cabeça-de-cobra",
@@ -433,7 +436,7 @@
   },
   "taunts": {
     "ro.near": [
-      "Nada! Muito lento!",
+      "Nem perto! Muito lento!",
       "Hihi, fez cócegas!",
       "Quase! Que pena!",
       "Ui, uma brisinha!"
@@ -491,7 +494,7 @@
       "Um golpe! Um só! Hihi!"
     ],
     "loc.near": [
-      "Belo abano. Tem velocidade menor?",
+      "Belo ventilador, chefe. Tem velocidade menor?",
       "Você corta como quem espanta mosca.",
       "Quase não vale. Anota aí.",
       "Quase me pegou. Quase. Anote."
@@ -545,7 +548,7 @@
       "Sorte. Eu disse sorte."
     ],
     "loc.scratch": [
-      "Um arranhão. Um pouco mais pra esquerda.",
+      "Ah, coçadinha. Um pouco pra esquerda.",
       "Já levei pior de tampinha de garrafa."
     ],
     "loc.hurt": [
@@ -582,7 +585,7 @@
     ],
     "tre.streak": [
       "%d respostas erradas. Eram duas opções.",
-      "%d erros. Corrijo em curva. Bem íngreme."
+      "%d erros. Dou nota na curva. Bem íngreme."
     ],
     "tre.again": [
       "Repetir o erro não é treino.",
@@ -686,7 +689,7 @@
       "Meu lado esquerdo... é o melhor..."
     ],
     "chep.lost": [
-      "Cortinas! Que público lindo.",
+      "Cai o pano! Que público lindo.",
       "Faltaram %d golpes. Beleza não se toca."
     ],
     "chep.close": [
@@ -902,8 +905,8 @@
       "Pra que temperar a tábua? Tempere a mim!"
     ],
     "bold.slow": [
-      "%d segundos! Eu poria ovos!",
-      "Seus convidados foram de pizza!"
+      "%d segundos! Eu já teria posto ovos!",
+      "Seus convidados foram atrás de pizza!"
     ],
     "bold.woke": [
       "Servido no prato e você derrubou!",

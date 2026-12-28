@@ -250,6 +250,25 @@ import Testing
         #expect((5...12).contains(chops))
     }
 
+    /// Time to read the lesson, for the first fish of a new player and no other.
+    @Test func onlyTheVeryFirstFishLiesStillForLonger() {
+        func times(isFirst: Bool) -> [Double] {
+            let level = Level.all.first { $0.fish.count == 2 }!
+            var game = Game(level: level, seed: 4, isFirstFeast: isFirst)
+            var player = AutoPlayer.demo(winning: true)
+            var totals: [Int: Double] = [:]
+            while !game.isOver, game.elapsed < 60 {
+                player.act(on: &game)
+                _ = game.step(tick)
+                for feast in game.feasts { totals[feast.fish] = feast.total }
+            }
+            return totals.sorted { $0.key < $1.key }.map(\.value)
+        }
+        let (new, old) = (times(isFirst: true), times(isFirst: false))
+        #expect(new.count == 2 && old.count == 2)
+        #expect(new[0] >= 3 && new[1] < 2 && old.allSatisfy { $0 < 2 })
+    }
+
     @Test func aBetterHitGivesMoreTime() {
         let plain = opened().feasts[0].total
         #expect(opened(.init("c"), .heavy).feasts[0].total > plain)

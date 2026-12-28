@@ -208,6 +208,26 @@ final class GameUITests: XCTestCase {
         XCTAssertEqual(element("scales").label, after)
     }
 
+    /// Each lesson comes while the game goes on, the first time it matters, and
+    /// not again.
+    func testLessonsComeOnce() {
+        let slow = ["--demo-auto", "--demo-guides", "-demoTimeScale", "0.25"]
+        launch(["-demoLevel", "5", "-demoLevelsDone", "4"] + slow)
+        XCTAssertTrue(element("guide-parry").waitForExistence(timeout: 90))
+        keep("16-guide-parry")
+        launch(["-demoLevel", "3", "-demoLevelsDone", "2"] + slow)
+        XCTAssertTrue(element("guide-order").waitForExistence(timeout: 20))
+        keep("16-guide-order")
+        XCTAssertTrue(element("guide-feast").waitForExistence(timeout: 60))
+        pause(1)
+        keep("16-guide-feast")
+        XCTAssertTrue(app.buttons["retry"].waitForExistence(timeout: 90))
+        app.buttons["retry"].tap()
+        XCTAssertTrue(element("hint").waitForExistence(timeout: 10), "the hint of the level")
+        XCTAssertFalse(element("guide-order").exists)
+        XCTAssertFalse(element("guide-feast").waitForExistence(timeout: 20))
+    }
+
     /// Poking the duck three times is a secret, and it is told once.
     func testFindingASecret() {
         launch("-demoLevelsDone", "4")

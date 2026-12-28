@@ -275,7 +275,7 @@
     "secret.feast.name": "Pesta dua bos",
     "secret.feast.riddle": "Kalahkan bos dengan cara Sangar, lalu ada pesta.",
     "secret.driedFish.name": "Pisau ikan asin",
-    "secret.driedFish.riddle": "Biarkan ikan makan tiga gigit, lalu menanglah. Mereka ingat.",
+    "secret.driedFish.riddle": "Biarkan ikan makan tiga gigitan, lalu menanglah. Mereka ingat.",
     "secret.hotSour.name": "Resep sup asam",
     "secret.hotSour.riddle": "Tomat, jeruk nipis, cabai: kurang satu, bukan sup.",
     "secret.dipping.name": "Sambal keluarga",
@@ -357,7 +357,7 @@
     "topping.noodles.name": "Mi",
     "topping.noodles.about": "Ikan yang mendarat di situ jadi terlilit.",
     "topping.pineapple.name": "Nanas",
-    "topping.pineapple.about": "Berduri. Tebasan berat membukanya, ikan menjilat.",
+    "topping.pineapple.about": "Berduri. Tebasan berat membukanya, lalu ikan datang menjilati isinya.",
     "topping.coconut.name": "Kelapa",
     "topping.coconut.about": "Butuh dua tebasan berat. Airnya memperlambat ikan.",
     "book.foods": "Makanan di talenan",
@@ -373,6 +373,9 @@
     "order.avoid": "Jangan sentuh: %@",
     "order.met": "Pelanggan senang!",
     "order.broken": "Bukan itu maunya!",
+    "guide.feast": "Ikan diam: terus tebas jadi irisan rata!",
+    "guide.order": "Turuti maunya pelanggan, tambah satu bintang!",
+    "guide.parry": "Pisaunya menutupi kepala. Tebas dekat ekor!",
     "feast.go": "Terus iris!",
     "feast.hint": "Banyak irisan rata dapat bonus. Kena kayu kosong, piringnya rusak!",
     "feast.slices": "%d potong",
@@ -417,7 +420,7 @@
     ],
     "ro.feint": [
       "Palsu! Palsu banget!",
-      "Aku kedip pun nggak!"
+      "Aku nggak kedip. Nggak bisa!"
     ],
     "ro.fooled": [
       "Kena! Aku baik-baik aja!",
@@ -433,7 +436,7 @@
     ],
     "ro.retry": [
       "Ronde %d! Aku udah pemanasan!",
-      "Kamu balik! Hore! ide buruk!"
+      "Kamu balik! Hore! Ide buruk!"
     ],
     "ro.perfect": [
       "Wah! Tanganmu ada tiga?",
@@ -502,7 +505,7 @@
     "loc.retry": [
       "Percobaan %d. Kamu lebih ngotot dariku, bos.",
       "Balik minta tanda tangan?",
-      "Kamu lagi! Meleset? Ya. Terus."
+      "Kamu lagi! Kangen? Meleset terus sih."
     ],
     "loc.perfect": [
       "Eh, siapa yang ngajarin itu?",
@@ -546,7 +549,7 @@
     ],
     "tre.streak": [
       "%d jawaban salah. Pilihannya cuma dua.",
-      "%d meleset. Nilai saya kurva. Kurva curam."
+      "%d meleset. Nilainya pakai kurva. Curam."
     ],
     "tre.again": [
       "Mengulang kesalahan bukan latihan.",
@@ -597,7 +600,7 @@
       "Kurang satu poin. Sungguh mendidik."
     ],
     "chep.near": [
-      "Hati-hati! Sisikku baru disalon!",
+      "Hati-hati! Sisikku baru dari salon!",
       "Sayang, ekorku jadi kusut.",
       "Foto boleh. Menyentuh jangan."
     ],
@@ -696,7 +699,7 @@
       "Kamu bawa pisau lagi! Manis!"
     ],
     "ho.perfect": [
-      "Tunggu! Dari mana itu datang?",
+      "Tunggu! Itu tadi dari mana?",
       "Hmph. Sang juara akan mengingatmu."
     ],
     "ho.scratch": [
@@ -720,7 +723,7 @@
       "Kurang %d pukulan. Itu selebar samudra!"
     ],
     "ho.close": [
-      "Satu pukulan! Gemetar... ketawa!",
+      "Satu pukulan! Gemetar... karena ketawa!",
       "Napasku tinggal satu. Sebal, kan?"
     ],
     "any.near": [
@@ -786,7 +789,7 @@
     ],
     "any.scratch": [
       "Cuma baret. Sekarang aku ngambek!",
-      "Pas di pinggir? Siapa begitu!"
+      "Pas di pinggir? Yang benar saja!"
     ],
     "any.hurt": [
       "Aduh! Hoki!",
@@ -827,7 +830,7 @@
       "Kamu baik! Kapan-kapan berenang bareng!"
     ],
     "bold.near": [
-      "Sudah membidik lama, begitu hasilnya?",
+      "Bidik lama-lama, cuma segitu?",
       "Kuhindari sambil menguap!",
       "Pakai buat olesi roti aja!"
     ],
@@ -838,7 +841,7 @@
     ],
     "bold.streak": [
       "%d! Kayu bakarnya sudah siap?",
-      "%d meleset. Pigura, lalu pajang!",
+      "%d meleset. Bingkai, lalu pajang!",
       "Meleset ke-%d, sejelek yang pertama!"
     ],
     "bold.again": [
@@ -851,7 +854,7 @@
     ],
     "bold.fooled": [
       "Jebakan sebesar itu, kamu masuk!",
-      "Aku juga jual jembatan, mau?",
+      "Segampang itu percaya? Kujual Monas!",
       "Tidur palsu, korban asli!"
     ],
     "bold.bored": [
@@ -860,7 +863,7 @@
     ],
     "bold.bowl": [
       "Cari harta karun di situ?",
-      "Kamu lebih jago kena mangkuk dari ikan!"
+      "Lebih jago kena mangkuk daripada ikan!"
     ],
     "bold.spill": [
       "Kenapa bumbui talenan? Bumbui aku!"
@@ -878,7 +881,7 @@
       "Masih sepede ini? Suka!"
     ],
     "bold.few": [
-      "Sisa tebasan: %d. Kangen yang lengkap!"
+      "Sisa %d tebasan. Meleset semua, ya!"
     ],
     "bold.lost": [
       "Dikalahkan makan siang! Rasanya?",

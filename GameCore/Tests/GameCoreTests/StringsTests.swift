@@ -76,6 +76,7 @@ private func holes(_ text: String) -> [String] {
         keys += Setting.allCases.map { "setting.\($0.rawValue)" }
         for one in ToppingKind.allCases { keys += ["topping.\(one.rawValue).name", "topping.\(one.rawValue).about"] }
         for one in Trick.allCases { keys += ["name", "how", "call"].map { "trick.\(one.rawValue).\($0)" } }
+        keys += Guide.allCases.map { "guide.\($0.rawValue)" }
         keys += (Level.all + Level.hidden).map { "order.\($0.order.name)" }
         keys += Dish.all.map { "dish.\($0.id)" }
         keys += (0...(Cook.mostLevel - 1) / 3).map { "cook.title.\($0)" }
