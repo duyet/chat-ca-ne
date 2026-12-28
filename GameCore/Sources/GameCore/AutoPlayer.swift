@@ -280,7 +280,7 @@ extension AutoPlayer {
     /// With `showing`, one where that happens too, for example a rare trick.
     /// How a clumsy player ends does not matter.
     public static func demoSeed(
-        winning: Bool, isClumsy: Bool = false, showing: (GameEvent) -> Bool = { _ in true }, _ make: (UInt64) -> Game
+        winning: Bool, isClumsy: Bool = false, showing: (GameEvent, Game) -> Bool = { _, _ in true }, _ make: (UInt64) -> Game
     ) -> UInt64 {
         (1...400).first { seed in
             var game = make(seed)
@@ -288,7 +288,7 @@ extension AutoPlayer {
             var isShown = false
             while !game.isOver, game.elapsed < 120 {
                 player.act(on: &game)
-                isShown = game.step(1.0 / 120).contains(where: showing) || isShown
+                isShown = game.step(1.0 / 120).contains { showing($0, game) } || isShown
             }
             return isShown && (isClumsy || (winning ? game.isWon : game.isLost))
         } ?? 1

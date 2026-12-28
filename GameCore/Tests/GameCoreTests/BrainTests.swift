@@ -269,7 +269,7 @@ import Testing
             default: false
             }
         }
-        let seed = AutoPlayer.demoSeed(winning: true, isClumsy: !isBeaten, showing: isWanted) {
+        let seed = AutoPlayer.demoSeed(winning: true, isClumsy: !isBeaten, showing: { event, _ in isWanted(event) }) {
             Game(level: Level.all[id - 1], seed: $0)
         }
         var game = Game(level: Level.all[id - 1], seed: seed)

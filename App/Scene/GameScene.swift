@@ -723,6 +723,8 @@ final class GameScene: SKScene {
                 switch event {
                 case .parried where wish == "parry": freezeAt = clock + 0.06
                 case .trickBeaten where wish == "beaten": freezeAt = clock + 0.12
+                case .dodged where wish == "dodge" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.12
+                case .toppingCame where wish == "foods" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.5
                 case .pieceGone(let piece, let parts) where wish == "slices" && parts.count > 1:
                     if let id = piece.stuff.fish, game.pieces.count(where: { $0.stuff.fish == id }) >= 4 { freezeAt = clock + 0.12 }
                 default: break
@@ -903,6 +905,9 @@ final class GameScene: SKScene {
         tip.zPosition = 0.1
         node.addChild(tip)
         world.addChild(node)
+        #if DEBUG
+            if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, game.elapsed > 2 { freezeAt = clock + 0.45 }
+        #endif
         if !calm {
             node.setScale(0.4)
             node.run(.sequence([.scale(to: 1.1, duration: 0.09), .scale(to: 1, duration: 0.06)]))

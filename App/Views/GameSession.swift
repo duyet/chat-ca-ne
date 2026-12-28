@@ -99,7 +99,7 @@ final class GameSession {
                 let copy = setup
                 setup.seed = AutoPlayer.demoSeed(
                     winning: !LaunchOptions.current.loses, isClumsy: LaunchOptions.current.isClumsy,
-                    showing: LaunchOptions.current.wants
+                    showing: { LaunchOptions.current.wants($0, in: $1) }
                 ) { seed in
                     Game(
                         level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,

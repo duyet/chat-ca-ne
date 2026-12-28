@@ -378,25 +378,29 @@ final class GameUITests: XCTestCase {
             for code in ["vi", "en"] {
                 language = code
                 let name = "\(state)\(code)"
-                for (i, (level, moment)) in [(13, "slices"), (8, "parry"), (20, "slices"), (5, "slices")].enumerated() {
-                    launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment)
-                    XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(moment) never came")
-                    keep("store-\(name)-\(i + 1)-\(moment)-\(level)")
+                let scenes = [
+                    ("1-taunt", 3, "taunt", "--demo-auto"), ("2-slices", 13, "slices", "--demo-auto"),
+                    ("3-parry", 8, "parry", "--demo-auto"), ("4-foods", 17, "foods", "--demo-auto"),
+                    ("5-market", 7, "dodge", "--demo-auto"), ("8-hard", 20, "taunt", "--demo-hard"),
+                ]
+                for (scene, level, moment, how) in scenes {
+                    launch(
+                        "-demoLevel", "\(level)", "-demoLevelsDone", "\(level - 1)", how, how == "--demo-hard" ? "--demo-lose" : how,
+                        "--demo-hide-result", "-demoFreeze", moment)
+                    XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(scene) never came")
+                    keep("store-\(name)-\(scene)")
                 }
-                for (i, level) in [10, 15, 20].enumerated() {
-                    launch("-demoLevel", "\(level)", "--demo-auto", "-demoTimeScale", "0.12")
-                    XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
-                    pause(3.5)
-                    keep("store-\(name)-\(i + 5)-play-\(level)")
-                }
-                launch("-demoLevelsDone", "17", "-demoSecrets", "9")
+                launch("-demoLevelsDone", "17", "-demoSecrets", "9", "-demoUpgrades", "3")
                 XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
                 pause(2)
-                keep("store-\(name)-8-menu")
-                app.buttons["levels"].tap()
-                XCTAssertTrue(app.buttons["level-7"].waitForExistence(timeout: 5))
-                pause(1)
-                keep("store-\(name)-9-levels")
+                keep("store-\(name)-9-menu")
+                for (page, scene) in [("knives", "6-knives"), ("cook", "6-skills"), ("levels", "7-map")] {
+                    app.buttons[page].tap()
+                    XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+                    pause(1)
+                    keep("store-\(name)-\(scene)")
+                    back()
+                }
             }
         }
     }

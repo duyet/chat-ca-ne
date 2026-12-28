@@ -13,7 +13,8 @@ struct LaunchOptions {
     var loses = false
     /// Slows the game down so a screenshot can catch a moment.
     var timeScale = 1.0
-    /// Stops the game a moment after this happened: "parry", "beaten", "slices".
+    /// Stops the game a moment after this happened: "parry", "beaten", "slices",
+    /// "taunt", "dodge", "foods".
     var freeze: String?
     /// The lessons come also while the simulated player plays.
     var guides = true
@@ -47,10 +48,13 @@ struct LaunchOptions {
     var isClumsy: Bool { freeze == "parry" }
 
     /// Whether this is what the picture should show.
-    func wants(_ event: GameEvent) -> Bool {
+    func wants(_ event: GameEvent, in game: Game) -> Bool {
         switch (freeze, event) {
+        // Not while the first hint still covers the board.
+        case ("dodge", .dodged): game.elapsed > 2.5
+        case ("foods", .toppingCame): game.elapsed > 2.5 && game.toppings.count >= 3
         case ("parry", .parried), ("beaten", .trickBeaten): true
-        case ("parry", _), ("beaten", _): false
+        case ("parry", _), ("beaten", _), ("dodge", _), ("foods", _): false
         default: true
         }
     }
