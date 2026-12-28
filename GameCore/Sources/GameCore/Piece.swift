@@ -50,6 +50,9 @@ public struct Piece: Identifiable, Equatable, Sendable {
     var spin = 0.0
     /// Seconds before it goes to sleep. Then it costs nothing any more.
     var awake = 0.0
+    /// It did not move in the last step and touched no other piece, so it only
+    /// has to look at those that did.
+    var isSettled = false
     public let area: Double
     /// 1 is the whole thing.
     public let share: Double
@@ -197,6 +200,19 @@ extension Shape {
     }
 }
 
+/// Something solid that pieces cannot push away.
+struct Wall {
+    let outline: [Vec]
+    let middle: Vec
+    let radius: Double
+
+    init(_ topping: Topping) {
+        middle = topping.position
+        outline = topping.kind.outline.map { [middle] in $0 + middle }
+        radius = topping.kind.outline.map(\.length).max() ?? 0
+    }
+}
+
 /// Moves the pieces. Everything here is the same each time for the same chops.
 struct Physics {
     /// Board units per second, each second.
@@ -224,7 +240,7 @@ struct Physics {
         piece.spin = (-fastestSpin...fastestSpin).clamp(parent.spin * 0.5 + arm.cross(out) * speed * piece.area / max(inertia, 1))
     }
 
-    static func step(_ pieces: inout [Piece], _ dt: Double, slip: Double, walls: [[Vec]]) {
+    static func step(_ pieces: inout [Piece], _ dt: Double, slip: Double, walls: [Wall]) {
         guard pieces.contains(where: \.isMoving) else { return }
         for i in pieces.indices where pieces[i].isMoving {
             pieces[i].awake -= dt
@@ -232,6 +248,8 @@ struct Physics {
                 (pieces[i].velocity, pieces[i].spin) = (.zero, 0)
                 continue
             }
+            if pieces[i].velocity == .zero, pieces[i].spin == 0 { continue }
+            pieces[i].isSettled = false
             let speed = pieces[i].velocity.length
             let slip = slip * (pieces[i].stuff.topping?.traits.drag ?? 1)
             let slower = max(0, speed - friction * slip * dt)
@@ -241,31 +259,41 @@ struct Physics {
             pieces[i].place = pieces[i].place + pieces[i].velocity * dt
             pieces[i].angle += pieces[i].spin * dt
         }
-        var corners = pieces.map { $0.isMoving ? $0.corners : [] }
+        var corners = [[Vec]](repeating: [], count: pieces.count)
+        /// Whoever moves or touches somebody must be looked at in the next step too.
+        var isRestless = pieces.map { $0.velocity != .zero || $0.spin != 0 }
         func shape(_ i: Int) -> [Vec] {
             if corners[i].isEmpty { corners[i] = pieces[i].corners }
             return corners[i]
         }
         for i in pieces.indices {
             for j in pieces.indices where j > i && (pieces[i].isMoving || pieces[j].isMoving) {
-                guard (pieces[i].place - pieces[j].place).length < pieces[i].radius + pieces[j].radius,
+                guard !pieces[i].isSettled || !pieces[j].isSettled,
+                    (pieces[i].place - pieces[j].place).length < pieces[i].radius + pieces[j].radius,
                     let hit = Shape.overlap(shape(i), shape(j)), hit.depth > 0.01
                 else { continue }
                 bump(&pieces, i, j, hit)
                 // Whoever is pushed wakes up, but not for longer than the pusher.
                 let awake = max(pieces[i].awake, pieces[j].awake)
                 (pieces[i].awake, pieces[j].awake) = (awake, awake)
+                (pieces[i].isSettled, pieces[j].isSettled) = (false, false)
+                (isRestless[i], isRestless[j]) = (true, true)
                 corners[i] = []
                 corners[j] = []
             }
         }
+        for i in pieces.indices { pieces[i].isSettled = !isRestless[i] }
         for i in pieces.indices where pieces[i].isMoving {
-            for wall in walls {
-                guard let hit = Shape.overlap(shape(i), wall) else { continue }
+            for wall in walls where (pieces[i].place - wall.middle).length < pieces[i].radius + wall.radius {
+                guard let hit = Shape.overlap(shape(i), wall.outline) else { continue }
                 stop(&pieces[i], against: hit.way, hit.depth)
+                pieces[i].isSettled = false
                 corners[i] = []
             }
-            // The rim of the board.
+            // The rim of the board. Most pieces lie well inside.
+            let (place, reach) = (pieces[i].place, pieces[i].radius + 0.01)
+            if place.x > reach, place.x < Board.width - reach, place.y > reach, place.y < Board.height - reach { continue }
+            pieces[i].isSettled = false
             let points = shape(i)
             let (left, right) = (points.map(\.x).min()!, points.map(\.x).max()!)
             let (low, high) = (points.map(\.y).min()!, points.map(\.y).max()!)

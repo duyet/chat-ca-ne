@@ -856,7 +856,7 @@ public struct Game: Sendable {
 
     private mutating func movePieces(_ dt: Double) {
         guard pieces.contains(where: \.isMoving) else { return }
-        let walls = toppings.filter(\.kind.isSolid).map { one in one.kind.outline.map { $0 + one.position } }
+        let walls = toppings.filter(\.kind.isSolid).map(Wall.init)
         Physics.step(&pieces, dt, slip: level.oily || effects.isSlippery ? 0.45 : 1, walls: walls)
     }
 
