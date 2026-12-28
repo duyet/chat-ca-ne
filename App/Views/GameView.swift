@@ -194,7 +194,10 @@ private struct HudOrder: View {
 struct OrderIcon: View {
     let order: Order
 
-    var body: some View {
+    /// The words beside it say the same.
+    var body: some View { picture.accessibilityHidden(true) }
+
+    @ViewBuilder private var picture: some View {
         if let topping = order.topping {
             Art.image("top-\(topping.rawValue)").resizable().scaledToFit()
                 .overlay {
