@@ -223,7 +223,8 @@ final class GameSession {
 
     /// Says something once in the life of the player, and the game goes on.
     private func teach(_ new: Guide) {
-        guard teaches, guide == nil, !model.progress.seenGuides.contains(new) else { return }
+        // The wish was there long enough to read once the first fish is caught.
+        guard teaches, guide == nil || guide == .order, !model.progress.seenGuides.contains(new) else { return }
         model.update { _ = $0.learn(new) }
         guide = new
         hint = tr("guide.\(new.rawValue)")

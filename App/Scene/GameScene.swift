@@ -341,7 +341,12 @@ final class GameScene: SKScene {
             inbox = []
             ticker.pass(time)
             while ticker.next(&game) {
-                autoPlayer?.act(on: &game)
+                if autoPlayer != nil {
+                    let isFresh = !game.hasStarted
+                    autoPlayer?.act(on: &game)
+                    // Also ends the first hint.
+                    if isFresh, game.hasStarted { onFirstTouch() }
+                }
                 if role == .attract { keepMissing() }
                 for event in game.step(Ticker.step) {
                     #if DEBUG
