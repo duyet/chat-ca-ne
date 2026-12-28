@@ -86,13 +86,14 @@ public struct Bench: Equatable, Sendable {
 public enum Fold {
     /// What to keep free of a window so that everything lies on the bigger side.
     /// `x`, `y`, `width` and `height` are the fold, with y going down. Of two
-    /// equal halves, the lower one is on the table, where a tap does not tip it.
+    /// halves about as big, the lower one is on the table, where a tap does not
+    /// tip it.
     public static func clear(size: Vec, x: Double, y: Double, width: Double, height: Double) -> Edges {
         if height >= width {
             let (left, right) = (x, size.x - x - width)
             return left > right * 1.05 ? Edges(right: size.x - x) : Edges(left: x + width)
         }
         let (above, below) = (y, size.y - y - height)
-        return above > below * 1.05 ? Edges(bottom: size.y - y) : Edges(top: y + height)
+        return above > below * 1.25 ? Edges(bottom: size.y - y) : Edges(top: y + height)
     }
 }

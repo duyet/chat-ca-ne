@@ -14,7 +14,9 @@ final class GameUITests: XCTestCase {
 
     /// How far a folding phone is open. Other devices have no hinge.
     private let flat = CGFloat.pi
+    private var isOpen = true
     private func open(_ angle: CGFloat) {
+        isOpen = angle > 0
         hinge?.setValue(angle, forKey: "angle")
     }
 
@@ -46,7 +48,8 @@ final class GameUITests: XCTestCase {
 
     private func keep(_ name: String) {
         // After unfolding, the main screen can still be the dark one outside.
-        let shot = XCTAttachment(screenshot: hinge == nil ? XCUIScreen.main.screenshot() : app.screenshot())
+        let isUnfolded = hinge != nil && isOpen
+        let shot = XCTAttachment(screenshot: isUnfolded ? app.screenshot() : XCUIScreen.main.screenshot())
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)
@@ -672,8 +675,10 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["pause"].exists || element("no-room").exists)
         XCTAssertEqual(element("misses").label.prefix(2), "1 ")
         XCUIDevice.shared.orientation = .portrait
-        pause(4)
+        // One way around the fold lies across, the other way down the middle.
+        pause(8)
         keep("63-half-folded-turned")
+        XCTAssertTrue(app.buttons["pause"].exists || element("no-room").exists)
         XCTAssertEqual(element("misses").label.prefix(2), "1 ")
         open(0)
         launch("-demoLevelsDone", "10")

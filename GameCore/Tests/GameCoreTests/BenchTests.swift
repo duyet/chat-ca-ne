@@ -47,6 +47,8 @@ enum Window {
     @Test func theBoardNeverLiesOnTheFold() {
         let across = Fold.clear(size: Vec(669, 951), x: 0, y: 465, width: 669, height: 20)
         #expect(across == Edges(top: 485))
+        #expect(Fold.clear(size: Vec(669, 951), x: 0, y: 500, width: 669, height: 20) == Edges(top: 520))
+        #expect(Fold.clear(size: Vec(669, 951), x: 0, y: 700, width: 669, height: 20) == Edges(bottom: 251))
         let half = Bench.play(size: Vec(669, 951), edges: across)
         #expect(half.isFair && half.top <= 951 - 485)
         let down = Fold.clear(size: Vec(951, 669), x: 465, y: 0, width: 20, height: 669)
