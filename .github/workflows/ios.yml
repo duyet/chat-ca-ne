@@ -170,6 +170,8 @@ jobs:
           xcodebuild test-without-building -xctestrun build/dd/Products/*.xctestrun -destination "id=$SIM" \
             -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testFrameTimes \
             -only-testing:UITests/GameUITests/testFrameTimesAfter500Chops -resultBundlePath build/debug.xcresult || true
+          # Put over the other build, the app does not start in the simulator.
+          xcrun simctl uninstall "$SIM" oneni.chatcane.app
           xcodebuild test-without-building -xctestrun build/dd/Fast/*.xctestrun -destination "id=$SIM" \
             -parallel-testing-enabled NO -only-testing:UITests/GameUITests/testFrameTimes \
             -only-testing:UITests/GameUITests/testFrameTimesAfter500Chops -resultBundlePath build/fast.xcresult
