@@ -286,11 +286,12 @@ extension AutoPlayer {
             var game = make(seed)
             var player = demo(winning: winning, isClumsy: isClumsy)
             var isShown = false
-            while !game.isOver, game.elapsed < 120 {
+            while !isShown, !game.isOver, game.elapsed < 60 {
                 player.act(on: &game)
                 isShown = game.step(1.0 / 120).contains { showing($0, game) } || isShown
             }
-            return isShown && (isClumsy || (winning ? game.isWon : game.isLost))
+            // The picture stops there, so the end does not matter.
+            return isShown
         } ?? 1
     }
 }

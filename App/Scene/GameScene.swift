@@ -120,6 +120,8 @@ final class GameScene: SKScene {
         private var meter = LaunchOptions.current.measures ? FrameMeter() : nil
         /// When to stop for a picture.
         private var freezeAt = Double.infinity
+        /// The next line is the one for the picture.
+        private var isLaughing = false
     #endif
 
     init(_ setup: Setup) {
@@ -731,6 +733,7 @@ final class GameScene: SKScene {
             if let wish = LaunchOptions.current.freeze, freezeAt == .infinity {
                 switch event {
                 case .parried where wish == "parry" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.22
+                case .teased where wish == "taunt" && LaunchOptions.current.wants(event, in: game): isLaughing = true
                 case .trickBeaten where wish == "beaten": freezeAt = clock + 0.12
                 case .dodged where wish == "dodge" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.16
                 case .toppingCame where wish == "foods" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.5
@@ -924,7 +927,7 @@ final class GameScene: SKScene {
         node.addChild(tip)
         world.addChild(node)
         #if DEBUG
-            if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, game.elapsed > 3, game.feasts.isEmpty, !fish.isCut {
+            if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, isLaughing {
                 freezeAt = clock + (LaunchOptions.current.isHard ? 0.45 : 0.26)
             }
         #endif
