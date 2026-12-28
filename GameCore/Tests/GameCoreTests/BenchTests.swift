@@ -37,6 +37,20 @@ enum Window {
         }
     }
 
+    /// The buttons of the tools lie in the window, off the board, and cost it little.
+    @Test func theToolsStandBesideTheBoard() {
+        for (name, size, edges) in Window.all {
+            let (plain, bench) = (Bench.play(size: size, edges: edges), Bench.play(size: size, edges: edges, hasTools: true))
+            #expect(plain.rail == nil)
+            #expect(bench.isFair && bench.scale > plain.scale * 0.9, "\(name): \(bench.scale) of \(plain.scale)")
+            let rail = bench.rail!
+            let half = rail.isColumn ? Vec(26, 56) : Vec(56, 26)
+            let (low, high) = (rail.centre - half, rail.centre + half)
+            #expect(low.x >= edges.left && low.y >= edges.bottom && high.x <= size.x - edges.right, "\(name)")
+            #expect(rail.isColumn ? high.x <= bench.origin.x : high.y <= bench.origin.y, "\(name)")
+        }
+    }
+
     @Test func aWindowTooSmallToPlayIsNoticed() {
         for size in [Vec(375, 834), Vec(320, 1032), Vec(420, 300)] {
             #expect(!Bench.play(size: size, edges: Edges()).isFair)
@@ -120,6 +134,7 @@ private struct Recording {
                 switch inputs[next].input {
                 case .touch(let point): ticker.add(.touch(through(point)), share: share, of: passed)
                 case .move(let point): ticker.add(.move(through(point)), share: share, of: passed)
+                case .use(let tool, let point): ticker.add(.use(tool, point), share: share, of: passed)
                 case .chop(var chop):
                     chop.point = through(chop.point)
                     ticker.add(.chop(chop), share: share, of: passed)
@@ -162,6 +177,19 @@ private struct Recording {
             let end = recording.play(level: level, seed: seed, frames: Self.frames[1].length, sizes: sizes, breaks: 13)
             #expect(end == first, "resized")
         }
+    }
+
+    /// The game stops right after a tool was put down: it still counts, once.
+    @Test func aToolIsNeitherLostNorUsedTwice() {
+        var game = Game(level: Level.all[14], seed: 3, tools: [.salt])
+        var ticker = Ticker()
+        ticker.add(.use(.salt, Board.centre), share: 0.2, of: 1.0 / 60)
+        ticker.forgetMoves()
+        for _ in 0..<4 {
+            ticker.pass(1.0 / 60)
+            while ticker.next(&game) { _ = game.step(Ticker.step) }
+        }
+        #expect(game.props.count == 1 && game.tools[.salt] == Tool.salt.uses - 1)
     }
 
     @Test func aChopIsNeitherLostNorCountedTwice() {

@@ -340,3 +340,20 @@ import Testing
         for (one, next) in zip(Level.all, Level.all.dropFirst()) { #expect(one.order != next.order) }
     }
 }
+
+/// The pictures of the UI tests rely on these games.
+@Suite struct TrickDemoTests {
+    @Test(arguments: Trick.allCases) func eachCanBeShown(trick: Trick) {
+        let level = Level.all[trick.isBoss ? 19 : 14].only(trick)
+        func shown(_ event: GameEvent) -> Bool { if case .trickBegan(_, trick) = event { true } else { false } }
+        let seed = AutoPlayer.demoSeed(winning: true, showing: { event, _ in shown(event) }) { Game(level: level, seed: $0) }
+        var game = Game(level: level, seed: seed)
+        var player = AutoPlayer.demo(winning: true)
+        var isShown = false
+        while !game.isOver, game.elapsed < 120 {
+            player.act(on: &game)
+            isShown = game.step(tick).contains(where: shown) || isShown
+        }
+        #expect(isShown && game.isWon)
+    }
+}

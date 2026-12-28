@@ -3,6 +3,16 @@ public enum Input: Equatable, Sendable {
     case touch(Vec)
     case move(Vec)
     case chop(Chop)
+    /// A tool was put there.
+    case use(Tool, Vec)
+
+    /// Whether the finger is done with it. The rest is forgotten when the game stops.
+    public var isDone: Bool {
+        switch self {
+        case .touch, .move: false
+        case .chop, .use: true
+        }
+    }
 }
 
 /// Turns the frames of a screen into the fixed steps of the rules. A screen with
@@ -40,6 +50,7 @@ public struct Ticker: Sendable {
             case .touch(let place): game.touch(at: place)
             case .move(let place): game.moveKnife(to: place)
             case .chop(let chop): game.chop(chop)
+            case .use(let tool, let place): game.use(tool, at: place)
             }
         }
         return true
@@ -48,6 +59,6 @@ public struct Ticker: Sendable {
     /// The window changed or the game was paused. What the finger had not
     /// finished is forgotten, and a blade that already falls goes on later.
     public mutating func forgetMoves() {
-        waiting.removeAll { if case .chop = $0.input { false } else { true } }
+        waiting.removeAll { !$0.input.isDone }
     }
 }

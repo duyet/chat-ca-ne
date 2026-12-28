@@ -27,6 +27,29 @@ typealias Saved = GameCore.Progress
     }
 
     /// Every lesson comes once in the life of a player, also after a restart.
+    @Test func toolsOpenAndTwoComeAlong() throws {
+        var progress = GameCore.Progress()
+        func win(_ level: Int) -> Reward {
+            var outcome = Outcome(run: UInt64(level), level: level, record: Record(time: 9, misses: 1, score: 100))
+            outcome.isWon = true
+            return progress.finish(outcome)
+        }
+        progress.take(.lid)
+        #expect(progress.tools.isEmpty, "not won yet")
+        #expect(win(6).newTool == .towel && win(7).newTool == .bait && win(9).newTool == .salt && win(10).newTool == nil)
+        #expect(progress.tools == [.towel, .bait] && progress.owns(.salt) && !progress.owns(.tongs))
+        // A third takes the place of the first, and a second tap puts one back.
+        progress.take(.salt)
+        #expect(progress.tools == [.bait, .salt])
+        progress.take(.bait)
+        #expect(progress.tools == [.salt])
+        let copy = try JSONDecoder().decode(GameCore.Progress.self, from: JSONEncoder().encode(progress))
+        #expect(copy == progress)
+        // A file from before the tools, and one with a tool nobody knows.
+        #expect(try JSONDecoder().decode(GameCore.Progress.self, from: Data(#"{"version":2}"#.utf8)).tools.isEmpty)
+        #expect(try JSONDecoder().decode(GameCore.Progress.self, from: Data(#"{"version":2,"tools":["fork","lid"]}"#.utf8)).tools.isEmpty)
+    }
+
     @Test(arguments: Guide.allCases) func aLessonIsNewOnlyOnce(guide: Guide) throws {
         var progress = GameCore.Progress()
         let answers = [progress.learn(guide), progress.learn(guide)]

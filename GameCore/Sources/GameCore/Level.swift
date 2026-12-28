@@ -72,6 +72,14 @@ public struct Level: Identifiable, Sendable {
     /// Chops allowed in hard mode.
     public var hardLimit = 0
 
+    /// This level with one trick that comes for sure, for pictures and tests.
+    public func only(_ trick: Trick) -> Level {
+        var level = self
+        level.tricks = [trick]
+        level.debut = trick
+        return level
+    }
+
     public var totalHits: Int { fish.reduce(0) { $0 + $1.hits } }
 
     /// After this many misses without a hit, the window grows step by step.

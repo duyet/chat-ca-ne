@@ -98,6 +98,8 @@ public struct Reward: Equatable, Sendable {
     public var isNewDish = false
     /// Beaten for the first time.
     public var newTrick: Trick?
+    /// Opened by this win.
+    public var newTool: Tool?
     /// Found for the first time.
     public var secrets: [Secret] = []
 
@@ -146,6 +148,8 @@ public struct Progress: Codable, Equatable, Sendable {
     public private(set) var lastTrick: Trick?
     /// Lessons that were shown.
     public private(set) var seenGuides: Set<Guide> = []
+    /// The tools the cook takes along, two at most.
+    public private(set) var tools: [Tool] = []
     /// What the game before this one was like. Some guests come because of it.
     private var wasFlawless = false
     private var perfectsBefore = 0
@@ -194,6 +198,7 @@ public struct Progress: Codable, Equatable, Sendable {
             beatenTricks = Set(read(.beatenTricks, or: [String]()).compactMap(Trick.init))
             lastTrick = read(.lastTrick, or: nil)
             seenGuides = Set(read(.seenGuides, or: [String]()).compactMap(Guide.init))
+            for tool in read(.tools, or: [String]()).compactMap(Tool.init) where !tools.contains(tool) { take(tool) }
             wasFlawless = read(.wasFlawless, or: false)
             perfectsBefore = read(.perfectsBefore, or: 0)
             lastRun = read(.lastRun, or: nil)
@@ -268,6 +273,11 @@ public struct Progress: Codable, Equatable, Sendable {
             let before = outcome.isHard ? 0 : stars[level.id] ?? 0
             if !outcome.isHard { stars[level.id] = max(before, earned) }
             reward.stars = earned
+            if reward.isFirstWin, !outcome.isHard, let tool = Tool.allCases.first(where: { $0.level == level.id }) {
+                reward.newTool = tool
+                // It lies ready while there is room.
+                if tools.count < Tool.most, !tools.contains(tool) { tools.append(tool) }
+            }
 
             // Playing the same level again teaches less.
             let share = reward.isFirstWin ? 1 : 0.35
@@ -347,6 +357,21 @@ public struct Progress: Codable, Equatable, Sendable {
 
     /// Whether this lesson is new. It is only once.
     public mutating func learn(_ guide: Guide) -> Bool { seenGuides.insert(guide).inserted }
+
+    // MARK: Tools
+
+    public func owns(_ tool: Tool) -> Bool { best[tool.level] != nil }
+
+    /// Takes a tool along, or puts it back. A third one takes the place of the first.
+    public mutating func take(_ tool: Tool) {
+        guard owns(tool) else { return }
+        if let i = tools.firstIndex(of: tool) {
+            tools.remove(at: i)
+        } else {
+            tools.append(tool)
+            if tools.count > Tool.most { tools.removeFirst() }
+        }
+    }
 
     // MARK: The cook
 
