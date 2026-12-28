@@ -14,7 +14,7 @@ const scenes = {
   taunt: ["Chặt hụt là nó cười liền", "Miss, and it laughs at you", "#2FA7A0"],
   slices: ["Dính đòn rồi, cắt tiếp!", "Got it? Keep slicing!", "#D8402F"],
   parry: ["Cá mà cũng rút dao?!", "The fish has a knife?!", "#F08A24"],
-  foods: ["Thớt đầy món, khách khó chiều", "Full board, picky customers", "#4C8F3A"],
+  foods: ["Mỗi khách dặn một kiểu", "Every customer is picky", "#4C8F3A"],
   market: ["Né ngang, né dọc, né hết", "It slides, hops and leaps", "#1F8296"],
   knives: ["Rèn dao cho bén", "Forge better knives", "#6A4C93"],
   skills: ["Luyện tay nghề", "Train your skills", "#3F6E9A"],
