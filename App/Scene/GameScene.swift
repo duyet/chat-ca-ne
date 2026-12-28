@@ -602,7 +602,7 @@ final class GameScene: SKScene {
                 splash(at: CGPoint(x: piece.middle.x, y: piece.middle.y), count: 4)
                 if let fish = game.fish.first(where: { $0.id == id }) {
                     let count = game.pieces.count { $0.stuff.fish == id }
-                    pop(tr("feast.slices", count), at: fish.position + Vec(0, fish.kind.halfHeight + 84), size: 44 + 3 * CGFloat(min(count, 8)), color: .white)
+                    pop(tr("feast.slices", count), at: fish.position + Vec(0, fish.kind.halfHeight + 84), size: 44 + 3 * CGFloat(min(count, 8)), color: .white, name: "slices")
                 }
             }
         case .notched(let piece):
@@ -890,10 +890,16 @@ final class GameScene: SKScene {
         bubble = (fish, node, box, left - passed)
     }
 
-    /// Points and distances jump up and fade.
-    func pop(_ text: String, at place: Vec, size: CGFloat, color: UIColor) {
+    /// Points and distances jump up and fade. A new one takes the place of the
+    /// last one with the same name, so numbers do not cover each other.
+    func pop(_ text: String, at place: Vec, size: CGFloat, color: UIColor, name: String? = nil) {
         guard role == .play else { return }
+        for old in popups where name != nil && old.name == name {
+            old.removeAllActions()
+            old.isHidden = true
+        }
         let popup = popups[nextPopup]
+        popup.name = name
         nextPopup = (nextPopup + 1) % popups.count
         let texture = Art.label(text, size: size, color: color)
         popup.removeAllActions()
