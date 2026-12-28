@@ -7,6 +7,13 @@
         private var gaps = [Double](repeating: 0, count: 1200)
         private var work = [Double](repeating: 0, count: 1200)
         private var count = 0
+        /// How long each kind of event took on the main thread, in total.
+        private var events: [String: Double] = [:]
+
+        mutating func add(_ event: GameEvent, _ time: Double) {
+            guard count < gaps.count else { return }
+            events[String("\(event)".prefix { $0.isLetter }), default: 0] += time
+        }
 
         mutating func add(gap: Double, work: Double) {
             guard count < gaps.count else { return }
@@ -26,6 +33,7 @@
             func ms(_ seconds: Double) -> String { String(format: "%.2f", seconds * 1000) }
             return "frames=\(count) fps=\(String(format: "%.1f", 1 / average)) p95=\(ms(sorted[count * 95 / 100])) "
                 + "worst=\(ms(sorted[count - 1])) worstAt=\(worst) update95=\(ms(slow)) memory=\(Self.memory)"
+                + events.sorted { $0.value > $1.value }.prefix(6).map { " \($0.key)=\(ms($0.value))" }.joined()
         }
 
         private static var memory: Int {

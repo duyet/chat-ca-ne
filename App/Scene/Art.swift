@@ -72,7 +72,7 @@ enum Art {
 
     /// The part of a topping inside the piece's outline, with a pale face where
     /// a blade went through. Its anchor is the centre of the whole topping.
-    static func piece(_ piece: Piece) -> SKSpriteNode {
+    static func piece(_ piece: Piece) -> Drawing {
         let kind = piece.stuff.topping ?? .tomato
         let whole = CGSize(width: 2 * (kind.halfWidth + margin), height: 2 * (kind.halfHeight + margin))
         let picture = UIImage(cgImage: picture("top-\(kind.rawValue)"))
@@ -80,9 +80,13 @@ enum Art {
         let (xs, ys) = (piece.outline.map(\.x), piece.outline.map(\.y))
         let box = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
             .insetBy(dx: -3, dy: -3).integral
+        return Drawing(area: box) { draw(piece, kind, picture, whole: whole, box) }
+    }
+
+    nonisolated private static func draw(_ piece: Piece, _ kind: ToppingKind, _ picture: UIImage, whole: CGSize, _ box: CGRect) -> UIImage {
         // The picture's y goes down.
         let points = piece.outline.map { CGPoint(x: $0.x - box.minX, y: box.maxY - $0.y) }
-        let image = UIGraphicsImageRenderer(size: box.size, format: .init(for: .init(displayScale: 2))).image { _ in
+        return UIGraphicsImageRenderer(size: box.size, format: .init(for: .init(displayScale: 2))).image { _ in
             let shape = UIBezierPath()
             for (i, point) in points.enumerated() { i == 0 ? shape.move(to: point) : shape.addLine(to: point) }
             shape.close()
@@ -105,9 +109,6 @@ enum Art {
                 }
             }
         }
-        let node = SKSpriteNode(texture: SKTexture(image: image), size: box.size)
-        node.anchorPoint = CGPoint(x: -box.minX / box.width, y: -box.minY / box.height)
-        return node
     }
 
     /// A blade went in here and not all the way through.
@@ -115,9 +116,9 @@ enum Art {
 
     // MARK: Words
 
-    private static let scale: CGFloat = 2
+    nonisolated private static let scale: CGFloat = 2
 
-    static func font(_ size: CGFloat) -> UIFont {
+    nonisolated static func font(_ size: CGFloat) -> UIFont {
         let base = UIFont.systemFont(ofSize: size, weight: .heavy)
         return base.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? base
     }
@@ -156,15 +157,14 @@ enum Art {
     }
 
     /// Short words with a dark edge, such as points.
-    static func label(_ text: String, size: CGFloat, color: UIColor) -> SKTexture {
+    nonisolated static func label(_ text: String, size: CGFloat, color: UIColor) -> UIImage {
         let words = NSAttributedString(
             string: text,
             attributes: [.font: font(size), .foregroundColor: color, .strokeColor: Palette.ink, .strokeWidth: -7])
         let box = words.size()
-        let image = UIGraphicsImageRenderer(
+        return UIGraphicsImageRenderer(
             size: CGSize(width: ceil(box.width) + 8, height: ceil(box.height) + 4), format: .init(for: .init(displayScale: scale))
         ).image { _ in words.draw(at: CGPoint(x: 4, y: 2)) }
-        return SKTexture(image: image)
     }
 }
 

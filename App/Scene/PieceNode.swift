@@ -5,23 +5,41 @@ import SpriteKit
 /// turned; its picture is cut out of the whole along every blade that made it.
 final class PieceNode: SKNode {
     private let sprite: SKSpriteNode
+    /// Called once the picture is there.
+    var onDrawn: (() -> Void)?
     /// -1 when the fish was cut while it faced left: its picture is mirrored.
     private let side: Double
     private var notches = 0
 
-    /// `whole` is the picture of the uncut fish. A topping needs none.
-    init(_ piece: Piece, whole: FishCut.Whole?) {
+    /// `whole` is the picture of the uncut fish. A topping needs none. `isNow`
+    /// draws it at once, when nothing else is there to look at.
+    init(_ piece: Piece, whole: FishCut.Whole?, isNow: Bool) {
+        let drawing: Drawing
         if case .fish(_, let kind, let heading) = piece.stuff, let whole {
             side = heading < 0 ? -1 : 1
-            sprite = FishCut.slice(of: whole, kind, FishCut.Shape(piece, side: side))
+            drawing = FishCut.slice(of: whole, kind, FishCut.Shape(piece, side: side))
         } else {
             side = 1
-            sprite = Art.piece(piece)
+            drawing = Art.piece(piece)
         }
+        sprite = SKSpriteNode(color: .white, size: drawing.area.size)
+        sprite.anchorPoint = drawing.anchor
         super.init()
         xScale = side
         addChild(sprite)
         update(piece)
+        if isNow {
+            sprite.texture = SKTexture(image: drawing.draw())
+        } else {
+            sprite.isHidden = true
+            // Holds on to itself, because an older piece waits for this one.
+            Painter.paint(drawing.draw) { texture in
+                self.sprite.texture = texture
+                self.sprite.isHidden = false
+                self.onDrawn?()
+                self.onDrawn = nil
+            }
+        }
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }

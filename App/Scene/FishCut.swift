@@ -2,7 +2,6 @@ import GameCore
 import SpriteKit
 
 /// Cuts the picture of a fish along the line where the blade went through.
-@MainActor
 enum FishCut {
     /// A mark from an earlier chop, on the body.
     struct Scar {
@@ -13,8 +12,8 @@ enum FishCut {
     }
 
     /// The uncut fish as one picture, with all its marks and shut eyes.
-    struct Whole {
-        let picture: CGImage
+    struct Whole: Sendable {
+        let picture: UIImage
         /// From the tip of the tail to the nose, in the body's units.
         let area: CGRect
     }
@@ -67,7 +66,7 @@ enum FishCut {
 
     /// The tail half and the head half, to play cut in half. Both have the
     /// body's centre where the fish has it, so side by side they look whole.
-    static func halves(of kind: FishKind, look: String, offset: CGFloat, scars: [Scar]) -> [SKSpriteNode] {
+    @MainActor static func halves(of kind: FishKind, look: String, offset: CGFloat, scars: [Scar]) -> [SKSpriteNode] {
         let whole = whole(of: kind, look: look, scars: scars)
         let middle = CGPoint(x: offset * kind.halfLength, y: 0)
         let high = halfHeight(kind, at: middle.x)
@@ -75,30 +74,32 @@ enum FishCut {
         return ([-1, 1] as [CGFloat]).map { side in
             let edge = side * CGFloat(kind.halfLength) * 1.2
             let box = CGRect(x: min(edge, middle.x), y: -kind.halfHeight, width: abs(edge - middle.x), height: 2 * kind.halfHeight)
-            return slice(of: whole, kind, Shape(faces: [Face(ends: ends, side: side)], box: box))
+            let half = slice(of: whole, kind, Shape(faces: [Face(ends: ends, side: side)], box: box))
+            let node = SKSpriteNode(texture: SKTexture(image: half.draw()), size: half.area.size)
+            node.anchorPoint = half.anchor
+            return node
         }
     }
 
     /// Cuts one piece out of the whole picture. Its centre stays the fish's.
-    static func slice(of whole: Whole, _ kind: FishKind, _ shape: Shape) -> SKSpriteNode {
+    static func slice(of whole: Whole, _ kind: FishKind, _ shape: Shape) -> Drawing {
         // The fins stand out above and below, and the tail fin behind.
         var area = shape.box.insetBy(dx: -0.4 * kind.halfHeight, dy: -0.8 * kind.halfHeight)
         if !shape.faces.contains(where: { $0.side > 0 }) { area = area.union(CGRect(x: whole.area.minX, y: area.minY, width: 1, height: area.height)) }
         if !shape.faces.contains(where: { $0.side < 0 }) { area = area.union(CGRect(x: whole.area.maxX - 1, y: area.minY, width: 1, height: area.height)) }
-        area = area.intersection(whole.area).integral
-        let image = render(area) { context in
-            context.saveGState()
-            for face in shape.faces {
-                context.addPath(field(face, area))
-                context.clip()
+        let frame = area.intersection(whole.area).integral
+        return Drawing(area: frame) {
+            render(frame) { context in
+                context.saveGState()
+                for face in shape.faces {
+                    context.addPath(field(face, frame))
+                    context.clip()
+                }
+                context.draw(whole.picture.cgImage!, in: whole.area)
+                context.restoreGState()
+                for face in shape.faces { draw(face, of: kind, thick: shape.box.width, frame, context) }
             }
-            context.draw(whole.picture, in: whole.area)
-            context.restoreGState()
-            for face in shape.faces { draw(face, of: kind, thick: shape.box.width, area, context) }
         }
-        let node = SKSpriteNode(texture: SKTexture(image: image), size: area.size)
-        node.anchorPoint = CGPoint(x: -area.minX / area.width, y: -area.minY / area.height)
-        return node
     }
 
     /// Draws in the body's own units, with y going up.
@@ -111,7 +112,7 @@ enum FishCut {
         }
     }
 
-    static func whole(of kind: FishKind, look: String, scars: [Scar]) -> Whole {
+    @MainActor static func whole(of kind: FishKind, look: String, scars: [Scar]) -> Whole {
         let (length, high) = (CGFloat(kind.halfLength), CGFloat(kind.halfHeight))
         let area = CGRect(x: -2.02 * length, y: -1.8 * high, width: 3.42 * length, height: 3.6 * high)
         let canvas = CGRect(x: -1.35 * length, y: -1.8 * high, width: 2.7 * length, height: 3.6 * high)
@@ -136,7 +137,7 @@ enum FishCut {
             context.addArc(center: CGPoint(x: eye.x, y: eye.y - radius * 0.25), radius: radius * 0.6, startAngle: 0.35, endAngle: .pi - 0.35, clockwise: false)
             context.strokePath()
         }
-        return Whole(picture: image.cgImage!, area: area)
+        return Whole(picture: image, area: area)
     }
 
     /// Everything on the side of the blade's line that is left.

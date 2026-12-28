@@ -83,6 +83,8 @@ final class GameScene: SKScene {
     private var nextCrumb = 0
     private var sparks: [SKSpriteNode] = []
     private var popups: [SKSpriteNode] = []
+    /// Counts up when a popup gets new words, so late ones do not show.
+    private var popupTurns: [Int] = []
     private var nextPopup = 0
     private let juice: SKSpriteNode
     private let spill: SKSpriteNode
@@ -205,6 +207,7 @@ final class GameScene: SKScene {
             popup.isHidden = true
             world.addChild(popup)
             popups.append(popup)
+            popupTurns.append(0)
         }
         if game.kit.glimpse > 0 || level.toppings.contains(.lemongrass) {
             for _ in 0..<level.atOnce {
@@ -334,7 +337,15 @@ final class GameScene: SKScene {
             while ticker.next(&game) {
                 autoPlayer?.act(on: &game)
                 if role == .attract { keepMissing() }
-                for event in game.step(Ticker.step) { show(event) }
+                for event in game.step(Ticker.step) {
+                    #if DEBUG
+                        let began = CACurrentMediaTime()
+                    #endif
+                    show(event)
+                    #if DEBUG
+                        meter?.add(event, CACurrentMediaTime() - began)
+                    #endif
+                }
             }
             // The last slices still come to rest.
             if game.isOver { game.settle(min(time, 1.0 / 60)) }
@@ -813,20 +824,37 @@ final class GameScene: SKScene {
     /// `plate`: the slices of fish that are gone went there.
     private func syncPieces(isNew: Bool, plate: Feast.Plate? = nil) {
         let left = Set(game.pieces.map(\.id))
+        var cut: [PieceNode] = []
         for (id, node) in pieceNodes where !left.contains(id) {
             pieceNodes[id] = nil
-            // A piece that was cut makes room for its parts at once.
-            if let plate { node.leave(isServed: !plate.isSpoiled, calm: calm) } else { node.removeFromParent() }
+            if let plate { node.leave(isServed: !plate.isSpoiled, calm: calm) } else { cut.append(node) }
         }
+        var fresh: [PieceNode] = []
         for piece in game.pieces where pieceNodes[piece.id] == nil {
             if let id = piece.stuff.fish, wholes[id] == nil { wholes[id] = fishNodes[id]?.whole }
-            let node = PieceNode(piece, whole: piece.stuff.fish.flatMap { wholes[$0] })
+            let node = PieceNode(piece, whole: piece.stuff.fish.flatMap { wholes[$0] }, isNow: cut.isEmpty)
             // Slices of fish lie on top of the vegetables.
             node.zPosition = (piece.stuff.fish == nil ? 7 : 8.6) + CGFloat(piece.id % 90) * 0.01
             world.addChild(node)
             pieceNodes[piece.id] = node
             if isNew, !calm { node.hop(piece.share) }
+            fresh.append(node)
         }
+        // A piece that was cut stays until all its parts are drawn.
+        var missing = fresh.count
+        if fresh.isEmpty { cut.forEach { $0.removeFromParent() } }
+        guard !cut.isEmpty else { return forget() }
+        for node in fresh {
+            node.onDrawn = {
+                missing -= 1
+                if missing == 0 { cut.forEach { $0.removeFromParent() } }
+            }
+        }
+        forget()
+    }
+
+    /// The whole picture of a fish goes when its last piece is gone.
+    private func forget() {
         for id in wholes.keys where !game.pieces.contains(where: { $0.stuff.fish == id }) { wholes[id] = nil }
     }
 
@@ -896,15 +924,22 @@ final class GameScene: SKScene {
     /// last one with the same name, so numbers do not cover each other.
     func pop(_ text: String, at place: Vec, size: CGFloat, color: UIColor, name: String? = nil) {
         guard role == .play else { return }
-        for old in popups where name != nil && old.name == name {
+        let index = nextPopup
+        nextPopup = (nextPopup + 1) % popups.count
+        for (i, old) in popups.enumerated() where i == index || (name != nil && old.name == name) {
             old.removeAllActions()
             old.isHidden = true
+            popupTurns[i] += 1
         }
-        let popup = popups[nextPopup]
-        popup.name = name
-        nextPopup = (nextPopup + 1) % popups.count
-        let texture = Art.label(text, size: size, color: color)
-        popup.removeAllActions()
+        popups[index].name = name
+        let turn = popupTurns[index]
+        Painter.paint({ Art.label(text, size: size, color: color) }) { [weak self] texture in
+            guard let self, popupTurns[index] == turn else { return }
+            jump(popups[index], texture, at: place)
+        }
+    }
+
+    private func jump(_ popup: SKSpriteNode, _ texture: SKTexture, at place: Vec) {
         popup.texture = texture
         popup.size = texture.size()
         popup.setScale(1)
