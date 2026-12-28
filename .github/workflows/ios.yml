@@ -91,11 +91,11 @@ jobs:
           - name: large
             device: iPhone 18 Pro
             skip: >-
-              testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testVideoTour
+              testEveryLanguage testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices testVideoTour
               testBossWithReduceMotion testEverySize testResizingDuringTheBoss testTurningDuringALevel testFoldingDuringALevel testFoldedLayouts
           - name: pictures
             device: iPhone 18 Pro
-            only: testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks
+            only: testScreenshotsInPlay testScreenshotsOfCutFish testHiddenLevelsAndMarks testLittleKnifeAndManySlices
             video: true
           - name: languages
             device: iPhone 18 Pro
