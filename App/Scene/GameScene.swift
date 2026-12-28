@@ -730,9 +730,9 @@ final class GameScene: SKScene {
         #if DEBUG
             if let wish = LaunchOptions.current.freeze, freezeAt == .infinity {
                 switch event {
-                case .parried where wish == "parry": freezeAt = clock + 0.22
+                case .parried where wish == "parry" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.22
                 case .trickBeaten where wish == "beaten": freezeAt = clock + 0.12
-                case .dodged where wish == "dodge" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.12
+                case .dodged where wish == "dodge" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.16
                 case .toppingCame where wish == "foods" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.5
                 case .pieceGone where wish == "slices" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.2
                 default: break
@@ -891,6 +891,8 @@ final class GameScene: SKScene {
     /// Says a line in a free place. Returns false when there is none.
     @discardableResult
     func say(_ text: String, _ id: Int) -> Bool {
+        // One text is enough beside the two knives.
+        guard LaunchOptions.current.freeze != "parry" else { return false }
         let words = Art.bubble(text)
         let size = Vec(words.size.width, words.size.height)
         let covered = self.words.filter { $0.until > clock }.map(\.box)
@@ -923,7 +925,7 @@ final class GameScene: SKScene {
         world.addChild(node)
         #if DEBUG
             if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, game.elapsed > 3, game.feasts.isEmpty, !fish.isCut {
-                freezeAt = clock + 0.45
+                freezeAt = clock + (LaunchOptions.current.isHard ? 0.45 : 0.26)
             }
         #endif
         Painter.paint(words.draw) { [calm] texture in

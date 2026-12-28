@@ -32,7 +32,6 @@ env:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   build:
@@ -202,11 +201,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v7
-        with:
-          name: products
-          run-id: 52260654271
-          github-token: ${{ github.token }}
+      - name: Build for the simulator
+        run: |
+          PATH="$(scripts/install-xcodegen.sh):$PATH"
+          xcodegen generate
+          xcodebuild build-for-testing -project ChatCaNe.xcodeproj -scheme ChatCaNe \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd ARCHS=arm64 -quiet
+          tar -czf products.tgz -C build/dd/Build Products
 
       - name: Start the simulator
         env:

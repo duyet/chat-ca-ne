@@ -375,18 +375,20 @@ final class GameUITests: XCTestCase {
     func testStorePictures() {
         for (state, angle) in hinge == nil ? [("", flat)] : [("open-", flat), ("closed-", 0)] {
             open(angle)
+            // The big screen of the Duo lies the other way.
+            XCUIDevice.shared.orientation = state == "open-" ? .portrait : .landscapeLeft
             for code in ["vi", "en"] {
                 language = code
                 let name = "\(state)\(code)"
                 let scenes = [
-                    ("1-taunt", 3, "taunt", "--demo-auto"), ("2-slices", 10, "slices", "--demo-auto"),
-                    ("3-parry", 8, "parry", "--demo-auto"), ("4-foods", 15, "foods", "--demo-auto"),
-                    ("5-market", 7, "dodge", "--demo-auto"), ("8-hard", 20, "taunt", "--demo-hard"),
+                    ("1-taunt", 2, "taunt", "--demo-lose", 2), ("2-slices", 14, "slices", "--demo-auto", 4),
+                    ("3-parry", 5, "parry", "--demo-auto", 1), ("4-foods", 18, "foods", "--demo-auto", 6),
+                    ("5-market", 8, "dodge", "--demo-auto", 11), ("8-hard", 20, "taunt", "--demo-hard", 1),
                 ]
-                for (scene, level, moment, how) in scenes {
+                for (scene, level, moment, how, seed) in scenes {
                     launch(
                         "-demoLevel", "\(level)", "-demoLevelsDone", "\(level - 1)", how, how == "--demo-hard" ? "--demo-lose" : how,
-                        "--demo-hide-result", "-demoFreeze", moment)
+                        "--demo-hide-result", "-demoFreeze", moment, "-demoSeed", "\(seed)")
                     XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(scene) never came")
                     keep("store-\(name)-\(scene)")
                 }

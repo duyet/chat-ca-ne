@@ -97,12 +97,13 @@ final class GameSession {
             if let knife = LaunchOptions.current.knife { setup.knife = knife }
             if LaunchOptions.current.autoPlay {
                 let copy = setup
-                setup.seed = AutoPlayer.demoSeed(
+                let start = LaunchOptions.current.seed - 1
+                setup.seed = start + AutoPlayer.demoSeed(
                     winning: !LaunchOptions.current.loses, isClumsy: LaunchOptions.current.isClumsy,
                     showing: { LaunchOptions.current.wants($0, in: $1) }
                 ) { seed in
                     Game(
-                        level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
+                        level: copy.level, seed: start + seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
                         losses: copy.losses, guest: copy.guest, lastTrick: copy.lastTrick, seenTricks: copy.seenTricks,
                         isFirstFeast: copy.isFirstFeast)
                 }
@@ -134,7 +135,7 @@ final class GameSession {
     }
 
     /// The wish of the customer comes with the first hint.
-    var showsWish: Bool { showsHint && (guide == nil || guide == .order) }
+    var showsWish: Bool { LaunchOptions.current.freeze == "foods" || showsHint && (guide == nil || guide == .order) }
 
     /// Late levels and hard mode have bolder fish.
     private var isLate: Bool { play.isHard || level.id >= 13 }

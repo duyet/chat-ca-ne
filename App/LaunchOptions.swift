@@ -18,6 +18,8 @@ struct LaunchOptions {
     var freeze: String?
     /// The lessons come also while the simulated player plays.
     var guides = true
+    /// Where the search for a game that shows it starts.
+    var seed: UInt64 = 1
     /// Leaves the cut fish on screen without the result card.
     var hidesResult = false
     /// Measures frame times and memory.
@@ -51,15 +53,29 @@ struct LaunchOptions {
     func wants(_ event: GameEvent, in game: Game) -> Bool {
         switch (freeze, event) {
         // Not while the first hint still covers the board.
-        case ("dodge", .dodged): game.elapsed > 2.5
-        case ("foods", .toppingCame): game.elapsed > 3 && game.toppings.count >= 3 && game.chops <= 12 && game.feasts.isEmpty
+        case ("dodge", .dodged(let id, _)): game.elapsed > 3.5 && isFlying(id, in: game)
+        case ("foods", .toppingCame): game.elapsed > 3 && game.toppings.count >= 3 && game.chops <= 18 && game.pieces.count < 5 && game.fish.contains { !$0.isCut && $0.position.x > 100 }
         case ("slices", .pieceGone(let piece, let parts)): parts.count > 1 && isNeat(piece, in: game)
-        case ("taunt", .teased(let id, _, _, _)):
-            game.elapsed > 3 && game.feasts.isEmpty && !game.isOver && game.fish.contains { $0.id == id && !$0.isCut }
-        case ("parry", .parried), ("beaten", .trickBeaten): true
+        case ("taunt", .teased(let id, let cause, _, _)):
+            game.elapsed > 3 && game.feasts.isEmpty && !game.isOver && (isHard || isLaughing(id, cause, in: game))
+        case ("parry", .parried(_, let place)): (110...260).contains(place.y)
+        case ("beaten", .trickBeaten): true
         case ("parry", _), ("beaten", _), ("dodge", _), ("foods", _), ("slices", _), ("taunt", _): false
         default: true
         }
+    }
+
+    /// It got away high through the air, in the middle of the board.
+    private func isFlying(_ id: Int, in game: Game) -> Bool {
+        guard let fish = game.fish.first(where: { $0.id == id }), case .dodging(let plan, _, _) = fish.phase else { return false }
+        return plan.first.height >= 40 && (250...750).contains(fish.position.x) && (100...260).contains(fish.position.y)
+    }
+
+    /// The blade went into the wood beside the fish.
+    private func isLaughing(_ id: Int, _ cause: TauntCause, in game: Game) -> Bool {
+        guard let fish = game.fish.first(where: { $0.id == id }), !fish.isCut, [.near, .miss, .streak].contains(cause) else { return false }
+        return game.pieces.isEmpty && game.chops <= 9 && (250...750).contains(fish.position.x) && fish.position.y < 260
+            && (80...330).contains(abs(game.knife.position.x - fish.position.x))
     }
 
     /// Five slices or more of a fish that lies straight in the middle.
@@ -92,6 +108,7 @@ struct LaunchOptions {
             let wait = defaults.double(forKey: "demoSizeWait")
             options.sizeWait = wait > 0 ? wait : 6
             options.freeze = defaults.string(forKey: "demoFreeze")
+            options.seed = UInt64(max(1, defaults.integer(forKey: "demoSeed")))
             options.fold = defaults.string(forKey: "demoFold")
             options.isHard = arguments.contains("--demo-hard")
             options.loses = arguments.contains("--demo-lose")
