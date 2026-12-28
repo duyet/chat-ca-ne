@@ -26,7 +26,8 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 120
     env:
-      # The same Xcode as the tests.
+      # The newest finished one. The tests use 27.3, a release candidate, because
+      # only that can fold an iPhone Duo.
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
