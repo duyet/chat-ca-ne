@@ -436,7 +436,8 @@ final class GameSession {
         callTask?.cancel()
         callTask = Task {
             try? await Task.sleep(for: .seconds(1.1))
-            guard !Task.isCancelled else { return }
+            // A picture keeps it.
+            guard !Task.isCancelled, measured == nil else { return }
             call = nil
             markWords()
         }

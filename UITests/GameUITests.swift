@@ -412,7 +412,7 @@ final class GameUITests: XCTestCase {
     func testTricksAndTools() {
         let tricks = ["umbrella", "lid", "decoy", "boat", "clamp", "thief", "rope", "phone", "whistle", "banner", "duel"]
         var scenes = tricks.map { ("trick-\($0)", $0 == "duel" ? 20 : 15, "trick", ["-demoTrick", $0]) }
-        scenes += [("salt", 12, "tool", ["-demoTools", "salt,towel"]), ("lid", 13, "tool", ["-demoTools", "lid,bait"]), ("adapt", 20, "adapt", [])]
+        scenes += [("salt", 12, "tool", ["-demoTools", "salt,towel"]), ("lid", 13, "tool", ["-demoTools", "lid"]), ("adapt", 20, "adapt", [])]
         for (name, level, moment, more) in scenes {
             launch(["-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment] + more)
             XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(name) never came on level \(level)")

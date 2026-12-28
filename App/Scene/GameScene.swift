@@ -831,7 +831,9 @@ final class GameScene: SKScene {
                 switch event {
                 case .parried where wish == "parry": freezeAt = clock + 0.22
                 case .trickBeaten where wish == "beaten": freezeAt = clock + 0.12
-                case .trickBegan(_, let trick) where wish == "trick": freezeAt = clock + Trick.tell + (trick == .clamp ? 0.25 : 0.45)
+                case .trickBegan(_, let trick) where wish == "trick":
+                    // Before the simulated player answers it, but the mitts need a blade.
+                    freezeAt = clock + Trick.tell + ([.umbrella, .duel].contains(trick) ? 0.45 : trick == .clamp ? 0.25 : 0.1)
                 case .toolPlaced where wish == "tool" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.35
                 case .adapted where wish == "adapt" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.6
                 case .dodged where wish == "dodge" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.12

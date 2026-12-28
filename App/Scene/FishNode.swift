@@ -779,19 +779,22 @@ final class FishNode: SKNode {
         ladle.position = CGPoint(x: head * 0.55 * length, y: 0.45 * high)
         ladle.xScale = head * (0.4 + 0.6 * out)
         let shiver = clock < clashUntil && !calm ? sin(clock * 90) * 0.1 : 0
-        ladle.zRotation = head * ((isGlint ? 0.95 : 0.25) + shiver)
+        // High on the board it points down, where no button covers it.
+        let isHigh = fish.position.y + Double(high) + 200 > Board.height
+        let angle: CGFloat = isHigh ? (isGlint ? -0.75 : 0.1) : (isGlint ? 0.95 : 0.25)
+        ladle.zRotation = head * (angle + shiver)
         if isGlint {
             aura.isHidden = false
             aura.color = .white
             aura.alpha = calm ? 0.7 : 0.55 + 0.35 * sin(clock * 34)
             let star = show("starYellow", 74, 74, id: "glint", z: 0.5)
-            star.position = CGPoint(x: ladle.position.x + head * 130, y: ladle.position.y + 185)
+            star.position = CGPoint(x: ladle.position.x + head * 226 * cos(angle), y: ladle.position.y + 226 * sin(angle))
             star.zRotation = calm ? 0 : clock * 4
         }
         // One light for each blow.
         for i in 0..<3 {
             let pip = show("starYellow", 36, 36, id: "pip\(i)", z: 0.5)
-            pip.position = CGPoint(x: -head * (0.2 * length + CGFloat(i) * 40), y: high + 44)
+            pip.position = CGPoint(x: -head * (0.2 * length + CGFloat(i) * 40), y: min(high + 44, Board.height - 26 - fish.position.y))
             pip.color = Palette.ink
             pip.colorBlendFactor = i < fish.blows ? 0 : 0.75
         }
