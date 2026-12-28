@@ -4,41 +4,37 @@ import SpriteKit
 /// A piece of a fish or a topping. GameCore says where it lies and how it is
 /// turned; its picture is cut out of the whole along every blade that made it.
 final class PieceNode: SKNode {
-    private let sprite: SKSpriteNode
+    private let sprite = SKSpriteNode()
     /// Called once the picture is there.
     var onDrawn: (() -> Void)?
     /// -1 when the fish was cut while it faced left: its picture is mirrored.
     private let side: Double
     private var notches = 0
 
-    /// `whole` is the picture of the uncut fish. A topping needs none. `isNow`
-    /// draws it at once, when nothing else is there to look at.
-    init(_ piece: Piece, whole: FishCut.Whole?, isNow: Bool) {
-        let drawing: Drawing
+    /// `whole` is the picture of the uncut fish. A topping needs none.
+    init(_ piece: Piece, whole: FishCut.Whole?) {
+        let plan: @Sendable () -> Drawing
         if case .fish(_, let kind, let heading) = piece.stuff, let whole {
-            side = heading < 0 ? -1 : 1
-            drawing = FishCut.slice(of: whole, kind, FishCut.Shape(piece, side: side))
+            let side = heading < 0 ? -1.0 : 1
+            self.side = side
+            plan = { FishCut.slice(of: whole, kind, FishCut.Shape(piece, side: side)) }
         } else {
             side = 1
-            drawing = Art.piece(piece)
+            plan = Art.piece(piece)
         }
-        sprite = SKSpriteNode(color: .white, size: drawing.area.size)
-        sprite.anchorPoint = drawing.anchor
         super.init()
         xScale = side
         addChild(sprite)
         update(piece)
-        if isNow {
-            sprite.texture = SKTexture(image: drawing.draw())
-        } else {
-            sprite.isHidden = true
-            // Holds on to itself, because an older piece waits for this one.
-            Painter.paint(drawing.draw) { texture in
-                self.sprite.texture = texture
-                self.sprite.isHidden = false
-                self.onDrawn?()
-                self.onDrawn = nil
-            }
+        sprite.isHidden = true
+        // Holds on to itself, because what was cut waits for this one.
+        Painter.paint(plan) { texture, drawing in
+            self.sprite.texture = texture
+            self.sprite.size = drawing.area.size
+            self.sprite.anchorPoint = drawing.anchor
+            self.sprite.isHidden = false
+            self.onDrawn?()
+            self.onDrawn = nil
         }
     }
 
@@ -62,13 +58,16 @@ final class PieceNode: SKNode {
     }
 
     /// The blade throws it up a little, and light pieces higher.
-    func hop(_ share: Double) {
-        let high = 6 + 16 * (1 - share)
+    func hop(_ share: Double) { sprite.run(Self.hops[Int((4 * min(max(share, 0), 1)).rounded())]) }
+
+    /// Made once: from a crumb to the whole thing.
+    private static let hops: [SKAction] = (0...4).map { step in
+        let high = 6 + 16 * (1 - CGFloat(step) / 4)
         let up = SKAction.group([.moveBy(x: 0, y: high, duration: 0.07), .scale(to: 1.05, duration: 0.07)])
         up.timingMode = .easeOut
         let down = SKAction.group([.moveBy(x: 0, y: -high, duration: 0.09), .scale(to: 1, duration: 0.09)])
         down.timingMode = .easeIn
-        sprite.run(.sequence([up, down]))
+        return .sequence([up, down])
     }
 
     /// Off the board: onto the plate when `isServed`.

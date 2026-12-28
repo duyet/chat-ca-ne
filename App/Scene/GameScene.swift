@@ -94,6 +94,8 @@ final class GameScene: SKScene {
     private let juice: SKSpriteNode
     private let spill: SKSpriteNode
     private let edge: SKSpriteNode
+    /// The ways the board shook so far, by strength.
+    private var shakes: [CGFloat: SKAction] = [:]
     private var laidOut: (size: CGSize, bench: Bench)?
 
     private var lastTime: TimeInterval?
@@ -616,7 +618,6 @@ final class GameScene: SKScene {
             shake(9)
             guard let node = fishNodes[id], let fish = game.fish.first(where: { $0.id == id }) else { break }
             // From here on it is slices on the board.
-            node.removeFromParent()
             syncPieces(isNew: true)
             markWood()
             marks.stain("fish", at: fish.position, scale: fish.kind.halfLength / 100)
@@ -821,9 +822,10 @@ final class GameScene: SKScene {
     /// Brings the pictures in line with the game.
     private func syncToppings(isNew: Bool) {
         let live = Set(game.toppings.map(\.id))
+        var gone: [SKNode] = []
         for (id, node) in toppingNodes where !live.contains(id) {
             toppingNodes[id] = nil
-            node.removeFromParent()
+            gone.append(node)
         }
         for topping in game.toppings where toppingNodes[topping.id] == nil {
             let node = Art.topping(topping.kind)
@@ -839,21 +841,25 @@ final class GameScene: SKScene {
                 node.run(.repeatForever(.sequence([.rotate(toAngle: 0.25, duration: 0.3), .rotate(toAngle: -0.25, duration: 0.3)])))
             }
         }
-        syncPieces(isNew: isNew)
+        syncPieces(isNew: isNew, cut: gone)
     }
 
-    /// `plate`: the slices of fish that are gone went there.
-    private func syncPieces(isNew: Bool, plate: Feast.Plate? = nil) {
+    /// `plate`: the slices of fish that are gone went there. `cut`: what is gone
+    /// from the board, and stays in sight until its parts are drawn.
+    private func syncPieces(isNew: Bool, plate: Feast.Plate? = nil, cut: [SKNode] = []) {
         let left = Set(game.pieces.map(\.id))
-        var cut: [PieceNode] = []
+        var cut = cut
         for (id, node) in pieceNodes where !left.contains(id) {
             pieceNodes[id] = nil
             if let plate { node.leave(isServed: !plate.isSpoiled, calm: calm) } else { cut.append(node) }
         }
         var fresh: [PieceNode] = []
         for piece in game.pieces where pieceNodes[piece.id] == nil {
-            if let id = piece.stuff.fish, wholes[id] == nil { wholes[id] = fishNodes[id]?.whole }
-            let node = PieceNode(piece, whole: piece.stuff.fish.flatMap { wholes[$0] }, isNow: cut.isEmpty)
+            if let id = piece.stuff.fish, wholes[id] == nil, let fish = fishNodes[id] {
+                wholes[id] = fish.whole
+                cut.append(fish)
+            }
+            let node = PieceNode(piece, whole: piece.stuff.fish.flatMap { wholes[$0] })
             // Slices of fish lie on top of the vegetables.
             node.zPosition = (piece.stuff.fish == nil ? 7 : 8.6) + CGFloat(piece.id % 90) * 0.01
             world.addChild(node)
@@ -861,7 +867,6 @@ final class GameScene: SKScene {
             if isNew, !calm { node.hop(piece.share) }
             fresh.append(node)
         }
-        // A piece that was cut stays until all its parts are drawn.
         var missing = fresh.count
         if fresh.isEmpty { cut.forEach { $0.removeFromParent() } }
         guard !cut.isEmpty else { return forget() }
@@ -893,7 +898,10 @@ final class GameScene: SKScene {
         let node = SKNode()
         node.position = CGPoint(x: box.centre.x, y: box.centre.y)
         node.zPosition = 45
-        node.addChild(words)
+        node.isHidden = true
+        let sprite = SKSpriteNode()
+        sprite.size = words.size
+        node.addChild(sprite)
         // The tip points at who speaks.
         let away = fish.position - box.centre
         let tip = Art.sprite("tip", width: 40, height: 36)
@@ -913,7 +921,10 @@ final class GameScene: SKScene {
         #if DEBUG
             if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, game.elapsed > 2 { freezeAt = clock + 0.45 }
         #endif
-        if !calm {
+        Painter.paint(words.draw) { [calm] texture in
+            sprite.texture = texture
+            node.isHidden = false
+            guard !calm else { return }
             node.setScale(0.4)
             node.run(.sequence([.scale(to: 1.1, duration: 0.09), .scale(to: 1, duration: 0.06)]))
         }
@@ -983,6 +994,7 @@ final class GameScene: SKScene {
     /// Fish scales and stars fly out.
     private func splash(at point: CGPoint, count: Int) {
         guard !calm else { return }
+        let turn = Int.random(in: 0..<flights.count)
         for i in 0..<min(count, sparks.count) {
             let spark = sparks[i]
             spark.removeAllActions()
@@ -990,29 +1002,37 @@ final class GameScene: SKScene {
             spark.alpha = 1
             spark.zRotation = 0
             spark.isHidden = false
-            let angle = Double(i) * 2 * .pi / Double(count) + .random(in: -0.2...0.2)
-            let reach = Double.random(in: 110...230)
-            let fly = SKAction.moveBy(x: cos(angle) * reach, y: sin(angle) * reach * 0.75, duration: 0.5)
-            fly.timingMode = .easeOut
-            spark.run(
-                .sequence([
-                    .group([
-                        fly, .rotate(byAngle: .random(in: -5...5), duration: 0.5),
-                        .sequence([.wait(forDuration: 0.25), .fadeOut(withDuration: 0.25)]),
-                    ]), .hide(),
-                ]))
+            spark.run(flights[(i * flights.count / count + turn) % flights.count])
         }
+    }
+
+    /// The ways a spark can fly, all around. Making them takes longer than
+    /// starting them, and a chop needs many at once.
+    private let flights: [SKAction] = (0..<36).map { i in
+        let angle = Double(i) * 2 * .pi / 36 + .random(in: -0.08...0.08)
+        let reach = Double.random(in: 110...230)
+        let fly = SKAction.moveBy(x: cos(angle) * reach, y: sin(angle) * reach * 0.75, duration: 0.5)
+        fly.timingMode = .easeOut
+        return .sequence([
+            .group([
+                fly, .rotate(byAngle: .random(in: -5...5), duration: 0.5),
+                .sequence([.wait(forDuration: 0.25), .fadeOut(withDuration: 0.25)]),
+            ]), .hide(),
+        ])
     }
 
     private func shake(_ size: CGFloat) {
         guard !calm else { return }
         shaker.removeAllActions()
         shaker.position = .zero
-        shaker.run(
-            .sequence([
+        let shake =
+            shakes[size]
+            ?? .sequence([
                 .moveBy(x: 0, y: -size, duration: 0.03), .moveBy(x: size * 0.5, y: size * 1.6, duration: 0.04),
                 .moveBy(x: -size * 0.8, y: -size, duration: 0.04), .move(to: .zero, duration: 0.05),
-            ]))
+            ])
+        shakes[size] = shake
+        shaker.run(shake)
     }
 
     /// The fish that is left celebrates behind the card.

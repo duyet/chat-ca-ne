@@ -72,15 +72,17 @@ enum Art {
 
     /// The part of a topping inside the piece's outline, with a pale face where
     /// a blade went through. Its anchor is the centre of the whole topping.
-    static func piece(_ piece: Piece) -> Drawing {
+    static func piece(_ piece: Piece) -> @Sendable () -> Drawing {
         let kind = piece.stuff.topping ?? .tomato
         let whole = CGSize(width: 2 * (kind.halfWidth + margin), height: 2 * (kind.halfHeight + margin))
         let picture = UIImage(cgImage: picture("top-\(kind.rawValue)"))
-        // Only as big as the piece, because a chop may make many of them.
-        let (xs, ys) = (piece.outline.map(\.x), piece.outline.map(\.y))
-        let box = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
-            .insetBy(dx: -3, dy: -3).integral
-        return Drawing(area: box) { draw(piece, kind, picture, whole: whole, box) }
+        return {
+            // Only as big as the piece, because a chop may make many of them.
+            let (xs, ys) = (piece.outline.map(\.x), piece.outline.map(\.y))
+            let box = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+                .insetBy(dx: -3, dy: -3).integral
+            return Drawing(area: box) { draw(piece, kind, picture, whole: whole, box) }
+        }
     }
 
     nonisolated private static func draw(_ piece: Piece, _ kind: ToppingKind, _ picture: UIImage, whole: CGSize, _ box: CGRect) -> UIImage {
@@ -123,13 +125,18 @@ enum Art {
         return base.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? base
     }
 
-    /// A speech bubble in board units, one or two lines.
-    static func bubble(_ text: String) -> SKSpriteNode {
+    /// The words of a speech bubble.
+    nonisolated private static func speech(_ text: String) -> NSAttributedString {
         let style = NSMutableParagraphStyle()
         style.alignment = .center
         style.lineSpacing = -2
-        let words = NSAttributedString(
+        return NSAttributedString(
             string: text, attributes: [.font: font(34), .foregroundColor: Palette.ink, .paragraphStyle: style])
+    }
+
+    /// A speech bubble in board units, one or two lines, and how big it is.
+    static func bubble(_ text: String) -> (size: CGSize, draw: @Sendable () -> UIImage) {
+        let words = speech(text)
         let limit = CGSize(width: Bubble.mostWidth, height: 200)
         var size = words.boundingRect(with: limit, options: [.usesLineFragmentOrigin], context: nil).size
         if size.height > 50 {
@@ -139,9 +146,12 @@ enum Art {
             if other.height <= size.height { size = other }
         }
         let box = CGSize(width: ceil(size.width) + 44, height: ceil(size.height) + 22)
-        let image = UIGraphicsImageRenderer(
-            size: CGSize(width: box.width + 6, height: box.height + 6), format: .init(for: .init(displayScale: scale))
-        ).image { _ in
+        let whole = CGSize(width: box.width + 6, height: box.height + 6)
+        return (whole, { [size] in draw(text, size, box, whole) })
+    }
+
+    nonisolated private static func draw(_ text: String, _ size: CGSize, _ box: CGSize, _ whole: CGSize) -> UIImage {
+        UIGraphicsImageRenderer(size: whole, format: .init(for: .init(displayScale: scale))).image { _ in
             let shape = UIBezierPath(
                 roundedRect: CGRect(origin: CGPoint(x: 3, y: 3), size: box), cornerRadius: min(box.height / 2, 32))
             UIColor.white.setFill()
@@ -149,11 +159,10 @@ enum Art {
             Palette.ink.setStroke()
             shape.lineWidth = 4
             shape.stroke()
-            words.draw(
+            speech(text).draw(
                 with: CGRect(x: 3 + (box.width - size.width) / 2, y: 3 + (box.height - size.height) / 2, width: size.width + 1, height: size.height),
                 options: [.usesLineFragmentOrigin], context: nil)
         }
-        return SKSpriteNode(texture: SKTexture(image: image), size: CGSize(width: box.width + 6, height: box.height + 6))
     }
 
     /// Short words with a dark edge, such as points.

@@ -12,6 +12,17 @@ struct Drawing: Sendable {
 /// Draws pictures away from the main thread, so that a chop never holds up a
 /// frame. A picture is there a frame or two later.
 enum Painter {
+    /// The same when it still has to be worked out what to draw.
+    static func paint(
+        _ plan: @escaping @Sendable () -> Drawing, _ done: @escaping @MainActor @Sendable (SKTexture, Drawing) -> Void
+    ) {
+        Task.detached(priority: .userInitiated) {
+            let drawing = plan()
+            let image = drawing.draw()
+            await MainActor.run { done(SKTexture(image: image), drawing) }
+        }
+    }
+
     static func paint(_ draw: @escaping @Sendable () -> UIImage, _ done: @escaping @MainActor @Sendable (SKTexture) -> Void) {
         Task.detached(priority: .userInitiated) {
             let image = draw()
