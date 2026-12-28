@@ -8,7 +8,7 @@ public struct Box: Equatable, Sendable {
         self.half = half
     }
 
-    func touches(_ other: Box) -> Bool {
+    public func touches(_ other: Box) -> Bool {
         abs(centre.x - other.centre.x) < half.x + other.half.x && abs(centre.y - other.centre.y) < half.y + other.half.y
     }
 }
@@ -34,7 +34,8 @@ public enum Bubble {
             switch fish.phase {
             case .cut:
                 // The halves lie a little apart.
-                if isDone || fish.id == speaker || game.feasts.contains(where: { $0.fish == fish.id }) { boxes.append(Box(fish.position, half: half + Vec(40, 0))) }
+                if isDone || fish.id == speaker { boxes.append(Box(fish.position, half: half + Vec(40, 0))) }
+                if game.feasts.contains(where: { $0.fish == fish.id }) { boxes.append(feast(over: fish)) }
             case .entering(let from, _):
                 // Where it is going, not where it comes from.
                 boxes.append(Box(Vec(from.x < 0 ? 210 : 790, from.y), half: half))
@@ -47,15 +48,22 @@ public enum Bubble {
         return boxes
     }
 
+    /// The slices, and over them the bar and how many there are.
+    static func feast(over fish: Fish) -> Box {
+        let (low, high) = (-1.3 * fish.kind.halfHeight, fish.kind.halfHeight + 116)
+        return Box(fish.position + Vec(0, (low + high) / 2), half: Vec(fish.kind.halfLength + 48, (high - low) / 2))
+    }
+
     public static func isClear(_ box: Box, in game: Game, hint: Bool = false, wish: Bool = false) -> Bool {
         !covered(in: game, hint: hint, wish: wish).contains { $0.touches(box) }
     }
 
     /// The nearest free place to the fish that talks, for a bubble of this size.
-    public static func place(size: Vec, for id: Int, in game: Game, hint: Bool, wish: Bool = false) -> Box? {
+    /// `words` are points and calls that show at the moment.
+    public static func place(size: Vec, for id: Int, in game: Game, hint: Bool, wish: Bool = false, words: [Box] = []) -> Box? {
         guard let speaker = game.fish.first(where: { $0.id == id }) else { return nil }
         let half = size * 0.5
-        let taken = covered(in: game, hint: hint, wish: wish, speaker: id)
+        let taken = covered(in: game, hint: hint, wish: wish, speaker: id) + words
         var best: (box: Box, far: Double)?
         // A bubble may stick out over the edge of the board a little.
         for column in 0...16 {

@@ -43,6 +43,25 @@ import Testing
         #expect(!box.touches(Box(fish.position, half: Vec(fish.kind.halfLength, fish.kind.halfHeight))))
     }
 
+    /// The bar and the number of slices are over the fish that is sliced.
+    @Test func aBubbleLeavesTheBarOfAFeastInView() throws {
+        var game = Game(level: Level.all[2], seed: 4)
+        var player = AutoPlayer(seed: 4, skill: .expert)
+        while game.feasts.isEmpty, game.elapsed < 60 {
+            player.act(on: &game)
+            _ = game.step(tick)
+        }
+        let feast = try #require(game.feasts.first)
+        let fish = try #require(game.fish.first { $0.id == feast.fish })
+        let bar = Box(fish.position + Vec(0, fish.kind.halfHeight + 65), half: Vec(110, 45))
+        #expect(!Bubble.isClear(bar, in: game))
+        let box = try #require(Bubble.place(size: Vec(400, 60), for: fish.id, in: game, hint: false))
+        #expect(!box.touches(bar))
+        // Words that already show keep their place too.
+        let other = try #require(Bubble.place(size: Vec(400, 60), for: fish.id, in: game, hint: false, words: [box]))
+        #expect(!other.touches(box))
+    }
+
     @Test func aFishInTheWayIsNoticed() {
         let game = board("l2", at: Vec(300, 230))
         #expect(!Bubble.isClear(Box(Vec(300, 250), half: Vec(100, 40)), in: game))

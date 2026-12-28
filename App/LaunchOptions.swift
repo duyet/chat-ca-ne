@@ -52,11 +52,21 @@ struct LaunchOptions {
         switch (freeze, event) {
         // Not while the first hint still covers the board.
         case ("dodge", .dodged): game.elapsed > 2.5
-        case ("foods", .toppingCame): game.elapsed > 2.5 && game.toppings.count >= 3
+        case ("foods", .toppingCame): game.elapsed > 3 && game.toppings.count >= 3 && game.chops <= 12 && game.feasts.isEmpty
+        case ("slices", .pieceGone(let piece, let parts)): parts.count > 1 && isNeat(piece, in: game)
+        case ("taunt", .teased(let id, _, _, _)):
+            game.elapsed > 3 && game.feasts.isEmpty && !game.isOver && game.fish.contains { $0.id == id && !$0.isCut }
         case ("parry", .parried), ("beaten", .trickBeaten): true
-        case ("parry", _), ("beaten", _), ("dodge", _), ("foods", _): false
+        case ("parry", _), ("beaten", _), ("dodge", _), ("foods", _), ("slices", _), ("taunt", _): false
         default: true
         }
+    }
+
+    /// Five slices or more of a fish that lies straight in the middle.
+    private func isNeat(_ piece: Piece, in game: Game) -> Bool {
+        guard game.elapsed > 3, let fish = game.fish.first(where: { $0.id == piece.stuff.fish }) else { return false }
+        return game.pieces.count { $0.stuff.fish == fish.id } >= 5 && abs(fish.angle) < 0.3
+            && abs(fish.position.x - Board.width / 2) < 200 && abs(fish.position.y - 200) < 70
     }
 
     static let current: LaunchOptions = {
