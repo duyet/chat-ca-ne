@@ -18,6 +18,10 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 
+# The first Xcode whose UI tests can fold an iPhone Duo.
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
 permissions:
   contents: read
 

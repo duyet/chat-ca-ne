@@ -15,7 +15,7 @@ final class GameUITests: XCTestCase {
     /// How far a folding phone is open. Other devices have no hinge.
     private let flat = CGFloat.pi
     private func open(_ angle: CGFloat) {
-        if #available(iOS 27.1, *), let hinge = XCUIDevice.shared.hinge { hinge.angle = angle }
+        if #available(iOS 27.2, *), let hinge = XCUIDevice.shared.hinge { hinge.angle = angle }
     }
 
     private func launch(_ arguments: String...) {
@@ -594,7 +594,7 @@ final class GameUITests: XCTestCase {
 
     /// iPhone Duo: closed, open and partly folded in the middle of a level.
     func testFoldingDuringALevel() throws {
-        guard #available(iOS 27.1, *), XCUIDevice.shared.hinge != nil else { throw XCTSkip("no hinge") }
+        guard #available(iOS 27.2, *), XCUIDevice.shared.hinge != nil else { throw XCTSkip("no hinge") }
         launch("-demoLevel", "1")
         startAndMiss()
         open(0)
