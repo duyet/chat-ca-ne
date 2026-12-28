@@ -51,6 +51,15 @@ struct PauseCard: View {
             VStack(spacing: 14) {
                 Text(tr("pause.title")).rounded(.largeTitle, .black).accessibilityAddTraits(.isHeader)
                 Text(session.hint).rounded(.headline).multilineTextAlignment(.center)
+                if session.play.practice == nil {
+                    Label {
+                        Text(tr("order.title") + ": " + session.level.order.text)
+                    } icon: {
+                        OrderIcon(order: session.level.order).frame(width: 26, height: 26)
+                    }
+                    .rounded(.subheadline, .heavy).multilineTextAlignment(.center)
+                }
+                if session.level.id <= 6 { Text(tr("feast.hint")).rounded(.footnote).multilineTextAlignment(.center) }
                 Sides {
                     Button(tr("button.resume")) { session.resume() }
                         .buttonStyle(ChunkyButton()).accessibilityIdentifier("resume")
@@ -137,7 +146,7 @@ struct WonCard: View {
 
     private var right: some View {
         VStack(spacing: 8) {
-            StarRow(level: session.level, record: record)
+            StarRow(level: session.level, record: record, isServed: session.order.isMet)
             HStack(spacing: 8) {
                 Chip(icon: "star.fill", text: tr("points.count", record.score))
                 Chip(icon: "clock.fill", text: tr("seconds", record.time.tenths))
@@ -215,12 +224,13 @@ private struct StarRow: View {
     @Environment(\.accessibilityReduceMotion) private var calm
     let level: Level
     let record: Record
+    let isServed: Bool
     @State private var isShown = false
 
     var body: some View {
-        let earned = level.stars(for: record)
-        let goals = [tr("goal.win"), tr("goal.misses", level.missGoal), tr("goal.score", level.scoreGoal)]
-        HStack(spacing: 18) {
+        let earned = level.stars(score: record.score, isServed: isServed)
+        let goals = [tr("goal.win"), level.order.text, tr("goal.score", level.scoreGoal)]
+        HStack(alignment: .top, spacing: 12) {
             ForEach(0..<3, id: \.self) { i in
                 VStack(spacing: 2) {
                     StarImage(isOn: earned[i])
@@ -228,7 +238,8 @@ private struct StarRow: View {
                         .scaleEffect(isShown ? 1 : 0.1)
                         .rotationEffect(.degrees(isShown ? 0 : -120))
                         .animation(calm ? nil : .spring(duration: 0.4, bounce: 0.5).delay(0.2 + Double(i) * 0.16), value: isShown)
-                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(1).minimumScaleFactor(0.7).opacity(earned[i] ? 1 : 0.6)
+                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(2, reservesSpace: true).multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7).frame(maxWidth: 128).opacity(earned[i] ? 1 : 0.6)
                 }
             }
         }

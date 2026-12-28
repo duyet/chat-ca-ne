@@ -4,11 +4,12 @@ import SwiftUI
 /// The fish book: who was caught, what was cooked, and what is still a secret.
 struct BookView: View {
     enum Section: String, CaseIterable {
-        case fish, dishes, secrets
+        case fish, foods, dishes, secrets
 
         var icon: String {
             switch self {
             case .fish: "fish.fill"
+            case .foods: "carrot.fill"
             case .dishes: "fork.knife"
             case .secrets: "questionmark"
             }
@@ -36,6 +37,7 @@ struct BookView: View {
                     }
                     .frame(maxWidth: room.isNarrow ? .infinity : 104)
                     page
+                case .foods: FoodPage()
                 case .dishes: DishAlbum()
                 case .secrets: SecretsPage()
                 }

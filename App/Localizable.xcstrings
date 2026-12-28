@@ -456,6 +456,136 @@
     }
    }
   },
+  "book.food.unknown": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not seen yet"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aún sin ver"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas encore vu"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Belum terlihat"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まだ見てない"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아직 못 봄"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não visto"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ยังไม่เคยเจอ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chưa gặp"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "还没见过"
+     }
+    }
+   }
+  },
+  "book.foods": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Food on the board"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comida en la tabla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nourriture sur la planche"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Makanan di talenan"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まな板の食材"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "도마 위 먹거리"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comida na tábua"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ของกินบนเขียง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đồ ăn trên thớt"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "砧板上的食材"
+     }
+    }
+   }
+  },
   "book.levels": {
    "extractionState": "manual",
    "localizations": {
@@ -842,6 +972,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "鱼图鉴"
+     }
+    }
+   }
+  },
+  "book.tricks": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Odd tricks"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trucos raros"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Drôles de tours"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jurus aneh"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ふしぎな技"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "별난 기술"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Truques estranhos"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ลูกเล่นแปลกๆ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiêu lạ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "怪招"
      }
     }
    }
@@ -1557,6 +1752,266 @@
      "stringUnit": {
       "state": "translated",
       "value": "分享"
+     }
+    }
+   }
+  },
+  "call.given": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One more chop!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Un corte más!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un coup de plus !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Satu tebasan lagi!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もう一撃！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 번 더!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mais um corte!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ได้สับเพิ่มอีกที!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thêm một nhát!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "多一刀！"
+     }
+    }
+   }
+  },
+  "call.hard": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hard! Once more!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Duro! ¡Otra vez!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dur ! Encore !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keras! Sekali lagi!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "硬い！もう一回！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단단해! 한 번 더!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duro! Mais uma!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "แข็ง! อีกที!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cứng! Thêm nhát nữa!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "硬！再来一刀！"
+     }
+    }
+   }
+  },
+  "call.mashed": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Squashed!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Aplastado!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Écrasé !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hancur!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ぐちゃっ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "으깨졌다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Amassado!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เละ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nát bét!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "压烂了！"
+     }
+    }
+   }
+  },
+  "call.tangled": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tangled!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Enredado!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emmêlé !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terlilit!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "絡まった！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "엉켰다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enroscou!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "พันกัน!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vướng bún rồi!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "缠住了！"
      }
     }
    }
@@ -2454,6 +2909,71 @@
     }
    }
   },
+  "dish.chep-crisp": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carp and lotus root salad"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ensalada de carpa y raíz de loto"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salade de carpe à la racine de lotus"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salad ikan mas akar teratai"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コイとれんこんのサラダ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "잉어 연근 샐러드"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salada de carpa e raiz de lótus"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ยำปลาไนรากบัว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gỏi cá chép củ sen"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鲤鱼藕片沙拉"
+     }
+    }
+   }
+  },
   "dish.chep-fresh": {
    "extractionState": "manual",
    "localizations": {
@@ -2580,6 +3100,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "高良姜焖鲤鱼"
+     }
+    }
+   }
+  },
+  "dish.chep-noodle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carp noodles with dill"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fideos de carpa con eneldo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouilles de carpe à l’aneth"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mi ikan mas dill"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コイとディルの米麺"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "잉어 딜 국수"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Macarrão de carpa com endro"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ก๋วยเตี๋ยวปลาไนผักชีลาว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bún cá chép thì là"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "莳萝鲤鱼米线"
      }
     }
    }
@@ -2909,6 +3494,71 @@
     }
    }
   },
+  "dish.ho-noodle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giant carp noodle feast"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gran festín de fideos de barbo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grand festin de nouilles au barbeau"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pesta mi tambra"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大親分の米麺づくし"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "왕누치 국수 잔치"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Banquete de macarrão de barbo gigante"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ก๋วยเตี๋ยวตะเพียนยักษ์จัดเต็ม"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bún cá hô ba tầng"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大鲃米线盛宴"
+     }
+    }
+   }
+  },
   "dish.ho-plain": {
    "extractionState": "manual",
    "localizations": {
@@ -3100,6 +3750,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "酸汤大鲃火锅"
+     }
+    }
+   }
+  },
+  "dish.loc-crisp": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Snakehead rice paper rolls"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rollitos de papel de arroz con cabeza de serpiente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rouleaux de riz à la tête-de-serpent"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gulung kertas beras gabus"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雷魚のライスペーパー巻き"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가물치 라이스페이퍼 롤"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rolinhos de papel de arroz com cabeça-de-cobra"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาช่อนห่อแผ่นเปเปอร์ไรซ์"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá lóc cuốn bánh tráng dưa leo"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "黑鱼米纸卷"
      }
     }
    }
@@ -3425,6 +4140,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "酸汤黑鱼"
+     }
+    }
+   }
+  },
+  "dish.ro-crisp": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fried perch rolls with cucumber"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rollitos de perca frita con pepino"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rouleaux de perche frite au concombre"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gulung betok goreng timun"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キノボリウオときゅうりの揚げ巻き"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아나바스 오이 튀김말이"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rolinhos de perca frita com pepino"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาหมอทอดม้วนแตงกวา"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá rô chiên cuốn dưa leo"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "炸攀鲈黄瓜卷"
      }
     }
    }
@@ -3884,6 +4664,71 @@
     }
    }
   },
+  "dish.tre-noodle": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Catfish noodle soup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sopa de fideos con bagre"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Soupe de nouilles au silure"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sup mi lele"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ナマズの米麺スープ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "메기 쌀국수"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sopa de macarrão com bagre"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ก๋วยเตี๋ยวปลาดุก"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bún cá trê"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鲶鱼米线汤"
+     }
+    }
+   }
+  },
   "dish.tre-plain": {
    "extractionState": "manual",
    "localizations": {
@@ -4075,6 +4920,379 @@
      "stringUnit": {
       "state": "translated",
       "value": "酸汤鲶鱼"
+     }
+    }
+   }
+  },
+  "feast.go": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keep slicing!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Sigue cortando!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Continue à trancher !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terus iris!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "どんどん切って！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "계속 썰어요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Continue cortando!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "สับต่อเลย!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cắt tiếp đi!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "接着切！"
+     }
+    }
+   }
+  },
+  "feast.hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Many even slices pay a bonus. Hit bare wood and the plate is spoiled!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Muchas rodajas parejas dan bonus. ¡Si tocas madera vacía, el plato se estropea!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beaucoup de tranches égales donnent un bonus. Du bois nu et l’assiette est gâchée !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Banyak irisan rata dapat bonus. Kena kayu kosong, piringnya rusak!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "そろった切り身が多いとボーナス。むき出しの木を切ったらお皿が台無し！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고른 조각이 많으면 보너스. 빈 나무를 치면 접시가 망가져요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Muitas fatias iguais dão bônus. Acertar madeira nua estraga o prato!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ชิ้นเท่ากันเยอะได้โบนัส สับโดนไม้เปล่า จานเสียเลย!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cắt nhiều khúc đều nhau lấy thưởng. Chặt trúng thớt trống là hỏng dĩa!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "切得均匀的片越多，奖励越多。砍到空木头，这盘就毁了！"
+     }
+    }
+   }
+  },
+  "feast.neat": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perfectly even!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Perfectamente parejo!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parfaitement égal !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rata sempurna!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ぴったりそろった！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완벽하게 고르게!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perfeitamente igual!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เท่ากันเป๊ะ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đều tăm tắp!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "切得整整齐齐！"
+     }
+    }
+   }
+  },
+  "feast.slices": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d slice"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d slices"
+        }
+       }
+      }
+     }
+    },
+    "es": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d trozo"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d trozos"
+        }
+       }
+      }
+     }
+    },
+    "fr": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d tranche"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d tranches"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d potong"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d切れ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d조각"
+     }
+    },
+    "pt-BR": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d fatia"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d fatias"
+        }
+       }
+      }
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d ชิ้น"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d khúc"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d 片"
+     }
+    }
+   }
+  },
+  "feast.spoiled": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plate spoiled!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Plato estropeado!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assiette gâchée !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piring rusak!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お皿が台無し！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "접시 망했다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prato estragado!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "จานเสียแล้ว!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hỏng dĩa rồi!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这盘毁了！"
      }
     }
    }
@@ -5509,115 +6727,67 @@
     }
    }
   },
-  "goal.misses": {
+  "food.new": {
    "extractionState": "manual",
    "localizations": {
     "en": {
-     "variations": {
-      "plural": {
-       "one": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d miss"
-        }
-       },
-       "other": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d misses"
-        }
-       }
-      }
+     "stringUnit": {
+      "state": "translated",
+      "value": "New: %@"
      }
     },
     "es": {
-     "variations": {
-      "plural": {
-       "one": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d fallo"
-        }
-       },
-       "other": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d fallos"
-        }
-       }
-      }
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nuevo: %@"
      }
     },
     "fr": {
-     "variations": {
-      "plural": {
-       "one": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d raté"
-        }
-       },
-       "other": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d ratés"
-        }
-       }
-      }
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouveau : %@"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "≤ %d meleset"
+      "value": "Baru: %@"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "ミス%d回まで"
+      "value": "新発見：%@"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "헛칼 %d번 이하"
+      "value": "새 먹거리: %@"
      }
     },
     "pt-BR": {
-     "variations": {
-      "plural": {
-       "one": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d erro"
-        }
-       },
-       "other": {
-        "stringUnit": {
-         "state": "translated",
-         "value": "≤ %d erros"
-        }
-       }
-      }
+     "stringUnit": {
+      "state": "translated",
+      "value": "Novo: %@"
      }
     },
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "พลาด ≤ %d"
+      "value": "ใหม่: %@"
      }
     },
     "vi": {
      "stringUnit": {
       "state": "translated",
-      "value": "≤ %d hụt"
+      "value": "Mới: %@"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "失手 ≤ %d"
+      "value": "新食材：%@"
      }
     }
    }
@@ -10671,6 +11841,896 @@
      "stringUnit": {
       "state": "translated",
       "value": "偏了 %d 毫米"
+     }
+    }
+   }
+  },
+  "order.avoid": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Do not touch: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No toques: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne touche pas : %@"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jangan sentuh: %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "さわらない：%@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "건드리지 마요: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não toque em: %@"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ห้ามแตะ: %@"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng đụng tới %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "别碰：%@"
+     }
+    }
+   }
+  },
+  "order.broken": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not what they wanted!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡No era lo que quería!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas ce qu’il voulait !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bukan itu maunya!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ご注文と違う！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "손님이 고개를 저어요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não era isso que ele queria!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ไม่ใช่ที่ลูกค้าอยากได้!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khách lắc đầu!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "不是客人要的！"
+     }
+    }
+   }
+  },
+  "order.chops": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "No more than %d chop"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "No more than %d chops"
+        }
+       }
+      }
+     }
+    },
+    "es": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "No más de %d corte"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "No más de %d cortes"
+        }
+       }
+      }
+     }
+    },
+    "fr": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Pas plus de %d coup"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Pas plus de %d coups"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tak lebih dari %d tebasan"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d回以内で切る"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "칼질 %d번 이내"
+     }
+    },
+    "pt-BR": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Não mais que %d corte"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Não mais que %d cortes"
+        }
+       }
+      }
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "สับไม่เกิน %d ที"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Không quá %d nhát"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最多砍 %d 刀"
+     }
+    }
+   }
+  },
+  "order.cut": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chop %@ × %d"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Corta %@ × %d"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tranche %@ × %d"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tebas %@ × %d"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@を切る × %d"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 썰기 × %d"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Corte %@ × %d"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "สับ %@ × %d"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt %@ × %d"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "砍 %@ × %d"
+     }
+    }
+   }
+  },
+  "order.met": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The customer is happy!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Cliente contento!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Client content !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pelanggan senang!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お客さん大満足！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "손님이 흡족해해요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cliente feliz!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ลูกค้าพอใจ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khách ưng bụng!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "客人满意！"
+     }
+    }
+   }
+  },
+  "order.misses": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "At most %d miss"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "At most %d misses"
+        }
+       }
+      }
+     }
+    },
+    "es": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Máximo %d fallo"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Máximo %d fallos"
+        }
+       }
+      }
+     }
+    },
+    "fr": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Au plus %d raté"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Au plus %d ratés"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paling banyak %d meleset"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ミスは%d回まで"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "헛칼 최대 %d번"
+     }
+    },
+    "pt-BR": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "No máximo %d erro"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "No máximo %d erros"
+        }
+       }
+      }
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "พลาดได้ไม่เกิน %d ครั้ง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hụt tối đa %d nhát"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最多失手 %d 次"
+     }
+    }
+   }
+  },
+  "order.neat": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d plate of even slices"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d plates of even slices"
+        }
+       }
+      }
+     }
+    },
+    "es": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d plato de rodajas parejas"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d platos de rodajas parejas"
+        }
+       }
+      }
+     }
+    },
+    "fr": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d assiette de tranches égales"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d assiettes de tranches égales"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d piring irisan rata"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "切り口そろいの皿を%d枚"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고른 조각 접시 %d개"
+     }
+    },
+    "pt-BR": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d prato de fatias iguais"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%d pratos de fatias iguais"
+        }
+       }
+      }
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "จานชิ้นเท่ากัน %d จาน"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d dĩa cá cắt đều"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d 盘均匀的片"
+     }
+    }
+   }
+  },
+  "order.slices": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "One fish in %d slice"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "One fish in %d slices"
+        }
+       }
+      }
+     }
+    },
+    "es": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Un pez en %d trozo"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Un pez en %d trozos"
+        }
+       }
+      }
+     }
+    },
+    "fr": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Un poisson en %d tranche"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Un poisson en %d tranches"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Satu ikan jadi %d potong"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1匹を%d切れに"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 마리를 %d조각으로"
+     }
+    },
+    "pt-BR": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Um peixe em %d fatia"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Um peixe em %d fatias"
+        }
+       }
+      }
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาหนึ่งตัว %d ชิ้น"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Một con cắt %d khúc"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一条鱼切 %d 段"
+     }
+    }
+   }
+  },
+  "order.time": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Done in %d second"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Done in %d seconds"
+        }
+       }
+      }
+     }
+    },
+    "es": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Listo en %d segundo"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Listo en %d segundos"
+        }
+       }
+      }
+     }
+    },
+    "fr": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Fini en %d seconde"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Fini en %d secondes"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Selesai dalam %d detik"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d秒で完成"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d초 안에 끝내기"
+     }
+    },
+    "pt-BR": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Pronto em %d segundo"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Pronto em %d segundos"
+        }
+       }
+      }
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เสร็จใน %d วินาที"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xong trong %d giây"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%d 秒内完成"
+     }
+    }
+   }
+  },
+  "order.title": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The customer wants"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El cliente quiere"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le client veut"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pelanggan minta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お客さんの注文"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "손님이 원해요"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O cliente quer"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ลูกค้าต้องการ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khách dặn"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "客人要的是"
      }
     }
    }
@@ -19187,6 +21247,136 @@
     }
    }
   },
+  "taunt.any.disarmed.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hey, I just bought that knife!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Oye, ese cuchillo era nuevo!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hé, je viens d’acheter ce couteau !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hei, pisau itu baru kubeli!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ねえ、その包丁、新品だったのに！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "야, 그 칼 방금 산 건데!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ei, acabei de comprar essa faca!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เฮ้ย มีดนั้นเพิ่งซื้อมานะ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ê, dao đó tui mới mua!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "喂，这刀我刚买的！"
+     }
+    }
+   }
+  },
+  "taunt.any.disarmed.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wait, I still have a fork!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Espera, aún me queda un tenedor!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attends, il me reste une fourchette !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tunggu, aku masih punya garpu!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待って、まだフォークがある！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "잠깐, 나한테 포크도 있어!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Calma, ainda tenho um garfo!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เดี๋ยว ฉันยังมีส้อม!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Khoan, tui còn cái nĩa mà!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "等等，我还有叉子！"
+     }
+    }
+   }
+  },
   "taunt.any.feint.0": {
    "extractionState": "manual",
    "localizations": {
@@ -20613,6 +22803,266 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的刀怕水吗？"
+     }
+    }
+   }
+  },
+  "taunt.any.parried.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang! What a lovely sound!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Clang! ¡Qué sonido tan lindo!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang ! Quel joli son !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trang! Bunyinya enak!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キン！いい音！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "챙! 소리 참 곱다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang! Que som bonito!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เคร้ง! เสียงเพราะจัง!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keng! Nghe êm tai ghê!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当！声音真好听！"
+     }
+    }
+   }
+  },
+  "taunt.any.parried.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Small knife, big skills!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Cuchillo chico, gran talento!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Petit couteau, grand talent !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pisau kecil, jurus besar!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "小さい包丁、大きな腕前！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "작은 칼, 큰 솜씨!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faca pequena, talento grande!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มีดเล็ก ฝีมือใหญ่!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao tui nhỏ mà có võ!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "刀小，本事大！"
+     }
+    }
+   }
+  },
+  "taunt.any.parry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You are not the only one with a knife!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡No eres el único con cuchillo!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu n’es pas le seul à avoir un couteau !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bukan cuma kamu yang punya pisau!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "包丁を持ってるのは君だけじゃないよ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "칼 든 건 너만이 아니야!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você não é o único com faca!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ไม่ใช่แค่เธอที่มีมีดนะ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đâu phải mình bạn có dao!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有刀的可不只你！"
+     }
+    }
+   }
+  },
+  "taunt.any.parry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Look what I brought!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Mira lo que traje!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regarde ce que j’ai apporté !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lihat apa yang kubawa!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "いいもの持ってきたよ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내가 뭘 가져왔게!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Olha o que eu trouxe!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ดูของที่ฉันเอามาสิ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coi hàng nóng của tui nè!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "看我带了什么！"
      }
     }
    }
@@ -22437,6 +24887,136 @@
     }
    }
   },
+  "taunt.bold.disarmed.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cheap knife! I want my money back!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Cuchillo barato! ¡Quiero mi dinero!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Couteau bas de gamme ! Je veux mon argent !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pisau murahan! Aku mau uangku balik!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "安物の包丁め！返金してくれ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "싸구려 칼! 환불해 줘!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faca barata! Quero meu dinheiro de volta!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มีดเกรดต่ำ! คืนเงินฉันมา!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao dỏm! Tui đòi trả hàng!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "便宜刀！我要退款！"
+     }
+    }
+   }
+  },
+  "taunt.bold.disarmed.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pure luck! Give me my knife!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Suerte! ¡Dame mi cuchillo!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chance ! Rends-moi mon couteau !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuma hoki! Kembalikan pisauku!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ただのまぐれだ！包丁返せ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "순전히 운이야! 내 칼 내놔!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pura sorte! Devolva minha faca!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "โชคล้วนๆ! คืนมีดมา!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ăn may thôi! Trả dao đây!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "纯属运气！还我刀！"
+     }
+    }
+   }
+  },
   "taunt.bold.feint.0": {
    "extractionState": "manual",
    "localizations": {
@@ -23408,6 +25988,266 @@
      "stringUnit": {
       "state": "translated",
       "value": "差得不多，也不少。"
+     }
+    }
+   }
+  },
+  "taunt.bold.parried.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang! Go home and sharpen it!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Clang! ¡Vete a afilarlo a casa!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang ! Rentre l’aiguiser !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trang! Pulang sana, asah dulu!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キン！帰って研ぎ直しな！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "챙! 집에 가서 칼이나 갈아!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang! Vá afiar a sua em casa!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เคร้ง! กลับไปลับมีดมาก่อน!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keng! Về nhà mài dao đi!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当！回家磨刀去！"
+     }
+    }
+   }
+  },
+  "taunt.bold.parried.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I did that with one fin!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Eso lo hice con una aleta!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "J’ai fait ça avec une seule nageoire !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Itu kulakukan pakai satu sirip!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ヒレ一本で受けてやったよ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지느러미 하나로 막았다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fiz isso com uma nadadeira só!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ฉันใช้ครีบเดียวเองนะ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đỡ bằng một vây thôi đó!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我一只鳍就挡住了！"
+     }
+    }
+   }
+  },
+  "taunt.bold.parry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mine is sharper than yours!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡El mío corta más que el tuyo!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le mien est plus tranchant que le tien !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Punyaku lebih tajam dari punyamu!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "僕の方が君のより切れるよ！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 칼이 네 칼보다 잘 든다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A minha é mais afiada que a sua!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มีดฉันคมกว่าของเธออีก!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dao tui bén hơn dao bạn!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我的刀比你的锋利！"
+     }
+    }
+   }
+  },
+  "taunt.bold.parry.1": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A knife fight? With pleasure!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Pelea de cuchillos? ¡Con gusto!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un duel au couteau ? Avec plaisir !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adu pisau? Dengan senang hati!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "包丁勝負？喜んで！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "칼싸움? 얼마든지!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duelo de facas? Com prazer!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ดวลมีดเหรอ? ยินดี!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Muốn đấu dao hả? Chiều luôn!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "比刀？奉陪！"
      }
     }
    }
@@ -33557,6 +36397,71 @@
     }
    }
   },
+  "taunt.soft.disarmed.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Well played, you win!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Bien jugado, ganas tú!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bien joué, tu gagnes !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mainmu bagus, kamu menang!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お見事、君の勝ち！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "잘했어요, 당신이 이겼어요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Boa jogada, você ganhou!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เก่งมากเลย เธอชนะ!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạn giỏi quá, tui thua!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你真厉害，你赢了！"
+     }
+    }
+   }
+  },
   "taunt.soft.feint.0": {
    "extractionState": "manual",
    "localizations": {
@@ -34333,6 +37238,136 @@
      "stringUnit": {
       "state": "translated",
       "value": "好近呀！"
+     }
+    }
+   }
+  },
+  "taunt.soft.parried.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Blocked! That was fun!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Parado! ¡Qué divertido!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paré ! C’était amusant !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tertangkis! Seru banget!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け止めた！楽しいね！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "막았다! 재밌어요!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Defendi! Que divertido!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปัดได้แล้ว สนุกจัง!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đỡ được rồi, hay ghê!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "挡住啦，好好玩！"
+     }
+    }
+   }
+  },
+  "taunt.soft.parry.0": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "May I block this one?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Puedo parar este?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Je peux parer celui-là ?"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Boleh aku tangkis yang ini?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "これ、受けてもいい？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이거 막아도 될까요?"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Posso defender esta?"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ขอปัดอันนี้ได้ไหมจ๊ะ?"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xin phép cho tui đỡ!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我可以挡一下这刀吗？"
      }
     }
    }
@@ -38569,6 +41604,3711 @@
      "stringUnit": {
       "state": "translated",
       "value": "长划"
+     }
+    }
+   }
+  },
+  "topping.bowl.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stops the blade and the fish. A heavy chop breaks it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frena cuchillo y peces. Un corte fuerte lo rompe."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrête la lame et les poissons. Un coup lourd le casse."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menahan pisau dan ikan. Tebasan berat memecahkannya."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "刃も魚も止める。強打なら割れる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "칼도 물고기도 막아요. 묵직한 칼질이면 깨져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para a faca e os peixes. Um corte forte a quebra."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กั้นมีดและปลา สับหนักถึงจะแตก"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặn dao và chặn cá. Chặt mạnh mới bể."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "挡住刀和鱼。重砍才能砸碎。"
+     }
+    }
+   }
+  },
+  "topping.bowl.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bowl"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuenco"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bol"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mangkuk"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お椀"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "그릇"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tigela"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ชาม"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tô"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "碗"
+     }
+    }
+   }
+  },
+  "topping.carrot.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hard. Two plain chops or one heavy chop."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dura. Dos cortes normales o uno fuerte."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dure. Deux coups simples ou un coup lourd."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keras. Dua tebasan biasa atau satu berat."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "硬い。普通に2回か、強打で1回。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단단해요. 보통 두 번 아니면 묵직한 한 번."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dura. Dois cortes simples ou um forte."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "แข็ง สับธรรมดา 2 ที หรือสับหนัก 1 ที"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cứng. Hai nhát thường hay một nhát mạnh."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "硬。普通砍两刀，或重砍一刀。"
+     }
+    }
+   }
+  },
+  "topping.carrot.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carrot"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zanahoria"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carotte"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wortel"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "にんじん"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "당근"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cenoura"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "แครอท"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cà rốt"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "胡萝卜"
+     }
+    }
+   }
+  },
+  "topping.chilli.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The fish go wild and points double."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los peces se alocan y los puntos se doblan."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les poissons s’affolent et les points doublent."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ikan makin liar, poin jadi dua kali."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "魚が大暴れ、ポイントは2倍。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "물고기가 날뛰고 점수는 두 배."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os peixes se agitam e os pontos dobram."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาคึกสุดๆ แต้มคูณสอง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá quậy tưng bừng, điểm nhân đôi."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鱼狂奔起来，得分翻倍。"
+     }
+    }
+   }
+  },
+  "topping.chilli.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chilli"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chile"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piment"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cabai"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "唐辛子"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고추"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pimenta"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "พริก"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ớt"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "辣椒"
+     }
+    }
+   }
+  },
+  "topping.chopsticks.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "They stop the blade like a bowl, only longer."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frenan el cuchillo como el cuenco, pero más rato."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrêtent la lame comme un bol, en plus long."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menahan pisau seperti mangkuk, tapi lebih lama."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お椀みたいに刃を止める。もっと長く。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "그릇처럼 칼을 막는데 더 오래가요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Param a faca como a tigela, só que por mais tempo."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กั้นมีดเหมือนชาม แต่นานกว่า"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặn dao như cái tô, mà dài hơn."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "像碗一样挡刀，挡得更久。"
+     }
+    }
+   }
+  },
+  "topping.chopsticks.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chopsticks"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Palillos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Baguettes"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sumpit"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "箸"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "젓가락"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hashis"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ตะเกียบ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đũa"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "筷子"
+     }
+    }
+   }
+  },
+  "topping.coconut.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Takes two heavy chops. Its water slows the fish."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pide dos cortes fuertes. Su agua frena a los peces."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deux coups lourds. Son eau ralentit les poissons."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Butuh dua tebasan berat. Airnya memperlambat ikan."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "強打が2回必要。ココナッツ水で魚が遅くなる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "묵직한 칼질이 두 번 필요해요. 코코넛 물에 물고기가 느려져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pede dois cortes fortes. A água deixa os peixes lentos."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ต้องสับหนัก 2 ที น้ำมะพร้าวทำให้ปลาช้าลง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai nhát mạnh mới bể. Nước dừa làm cá chậm lại."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要重砍两刀。椰水让鱼变慢。"
+     }
+    }
+   }
+  },
+  "topping.coconut.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coconut"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coco"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noix de coco"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kelapa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ココナッツ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "코코넛"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coco"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มะพร้าว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dừa"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "椰子"
+     }
+    }
+   }
+  },
+  "topping.cucumber.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Round: it rolls when the blade lands beside it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Redondo: rueda si el cuchillo cae a su lado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rond : il roule si la lame tombe à côté."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bulat: menggelinding kalau pisau jatuh di sebelahnya."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "丸いから、刃が脇に落ちると転がる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "둥글어서 칼이 옆에 꽂히면 굴러가요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Redondo: rola se a lâmina cair ao lado."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กลม มีดลงข้างๆ ก็กลิ้ง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tròn nên lăn khi dao rơi sát bên."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "圆的：刀落在旁边它就滚。"
+     }
+    }
+   }
+  },
+  "topping.cucumber.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cucumber"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pepino"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Concombre"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Timun"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "きゅうり"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오이"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pepino"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "แตงกวา"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dưa leo"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "黄瓜"
+     }
+    }
+   }
+  },
+  "topping.egg.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leave it! A broken egg makes the board slippery."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Déjalo! Un huevo roto deja la tabla resbaladiza."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Laisse-le ! Un œuf cassé rend la planche glissante."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jangan! Telur pecah bikin talenan licin."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "切らないで！割れるとまな板がつるつる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "건드리지 마요! 깨지면 도마가 미끄러워져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não corte! Ovo quebrado deixa a tábua escorregadia."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "อย่าสับ! ไข่แตกทำให้เขียงลื่น"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng chặt! Bể ra là trơn thớt."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "别砍！蛋碎了砧板打滑。"
+     }
+    }
+   }
+  },
+  "topping.egg.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Egg"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Huevo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Œuf"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Telur"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "卵"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "달걀"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ovo"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ไข่"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trứng"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鸡蛋"
+     }
+    }
+   }
+  },
+  "topping.garlic.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish dislike the smell and keep away."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A los peces no les gusta el olor y se alejan."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les poissons détestent l’odeur et s’écartent."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ikan tak suka baunya dan menjauh."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "魚はにおいが苦手で、近寄らない。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "물고기가 냄새를 싫어해서 피해요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os peixes odeiam o cheiro e se afastam."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาไม่ชอบกลิ่น เลยหนีห่าง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chê mùi, né ra xa."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鱼嫌味道，躲得远远的。"
+     }
+    }
+   }
+  },
+  "topping.garlic.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garlic"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ail"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bawang putih"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "にんにく"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "마늘"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alho"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กระเทียม"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tỏi"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大蒜"
+     }
+    }
+   }
+  },
+  "topping.golden.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rare! It is gone in a moment."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Rara! Desaparece en un momento."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rare ! Elle disparaît en un instant."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Langka! Sebentar saja lalu hilang."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "レア！あっという間に消える。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "희귀! 눈 깜짝할 새 사라져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rara! Some num instante."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "หายาก! โผล่แป๊บเดียวก็หาย"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hiếm! Hiện chút xíu rồi biến mất."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "稀有！一闪就没了。"
+     }
+    }
+   }
+  },
+  "topping.golden.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Golden scale"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escama dorada"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Écaille dorée"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sisik emas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "金のうろこ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "황금 비늘"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escama dourada"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เกล็ดทอง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vảy vàng"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "金鳞"
+     }
+    }
+   }
+  },
+  "topping.herbs.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One more step of combo."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un escalón más de combo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un cran de combo en plus."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tambah satu tingkat kombo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コンボが1段上がる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "콤보가 한 단계 올라요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mais um degrau de combo."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "คอมโบเพิ่มอีกหนึ่งขั้น"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Thêm một bậc combo."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "连击多一级。"
+     }
+    }
+   }
+  },
+  "topping.herbs.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Herbs"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hierbas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Herbes"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rempah"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ハーブ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "허브"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ervas"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "สมุนไพร"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rau thơm"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "香草"
+     }
+    }
+   }
+  },
+  "topping.ice.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The cold slows the fish down."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El frío frena a los peces."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le froid ralentit les poissons."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dingin membuat ikan melambat."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "冷たくて魚の動きが遅くなる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "차가워서 물고기가 느려져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O frio deixa os peixes mais lentos."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ความเย็นทำให้ปลาช้าลง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá chậm lại vì lạnh."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "冰一冻，鱼就变慢。"
+     }
+    }
+   }
+  },
+  "topping.ice.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ice"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hielo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Glaçon"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "氷"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "얼음"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gelo"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "น้ำแข็ง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nước đá"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "冰块"
+     }
+    }
+   }
+  },
+  "topping.lemongrass.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Its scent shows where fish will land."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Su aroma muestra dónde caerán los peces."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Son parfum montre où les poissons vont tomber."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aromanya menunjukkan tempat ikan akan mendarat."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "香りで、魚の着地点がわかる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "향으로 물고기가 내릴 자리를 알려줘요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O cheiro mostra onde os peixes vão cair."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กลิ่นบอกว่าปลาจะลงตรงไหน"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mùi thơm chỉ ra chỗ cá sắp đáp."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "香味指出鱼要落的地方。"
+     }
+    }
+   }
+  },
+  "topping.lemongrass.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lemongrass"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limoncillo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Citronnelle"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Serai"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "レモングラス"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "레몬그라스"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Capim-limão"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ตะไคร้"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sả"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "香茅"
+     }
+    }
+   }
+  },
+  "topping.lime.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It squirts and blurs a spot of the screen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salpica y emborrona un rincón de la pantalla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ça gicle et brouille un coin de l’écran."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Muncrat dan mengaburkan sebagian layar."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "果汁が飛んで、画面の一部がかすむ。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "즙이 튀어 화면 한쪽이 흐려져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esguicha e embaça um pedaço da tela."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "น้ำกระเซ็น หน้าจอมัวไปหนึ่งจุด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bắn nước, mờ một góc màn hình."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "汁水四溅，糊住一块屏幕。"
+     }
+    }
+   }
+  },
+  "topping.lime.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lime"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lima"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Citron vert"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeruk nipis"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ライム"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "라임"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limão"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มะนาว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chanh"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "青柠"
+     }
+    }
+   }
+  },
+  "topping.lotus.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hard, but every slice pays."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dura, pero cada rodaja da puntos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dure, mais chaque tranche rapporte."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keras, tapi tiap irisan ada poinnya."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "硬いけど、1枚切るごとに得点。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단단하지만 한 조각마다 점수가 나요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dura, mas toda fatia vale pontos."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "แข็ง แต่ทุกแว่นได้แต้ม"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cứng, mà lát nào cũng có điểm."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "硬，但每片都有分。"
+     }
+    }
+   }
+  },
+  "topping.lotus.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lotus root"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Raíz de loto"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Racine de lotus"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Akar teratai"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "れんこん"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연근"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Raiz de lótus"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "รากบัว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Củ sen"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "莲藕"
+     }
+    }
+   }
+  },
+  "topping.mushroom.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gives you one chop back."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te devuelve un corte."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te rend un coup."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mengembalikan satu tebasan."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一撃ぶん返ってくる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "칼질 한 번을 돌려줘요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Devolve um corte para você."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ได้สับคืนมา 1 ที"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trả lại cho bạn một nhát."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "还你一刀。"
+     }
+    }
+   }
+  },
+  "topping.mushroom.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mushroom"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Champignon"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jamur"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "きのこ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "버섯"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cogumelo"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เห็ด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nấm rơm"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "蘑菇"
+     }
+    }
+   }
+  },
+  "topping.noodles.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A fish that lands in them gets tangled."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El pez que cae en ellos se enreda."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un poisson qui y tombe s’emmêle."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ikan yang mendarat di situ jadi terlilit."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "着地した魚が絡まる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "떨어진 물고기가 엉켜요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O peixe que cai nele fica enroscado."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาที่ลงในเส้นหมี่จะพันตัว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá đáp vào là vướng, dễ chặt."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鱼落进去就缠住。"
+     }
+    }
+   }
+  },
+  "topping.noodles.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noodles"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fideos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouilles"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "麺"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "국수"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Macarrão"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เส้นหมี่"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bún"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "米线"
+     }
+    }
+   }
+  },
+  "topping.okra.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Slimy! Fish slide far but get up slowly."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Babosa! Los peces resbalan lejos y tardan en alzarse."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gluant ! Les poissons glissent loin et se relèvent mal."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Berlendir! Ikan meluncur jauh dan bangunnya lama."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ぬるぬる！魚は遠くへ滑って、起きるのが遅い。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "끈적! 물고기가 멀리 미끄러지고 늦게 일어나요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Baba! Os peixes deslizam longe e levantam devagar."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เมือกลื่น! ปลาลื่นไกล ลุกช้า"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhớt! Cá trượt xa mà lâu gượng dậy."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "黏糊糊！鱼滑得远，起身慢。"
+     }
+    }
+   }
+  },
+  "topping.okra.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Okra"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Okra"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gombo"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Okra"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "オクラ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오크라"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quiabo"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กระเจี๊ยบเขียว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đậu bắp"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "秋葵"
+     }
+    }
+   }
+  },
+  "topping.onion.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tears blur the edge of the screen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las lágrimas nublan el borde de la pantalla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les larmes brouillent le bord de l’écran."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Air mata mengaburkan tepi layar."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "涙で画面のふちがにじむ。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "눈물에 화면 가장자리가 흐려져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As lágrimas embaçam a borda da tela."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "น้ำตาไหล ขอบจอมัว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cay mắt, mờ quanh màn hình."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "辣出眼泪，屏幕边缘变模糊。"
+     }
+    }
+   }
+  },
+  "topping.onion.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onion"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cebolla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oignon"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bawang bombai"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "玉ねぎ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "양파"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cebola"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "หอมใหญ่"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hành tây"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "洋葱"
+     }
+    }
+   }
+  },
+  "topping.pepper.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish sneeze and stay dizzy longer."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los peces estornudan y se marean más rato."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ils éternuent et restent étourdis plus longtemps."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ikan bersin dan pusing lebih lama."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "魚がくしゃみ、目を回す時間が長くなる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "물고기가 재채기하고 더 오래 어지러워해요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os peixes espirram e ficam tontos por mais tempo."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาจาม แล้วมึนนานขึ้น"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cá hắt hơi, choáng lâu hơn."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "鱼打喷嚏，晕得更久。"
+     }
+    }
+   }
+  },
+  "topping.pepper.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pepper"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pimienta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poivre"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lada"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コショウ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "후추"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pimenta-do-reino"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "พริกไทย"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiêu"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "胡椒"
+     }
+    }
+   }
+  },
+  "topping.pineapple.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spiky. A heavy chop opens it, and a fish comes to lick."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinchuda. Un corte fuerte la abre y un pez la lame."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piquant. Un coup lourd l’ouvre, un poisson le lèche."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Berduri. Tebasan berat membukanya, ikan menjilat."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "トゲトゲ。強打で開くと、魚が舐めに来る。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가시투성이. 묵직한 칼질로 열면 물고기가 핥으러 와요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Espinhoso. Um corte forte o abre e um peixe vem lamber."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "หนามเยอะ สับหนักถึงเปิด แล้วปลาจะมาเลีย"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đầy gai. Chặt mạnh mới mở, cá thèm lại liếm."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一身刺。重砍剖开，鱼会来舔。"
+     }
+    }
+   }
+  },
+  "topping.pineapple.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pineapple"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piña"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ananas"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nanas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "パイナップル"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "파인애플"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abacaxi"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "สับปะรด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trái thơm"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "菠萝"
+     }
+    }
+   }
+  },
+  "topping.sauce.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leave it! Spilled sauce makes fish slide far."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Déjala! Si se derrama, los peces resbalan lejos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Laisse-la ! Renversée, elle fait glisser les poissons."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jangan! Saus tumpah bikin ikan meluncur jauh."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "切らないで！こぼれると魚が遠くまで滑る。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "건드리지 마요! 엎으면 물고기가 멀리 미끄러져요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não corte! Derramado, faz o peixe deslizar longe."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "อย่าสับ! น้ำจิ้มหกแล้วปลาลื่นไปไกล"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đừng chặt! Đổ ra là cá trượt xa."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "别砍！洒了鱼会滑得很远。"
+     }
+    }
+   }
+  },
+  "topping.sauce.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dipping sauce"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salsa"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sauce à tremper"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saus cocol"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソース"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "소스"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Molho"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "น้ำจิ้ม"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nước chấm"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "蘸酱"
+     }
+    }
+   }
+  },
+  "topping.shallot.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A few tears and a step of combo."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unas lágrimas y un escalón de combo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quelques larmes et un cran de combo."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sedikit air mata dan satu tingkat kombo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ちょっと涙、コンボが1段上がる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "눈물 조금, 콤보 한 단계."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Umas lágrimas e um degrau de combo."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "น้ำตาไหลนิดหน่อย คอมโบเพิ่มหนึ่งขั้น"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cay mắt chút xíu, thêm một bậc combo."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "掉几滴泪，连击多一级。"
+     }
+    }
+   }
+  },
+  "topping.shallot.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Shallot"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chalota"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Échalote"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bawang merah"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エシャロット"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "샬롯"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chalota"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "หอมแดง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hành tím"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "红葱头"
+     }
+    }
+   }
+  },
+  "topping.shrimp.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Still alive! It jumps when a blade lands near."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Sigue vivo! Salta si el cuchillo cae cerca."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encore vivante ! Elle saute si la lame tombe près."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Masih hidup! Melompat kalau pisau jatuh dekat."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まだ生きてる！刃が近くに落ちると跳ねる。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아직 살아 있어요! 칼이 가까이 꽂히면 튀어요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda vivo! Pula quando a lâmina cai perto."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ยังเป็นๆ! มีดลงใกล้ก็ดีดตัว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còn sống! Dao rơi gần là nó búng."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "还活着！刀落在附近它就蹦。"
+     }
+    }
+   }
+  },
+  "topping.shrimp.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Shrimp"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Camarón"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crevette"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Udang"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エビ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "새우"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Camarão"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "กุ้ง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tôm"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "虾"
+     }
+    }
+   }
+  },
+  "topping.taro.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A sponge that soaks up every mess."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una esponja que absorbe todo el desastre."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une éponge qui boit tous les dégâts."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spons yang menyerap semua tumpahan."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "こぼれたものを全部吸うスポンジ。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "쏟아진 걸 다 빨아들이는 스펀지예요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma esponja que absorve toda a bagunça."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ฟองน้ำที่ดูดซับของเลอะทุกอย่าง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Xốp như bọt biển, hút sạch vết đổ."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "海绵一块，什么脏乱都吸走。"
+     }
+    }
+   }
+  },
+  "topping.taro.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taro stem"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tallo de taro"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tige de taro"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Batang talas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ずいき"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "토란대"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Talo de taro"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ก้านบอน"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bạc hà"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "芋梗"
+     }
+    }
+   }
+  },
+  "topping.tofu.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Soft. A sliding fish mashes it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Blando. Un pez que resbala lo aplasta."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mou. Un poisson qui glisse l’écrase."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lembek. Ikan yang meluncur melumatnya."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "やわらかい。滑ってくる魚がつぶす。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "말랑해요. 미끄러지는 물고기가 으깨요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mole. Um peixe deslizando o amassa."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "นิ่ม ปลาลื่นมาทับก็เละ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mềm. Cá trượt qua là nát."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "软。滑来的鱼会把它压烂。"
+     }
+    }
+   }
+  },
+  "topping.tofu.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tofu"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tofu"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tofu"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tahu"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "豆腐"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "두부"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tofu"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เต้าหู้"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đậu hũ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "豆腐"
+     }
+    }
+   }
+  },
+  "topping.tomato.about": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Points, and a sour taste."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Puntos, y un toque ácido."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Des points, et un goût acide."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dapat poin, plus rasa asam."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ポイントが入る。酸っぱいけど。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "점수를 주지만 맛은 시큼해요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pontos e um gosto azedo."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ได้แต้ม แต่รสเปรี้ยว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chặt lấy điểm và vị chua."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "得分，但味道酸。"
+     }
+    }
+   }
+  },
+  "topping.tomato.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomato"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomate"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomate"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomat"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "トマト"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "토마토"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tomate"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มะเขือเทศ"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cà chua"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "番茄"
+     }
+    }
+   }
+  },
+  "trick.beaten": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trick beaten!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Truco vencido!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tour battu !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jurus terkalahkan!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "技を破った！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기술 격파!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Truque vencido!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ชนะลูกเล่นแล้ว!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phá chiêu rồi!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "破招了！"
+     }
+    }
+   }
+  },
+  "trick.parry.call": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang! Parried!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Clang! ¡Parado!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang ! Paré !"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trang! Ditangkis!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キン！受け止めた！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "챙! 막혔다!"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clang! Defendido!"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เคร้ง! ปัดได้!"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keng! Nó đỡ được!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当！挡住了！"
+     }
+    }
+   }
+  },
+  "trick.parry.how": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feint so it swings at air, break the knife with a heavy chop, or go for the tail."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finta para que corte al aire, rompe el cuchillo con un corte fuerte o ataca la cola."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feinte pour qu’il frappe dans le vide, casse son couteau d’un coup lourd, ou vise la queue."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pura-pura dulu supaya ia menebas angin, patahkan pisaunya dengan tebasan berat, atau incar ekornya."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "フェイントで空振りさせるか、強打で包丁を折るか、尾を狙おう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "헛칼질을 유도하거나, 묵직한 칼질로 칼을 부수거나, 꼬리를 노려요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faça uma finta para ele cortar o ar, quebre a faca com um corte forte ou mire na cauda."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "หลอกให้มันฟันอากาศ สับหนักให้มีดหัก หรือสับที่หาง"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nhá dao cho nó đỡ hụt, chặt mạnh cho gãy dao, hoặc chặt phía đuôi."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "用假动作让它砍空，重砍折断它的刀，或者攻击尾巴。"
+     }
+    }
+   }
+  },
+  "trick.parry.name": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The little knife"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El cuchillito"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le petit couteau"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pisau kecil"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "小さな包丁"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "작은 칼"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A facazinha"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มีดเล่มเล็ก"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rút dao đỡ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "小刀"
+     }
+    }
+   }
+  },
+  "trick.unknown": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Some fish hide a trick. Beat it and it goes in the book."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algunos peces esconden un truco. Véncelo y entra en el libro."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Certains poissons cachent un tour. Bats-le et il entre dans le livre."
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beberapa ikan menyembunyikan jurus. Kalahkan, lalu masuk ke buku."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "技を隠している魚もいる。破ると図鑑に載る。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기술을 숨긴 물고기가 있어요. 깨뜨리면 도감에 올라요."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alguns peixes escondem um truque. Vença e ele entra no livro."
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาบางตัวซ่อนลูกเล่นไว้ ชนะแล้วจะได้ขึ้นสมุด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Có con cá giấu chiêu. Phá được chiêu mới ghi vào sổ."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有的鱼藏着一招。破了它，就会记进图鉴。"
      }
     }
    }

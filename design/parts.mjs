@@ -55,6 +55,14 @@ ${[84, 128, 172].map((y) => line(`M70 ${y}q8 -9 9 1q-2 6 -8 3`, 3, "#A8690F")).j
 
 const spiral = (r) => { let d = "M0 0"; for (let i = 1; i <= 60; i++) { const t = i / 60, a = t * 4.6 * Math.PI; d += `L${(Math.cos(a) * r * t).toFixed(1)} ${(Math.sin(a) * r * t).toFixed(1)}`; } return d; };
 const star = (r) => { let d = ""; for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5 - Math.PI / 2, q = i % 2 ? r * 0.52 : r; d += `${i ? "L" : "M"}${Math.cos(a) * q} ${Math.sin(a) * q}`; } return d + "Z"; };
+/** An uneven star: long and short rays in turn. */
+const burst = (r, q, n, seed) => { let d = ""; for (let i = 0; i < 2 * n; i++) { const a = (i * Math.PI) / n - 1.3 + (i % 2 ? 0 : 0.09 * Math.sin(i * seed)), k = i % 2 ? q : r * (i % 4 ? 0.74 : 1); d += `${i ? "L" : "M"}${(Math.cos(a) * k).toFixed(1)} ${(Math.sin(a) * k).toFixed(1)}`; } return d + "Z"; };
+
+/** The fish's own kitchen knife: too small, and proud of its bow. The handle is at the left. */
+const parryHandle = `<path d="M-24 -11Q-48 -15 -62 -12Q-72 -9 -72 0Q-72 9 -62 12Q-48 15 -24 11Z" fill="url(#ph)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${[[-60, 2], [-48, -3], [-38, 5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#fff"/>`).join("")}${line("M-62 -7Q-50 -9 -34 -7", 3, "#fff", 'opacity=".7"')}
+<path d="M-20 -2Q-34 -26 -38 -12Q-40 -2 -20 -2ZM-20 -2Q-8 -27 -3 -13Q0 -2 -20 -2Z" fill="#FF7FA8" stroke="${INK}" stroke-width="4" stroke-linejoin="round" transform="translate(0 2)"/><path d="M-22 2L-30 20L-22 17L-17 22L-17 2Z" fill="#FF7FA8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="-20" cy="0" r="6" fill="#FFB3CB" stroke="${INK}" stroke-width="4"/>`;
+const parryDefs = `<defs><linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD8CF"/><stop offset="1" stop-color="#1F8F8D"/></linearGradient><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#DCE8EE"/><stop offset=".6" stop-color="#A9BCC7"/><stop offset="1" stop-color="#8FA5B1"/></linearGradient></defs>`;
+const parryBlade = (d, x = "") => `<path d="${d}" fill="url(#pb)" stroke="${INK}" stroke-width="5" stroke-linejoin="round" ${x}/>`;
 
 /** name: [width, height, svg around 0,0]. Eyes have a radius of 50. */
 export const PARTS = {
@@ -75,6 +83,10 @@ export const PARTS = {
   aim: [48, 48, `<circle r="13" fill="#E4412B" stroke="#fff" stroke-width="5"/><circle r="17.5" fill="none" stroke="${INK}" stroke-width="3"/>`],
   /* A pointing hand; the finger tip is at 0,-64. */
   hand: [128, 160, `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M-13 -50Q-13 -66 1 -66Q15 -66 15 -50V-6Q17 -18 29 -15Q38 -12 37 0Q42 -9 51 -4Q57 0 56 12V34Q56 70 14 72Q-14 72 -30 44L-50 14Q-56 2 -45 -3Q-36 -6 -28 4L-13 20Z" fill="#FFE0BD"/><path d="M15 -4V14M37 2V18" fill="none"/></g><path d="M-6 -52Q-5 -59 2 -59" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`],
+  "parry-knife": [150, 60, `${parryDefs}${parryBlade("M-22 -13H40Q66 -12 70 3Q58 14 34 14H-22Z")}${line("M-2 -7H40", 3.4, "#fff")}<g transform="translate(34 1) rotate(-8)"><circle r="9" fill="#FFD83D" stroke="${INK}" stroke-width="3"/><path d="M-3.4 -2.6V-1.6M3.4 -2.6V-1.6M-4 2.4Q0 6 4 2.4" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></g>${parryHandle}`],
+  "parry-broken": [150, 60, `${parryDefs}${parryBlade("M-22 -13H-6Q8 -13 17 -27L20 -16L30 -16L25 -6L35 0Q18 4 6 14H-22Z")}${line("M-2 -7Q7 -8 13 -14", 3.2, "#fff")}${line("M37 -22L43 -27M42 -9L52 -12M41 6L50 10", 4, "#FFD83D")}${parryHandle}`],
+  "parry-shard": [60, 40, `${parryDefs}${parryBlade("M-23 -13H-2Q21 -12 25 3Q14 14 -8 14H-20L-25 7L-17 1L-26 -5Z")}<g transform="translate(-1 1) rotate(14)"><circle r="8.6" fill="#FFD83D" stroke="${INK}" stroke-width="3"/><path d="M-3.4 -2.6V-1.6M3.4 -2.6V-1.6" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><circle cy="3" r="1.9" fill="${INK}"/></g>`],
+  clang: [160, 160, `<path d="${burst(76, 33, 12, 5)}" fill="#FFB52E" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="${burst(60, 28, 12, 5)}" fill="#FFE34D"/><path d="${burst(38, 18, 12, 5)}" fill="#fff"/>${[[59, -33, 8], [33, 59, 7], [-59, 34, 8], [-34, -59, 7]].map(([x, y, r]) => `<path d="M${x} ${y - r}L${x + r * 0.35} ${y - r * 0.35}L${x + r} ${y}L${x + r * 0.35} ${y + r * 0.35}L${x} ${y + r}L${x - r * 0.35} ${y + r * 0.35}L${x - r} ${y}L${x - r * 0.35} ${y - r * 0.35}Z" fill="#FFF6B8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`).join("")}`],
 };
 
 /** The app icon: the cá lóc has just slipped past the knife. */

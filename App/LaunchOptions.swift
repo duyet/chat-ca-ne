@@ -13,6 +13,8 @@ struct LaunchOptions {
     var loses = false
     /// Slows the game down so a screenshot can catch a moment.
     var timeScale = 1.0
+    /// Stops the game a moment after this happened: "parry", "beaten", "slices".
+    var freeze: String?
     /// Leaves the cut fish on screen without the result card.
     var hidesResult = false
     /// Measures frame times and memory.
@@ -61,6 +63,7 @@ struct LaunchOptions {
             }
             let wait = defaults.double(forKey: "demoSizeWait")
             options.sizeWait = wait > 0 ? wait : 6
+            options.freeze = defaults.string(forKey: "demoFreeze")
             options.fold = defaults.string(forKey: "demoFold")
             options.isHard = arguments.contains("--demo-hard")
             options.loses = arguments.contains("--demo-lose")

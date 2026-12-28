@@ -54,10 +54,6 @@
     "won.newDish": "New dish",
     "won.levelUp": "Cook level %d: 1 more skill point!",
     "goal.win": "Finish",
-    "goal.misses": {
-      "one": "≤ %d miss",
-      "other": "≤ %d misses"
-    },
     "goal.score": "≥ %d points",
     "lost.close": "One hit short!",
     "lost.missing": "%d hits short!",
@@ -329,7 +325,111 @@
     "secret.tickle.name": "Fish tickler",
     "secret.tickle.riddle": "The fish on the menu is ticklish, you know.",
     "secret.knock.name": "Knocking on the boss's door",
-    "secret.knock.riddle": "In the book, knock ten times on the biggest shadow."
+    "secret.knock.riddle": "In the book, knock ten times on the biggest shadow.",
+    "topping.tomato.name": "Tomato",
+    "topping.tomato.about": "Points, and a sour taste.",
+    "topping.chilli.name": "Chilli",
+    "topping.chilli.about": "The fish go wild and points double.",
+    "topping.lime.name": "Lime",
+    "topping.lime.about": "It squirts and blurs a spot of the screen.",
+    "topping.ice.name": "Ice",
+    "topping.ice.about": "The cold slows the fish down.",
+    "topping.onion.name": "Onion",
+    "topping.onion.about": "Tears blur the edge of the screen.",
+    "topping.sauce.name": "Dipping sauce",
+    "topping.sauce.about": "Leave it! Spilled sauce makes fish slide far.",
+    "topping.herbs.name": "Herbs",
+    "topping.herbs.about": "One more step of combo.",
+    "topping.pepper.name": "Pepper",
+    "topping.pepper.about": "Fish sneeze and stay dizzy longer.",
+    "topping.bowl.name": "Bowl",
+    "topping.bowl.about": "Stops the blade and the fish. A heavy chop breaks it.",
+    "topping.chopsticks.name": "Chopsticks",
+    "topping.chopsticks.about": "They stop the blade like a bowl, only longer.",
+    "topping.golden.name": "Golden scale",
+    "topping.golden.about": "Rare! It is gone in a moment.",
+    "topping.cucumber.name": "Cucumber",
+    "topping.cucumber.about": "Round: it rolls when the blade lands beside it.",
+    "topping.carrot.name": "Carrot",
+    "topping.carrot.about": "Hard. Two plain chops or one heavy chop.",
+    "topping.lotus.name": "Lotus root",
+    "topping.lotus.about": "Hard, but every slice pays.",
+    "topping.okra.name": "Okra",
+    "topping.okra.about": "Slimy! Fish slide far but get up slowly.",
+    "topping.taro.name": "Taro stem",
+    "topping.taro.about": "A sponge that soaks up every mess.",
+    "topping.tofu.name": "Tofu",
+    "topping.tofu.about": "Soft. A sliding fish mashes it.",
+    "topping.lemongrass.name": "Lemongrass",
+    "topping.lemongrass.about": "Its scent shows where fish will land.",
+    "topping.garlic.name": "Garlic",
+    "topping.garlic.about": "Fish dislike the smell and keep away.",
+    "topping.shallot.name": "Shallot",
+    "topping.shallot.about": "A few tears and a step of combo.",
+    "topping.egg.name": "Egg",
+    "topping.egg.about": "Leave it! A broken egg makes the board slippery.",
+    "topping.mushroom.name": "Mushroom",
+    "topping.mushroom.about": "Gives you one chop back.",
+    "topping.shrimp.name": "Shrimp",
+    "topping.shrimp.about": "Still alive! It jumps when a blade lands near.",
+    "topping.noodles.name": "Noodles",
+    "topping.noodles.about": "A fish that lands in them gets tangled.",
+    "topping.pineapple.name": "Pineapple",
+    "topping.pineapple.about": "Spiky. A heavy chop opens it, and a fish comes to lick.",
+    "topping.coconut.name": "Coconut",
+    "topping.coconut.about": "Takes two heavy chops. Its water slows the fish.",
+    "book.foods": "Food on the board",
+    "book.food.unknown": "Not seen yet",
+    "food.new": "New: %@",
+    "order.title": "The customer wants",
+    "order.misses": {
+      "one": "At most %d miss",
+      "other": "At most %d misses"
+    },
+    "order.chops": {
+      "one": "No more than %d chop",
+      "other": "No more than %d chops"
+    },
+    "order.time": {
+      "one": "Done in %d second",
+      "other": "Done in %d seconds"
+    },
+    "order.slices": {
+      "one": "One fish in %d slice",
+      "other": "One fish in %d slices"
+    },
+    "order.neat": {
+      "one": "%d plate of even slices",
+      "other": "%d plates of even slices"
+    },
+    "order.cut": "Chop %@ × %d",
+    "order.avoid": "Do not touch: %@",
+    "order.met": "The customer is happy!",
+    "order.broken": "Not what they wanted!",
+    "feast.go": "Keep slicing!",
+    "feast.hint": "Many even slices pay a bonus. Hit bare wood and the plate is spoiled!",
+    "feast.slices": {
+      "one": "%d slice",
+      "other": "%d slices"
+    },
+    "feast.neat": "Perfectly even!",
+    "feast.spoiled": "Plate spoiled!",
+    "call.hard": "Hard! Once more!",
+    "call.tangled": "Tangled!",
+    "call.given": "One more chop!",
+    "call.mashed": "Squashed!",
+    "book.tricks": "Odd tricks",
+    "trick.unknown": "Some fish hide a trick. Beat it and it goes in the book.",
+    "trick.parry.name": "The little knife",
+    "trick.parry.how": "Feint so it swings at air, break the knife with a heavy chop, or go for the tail.",
+    "trick.parry.call": "Clang! Parried!",
+    "trick.beaten": "Trick beaten!",
+    "dish.ro-crisp": "Fried perch rolls with cucumber",
+    "dish.loc-crisp": "Snakehead rice paper rolls",
+    "dish.chep-crisp": "Carp and lotus root salad",
+    "dish.tre-noodle": "Catfish noodle soup",
+    "dish.chep-noodle": "Carp noodles with dill",
+    "dish.ho-noodle": "Giant carp noodle feast"
   },
   "taunts": {
     "ro.near": [
@@ -906,6 +1006,39 @@
     ],
     "soft.steal": [
       "May I have this piece?"
+    ],
+    "soft.parry": [
+      "May I block this one?"
+    ],
+    "soft.parried": [
+      "Blocked! That was fun!"
+    ],
+    "soft.disarmed": [
+      "Well played, you win!"
+    ],
+    "any.parry": [
+      "You are not the only one with a knife!",
+      "Look what I brought!"
+    ],
+    "any.parried": [
+      "Clang! What a lovely sound!",
+      "Small knife, big skills!"
+    ],
+    "any.disarmed": [
+      "Hey, I just bought that knife!",
+      "Wait, I still have a fork!"
+    ],
+    "bold.parry": [
+      "Mine is sharper than yours!",
+      "A knife fight? With pleasure!"
+    ],
+    "bold.parried": [
+      "Clang! Go home and sharpen it!",
+      "I did that with one fin!"
+    ],
+    "bold.disarmed": [
+      "Cheap knife! I want my money back!",
+      "Pure luck! Give me my knife!"
     ]
   }
 }

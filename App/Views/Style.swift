@@ -196,6 +196,10 @@ extension FishKind {
     @MainActor var name: String { tr("fish.\(rawValue).name") }
 }
 
+extension ToppingKind {
+    @MainActor var name: String { tr("topping.\(rawValue).name") }
+}
+
 extension Technique {
     @MainActor var name: String { tr("technique.\(rawValue).name") }
 

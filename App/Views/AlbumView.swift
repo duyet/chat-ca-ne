@@ -76,7 +76,71 @@ struct DishPicture: View {
         case .sour: [.lime, .tomato, .tomato]
         case .fresh: [.herbs, .herbs, .onion]
         case .rich: [.herbs, .sauce, .pepper]
+        case .crisp: dish.kind == .chep ? [.lotus, .carrot, .herbs] : [.cucumber, .herbs, .cucumber]
+        case .noodle: [.noodles, .herbs, .noodles]
         }
+    }
+}
+
+/// What lies on the boards and what it does, and the tricks of the fish.
+struct FoodPage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
+
+    /// A player who has reached a level may read about what lies there.
+    private func isKnown(_ kind: ToppingKind) -> Bool {
+        kind == .golden
+            ? model.progress.isUnlocked(level: 3)
+            : (Level.all + Level.hidden).contains { ($0.toppings + $0.hardToppings).contains(kind) && model.progress.isUnlocked(level: $0.id) }
+    }
+
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: room.isNarrow ? 1 : (room.isWide ? 3 : 2)), spacing: 8) {
+                ForEach(ToppingKind.allCases, id: \.self) { kind in
+                    let isKnown = isKnown(kind)
+                    row(
+                        isKnown ? kind.name : "???", isKnown ? tr("topping.\(kind.rawValue).about") : tr("book.food.unknown"),
+                        Art.image("top-\(kind.rawValue)"), isKnown: isKnown)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.top, 12)
+            row(tr("feast.go"), tr("feast.hint"), Image("loc-whole"), isKnown: true).padding(.horizontal, 14)
+            Text(tr("book.tricks")).rounded(.headline, .black).padding(.top, 8).accessibilityAddTraits(.isHeader)
+            ForEach(Trick.allCases, id: \.self) { trick in
+                let isKnown = model.progress.beatenTricks.contains(trick)
+                row(
+                    isKnown ? tr("trick.\(trick.rawValue).name") : "???", tr(isKnown ? "trick.\(trick.rawValue).how" : "trick.unknown"),
+                    Art.image("parry-knife"), isKnown: isKnown)
+            }
+            .padding(.horizontal, 14)
+            .padding(.bottom, 12)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .card()
+        .accessibilityIdentifier("foods")
+    }
+
+    private func row(_ name: String, _ about: String, _ picture: Image, isKnown: Bool) -> some View {
+        HStack(spacing: 10) {
+            picture.resizable().renderingMode(isKnown ? .original : .template).scaledToFit()
+                .foregroundStyle(Color.ink.opacity(0.4))
+                .frame(width: 60, height: 46)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(name).rounded(.subheadline, .black).foregroundStyle(isKnown ? Color.chili : Color.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Text(about).rounded(.caption).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(8)
+        .frame(maxHeight: .infinity)
+        .background(Color.white.opacity(isKnown ? 0.8 : 0.35), in: .rect(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink.opacity(isKnown ? 1 : 0.35), lineWidth: 2))
+        .accessibilityElement(children: .combine)
     }
 }
 

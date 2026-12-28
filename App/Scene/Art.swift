@@ -53,6 +53,7 @@ enum Art {
         let effects = [
             "pupil", "eyeDizzy", "lid", "tongue", "sweat", "zed", "flag", "line", "starYellow", "shadow", "scale", "aim",
             "hand", "ring", "smoke", "glow", "edge", "splat", "spill", "tip", "wound", "graze", "crumb",
+            "notch", "parry-knife", "parry-broken", "parry-shard", "clang",
         ]
         let toppings = ToppingKind.allCases.map { "top-\($0.rawValue)" }
         SKTexture.preload((parts + effects + toppings).map(texture)) {}
@@ -70,19 +71,23 @@ enum Art {
     }
 
     /// The part of a topping inside the piece's outline, with a pale face where
-    /// a blade went through. Its centre is the centre of the whole topping.
+    /// a blade went through. Its anchor is the centre of the whole topping.
     static func piece(_ piece: Piece) -> SKSpriteNode {
-        let kind = piece.kind
+        let kind = piece.stuff.topping ?? .tomato
         let whole = CGSize(width: 2 * (kind.halfWidth + margin), height: 2 * (kind.halfHeight + margin))
         let picture = UIImage(cgImage: picture("top-\(kind.rawValue)"))
+        // Only as big as the piece, because a chop may make many of them.
+        let (xs, ys) = (piece.outline.map(\.x), piece.outline.map(\.y))
+        let box = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+            .insetBy(dx: -3, dy: -3).integral
         // The picture's y goes down.
-        let points = piece.outline.map { CGPoint(x: whole.width / 2 + $0.x, y: whole.height / 2 - $0.y) }
-        let image = UIGraphicsImageRenderer(size: whole, format: .init(for: .init(displayScale: 2))).image { context in
+        let points = piece.outline.map { CGPoint(x: $0.x - box.minX, y: box.maxY - $0.y) }
+        let image = UIGraphicsImageRenderer(size: box.size, format: .init(for: .init(displayScale: 2))).image { _ in
             let shape = UIBezierPath()
             for (i, point) in points.enumerated() { i == 0 ? shape.move(to: point) : shape.addLine(to: point) }
             shape.close()
             shape.addClip()
-            picture.draw(in: CGRect(origin: .zero, size: whole))
+            picture.draw(in: CGRect(origin: CGPoint(x: -whole.width / 2 - box.minX, y: box.maxY - whole.height / 2), size: whole))
             for i in points.indices {
                 let (a, b) = (piece.outline[i], piece.outline[(i + 1) % points.count])
                 // The skin of the topping is an ellipse; an edge inside it is a cut.
@@ -92,15 +97,21 @@ enum Art {
                 let face = UIBezierPath()
                 face.move(to: points[i])
                 face.addLine(to: points[(i + 1) % points.count])
-                for (width, color) in [(22.0, kind.flesh), (12.0, kind.flesh.lighter), (4.5, Palette.ink)] {
+                let wide = min(22, box.width * 0.6)
+                for (width, color) in [(wide, kind.flesh), (wide * 0.55, kind.flesh.lighter), (4.5, Palette.ink)] {
                     color.setStroke()
                     face.lineWidth = width
                     face.stroke()
                 }
             }
         }
-        return SKSpriteNode(texture: SKTexture(image: image), size: whole)
+        let node = SKSpriteNode(texture: SKTexture(image: image), size: box.size)
+        node.anchorPoint = CGPoint(x: -box.minX / box.width, y: -box.minY / box.height)
+        return node
     }
+
+    /// A blade went in here and not all the way through.
+    static func notch(long: CGFloat) -> SKSpriteNode { sprite("notch", width: 18, height: max(20, long)) }
 
     // MARK: Words
 
@@ -168,7 +179,19 @@ extension ToppingKind {
         case .onion: UIColor(hex: 0xF3D3E6)
         case .herbs: UIColor(hex: 0xA9DB83)
         case .pepper: UIColor(hex: 0xC8B39A)
-        default: UIColor(hex: 0xFFE3B0)
+        case .cucumber: UIColor(hex: 0xD3EDA6)
+        case .carrot: UIColor(hex: 0xFFB45E)
+        case .lotus: UIColor(hex: 0xF7E6CF)
+        case .okra: UIColor(hex: 0xD9EFA8)
+        case .taro: UIColor(hex: 0xE3F2C4)
+        case .tofu, .mushroom, .noodles: UIColor(hex: 0xFFF6E2)
+        case .lemongrass: UIColor(hex: 0xF0EBC0)
+        case .garlic: UIColor(hex: 0xFFF3D6)
+        case .shallot: UIColor(hex: 0xEBC3DA)
+        case .shrimp: UIColor(hex: 0xFFD3C2)
+        case .pineapple: UIColor(hex: 0xFFDF5E)
+        case .coconut: UIColor(hex: 0xFFFFFF)
+        case .sauce, .bowl, .chopsticks, .golden, .egg: UIColor(hex: 0xFFE3B0)
         }
     }
 }

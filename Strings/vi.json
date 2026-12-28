@@ -39,7 +39,6 @@
     "won.newDish": "Món mới",
     "won.levelUp": "Lên bếp cấp %d, thêm 1 điểm kỹ năng!",
     "goal.win": "Chặt xong",
-    "goal.misses": "≤ %d hụt",
     "goal.score": "≥ %d điểm",
     "lost.close": "Còn đúng 1 nhát!",
     "lost.missing": "Còn thiếu %d nhát!",
@@ -308,7 +307,93 @@
     "secret.tickle.name": "Thọc lét cá lóc",
     "secret.tickle.riddle": "Cá ngoài menu cũng biết nhột đó nha.",
     "secret.knock.name": "Gõ cửa nhà trùm",
-    "secret.knock.riddle": "Trong sổ cá, gõ cái bóng đen lớn nhất mười lần coi."
+    "secret.knock.riddle": "Trong sổ cá, gõ cái bóng đen lớn nhất mười lần coi.",
+    "topping.tomato.name": "Cà chua",
+    "topping.tomato.about": "Chặt lấy điểm và vị chua.",
+    "topping.chilli.name": "Ớt",
+    "topping.chilli.about": "Cá quậy tưng bừng, điểm nhân đôi.",
+    "topping.lime.name": "Chanh",
+    "topping.lime.about": "Bắn nước, mờ một góc màn hình.",
+    "topping.ice.name": "Nước đá",
+    "topping.ice.about": "Cá chậm lại vì lạnh.",
+    "topping.onion.name": "Hành tây",
+    "topping.onion.about": "Cay mắt, mờ quanh màn hình.",
+    "topping.sauce.name": "Nước chấm",
+    "topping.sauce.about": "Đừng chặt! Đổ ra là cá trượt xa.",
+    "topping.herbs.name": "Rau thơm",
+    "topping.herbs.about": "Thêm một bậc combo.",
+    "topping.pepper.name": "Tiêu",
+    "topping.pepper.about": "Cá hắt hơi, choáng lâu hơn.",
+    "topping.bowl.name": "Tô",
+    "topping.bowl.about": "Chặn dao và chặn cá. Chặt mạnh mới bể.",
+    "topping.chopsticks.name": "Đũa",
+    "topping.chopsticks.about": "Chặn dao như cái tô, mà dài hơn.",
+    "topping.golden.name": "Vảy vàng",
+    "topping.golden.about": "Hiếm! Hiện chút xíu rồi biến mất.",
+    "topping.cucumber.name": "Dưa leo",
+    "topping.cucumber.about": "Tròn nên lăn khi dao rơi sát bên.",
+    "topping.carrot.name": "Cà rốt",
+    "topping.carrot.about": "Cứng. Hai nhát thường hay một nhát mạnh.",
+    "topping.lotus.name": "Củ sen",
+    "topping.lotus.about": "Cứng, mà lát nào cũng có điểm.",
+    "topping.okra.name": "Đậu bắp",
+    "topping.okra.about": "Nhớt! Cá trượt xa mà lâu gượng dậy.",
+    "topping.taro.name": "Bạc hà",
+    "topping.taro.about": "Xốp như bọt biển, hút sạch vết đổ.",
+    "topping.tofu.name": "Đậu hũ",
+    "topping.tofu.about": "Mềm. Cá trượt qua là nát.",
+    "topping.lemongrass.name": "Sả",
+    "topping.lemongrass.about": "Mùi thơm chỉ ra chỗ cá sắp đáp.",
+    "topping.garlic.name": "Tỏi",
+    "topping.garlic.about": "Cá chê mùi, né ra xa.",
+    "topping.shallot.name": "Hành tím",
+    "topping.shallot.about": "Cay mắt chút xíu, thêm một bậc combo.",
+    "topping.egg.name": "Trứng",
+    "topping.egg.about": "Đừng chặt! Bể ra là trơn thớt.",
+    "topping.mushroom.name": "Nấm rơm",
+    "topping.mushroom.about": "Trả lại cho bạn một nhát.",
+    "topping.shrimp.name": "Tôm",
+    "topping.shrimp.about": "Còn sống! Dao rơi gần là nó búng.",
+    "topping.noodles.name": "Bún",
+    "topping.noodles.about": "Cá đáp vào là vướng, dễ chặt.",
+    "topping.pineapple.name": "Trái thơm",
+    "topping.pineapple.about": "Đầy gai. Chặt mạnh mới mở, cá thèm lại liếm.",
+    "topping.coconut.name": "Dừa",
+    "topping.coconut.about": "Hai nhát mạnh mới bể. Nước dừa làm cá chậm lại.",
+    "book.foods": "Đồ ăn trên thớt",
+    "book.food.unknown": "Chưa gặp",
+    "food.new": "Mới: %@",
+    "order.title": "Khách dặn",
+    "order.misses": "Hụt tối đa %d nhát",
+    "order.chops": "Không quá %d nhát",
+    "order.time": "Xong trong %d giây",
+    "order.slices": "Một con cắt %d khúc",
+    "order.neat": "%d dĩa cá cắt đều",
+    "order.cut": "Chặt %@ × %d",
+    "order.avoid": "Đừng đụng tới %@",
+    "order.met": "Khách ưng bụng!",
+    "order.broken": "Khách lắc đầu!",
+    "feast.go": "Cắt tiếp đi!",
+    "feast.hint": "Cắt nhiều khúc đều nhau lấy thưởng. Chặt trúng thớt trống là hỏng dĩa!",
+    "feast.slices": "%d khúc",
+    "feast.neat": "Đều tăm tắp!",
+    "feast.spoiled": "Hỏng dĩa rồi!",
+    "call.hard": "Cứng! Thêm nhát nữa!",
+    "call.tangled": "Vướng bún rồi!",
+    "call.given": "Thêm một nhát!",
+    "call.mashed": "Nát bét!",
+    "book.tricks": "Chiêu lạ",
+    "trick.unknown": "Có con cá giấu chiêu. Phá được chiêu mới ghi vào sổ.",
+    "trick.parry.name": "Rút dao đỡ",
+    "trick.parry.how": "Nhá dao cho nó đỡ hụt, chặt mạnh cho gãy dao, hoặc chặt phía đuôi.",
+    "trick.parry.call": "Keng! Nó đỡ được!",
+    "trick.beaten": "Phá chiêu rồi!",
+    "dish.ro-crisp": "Cá rô chiên cuốn dưa leo",
+    "dish.loc-crisp": "Cá lóc cuốn bánh tráng dưa leo",
+    "dish.chep-crisp": "Gỏi cá chép củ sen",
+    "dish.tre-noodle": "Bún cá trê",
+    "dish.chep-noodle": "Bún cá chép thì là",
+    "dish.ho-noodle": "Bún cá hô ba tầng"
   },
   "taunts": {
     "ro.near": [
@@ -885,6 +970,39 @@
     ],
     "soft.steal": [
       "Tui xin miếng này nha!"
+    ],
+    "soft.parry": [
+      "Xin phép cho tui đỡ!"
+    ],
+    "soft.parried": [
+      "Đỡ được rồi, hay ghê!"
+    ],
+    "soft.disarmed": [
+      "Bạn giỏi quá, tui thua!"
+    ],
+    "any.parry": [
+      "Đâu phải mình bạn có dao!",
+      "Coi hàng nóng của tui nè!"
+    ],
+    "any.parried": [
+      "Keng! Nghe êm tai ghê!",
+      "Dao tui nhỏ mà có võ!"
+    ],
+    "any.disarmed": [
+      "Ê, dao đó tui mới mua!",
+      "Khoan, tui còn cái nĩa mà!"
+    ],
+    "bold.parry": [
+      "Dao tui bén hơn dao bạn!",
+      "Muốn đấu dao hả? Chiều luôn!"
+    ],
+    "bold.parried": [
+      "Keng! Về nhà mài dao đi!",
+      "Đỡ bằng một vây thôi đó!"
+    ],
+    "bold.disarmed": [
+      "Dao dỏm! Tui đòi trả hàng!",
+      "Ăn may thôi! Trả dao đây!"
     ]
   }
 }

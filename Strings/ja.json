@@ -39,7 +39,6 @@
     "won.newDish": "新しい料理",
     "won.levelUp": "料理人Lv%d：スキルポイント+1！",
     "goal.win": "クリア",
-    "goal.misses": "ミス%d回まで",
     "goal.score": "%dポイント以上",
     "lost.close": "あと一撃！",
     "lost.missing": "あと%d撃！",
@@ -308,7 +307,93 @@
     "secret.tickle.name": "魚くすぐり",
     "secret.tickle.riddle": "メニューの魚は、くすぐったがりなんだ。",
     "secret.knock.name": "ボスの扉をノック",
-    "secret.knock.riddle": "図鑑で、いちばん大きな影を10回ノック。"
+    "secret.knock.riddle": "図鑑で、いちばん大きな影を10回ノック。",
+    "topping.tomato.name": "トマト",
+    "topping.tomato.about": "ポイントが入る。酸っぱいけど。",
+    "topping.chilli.name": "唐辛子",
+    "topping.chilli.about": "魚が大暴れ、ポイントは2倍。",
+    "topping.lime.name": "ライム",
+    "topping.lime.about": "果汁が飛んで、画面の一部がかすむ。",
+    "topping.ice.name": "氷",
+    "topping.ice.about": "冷たくて魚の動きが遅くなる。",
+    "topping.onion.name": "玉ねぎ",
+    "topping.onion.about": "涙で画面のふちがにじむ。",
+    "topping.sauce.name": "ソース",
+    "topping.sauce.about": "切らないで！こぼれると魚が遠くまで滑る。",
+    "topping.herbs.name": "ハーブ",
+    "topping.herbs.about": "コンボが1段上がる。",
+    "topping.pepper.name": "コショウ",
+    "topping.pepper.about": "魚がくしゃみ、目を回す時間が長くなる。",
+    "topping.bowl.name": "お椀",
+    "topping.bowl.about": "刃も魚も止める。強打なら割れる。",
+    "topping.chopsticks.name": "箸",
+    "topping.chopsticks.about": "お椀みたいに刃を止める。もっと長く。",
+    "topping.golden.name": "金のうろこ",
+    "topping.golden.about": "レア！あっという間に消える。",
+    "topping.cucumber.name": "きゅうり",
+    "topping.cucumber.about": "丸いから、刃が脇に落ちると転がる。",
+    "topping.carrot.name": "にんじん",
+    "topping.carrot.about": "硬い。普通に2回か、強打で1回。",
+    "topping.lotus.name": "れんこん",
+    "topping.lotus.about": "硬いけど、1枚切るごとに得点。",
+    "topping.okra.name": "オクラ",
+    "topping.okra.about": "ぬるぬる！魚は遠くへ滑って、起きるのが遅い。",
+    "topping.taro.name": "ずいき",
+    "topping.taro.about": "こぼれたものを全部吸うスポンジ。",
+    "topping.tofu.name": "豆腐",
+    "topping.tofu.about": "やわらかい。滑ってくる魚がつぶす。",
+    "topping.lemongrass.name": "レモングラス",
+    "topping.lemongrass.about": "香りで、魚の着地点がわかる。",
+    "topping.garlic.name": "にんにく",
+    "topping.garlic.about": "魚はにおいが苦手で、近寄らない。",
+    "topping.shallot.name": "エシャロット",
+    "topping.shallot.about": "ちょっと涙、コンボが1段上がる。",
+    "topping.egg.name": "卵",
+    "topping.egg.about": "切らないで！割れるとまな板がつるつる。",
+    "topping.mushroom.name": "きのこ",
+    "topping.mushroom.about": "一撃ぶん返ってくる。",
+    "topping.shrimp.name": "エビ",
+    "topping.shrimp.about": "まだ生きてる！刃が近くに落ちると跳ねる。",
+    "topping.noodles.name": "麺",
+    "topping.noodles.about": "着地した魚が絡まる。",
+    "topping.pineapple.name": "パイナップル",
+    "topping.pineapple.about": "トゲトゲ。強打で開くと、魚が舐めに来る。",
+    "topping.coconut.name": "ココナッツ",
+    "topping.coconut.about": "強打が2回必要。ココナッツ水で魚が遅くなる。",
+    "book.foods": "まな板の食材",
+    "book.food.unknown": "まだ見てない",
+    "food.new": "新発見：%@",
+    "order.title": "お客さんの注文",
+    "order.misses": "ミスは%d回まで",
+    "order.chops": "%d回以内で切る",
+    "order.time": "%d秒で完成",
+    "order.slices": "1匹を%d切れに",
+    "order.neat": "切り口そろいの皿を%d枚",
+    "order.cut": "%@を切る × %d",
+    "order.avoid": "さわらない：%@",
+    "order.met": "お客さん大満足！",
+    "order.broken": "ご注文と違う！",
+    "feast.go": "どんどん切って！",
+    "feast.hint": "そろった切り身が多いとボーナス。むき出しの木を切ったらお皿が台無し！",
+    "feast.slices": "%d切れ",
+    "feast.neat": "ぴったりそろった！",
+    "feast.spoiled": "お皿が台無し！",
+    "call.hard": "硬い！もう一回！",
+    "call.tangled": "絡まった！",
+    "call.given": "もう一撃！",
+    "call.mashed": "ぐちゃっ！",
+    "book.tricks": "ふしぎな技",
+    "trick.unknown": "技を隠している魚もいる。破ると図鑑に載る。",
+    "trick.parry.name": "小さな包丁",
+    "trick.parry.how": "フェイントで空振りさせるか、強打で包丁を折るか、尾を狙おう。",
+    "trick.parry.call": "キン！受け止めた！",
+    "trick.beaten": "技を破った！",
+    "dish.ro-crisp": "キノボリウオときゅうりの揚げ巻き",
+    "dish.loc-crisp": "雷魚のライスペーパー巻き",
+    "dish.chep-crisp": "コイとれんこんのサラダ",
+    "dish.tre-noodle": "ナマズの米麺スープ",
+    "dish.chep-noodle": "コイとディルの米麺",
+    "dish.ho-noodle": "大親分の米麺づくし"
   },
   "taunts": {
     "ro.near": [
@@ -883,6 +968,39 @@
     ],
     "soft.steal": [
       "これ、もらってもいい？"
+    ],
+    "soft.parry": [
+      "これ、受けてもいい？"
+    ],
+    "soft.parried": [
+      "受け止めた！楽しいね！"
+    ],
+    "soft.disarmed": [
+      "お見事、君の勝ち！"
+    ],
+    "any.parry": [
+      "包丁を持ってるのは君だけじゃないよ！",
+      "いいもの持ってきたよ！"
+    ],
+    "any.parried": [
+      "キン！いい音！",
+      "小さい包丁、大きな腕前！"
+    ],
+    "any.disarmed": [
+      "ねえ、その包丁、新品だったのに！",
+      "待って、まだフォークがある！"
+    ],
+    "bold.parry": [
+      "僕の方が君のより切れるよ！",
+      "包丁勝負？喜んで！"
+    ],
+    "bold.parried": [
+      "キン！帰って研ぎ直しな！",
+      "ヒレ一本で受けてやったよ！"
+    ],
+    "bold.disarmed": [
+      "安物の包丁め！返金してくれ！",
+      "ただのまぐれだ！包丁返せ！"
     ]
   }
 }

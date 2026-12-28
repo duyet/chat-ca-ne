@@ -39,7 +39,6 @@
     "won.newDish": "Hidangan baru",
     "won.levelUp": "Koki level %d: tambah 1 poin skill!",
     "goal.win": "Selesaikan",
-    "goal.misses": "≤ %d meleset",
     "goal.score": "≥ %d poin",
     "lost.close": "Kurang satu pukulan!",
     "lost.missing": "Kurang %d pukulan!",
@@ -308,7 +307,93 @@
     "secret.tickle.name": "Penggelitik ikan",
     "secret.tickle.riddle": "Ikan di menu itu geli, lho.",
     "secret.knock.name": "Mengetuk pintu bos",
-    "secret.knock.riddle": "Di buku, ketuk sepuluh kali bayangan terbesar."
+    "secret.knock.riddle": "Di buku, ketuk sepuluh kali bayangan terbesar.",
+    "topping.tomato.name": "Tomat",
+    "topping.tomato.about": "Dapat poin, plus rasa asam.",
+    "topping.chilli.name": "Cabai",
+    "topping.chilli.about": "Ikan makin liar, poin jadi dua kali.",
+    "topping.lime.name": "Jeruk nipis",
+    "topping.lime.about": "Muncrat dan mengaburkan sebagian layar.",
+    "topping.ice.name": "Es",
+    "topping.ice.about": "Dingin membuat ikan melambat.",
+    "topping.onion.name": "Bawang bombai",
+    "topping.onion.about": "Air mata mengaburkan tepi layar.",
+    "topping.sauce.name": "Saus cocol",
+    "topping.sauce.about": "Jangan! Saus tumpah bikin ikan meluncur jauh.",
+    "topping.herbs.name": "Rempah",
+    "topping.herbs.about": "Tambah satu tingkat kombo.",
+    "topping.pepper.name": "Lada",
+    "topping.pepper.about": "Ikan bersin dan pusing lebih lama.",
+    "topping.bowl.name": "Mangkuk",
+    "topping.bowl.about": "Menahan pisau dan ikan. Tebasan berat memecahkannya.",
+    "topping.chopsticks.name": "Sumpit",
+    "topping.chopsticks.about": "Menahan pisau seperti mangkuk, tapi lebih lama.",
+    "topping.golden.name": "Sisik emas",
+    "topping.golden.about": "Langka! Sebentar saja lalu hilang.",
+    "topping.cucumber.name": "Timun",
+    "topping.cucumber.about": "Bulat: menggelinding kalau pisau jatuh di sebelahnya.",
+    "topping.carrot.name": "Wortel",
+    "topping.carrot.about": "Keras. Dua tebasan biasa atau satu berat.",
+    "topping.lotus.name": "Akar teratai",
+    "topping.lotus.about": "Keras, tapi tiap irisan ada poinnya.",
+    "topping.okra.name": "Okra",
+    "topping.okra.about": "Berlendir! Ikan meluncur jauh dan bangunnya lama.",
+    "topping.taro.name": "Batang talas",
+    "topping.taro.about": "Spons yang menyerap semua tumpahan.",
+    "topping.tofu.name": "Tahu",
+    "topping.tofu.about": "Lembek. Ikan yang meluncur melumatnya.",
+    "topping.lemongrass.name": "Serai",
+    "topping.lemongrass.about": "Aromanya menunjukkan tempat ikan akan mendarat.",
+    "topping.garlic.name": "Bawang putih",
+    "topping.garlic.about": "Ikan tak suka baunya dan menjauh.",
+    "topping.shallot.name": "Bawang merah",
+    "topping.shallot.about": "Sedikit air mata dan satu tingkat kombo.",
+    "topping.egg.name": "Telur",
+    "topping.egg.about": "Jangan! Telur pecah bikin talenan licin.",
+    "topping.mushroom.name": "Jamur",
+    "topping.mushroom.about": "Mengembalikan satu tebasan.",
+    "topping.shrimp.name": "Udang",
+    "topping.shrimp.about": "Masih hidup! Melompat kalau pisau jatuh dekat.",
+    "topping.noodles.name": "Mi",
+    "topping.noodles.about": "Ikan yang mendarat di situ jadi terlilit.",
+    "topping.pineapple.name": "Nanas",
+    "topping.pineapple.about": "Berduri. Tebasan berat membukanya, ikan menjilat.",
+    "topping.coconut.name": "Kelapa",
+    "topping.coconut.about": "Butuh dua tebasan berat. Airnya memperlambat ikan.",
+    "book.foods": "Makanan di talenan",
+    "book.food.unknown": "Belum terlihat",
+    "food.new": "Baru: %@",
+    "order.title": "Pelanggan minta",
+    "order.misses": "Paling banyak %d meleset",
+    "order.chops": "Tak lebih dari %d tebasan",
+    "order.time": "Selesai dalam %d detik",
+    "order.slices": "Satu ikan jadi %d potong",
+    "order.neat": "%d piring irisan rata",
+    "order.cut": "Tebas %@ × %d",
+    "order.avoid": "Jangan sentuh: %@",
+    "order.met": "Pelanggan senang!",
+    "order.broken": "Bukan itu maunya!",
+    "feast.go": "Terus iris!",
+    "feast.hint": "Banyak irisan rata dapat bonus. Kena kayu kosong, piringnya rusak!",
+    "feast.slices": "%d potong",
+    "feast.neat": "Rata sempurna!",
+    "feast.spoiled": "Piring rusak!",
+    "call.hard": "Keras! Sekali lagi!",
+    "call.tangled": "Terlilit!",
+    "call.given": "Satu tebasan lagi!",
+    "call.mashed": "Hancur!",
+    "book.tricks": "Jurus aneh",
+    "trick.unknown": "Beberapa ikan menyembunyikan jurus. Kalahkan, lalu masuk ke buku.",
+    "trick.parry.name": "Pisau kecil",
+    "trick.parry.how": "Pura-pura dulu supaya ia menebas angin, patahkan pisaunya dengan tebasan berat, atau incar ekornya.",
+    "trick.parry.call": "Trang! Ditangkis!",
+    "trick.beaten": "Jurus terkalahkan!",
+    "dish.ro-crisp": "Gulung betok goreng timun",
+    "dish.loc-crisp": "Gulung kertas beras gabus",
+    "dish.chep-crisp": "Salad ikan mas akar teratai",
+    "dish.tre-noodle": "Sup mi lele",
+    "dish.chep-noodle": "Mi ikan mas dill",
+    "dish.ho-noodle": "Pesta mi tambra"
   },
   "taunts": {
     "ro.near": [
@@ -885,6 +970,39 @@
     ],
     "soft.steal": [
       "Boleh aku ambil sepotong?"
+    ],
+    "soft.parry": [
+      "Boleh aku tangkis yang ini?"
+    ],
+    "soft.parried": [
+      "Tertangkis! Seru banget!"
+    ],
+    "soft.disarmed": [
+      "Mainmu bagus, kamu menang!"
+    ],
+    "any.parry": [
+      "Bukan cuma kamu yang punya pisau!",
+      "Lihat apa yang kubawa!"
+    ],
+    "any.parried": [
+      "Trang! Bunyinya enak!",
+      "Pisau kecil, jurus besar!"
+    ],
+    "any.disarmed": [
+      "Hei, pisau itu baru kubeli!",
+      "Tunggu, aku masih punya garpu!"
+    ],
+    "bold.parry": [
+      "Punyaku lebih tajam dari punyamu!",
+      "Adu pisau? Dengan senang hati!"
+    ],
+    "bold.parried": [
+      "Trang! Pulang sana, asah dulu!",
+      "Itu kulakukan pakai satu sirip!"
+    ],
+    "bold.disarmed": [
+      "Pisau murahan! Aku mau uangku balik!",
+      "Cuma hoki! Kembalikan pisauku!"
     ]
   }
 }

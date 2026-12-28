@@ -54,10 +54,6 @@
     "won.newDish": "Nouveau plat",
     "won.levelUp": "Cuistot niveau %d : 1 point de plus !",
     "goal.win": "Terminer",
-    "goal.misses": {
-      "one": "≤ %d raté",
-      "other": "≤ %d ratés"
-    },
     "goal.score": "≥ %d points",
     "lost.close": "Un coup de moins !",
     "lost.missing": "Il manque %d coups !",
@@ -329,7 +325,111 @@
     "secret.tickle.name": "Chatouilleur",
     "secret.tickle.riddle": "Le poisson du menu est chatouilleux, tu sais.",
     "secret.knock.name": "Toc toc chez le patron",
-    "secret.knock.riddle": "Dans le livre, toque dix fois sur la plus grande ombre."
+    "secret.knock.riddle": "Dans le livre, toque dix fois sur la plus grande ombre.",
+    "topping.tomato.name": "Tomate",
+    "topping.tomato.about": "Des points, et un goût acide.",
+    "topping.chilli.name": "Piment",
+    "topping.chilli.about": "Les poissons s’affolent et les points doublent.",
+    "topping.lime.name": "Citron vert",
+    "topping.lime.about": "Ça gicle et brouille un coin de l’écran.",
+    "topping.ice.name": "Glaçon",
+    "topping.ice.about": "Le froid ralentit les poissons.",
+    "topping.onion.name": "Oignon",
+    "topping.onion.about": "Les larmes brouillent le bord de l’écran.",
+    "topping.sauce.name": "Sauce à tremper",
+    "topping.sauce.about": "Laisse-la ! Renversée, elle fait glisser les poissons.",
+    "topping.herbs.name": "Herbes",
+    "topping.herbs.about": "Un cran de combo en plus.",
+    "topping.pepper.name": "Poivre",
+    "topping.pepper.about": "Ils éternuent et restent étourdis plus longtemps.",
+    "topping.bowl.name": "Bol",
+    "topping.bowl.about": "Arrête la lame et les poissons. Un coup lourd le casse.",
+    "topping.chopsticks.name": "Baguettes",
+    "topping.chopsticks.about": "Arrêtent la lame comme un bol, en plus long.",
+    "topping.golden.name": "Écaille dorée",
+    "topping.golden.about": "Rare ! Elle disparaît en un instant.",
+    "topping.cucumber.name": "Concombre",
+    "topping.cucumber.about": "Rond : il roule si la lame tombe à côté.",
+    "topping.carrot.name": "Carotte",
+    "topping.carrot.about": "Dure. Deux coups simples ou un coup lourd.",
+    "topping.lotus.name": "Racine de lotus",
+    "topping.lotus.about": "Dure, mais chaque tranche rapporte.",
+    "topping.okra.name": "Gombo",
+    "topping.okra.about": "Gluant ! Les poissons glissent loin et se relèvent mal.",
+    "topping.taro.name": "Tige de taro",
+    "topping.taro.about": "Une éponge qui boit tous les dégâts.",
+    "topping.tofu.name": "Tofu",
+    "topping.tofu.about": "Mou. Un poisson qui glisse l’écrase.",
+    "topping.lemongrass.name": "Citronnelle",
+    "topping.lemongrass.about": "Son parfum montre où les poissons vont tomber.",
+    "topping.garlic.name": "Ail",
+    "topping.garlic.about": "Les poissons détestent l’odeur et s’écartent.",
+    "topping.shallot.name": "Échalote",
+    "topping.shallot.about": "Quelques larmes et un cran de combo.",
+    "topping.egg.name": "Œuf",
+    "topping.egg.about": "Laisse-le ! Un œuf cassé rend la planche glissante.",
+    "topping.mushroom.name": "Champignon",
+    "topping.mushroom.about": "Te rend un coup.",
+    "topping.shrimp.name": "Crevette",
+    "topping.shrimp.about": "Encore vivante ! Elle saute si la lame tombe près.",
+    "topping.noodles.name": "Nouilles",
+    "topping.noodles.about": "Un poisson qui y tombe s’emmêle.",
+    "topping.pineapple.name": "Ananas",
+    "topping.pineapple.about": "Piquant. Un coup lourd l’ouvre, un poisson le lèche.",
+    "topping.coconut.name": "Noix de coco",
+    "topping.coconut.about": "Deux coups lourds. Son eau ralentit les poissons.",
+    "book.foods": "Nourriture sur la planche",
+    "book.food.unknown": "Pas encore vu",
+    "food.new": "Nouveau : %@",
+    "order.title": "Le client veut",
+    "order.misses": {
+      "one": "Au plus %d raté",
+      "other": "Au plus %d ratés"
+    },
+    "order.chops": {
+      "one": "Pas plus de %d coup",
+      "other": "Pas plus de %d coups"
+    },
+    "order.time": {
+      "one": "Fini en %d seconde",
+      "other": "Fini en %d secondes"
+    },
+    "order.slices": {
+      "one": "Un poisson en %d tranche",
+      "other": "Un poisson en %d tranches"
+    },
+    "order.neat": {
+      "one": "%d assiette de tranches égales",
+      "other": "%d assiettes de tranches égales"
+    },
+    "order.cut": "Tranche %@ × %d",
+    "order.avoid": "Ne touche pas : %@",
+    "order.met": "Client content !",
+    "order.broken": "Pas ce qu’il voulait !",
+    "feast.go": "Continue à trancher !",
+    "feast.hint": "Beaucoup de tranches égales donnent un bonus. Du bois nu et l’assiette est gâchée !",
+    "feast.slices": {
+      "one": "%d tranche",
+      "other": "%d tranches"
+    },
+    "feast.neat": "Parfaitement égal !",
+    "feast.spoiled": "Assiette gâchée !",
+    "call.hard": "Dur ! Encore !",
+    "call.tangled": "Emmêlé !",
+    "call.given": "Un coup de plus !",
+    "call.mashed": "Écrasé !",
+    "book.tricks": "Drôles de tours",
+    "trick.unknown": "Certains poissons cachent un tour. Bats-le et il entre dans le livre.",
+    "trick.parry.name": "Le petit couteau",
+    "trick.parry.how": "Feinte pour qu’il frappe dans le vide, casse son couteau d’un coup lourd, ou vise la queue.",
+    "trick.parry.call": "Clang ! Paré !",
+    "trick.beaten": "Tour battu !",
+    "dish.ro-crisp": "Rouleaux de perche frite au concombre",
+    "dish.loc-crisp": "Rouleaux de riz à la tête-de-serpent",
+    "dish.chep-crisp": "Salade de carpe à la racine de lotus",
+    "dish.tre-noodle": "Soupe de nouilles au silure",
+    "dish.chep-noodle": "Nouilles de carpe à l’aneth",
+    "dish.ho-noodle": "Grand festin de nouilles au barbeau"
   },
   "taunts": {
     "ro.near": [
@@ -906,6 +1006,39 @@
     ],
     "soft.steal": [
       "Je peux prendre ce morceau ?"
+    ],
+    "soft.parry": [
+      "Je peux parer celui-là ?"
+    ],
+    "soft.parried": [
+      "Paré ! C’était amusant !"
+    ],
+    "soft.disarmed": [
+      "Bien joué, tu gagnes !"
+    ],
+    "any.parry": [
+      "Tu n’es pas le seul à avoir un couteau !",
+      "Regarde ce que j’ai apporté !"
+    ],
+    "any.parried": [
+      "Clang ! Quel joli son !",
+      "Petit couteau, grand talent !"
+    ],
+    "any.disarmed": [
+      "Hé, je viens d’acheter ce couteau !",
+      "Attends, il me reste une fourchette !"
+    ],
+    "bold.parry": [
+      "Le mien est plus tranchant que le tien !",
+      "Un duel au couteau ? Avec plaisir !"
+    ],
+    "bold.parried": [
+      "Clang ! Rentre l’aiguiser !",
+      "J’ai fait ça avec une seule nageoire !"
+    ],
+    "bold.disarmed": [
+      "Couteau bas de gamme ! Je veux mon argent !",
+      "Chance ! Rends-moi mon couteau !"
     ]
   }
 }

@@ -64,18 +64,22 @@ private struct GameHud: View {
         let above = max(0, top - Bench.stripHeight(width: room.width) - 14)
         VStack(spacing: 6) {
             if isNarrow {
-                HStack(spacing: 8) { name }
+                HStack(spacing: 8) {
+                    name(session.level.label)
+                    if session.play.practice == nil { HudOrder(session: session) }
+                }
                 HStack(spacing: 8) { if session.play.practice == nil { numbers } }
             } else {
-                HStack(spacing: 8) {
-                    name
-                    if session.play.practice == nil { numbers }
+                // Long names give way to a number before a pill runs off the edge.
+                ViewThatFits(in: .horizontal) {
+                    row(session.level.label)
+                    row("\(session.level.id)")
                 }
             }
             Spacer()
             #if DEBUG
                 if let measured = session.measured {
-                    Text(measured).font(.caption2).accessibilityIdentifier("measured")
+                    Text(measured).font(.caption2).opacity(measured == "frozen" ? 0.02 : 1).accessibilityIdentifier("measured")
                 }
             #endif
         }
@@ -84,14 +88,29 @@ private struct GameHud: View {
         .padding(.horizontal, 6)
         ZStack {
             HudHint(session: session)
-            HudPraise(session: session)
+            HudCall(session: session)
         }
         .frame(maxWidth: Board.width * scale)
         // Over the upper edge of the board, where Bubble.hint keeps it free.
         .position(x: middle, y: top + (Board.height - Bubble.hint.centre.y) * scale)
+        if session.play.practice == nil {
+            HudWish(session: session)
+                .frame(maxWidth: Board.width * scale)
+                .position(x: middle, y: top + (Board.height - 48) * scale)
+        }
     }
 
-    @ViewBuilder private var name: some View {
+    private func row(_ title: String) -> some View {
+        HStack(spacing: 8) {
+            name(title)
+            if session.play.practice == nil {
+                HudOrder(session: session)
+                numbers
+            }
+        }
+    }
+
+    @ViewBuilder private func name(_ title: String) -> some View {
         RoundIcon(name: "pause.fill", label: tr("pause.title"), id: "pause") { session.pause() }
         if let technique = session.play.practice {
             Pill(icon: technique.icon, text: technique.name, label: technique.name, id: "technique")
@@ -99,7 +118,7 @@ private struct GameHud: View {
             HudPractice(session: session)
         } else {
             Pill(
-                icon: session.play.isHard ? "flame.fill" : nil, text: session.level.label,
+                icon: session.play.isHard ? "flame.fill" : nil, text: title,
                 label: session.level.label, id: "level")
             Spacer()
         }
@@ -139,6 +158,75 @@ private struct HudChops: View {
             Pill(
                 icon: "fork.knife", text: "\(left)", label: tr("chops.left", left), id: "chops",
                 color: left <= 3 ? Color(UIColor(hex: 0xFFB3A1)) : .cream)
+        }
+    }
+}
+
+/// What the customer wants: how far it is, green once it is met.
+private struct HudOrder: View {
+    let session: GameSession
+
+    var body: some View {
+        let state = session.order
+        let isMet = !state.isLimit && state.isMet
+        HStack(spacing: 5) {
+            OrderIcon(order: session.level.order).frame(width: 24, height: 24)
+            if isMet || state.isBroken {
+                Image(systemName: isMet ? "checkmark" : "xmark").imageScale(.small)
+            } else if state.goal > 0 {
+                Text(verbatim: "\(state.done)/\(state.goal)").monospacedDigit().lineLimit(1)
+            }
+        }
+        .rounded(.headline, .heavy)
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 10)
+        .frame(height: 40)
+        .background(isMet ? Color(UIColor(hex: 0xC5E88A)) : (state.isBroken ? Color(UIColor(hex: 0xFFB3A1)) : .cream), in: .capsule)
+        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
+        .fixedSize()
+        .accessibilityElement()
+        .accessibilityLabel("\(session.level.order.text). \(state.done)/\(state.goal)")
+        .accessibilityIdentifier("order")
+    }
+}
+
+/// The food of the order, or a sign for the way it is asked for.
+struct OrderIcon: View {
+    let order: Order
+
+    var body: some View {
+        if let topping = order.topping {
+            Art.image("top-\(topping.rawValue)").resizable().scaledToFit()
+                .overlay {
+                    if case .avoid = order {
+                        Image(systemName: "nosign").resizable().scaledToFit().foregroundStyle(Color.chili).fontWeight(.bold)
+                    }
+                }
+        } else {
+            Image(systemName: symbol).resizable().scaledToFit().padding(2)
+        }
+    }
+
+    private var symbol: String {
+        switch order {
+        case .misses: "xmark.circle.fill"
+        case .chops: "fork.knife"
+        case .time: "hourglass"
+        case .slices: "square.split.2x1.fill"
+        case .neat: "equal.square.fill"
+        case .cut, .avoid: "carrot.fill"
+        }
+    }
+}
+
+extension Order {
+    /// The whole wish in words.
+    @MainActor var text: String {
+        switch self {
+        case .misses(let count), .chops(let count), .slices(let count), .neat(let count): tr("order.\(name)", count)
+        case .time(let seconds): tr("order.time", Int(seconds))
+        case .cut(let kind, let count): tr("order.cut", kind.name, count)
+        case .avoid(let kind): tr("order.avoid", kind.name)
         }
     }
 }
@@ -186,24 +274,52 @@ private struct HudHint: View {
     }
 }
 
-/// The name of the technique that just worked, in the place of the hint.
-private struct HudPraise: View {
+/// The customer says it once, in words, before the first touch.
+private struct HudWish: View {
+    @Environment(\.accessibilityReduceMotion) private var calm
+    let session: GameSession
+
+    var body: some View {
+        HStack(spacing: 8) {
+            OrderIcon(order: session.level.order).frame(width: 26, height: 26)
+            Text(tr("order.title") + ": ").foregroundStyle(Color.chili) + Text(session.level.order.text)
+        }
+        .rounded(.subheadline, .heavy)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+        .background(Color(UIColor(hex: 0xFFE9A8)), in: .capsule)
+        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
+        .opacity(session.showsHint ? 1 : 0)
+        .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsHint)
+        .allowsHitTesting(false)
+        .accessibilityHidden(!session.showsHint)
+        .accessibilityIdentifier("wish")
+    }
+}
+
+/// What just happened, in the place of the hint.
+private struct HudCall: View {
     @Environment(\.accessibilityReduceMotion) private var calm
     let session: GameSession
 
     var body: some View {
         ZStack {
-            if let technique = session.praise, !session.showsHint {
-                Label(tr("technique.\(technique.rawValue).call"), systemImage: technique.icon)
+            if let call = session.call, !session.showsHint {
+                Label(call.text, systemImage: call.icon)
                     .rounded(.title2, .black)
-                    .foregroundStyle(Color(UIColor(hex: 0xFFE14D)))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .foregroundStyle(Color(UIColor(hex: call.isGood ? 0xFFE14D : 0xFF9C8A)))
                     .shadow(color: .ink, radius: 0, x: 0, y: 2)
                     .shadow(color: .ink, radius: 1)
                     .transition(calm ? .opacity : .scale(scale: 1.6).combined(with: .opacity))
-                    .id(technique)
+                    .id(call.text)
             }
         }
-        .animation(.easeOut(duration: 0.14), value: session.praise)
+        .animation(.easeOut(duration: 0.14), value: session.call)
         .allowsHitTesting(false)
     }
 }

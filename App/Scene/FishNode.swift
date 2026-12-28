@@ -28,13 +28,18 @@ final class FishNode: SKNode {
     private let zeds: [SKSpriteNode]
     private var hat: SKSpriteNode?
     private var wears: ToppingKind?
-    /// The tail half and the head half: for the end, and to play cut in half.
+    /// The tail half and the head half, to play cut in half.
     private let pieces = SKNode()
-    private var halves: [FishCut.Half] = []
+    private var halves: [SKSpriteNode] = []
     /// Marks of earlier chops. They stay on the halves too.
     private var scars: [FishCut.Scar] = []
     /// The one open eye when it plays cut in half.
     private let peek: SKSpriteNode
+    /// The little knife, once the fish pulled one out.
+    private var blade: SKSpriteNode?
+    private var isBladeBroken = false
+    /// It just stopped a chop, until then.
+    private var clashUntil = 0.0
     private var dances = 0
     private var bend = 0
     /// Show the tongue or slap the tail until then, on the scene's clock.
@@ -217,7 +222,15 @@ final class FishNode: SKNode {
             pose.wide = 1 + 0.1 * full
             pose.tall = 1 + 0.1 * full
             if !calm { pose.tilt = sin(clock * 50) * 0.03 * full }
+        case .tricking:
+            // Stands up behind its little knife and never lets the big one out of sight.
+            pose.gaze = look(knife - fish.position, 0.45)
+            pose.lid = true
+            pose.tilt = 0.12
+            pose.tall = 1.05
+            if clock < clashUntil, !calm { pose.tilt += sin(clock * 90) * 0.06 }
         }
+        hold(fish, clock: clock, calm: calm)
         if fish.isTired, fish.phase == .alert { pose.tongue = true }
         if clock < tongueUntil { pose.tongue = true }
         if clock < slapUntil, !calm { pose.wag = sin(clock * 30) * 0.7 }
@@ -375,21 +388,18 @@ final class FishNode: SKNode {
         pieces.isHidden = !isHalved
         guard isHalved else { return }
         pieces.xScale = heading
-        if halves.isEmpty { cut(at: 0.05, lean: 0) }
-        halves[0].node.position = CGPoint(x: -0.08 * length, y: -5)
-        halves[1].node.position = CGPoint(x: 0.12 * length, y: 5)
-        halves[1].node.zRotation = -0.08
+        if halves.isEmpty {
+            halves = FishCut.halves(of: kind, look: look, offset: 0.05, scars: scars)
+            for (i, half) in halves.enumerated() {
+                half.zPosition = CGFloat(i) * 0.1
+                pieces.addChild(half)
+            }
+        }
+        halves[0].position = CGPoint(x: -0.08 * length, y: -5)
+        halves[1].position = CGPoint(x: 0.12 * length, y: 5)
+        halves[1].zRotation = -0.08
         peek.isHidden = false
         peek.position = CGPoint(x: eyeSpot.x + 0.14 * length + gaze.x * eyeRadius, y: eyeSpot.y + gaze.y * eyeRadius)
-    }
-
-    private func cut(at offset: CGFloat, lean: CGFloat) {
-        for half in halves { half.node.removeFromParent() }
-        halves = FishCut.halves(of: kind, look: look, offset: offset, lean: lean, scars: scars)
-        for (i, half) in halves.enumerated() {
-            half.node.zPosition = CGFloat(i) * 0.1
-            pieces.addChild(half.node)
-        }
     }
 
     /// The boss glows before it shakes the board, and flashes when a chop
@@ -534,6 +544,50 @@ final class FishNode: SKNode {
         slapUntil = 0
     }
 
+    // MARK: The little knife
+
+    private func hold(_ fish: Fish, clock: Double, calm: Bool) {
+        var drawn = 0.0
+        if case .tricking(.parry, let elapsed) = fish.phase { drawn = min(1, elapsed / (Trick.tell * 0.7)) }
+        guard drawn > 0 || fish.isStumped else {
+            blade?.isHidden = true
+            return
+        }
+        let blade = blade ?? makeBlade()
+        blade.isHidden = false
+        // From behind its back up in front of its head.
+        let out = calm ? 1 : drawn * (2 - drawn)
+        if fish.isStumped {
+            blade.zRotation = -0.5
+            blade.position = CGPoint(x: 0.98 * length, y: -0.3 * high)
+        } else {
+            let clash = clock < clashUntil && !calm ? sin(clock * 90) * 0.12 : 0
+            blade.zRotation = -0.9 + 2.0 * out + clash
+            blade.position = CGPoint(x: (0.55 + 0.35 * out) * length, y: (0.1 + 0.5 * out) * high)
+        }
+        blade.setScale(0.4 + 0.6 * (fish.isStumped ? 1 : out))
+    }
+
+    private func makeBlade() -> SKSpriteNode {
+        let sprite = Art.sprite("parry-knife", width: 110, height: 44)
+        // It is held by the handle.
+        sprite.anchorPoint = CGPoint(x: 0.18, y: 0.5)
+        sprite.zPosition = 0.4
+        body.addChild(sprite)
+        blade = sprite
+        return sprite
+    }
+
+    /// The big knife met the little one.
+    func clash(clock: Double) { clashUntil = clock + 0.3 }
+
+    /// A heavy chop snapped it. Otherwise it only hangs there, useless.
+    func lose(isBroken: Bool) {
+        guard isBroken, !isBladeBroken else { return }
+        isBladeBroken = true
+        (blade ?? makeBlade()).texture = Art.texture("parry-broken")
+    }
+
     // MARK: Being hit
 
     /// A mark that stays. A graze lifts scales; a deep cut shows pale flesh.
@@ -548,7 +602,7 @@ final class FishNode: SKNode {
         node.zPosition = 0.15
         body.addChild(node)
         // The next time it plays cut in half, the mark is there.
-        for half in halves { half.node.removeFromParent() }
+        for half in halves { half.removeFromParent() }
         halves = []
     }
 
@@ -561,50 +615,8 @@ final class FishNode: SKNode {
         cloud.run(.sequence([.group([.scale(to: 1.3, duration: 0.35), .fadeOut(withDuration: 0.4)]), .removeFromParent()]))
     }
 
-    /// Two halves come apart exactly along the blade. The lighter one flies
-    /// further and higher; the heavy one drops with a thud.
-    func split(at offset: Double, lean: Double, heading: Double, calm: Bool) {
-        stopActing()
-        cut(at: offset, lean: lean)
-        for node in [body, line, shadow, aura, peek] as [SKNode] { node.isHidden = true }
-        for node in stars + zeds { node.isHidden = true }
-        pieces.isHidden = false
-        pieces.xScale = CGFloat(heading)
-        let jump: CGFloat =
-            switch kind {
-            case .ro: 34
-            case .loc: 24
-            case .tre: 40
-            case .chep: 84
-            case .ho: 26
-            }
-        for (i, half) in halves.enumerated() {
-            let side: CGFloat = i == 0 ? -1 : 1
-            let light = 1 - half.share
-            let node = half.node
-            // Away from the blade, not from the fish.
-            let slide = SKAction.moveBy(
-                x: side * cos(lean) * high * (0.3 + 0.95 * light), y: -side * sin(lean) * high * (0.3 + 0.6 * light),
-                duration: calm ? 0.01 : 0.3)
-            slide.timingMode = .easeOut
-            node.run(slide)
-            guard !calm else { continue }
-            let up = SKAction.moveBy(x: 0, y: jump * (0.35 + light), duration: 0.08 + 0.09 * light)
-            up.timingMode = .easeOut
-            let down = up.reversed()
-            down.timingMode = .easeIn
-            let settle = SKAction.moveBy(x: 0, y: 5, duration: 0.05)
-            node.run(.sequence([
-                up, down, .scaleY(to: 0.9 - 0.08 * half.share, duration: 0.04), .scaleY(to: 1, duration: 0.08), settle, settle.reversed(),
-            ]))
-            node.run(.rotate(byAngle: -side * (0.05 + 0.3 * light * light), duration: 0.3))
-        }
-        // Makes room for the next fish.
-        run(.sequence([.wait(forDuration: 1.6), .fadeOut(withDuration: 0.4)]), withKey: "leave")
-    }
-
-    /// The last fish of a level stays for the picture.
-    func stay() { removeAction(forKey: "leave") }
+    /// All its marks, as one picture to cut the slices from.
+    var whole: FishCut.Whole { FishCut.whole(of: kind, look: look, scars: scars) }
 }
 
 extension Guise {

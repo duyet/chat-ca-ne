@@ -39,7 +39,6 @@
     "won.newDish": "새 요리",
     "won.levelUp": "요리 레벨 %d: 스킬 포인트 +1!",
     "goal.win": "끝내기",
-    "goal.misses": "헛칼 %d번 이하",
     "goal.score": "%d점 이상",
     "lost.close": "딱 한 방 모자라!",
     "lost.missing": "%d방 모자라!",
@@ -308,7 +307,93 @@
     "secret.tickle.name": "물고기 간지럼쟁이",
     "secret.tickle.riddle": "메뉴에 오른 물고기는 간지럼을 타요.",
     "secret.knock.name": "두목 집 문 두드리기",
-    "secret.knock.riddle": "도감에서 가장 큰 그림자를 10번 두드려요."
+    "secret.knock.riddle": "도감에서 가장 큰 그림자를 10번 두드려요.",
+    "topping.tomato.name": "토마토",
+    "topping.tomato.about": "점수를 주지만 맛은 시큼해요.",
+    "topping.chilli.name": "고추",
+    "topping.chilli.about": "물고기가 날뛰고 점수는 두 배.",
+    "topping.lime.name": "라임",
+    "topping.lime.about": "즙이 튀어 화면 한쪽이 흐려져요.",
+    "topping.ice.name": "얼음",
+    "topping.ice.about": "차가워서 물고기가 느려져요.",
+    "topping.onion.name": "양파",
+    "topping.onion.about": "눈물에 화면 가장자리가 흐려져요.",
+    "topping.sauce.name": "소스",
+    "topping.sauce.about": "건드리지 마요! 엎으면 물고기가 멀리 미끄러져요.",
+    "topping.herbs.name": "허브",
+    "topping.herbs.about": "콤보가 한 단계 올라요.",
+    "topping.pepper.name": "후추",
+    "topping.pepper.about": "물고기가 재채기하고 더 오래 어지러워해요.",
+    "topping.bowl.name": "그릇",
+    "topping.bowl.about": "칼도 물고기도 막아요. 묵직한 칼질이면 깨져요.",
+    "topping.chopsticks.name": "젓가락",
+    "topping.chopsticks.about": "그릇처럼 칼을 막는데 더 오래가요.",
+    "topping.golden.name": "황금 비늘",
+    "topping.golden.about": "희귀! 눈 깜짝할 새 사라져요.",
+    "topping.cucumber.name": "오이",
+    "topping.cucumber.about": "둥글어서 칼이 옆에 꽂히면 굴러가요.",
+    "topping.carrot.name": "당근",
+    "topping.carrot.about": "단단해요. 보통 두 번 아니면 묵직한 한 번.",
+    "topping.lotus.name": "연근",
+    "topping.lotus.about": "단단하지만 한 조각마다 점수가 나요.",
+    "topping.okra.name": "오크라",
+    "topping.okra.about": "끈적! 물고기가 멀리 미끄러지고 늦게 일어나요.",
+    "topping.taro.name": "토란대",
+    "topping.taro.about": "쏟아진 걸 다 빨아들이는 스펀지예요.",
+    "topping.tofu.name": "두부",
+    "topping.tofu.about": "말랑해요. 미끄러지는 물고기가 으깨요.",
+    "topping.lemongrass.name": "레몬그라스",
+    "topping.lemongrass.about": "향으로 물고기가 내릴 자리를 알려줘요.",
+    "topping.garlic.name": "마늘",
+    "topping.garlic.about": "물고기가 냄새를 싫어해서 피해요.",
+    "topping.shallot.name": "샬롯",
+    "topping.shallot.about": "눈물 조금, 콤보 한 단계.",
+    "topping.egg.name": "달걀",
+    "topping.egg.about": "건드리지 마요! 깨지면 도마가 미끄러워져요.",
+    "topping.mushroom.name": "버섯",
+    "topping.mushroom.about": "칼질 한 번을 돌려줘요.",
+    "topping.shrimp.name": "새우",
+    "topping.shrimp.about": "아직 살아 있어요! 칼이 가까이 꽂히면 튀어요.",
+    "topping.noodles.name": "국수",
+    "topping.noodles.about": "떨어진 물고기가 엉켜요.",
+    "topping.pineapple.name": "파인애플",
+    "topping.pineapple.about": "가시투성이. 묵직한 칼질로 열면 물고기가 핥으러 와요.",
+    "topping.coconut.name": "코코넛",
+    "topping.coconut.about": "묵직한 칼질이 두 번 필요해요. 코코넛 물에 물고기가 느려져요.",
+    "book.foods": "도마 위 먹거리",
+    "book.food.unknown": "아직 못 봄",
+    "food.new": "새 먹거리: %@",
+    "order.title": "손님이 원해요",
+    "order.misses": "헛칼 최대 %d번",
+    "order.chops": "칼질 %d번 이내",
+    "order.time": "%d초 안에 끝내기",
+    "order.slices": "한 마리를 %d조각으로",
+    "order.neat": "고른 조각 접시 %d개",
+    "order.cut": "%@ 썰기 × %d",
+    "order.avoid": "건드리지 마요: %@",
+    "order.met": "손님이 흡족해해요!",
+    "order.broken": "손님이 고개를 저어요!",
+    "feast.go": "계속 썰어요!",
+    "feast.hint": "고른 조각이 많으면 보너스. 빈 나무를 치면 접시가 망가져요!",
+    "feast.slices": "%d조각",
+    "feast.neat": "완벽하게 고르게!",
+    "feast.spoiled": "접시 망했다!",
+    "call.hard": "단단해! 한 번 더!",
+    "call.tangled": "엉켰다!",
+    "call.given": "한 번 더!",
+    "call.mashed": "으깨졌다!",
+    "book.tricks": "별난 기술",
+    "trick.unknown": "기술을 숨긴 물고기가 있어요. 깨뜨리면 도감에 올라요.",
+    "trick.parry.name": "작은 칼",
+    "trick.parry.how": "헛칼질을 유도하거나, 묵직한 칼질로 칼을 부수거나, 꼬리를 노려요.",
+    "trick.parry.call": "챙! 막혔다!",
+    "trick.beaten": "기술 격파!",
+    "dish.ro-crisp": "아나바스 오이 튀김말이",
+    "dish.loc-crisp": "가물치 라이스페이퍼 롤",
+    "dish.chep-crisp": "잉어 연근 샐러드",
+    "dish.tre-noodle": "메기 쌀국수",
+    "dish.chep-noodle": "잉어 딜 국수",
+    "dish.ho-noodle": "왕누치 국수 잔치"
   },
   "taunts": {
     "ro.near": [
@@ -882,6 +967,39 @@
     ],
     "soft.steal": [
       "이 조각 먹어도 될까요?"
+    ],
+    "soft.parry": [
+      "이거 막아도 될까요?"
+    ],
+    "soft.parried": [
+      "막았다! 재밌어요!"
+    ],
+    "soft.disarmed": [
+      "잘했어요, 당신이 이겼어요!"
+    ],
+    "any.parry": [
+      "칼 든 건 너만이 아니야!",
+      "내가 뭘 가져왔게!"
+    ],
+    "any.parried": [
+      "챙! 소리 참 곱다!",
+      "작은 칼, 큰 솜씨!"
+    ],
+    "any.disarmed": [
+      "야, 그 칼 방금 산 건데!",
+      "잠깐, 나한테 포크도 있어!"
+    ],
+    "bold.parry": [
+      "내 칼이 네 칼보다 잘 든다!",
+      "칼싸움? 얼마든지!"
+    ],
+    "bold.parried": [
+      "챙! 집에 가서 칼이나 갈아!",
+      "지느러미 하나로 막았다!"
+    ],
+    "bold.disarmed": [
+      "싸구려 칼! 환불해 줘!",
+      "순전히 운이야! 내 칼 내놔!"
     ]
   }
 }

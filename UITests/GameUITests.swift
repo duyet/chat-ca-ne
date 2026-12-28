@@ -89,6 +89,9 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["???"].waitForExistence(timeout: 5))
         pause(0.6)
         keep("03-book-unknown")
+        app.buttons["book-foods"].tap()
+        pause(0.4)
+        keep("03-book-foods")
         app.buttons["book-dishes"].tap()
         XCTAssertTrue(element("dishes").waitForExistence(timeout: 5))
         pause(0.4)
@@ -290,6 +293,11 @@ final class GameUITests: XCTestCase {
                     clipped.append("\(page): \(issue.element?.label ?? issue.compactDescription)")
                     return true
                 }
+                if page == "book" {
+                    app.buttons["book-foods"].tap()
+                    pause(0.4)
+                    keep("50-\(code)-2-foods")
+                }
                 back()
             }
             launch("-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3")
@@ -316,6 +324,15 @@ final class GameUITests: XCTestCase {
             keep(String(format: "10-level-%02d-a", level))
             pause(2.5)
             keep(String(format: "10-level-%02d-b", level))
+        }
+    }
+
+    /// Stops right when it happens, so the picture shows it every time.
+    func testLittleKnifeAndManySlices() {
+        for (level, moment) in [(5, "parry"), (8, "parry"), (5, "beaten"), (3, "slices"), (13, "slices"), (20, "slices")] {
+            launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment)
+            XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(moment) never came on level \(level)")
+            keep(String(format: "21-%@-%02d", moment, level))
         }
     }
 

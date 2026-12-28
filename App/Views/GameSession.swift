@@ -15,6 +15,12 @@ final class GameSession {
         case lost(Loss)
     }
 
+    struct Call: Equatable {
+        var text: String
+        var icon: String
+        var isGood = true
+    }
+
     enum Wait: Equatable {
         /// Seconds before the game goes on.
         case count(Int)
@@ -47,15 +53,18 @@ final class GameSession {
     /// How often the technique of the practice board worked.
     private(set) var practised = 0
     private(set) var showsHint = true
-    /// The name of the technique that just worked.
-    private(set) var praise: Technique?
+    /// The words over the board about what just happened.
+    private(set) var call: Call?
+    /// How far the customer's order is.
+    private(set) var order: Order.State
     private(set) var measured: String?
     @ObservationIgnored private let model: AppModel
     @ObservationIgnored private let losses: Int
     @ObservationIgnored private var hintTask: Task<Void, Never>?
-    @ObservationIgnored private var praiseTask: Task<Void, Never>?
+    @ObservationIgnored private var callTask: Task<Void, Never>?
     @ObservationIgnored private var countTask: Task<Void, Never>?
     @ObservationIgnored private var isFair = true
+    @ObservationIgnored private var introduced: Set<ToppingKind> = []
     @ObservationIgnored private var lastWords: String?
     @ObservationIgnored private var lastSaid = -9.0
 
@@ -72,6 +81,8 @@ final class GameSession {
         setup.isHard = play.isHard
         setup.isAssisted = isAssisted
         setup.losses = losses
+        setup.lastTrick = model.progress.lastTrick
+        setup.seenTricks = model.progress.seenTricks
         if play.practice == nil { setup.guest = model.progress.guest(at: level, isHard: play.isHard) }
         setup.calm = calm
         #if DEBUG
@@ -81,13 +92,14 @@ final class GameSession {
                 setup.seed = AutoPlayer.demoSeed(winning: !LaunchOptions.current.loses) { seed in
                     Game(
                         level: copy.level, seed: seed, kit: copy.kit, hard: copy.isHard, assisted: copy.isAssisted,
-                        losses: copy.losses, guest: copy.guest)
+                        losses: copy.losses, guest: copy.guest, lastTrick: copy.lastTrick, seenTricks: copy.seenTricks)
                 }
             }
         #endif
         scene = GameScene(setup)
         model.feedback.knife = setup.knife
         chopsLeft = scene.game.chopsLeft
+        order = scene.game.orderState
         model.shuffleTaunts()
         let isNew = model.progress.best[play.level] == nil && !play.isHard
         // The hand shows how, until the level has been won once.
@@ -173,6 +185,8 @@ final class GameSession {
         if game.score != score { score = game.score }
         if game.combo != combo { combo = game.combo }
         if game.chopsLeft != chopsLeft { chopsLeft = game.chopsLeft }
+        let state = game.orderState
+        if state != order { order = state }
     }
 
     private func hideHint(after seconds: Double) {
@@ -181,7 +195,7 @@ final class GameSession {
             try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled else { return }
             showsHint = false
-            scene.hasHint = praise != nil
+            scene.hasHint = call != nil
         }
     }
 
@@ -202,6 +216,7 @@ final class GameSession {
         case .teased(let fish, let cause, _, let number): say(fish, cause, number: number)
         case .hit: feedback.play(.bossHit, pitch: chopPitch)
         case .cut: feedback.play(.cut, pitch: chopPitch)
+        case .feastBegan: if level.id <= 6 || play.practice != nil { show(Call(text: tr("feast.go"), icon: "scissors")) }
         case .technique(let technique): praise(technique)
         case .scored(_, let combo, _): if combo > 1 { feedback.play(.combo, pitch: Float(1 + 0.12 * Double(min(combo, 8)))) }
         case .comboLost: feedback.play(.comboLost)
@@ -209,10 +224,22 @@ final class GameSession {
         case .charging: feedback.play(.charge)
         case .interrupted: feedback.play(.stopped)
         case .toppingChopped(let topping): feedback.play(topping.kind.sound)
-        case .pieceGone(_, let parts): if !parts.isEmpty { feedback.play(.veg, pitch: 1.25) }
+        case .pieceGone(let piece, let parts): if !parts.isEmpty { feedback.play(piece.sound) }
+        case .notched, .toppingNotched: feedback.play(.stuck)
+        case .toppingMashed: feedback.play(.squash)
+        case .tangled: feedback.play(.squash, pitch: 0.8)
+        case .chopGiven: show(Call(text: tr("call.given"), icon: "plus.circle.fill"), with: .shine)
+        case .feastSpoiled: feedback.play(.spoiled)
+        case .served(_, let plate): if plate.points > 0 { feedback.play(.served, pitch: plate.isNeat ? 1.2 : 1) }
+        case .trickBegan: feedback.play(.draw)
+        case .parried: feedback.play(.parry)
+        case .trickBeaten: show(Call(text: tr("trick.beaten"), icon: "sparkles"), with: .stopped)
+        case .orderMet: show(Call(text: tr("order.met"), icon: "hand.thumbsup.fill"), with: .orderMet)
+        case .orderBroken: show(Call(text: tr("order.broken"), icon: "hand.thumbsdown.fill", isGood: false), with: .orderBroken)
         case .ate: feedback.play(.munch)
         case .toppingStolen: feedback.play(.snap)
-        case .toppingCame, .toppingLeft: break
+        case .toppingCame(let id): introduce(id)
+        case .toppingLeft: break
         case .blocked: feedback.play(.clank)
         case .broke: feedback.play(.smash)
         case .needsHelp:
@@ -266,16 +293,30 @@ final class GameSession {
         model.feedback.speak(fish.kind, cause.tone)
     }
 
+    /// Says the name of a food that lies on a board for the first time.
+    private func introduce(_ id: Int) {
+        guard model.progress.best[level.id] == nil, call == nil, let kind = scene.game.toppings.first(where: { $0.id == id })?.kind,
+            level.toppings.contains(kind), !introduced.contains(kind),
+            !Level.all.prefix(max(0, level.id - 1)).contains(where: { $0.toppings.contains(kind) })
+        else { return }
+        introduced.insert(kind)
+        show(Call(text: tr("food.new", kind.name), icon: "carrot.fill"))
+    }
+
     private func praise(_ technique: Technique) {
         if technique == play.practice { practised += 1 }
-        model.feedback.play(.technique(technique))
-        praise = technique
+        show(Call(text: tr("technique.\(technique.rawValue).call"), icon: technique.icon), with: .technique(technique))
+    }
+
+    private func show(_ new: Call, with sound: Sound? = nil) {
+        if let sound { model.feedback.play(sound) }
+        call = new
         scene.hasHint = true
-        praiseTask?.cancel()
-        praiseTask = Task {
+        callTask?.cancel()
+        callTask = Task {
             try? await Task.sleep(for: .seconds(1.1))
             guard !Task.isCancelled else { return }
-            praise = nil
+            call = nil
             scene.hasHint = showsHint
         }
     }
@@ -352,22 +393,35 @@ extension DodgeStyle {
 extension ToppingKind {
     fileprivate var sound: Sound {
         switch self {
-        case .tomato, .lime, .onion: .veg
-        case .ice: .crunch
-        case .chilli, .herbs, .pepper: .crisp
-        case .sauce, .bowl: .smash
+        case .tomato, .lime, .onion, .shallot, .cucumber, .okra, .taro: .veg
+        case .ice, .carrot, .lotus, .lemongrass: .crunch
+        case .chilli, .herbs, .pepper, .garlic: .crisp
+        case .tofu, .mushroom, .noodles, .shrimp: .squash
+        case .sauce, .bowl, .egg, .pineapple, .coconut: .smash
         case .chopsticks: .snap
         case .golden: .shine
         }
     }
 }
 
+extension Piece {
+    /// Behind the head the blade meets thick bone, and further back flesh.
+    fileprivate var sound: Sound {
+        guard case .fish(_, let kind, let heading) = stuff else { return stuff.topping?.sound ?? .veg }
+        return middle(heading) > 0.3 * kind.halfLength ? .bone : .slice
+    }
+
+    private func middle(_ heading: Double) -> Double {
+        outline.map(\.x).reduce(0, +) / Double(outline.count) * heading
+    }
+}
+
 extension TauntCause {
     fileprivate var tone: Tone {
         switch self {
-        case .hurt, .scratch, .spill: .hurt
+        case .hurt, .scratch, .spill, .disarmed: .hurt
         case .perfect, .last, .finally, .spared: .small
-        case .streak, .lost, .close, .fooled, .bowl: .laugh
+        case .streak, .lost, .close, .fooled, .bowl, .parried: .laugh
         default: .tease
         }
     }
