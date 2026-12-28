@@ -152,7 +152,7 @@ final class GameSession {
             for left in [3, 2, 1] {
                 stage = .waiting(.count(left))
                 model.feedback.play(.tap)
-                try? await Task.sleep(for: .seconds(0.6))
+                try? await Task.sleep(for: .seconds(0.6 / LaunchOptions.current.timeScale))
                 guard !Task.isCancelled else { return }
             }
             stage = .playing
