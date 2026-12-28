@@ -19,9 +19,10 @@ typealias Saved = GameCore.Progress
         String(decoding: try JSONEncoder().encode(progress), as: UTF8.self)
     }
 
-    private func win(_ level: Int, run: UInt64 = .random(in: 1...UInt64.max), time: Double = 20, misses: Int = 3, score: Int = 500) -> Outcome {
+    private func win(_ level: Int, run: UInt64 = .random(in: 1...UInt64.max), time: Double = 20, misses: Int = 3, score: Int = 500, isServed: Bool = false) -> Outcome {
         var outcome = Outcome(run: run, level: level, record: Record(time: time, misses: misses, score: score))
         outcome.isWon = true
+        outcome.isServed = isServed
         return outcome
     }
 
@@ -95,7 +96,7 @@ typealias Saved = GameCore.Progress
         #expect(level.stars(score: level.scoreGoal - 1, isServed: true) == [true, true, false])
         #expect(level.stars(score: level.scoreGoal, isServed: false) == [true, false, true])
         var progress = Saved()
-        progress.finish(win(4, misses: 0, score: level.scoreGoal))
+        progress.finish(win(4, misses: 0, score: level.scoreGoal, isServed: true))
         progress.finish(win(4, misses: 99, score: 0))
         #expect(progress.stars[4] == 3, "a level keeps its most stars")
     }

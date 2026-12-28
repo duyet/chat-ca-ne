@@ -98,8 +98,8 @@ extension Level {
             $0.isDark = true
             $0.order = .cut(.mushroom, 2)
             $0.scoreGoal = 2600
-            $0.chopLimit = 19
-            $0.hardLimit = 15
+            $0.chopLimit = 17
+            $0.hardLimit = 14
         },
         // Two champions who cannot stand each other.
         Level(102, .restaurant, "h4 h4 r l r") {
@@ -112,8 +112,8 @@ extension Level {
             $0.toppings = [.pineapple, .chilli, .ice, .herbs]
             $0.order = .cut(.pineapple, 1)
             $0.scoreGoal = 3200
-            $0.chopLimit = 19
-            $0.hardLimit = 16
+            $0.chopLimit = 16
+            $0.hardLimit = 14
         },
     ]
 

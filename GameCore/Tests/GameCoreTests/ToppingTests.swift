@@ -214,6 +214,121 @@ extension Game {
         #expect(game.chopped == [.herbs: 1])
     }
 
+    // MARK: Food from build 3
+
+    private func isNotched(_ events: [GameEvent]) -> Bool { events.contains { if case .toppingNotched = $0 { true } else { false } } }
+
+    /// Hard food holds the blade once. That is still no miss.
+    @Test(arguments: [ToppingKind.carrot, .lotus, .lemongrass]) func hardFoodTakesTwoPlainChops(kind: ToppingKind) {
+        var (game, events) = chopped(kind)
+        #expect(isNotched(events) && game.chopped == [:] && game.toppings.count == 1 && game.pieces.isEmpty)
+        #expect(game.misses == 0 && game.spent == 0)
+        events = game.land(Vec(700, 230))
+        #expect(game.chopped == [kind: 1] && game.pieces.count == 2 && game.toppings.isEmpty)
+    }
+
+    @Test func aCoconutTakesTwoHeavyOnes() {
+        var (game, events) = chopped(.coconut)
+        #expect(events.contains { if case .blocked = $0 { true } else { false } } && events.misses == 1)
+        #expect(isNotched(game.land(Chop(at: Vec(700, 230), force: .heavy))))
+        events = game.land(Chop(at: Vec(700, 230), force: .heavy))
+        #expect(game.chopped == [.coconut: 1] && game.effects.cold > 0 && game.pieces.count == 2)
+    }
+
+    /// Whatever runs from the blade is never cut by it.
+    @Test(arguments: [ToppingKind.cucumber, .shrimp]) func someFoodRunsFromABladeBesideIt(kind: ToppingKind) {
+        var game = board("r2", at: Vec(150, 230))
+        game.put(kind, at: Vec(700, 230))
+        let events = game.land(Vec(700, 130))
+        #expect(events.misses == 1 && game.chopped == [:])
+        game.rest(0.8)
+        #expect((game.toppings[0].position - Vec(700, 230)).length > 30 && game.toppings[0].velocity == .zero)
+        // Far away it stays.
+        game.put(kind, at: Vec(700, 230))
+        game.land(Vec(400, 230))
+        #expect(game.toppings[0].position == Vec(700, 230))
+    }
+
+    @Test func aSlidingFishMashesTofu() {
+        var game = board("l2", at: Vec(200, 230), seed: 3)
+        game.fish[0].heading = 1
+        game.put(.tofu, at: Vec(470, 230))
+        let events = game.daze()
+        #expect(events.contains { if case .toppingMashed = $0 { true } else { false } } && game.toppings.isEmpty && game.pieces.isEmpty)
+    }
+
+    @Test func noodlesHoldAFish() {
+        var game = board("r2")
+        let plan = DodgePlan(style: .hop, first: .init(to: Vec(700, 230), duration: 0.3, height: 60))
+        game.put(.noodles, at: Vec(700, 230))
+        game.fish[0].phase = .dodging(plan: plan, from: Vec(500, 230), elapsed: 0)
+        #expect(game.untilDizzy().contains { if case .tangled(0, _) = $0 { true } else { false } })
+        if case .dizzy(_, let total) = game.fish[0].phase { #expect(total >= game.level.window + 0.3) }
+        #expect(game.toppings.isEmpty)
+    }
+
+    @Test func aMushroomGivesAChopBackTwiceAtMost() {
+        var game = board("r2", at: Vec(150, 230)) { $0.chopLimit = 10 }
+        for _ in 0..<3 { game.land(Vec(500, 60)) }
+        for left in [8, 9, 9] {
+            game.put(.mushroom, at: Vec(700, 230))
+            game.pieces = []
+            game.land(Vec(700, 230))
+            #expect(game.chopsLeft == left)
+        }
+    }
+
+    @Test func taroSoaksUpEveryMess() {
+        var game = board("r2", at: Vec(200, 230))
+        (game.effects.spill, game.effects.juice, game.effects.tears, game.effects.slime) = (5, 5, 5, 5)
+        game.put(.taro, at: Vec(700, 230))
+        game.land(Vec(700, 230))
+        #expect(game.effects.spill == 0 && game.effects.juice == 0 && game.effects.tears == 0 && game.effects.slime == 0)
+    }
+
+    @Test func okraIsSlipperyAndLemongrassSmells() {
+        #expect(chopped(.okra).0.effects.isSlippery)
+        #expect(chopped(.lemongrass, .heavy).0.effects.scent > 0)
+        #expect(chopped(.shallot).0.combo == 1)
+    }
+
+    /// Fish land near garlic less often.
+    @Test func garlicKeepsFishAway() {
+        func near(_ kind: ToppingKind) -> Int {
+            (0..<200).count { seed in
+                var game = board("r2", seed: UInt64(seed)) {
+                    $0.smart = 1
+                    $0.moves = [.hop, .dart, .dive, .vault]
+                }
+                game.put(kind, at: Vec(seed % 2 == 0 ? 680 : 320, 230))
+                let place = game.toppings[0].position
+                // It picks its dodge while the knife is up, so it needs a moment to smell.
+                game.touch(at: game.knife.position)
+                game.rest(0.3)
+                game.daze()
+                return (game.fish[0].position - place).length < 210
+            }
+        }
+        let (garlic, tomato) = (near(.garlic), near(.tomato))
+        #expect(garlic < tomato * 3 / 4, "\(garlic) of \(tomato)")
+    }
+
+    @Test func aFishLicksAnOpenPineapple() {
+        var game = board("r2", at: Vec(400, 230))
+        game.fish[0].phase = .alert
+        game.put(.pineapple, at: Vec(760, 230))
+        game.land(Chop(at: Vec(790, 230), force: .heavy))
+        guard case .showingOff = game.fish[0].phase else { return check(false, "\(game.fish[0].phase)") }
+    }
+
+    @Test func lotusPaysForEverySlice() {
+        var (game, _) = chopped(.lotus, .heavy)
+        let score = game.score
+        game.rest(0.8)
+        game.land(game.pieces[0].middle)
+        #expect(game.pieces.count == 3 && game.score > score)
+    }
+
     /// Three at most, never on a fish.
     @Test(arguments: 3...20) func toppingsKeepTheirDistance(id: Int) {
         for seed in 0..<6 {

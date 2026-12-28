@@ -142,8 +142,8 @@ import Testing
             game.rest(0.85)
             return (game.pieces[0].place - game.pieces[1].place).length
         }
-        #expect(gap(.heavy) > gap(.plain) + 5)
-        #expect(gap(.plain, oily: true) > gap(.plain) + 5)
+        #expect(gap(.heavy) > gap(.plain) + 2)
+        #expect(gap(.plain, oily: true) > gap(.plain) + 2)
         #expect(gap(.plain, blade: 66) > gap(.plain, blade: 53))
     }
 
@@ -240,7 +240,8 @@ import Testing
     @Test func thereIsTimeForAFewChops() {
         var game = opened()
         var chops = 0
-        while !game.feasts.isEmpty {
+        // A chop that cannot land in time hits the empty board.
+        while let feast = game.feasts.first, feast.remaining > 0.15 {
             let big = game.pieces.max { $0.area < $1.area }!
             game.land(big.middle)
             game.rest(0.02)

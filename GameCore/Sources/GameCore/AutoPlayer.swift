@@ -16,6 +16,8 @@ public struct AutoPlayer: Sendable {
         var techniques: Set<Technique>
         /// How many slices it tries to make of a fish. 0 leaves it alone.
         var slices = 0
+        /// How often it goes for what the customer wants.
+        var serves = 0.0
 
         /// Slow, imprecise and in a hurry.
         public static let beginner = Skill(
@@ -23,16 +25,17 @@ public struct AutoPlayer: Sendable {
         /// Knows most techniques, and uses them now and then.
         public static let average = Skill(
             aimError: 28, delay: 0.20...0.42, pause: 0.5...1.3, hurry: 0.15, reads: 0.20,
-            techniques: [.perfect, .heavy, .feint], slices: 5)
+            techniques: [.perfect, .heavy, .feint], slices: 5, serves: 0.6)
         public static let expert = Skill(
             aimError: 12, delay: 0.12...0.22, pause: 0.25...0.7, hurry: 0.02, reads: 0.75,
-            techniques: Set(Technique.allCases), slices: 8)
+            techniques: Set(Technique.allCases), slices: 8, serves: 1)
 
         /// Good hands, one trick.
         public static func only(_ technique: Technique) -> Skill {
             var skill = Skill.expert
             skill.techniques = [technique]
             skill.slices = 0
+            skill.serves = 0
             if technique != .perfect { skill.reads = 0 }
             return skill
         }
@@ -47,6 +50,8 @@ public struct AutoPlayer: Sendable {
     private var watched: (fish: Int, phase: Int, act: Double, reads: Bool, hurries: Bool)?
     /// A feint in progress: where the finger goes, and the steps left.
     private var rush: (to: Vec, steps: Int)?
+    /// The last food it thought about, and whether it wants it.
+    private var wish: (topping: Int, isWanted: Bool)?
 
     public init(seed: UInt64, skill: Skill = .average) {
         self.skill = skill
@@ -62,7 +67,7 @@ public struct AutoPlayer: Sendable {
             return
         }
         guard clock >= readyAt, !game.isOver, game.knife.state == .ready, game.knife.queued == nil else { return }
-        if carve(&game) { return }
+        if carve(&game) || fetch(&game) { return }
         guard let target = pick(game) else { return }
         let stage = Self.stage(target.phase)
         if watched?.fish != target.id || watched?.phase != stage {
@@ -142,6 +147,20 @@ public struct AutoPlayer: Sendable {
             return true
         }
         return false
+    }
+
+    /// Chops the food the customer asked for, while no fish lies open.
+    private mutating func fetch(_ game: inout Game) -> Bool {
+        guard case .cut(let kind, _) = game.level.order, !game.orderState.isMet, !game.fish.contains(where: \.isOpen),
+            let food = game.toppings.first(where: { $0.kind == kind })
+        else { return false }
+        if wish?.topping != food.id { wish = (food.id, rng.chance(skill.serves)) }
+        guard wish?.isWanted == true else { return false }
+        readyAt = clock + .random(in: skill.delay, using: &rng)
+        let wobble = min(skill.aimError * 0.5, kind.halfHeight * 0.5)
+        let spot = food.position + Vec(.random(in: -wobble...wobble, using: &rng), .random(in: -wobble...wobble, using: &rng))
+        chop(Chop(at: spot, force: kind.isSolid ? .heavy : .plain), &game)
+        return true
     }
 
     /// Makes a calm fish jump.
@@ -239,7 +258,9 @@ public struct AutoPlayer: Sendable {
     private func clear(_ point: Vec, _ game: Game) -> Vec {
         for shift in [0.0, 50, -50, 85, -85] {
             let spot = point + Vec(shift, 0)
-            let isBad = game.toppings.contains { ($0.kind.isSolid || $0.kind == .sauce) && $0.isTouched(by: Chop(at: spot)) }
+            let isBad = game.toppings.contains { 
+                ($0.kind.isSolid || $0.kind.isTrap || game.level.order == .avoid($0.kind)) && $0.isTouched(by: Chop(at: spot))
+            }
             if !isBad { return spot }
         }
         return point

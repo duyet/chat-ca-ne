@@ -277,7 +277,7 @@ public struct Level: Identifiable, Sendable {
             $0.moves = [.dive, .dart, .vault, .chain, .bounce, .skid, .roll]
             $0.bluff = 0.2
             $0.lure = 0.1
-            $0.toppings = [.cucumber, .onion, .sauce, .taro]
+            $0.toppings = [.cucumber, .onion, .sauce, .herbs]
             $0.hardToppings = [.egg]
             $0.speed = 1.05
             $0.teaches = .slice
@@ -310,7 +310,7 @@ public struct Level: Identifiable, Sendable {
             $0.aimHelp = 0.95
             $0.atOnce = 2
             $0.moves = [.dive, .dart, .vault, .skid, .chain]
-            $0.window = 0.44
+            $0.window = 0.42
             $0.smart = 0.95
             $0.toppings = [.coconut, .herbs, .chilli, .pepper, .noodles]
             $0.bluff = 0.15
@@ -327,10 +327,10 @@ public struct Level: Identifiable, Sendable {
 
     /// Set from the simulated players in BalanceTests.
     private static let goals: [(order: Order, score: Int, chops: Int, hard: Int)] = [
-        (.misses(3), 380, 0, 4), (.slices(5), 600, 0, 5), (.cut(.herbs, 1), 1000, 20, 6), (.cut(.cucumber, 1), 1700, 18, 8),
-        (.chops(7), 850, 12, 6), (.avoid(.sauce), 1450, 12, 9), (.neat(1), 1450, 12, 9), (.cut(.taro, 1), 2400, 15, 13),
-        (.time(35), 1300, 11, 10), (.slices(6), 1800, 13, 13), (.cut(.chilli, 2), 1800, 15, 14), (.avoid(.lime), 3000, 19, 15),
-        (.neat(2), 1700, 13, 10), (.chops(11), 2200, 14, 11), (.time(45), 2300, 16, 13), (.cut(.shrimp, 1), 2700, 20, 15),
-        (.neat(3), 3000, 23, 17), (.avoid(.garlic), 3200, 25, 18), (.cut(.tofu, 2), 3800, 27, 19), (.time(60), 3600, 24, 20),
+        (.misses(3), 700, 0, 3), (.slices(5), 1100, 0, 5), (.cut(.herbs, 1), 1800, 18, 6), (.cut(.cucumber, 1), 2900, 11, 9),
+        (.chops(7), 1550, 9, 6), (.avoid(.sauce), 2400, 9, 8), (.neat(4), 2200, 10, 8), (.cut(.taro, 1), 3700, 14, 13),
+        (.time(20), 2200, 10, 10), (.slices(6), 3200, 12, 11), (.cut(.chilli, 2), 3500, 13, 12), (.avoid(.lime), 5000, 16, 15),
+        (.neat(6), 3000, 11, 10), (.chops(11), 3800, 13, 12), (.time(30), 3800, 14, 13), (.cut(.shrimp, 1), 4800, 19, 18),
+        (.neat(8), 5100, 20, 19), (.avoid(.garlic), 5200, 21, 20), (.cut(.tofu, 1), 6600, 25, 24), (.time(30), 5700, 20, 18),
     ]
 }

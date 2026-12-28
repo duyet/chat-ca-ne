@@ -281,8 +281,13 @@ public struct Game: Sendable {
 
     public mutating func step(_ dt: Double) -> [GameEvent] {
         guard !isOver else { return [] }
+        var events = move(dt)
+        watchOrder(&events)
+        return events
+    }
+
+    private mutating func move(_ dt: Double) -> [GameEvent] {
         var events: [GameEvent] = []
-        defer { watchOrder(&events) }
         if hasStarted { passTime(dt, &events) } else { wait(dt, &events) }
         guard !isOver else { return events }
         effects.pass(dt)
@@ -390,7 +395,7 @@ public struct Game: Sendable {
             if topping.kind == .garlic { world.smells.append(topping.position) }
             if topping.kind.isShelter {
                 world.shelter = topping.position
-            } else if !topping.kind.isSolid, topping.kind != .golden, (topping.position - me).length < 420,
+            } else if !topping.kind.isSolid, topping.kind != .golden, topping.kind != .garlic, (topping.position - me).length < 420,
                 (topping.position - knife.position).length > 160
             {
                 world.loot = topping.position
@@ -589,7 +594,7 @@ public struct Game: Sendable {
 
     /// A calm moment, enough chops left to answer, and no other excitement.
     private func begins(_ i: Int) -> Bool {
-        guard let plan = trickPlan, !plan.isDone, fish[i].calmFor > 0.3, chopsLeft ?? 9 > 1, !knife.isFalling,
+        guard let plan = trickPlan, !plan.isDone, fish[i].calmFor > 0.3, chopsLeft ?? 9 > 1, !knife.isFalling, knife.queued == nil,
             fish[i].kind != .ho, !fish[i].isTired, feasts.isEmpty
         else { return false }
         return level.totalHits - hitsMissing >= plan.after

@@ -72,6 +72,13 @@ private let steps: [Secret: @Sendable (inout GameCore.Progress) -> Void] = [
         #expect(copy == progress)
     }
 
+    /// Every recipe can be cooked in some level.
+    @Test func theFoodForEachRecipeComesTogether() {
+        for recipe: Set<ToppingKind> in [[.tomato, .lime, .chilli], [.sauce, .onion, .herbs]] {
+            #expect(Level.all.contains { recipe.isSubset(of: $0.toppings) })
+        }
+    }
+
     /// The rules count what the secrets ask for.
     @Test func theGameKeepsTheFacts() {
         var game = Game(level: Level.all[4], seed: 3, guest: .punk)
