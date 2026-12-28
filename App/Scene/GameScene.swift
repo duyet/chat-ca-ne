@@ -91,9 +91,13 @@ final class GameScene: SKScene {
     /// Counts up when a popup gets new words, so late ones do not show.
     private var popupTurns: [Int] = []
     private var nextPopup = 0
+    /// Where they are, until when: a bubble keeps off them.
+    private var words: [(box: Box, until: Double)] = []
     private let juice: SKSpriteNode
     private let spill: SKSpriteNode
     private let edge: SKSpriteNode
+    /// The ways the board shook so far, by strength.
+    private var shakes: [CGFloat: SKAction] = [:]
     private var laidOut: (size: CGSize, bench: Bench)?
 
     private var lastTime: TimeInterval?
@@ -541,6 +545,7 @@ final class GameScene: SKScene {
 
     /// Shows what to do, when it is the right moment to do it.
     private func moveHand() {
+        guard LaunchOptions.current.freeze == nil else { return hand.isHidden = true }
         if teachesSlicing, finger == nil, let feast = game.feasts.first,
             let biggest = game.pieces.filter({ $0.stuff.fish == feast.fish }).max(by: { $0.share < $1.share })
         {
@@ -616,14 +621,13 @@ final class GameScene: SKScene {
             shake(9)
             guard let node = fishNodes[id], let fish = game.fish.first(where: { $0.id == id }) else { break }
             // From here on it is slices on the board.
-            node.removeFromParent()
             syncPieces(isNew: true)
             markWood()
             marks.stain("fish", at: fish.position, scale: fish.kind.halfLength / 100)
             splash(at: node.position, count: sparks.count)
         case .scored(let points, let combo, let place):
             let text = combo > 1 ? "+\(points)  ×\(combo)" : "+\(points)"
-            pop(text, at: place + Vec(0, 70), size: combo > 1 ? 44 : 38, color: UIColor(hex: 0xFFE14D))
+            pop(text, at: place + Vec(0, pointsHeight(at: place)), size: combo > 1 ? 44 : 38, color: UIColor(hex: 0xFFE14D))
         case .pieceGone(let piece, let parts):
             syncPieces(isNew: true)
             guard !parts.isEmpty else { break }
@@ -726,12 +730,11 @@ final class GameScene: SKScene {
         #if DEBUG
             if let wish = LaunchOptions.current.freeze, freezeAt == .infinity {
                 switch event {
-                case .parried where wish == "parry": freezeAt = clock + 0.06
+                case .parried where wish == "parry": freezeAt = clock + 0.22
                 case .trickBeaten where wish == "beaten": freezeAt = clock + 0.12
                 case .dodged where wish == "dodge" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.12
                 case .toppingCame where wish == "foods" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.5
-                case .pieceGone(let piece, let parts) where wish == "slices" && parts.count > 1:
-                    if let id = piece.stuff.fish, game.pieces.count(where: { $0.stuff.fish == id }) >= 4 { freezeAt = clock + 0.12 }
+                case .pieceGone where wish == "slices" && LaunchOptions.current.wants(event, in: game): freezeAt = clock + 0.2
                 default: break
                 }
             }
@@ -821,9 +824,10 @@ final class GameScene: SKScene {
     /// Brings the pictures in line with the game.
     private func syncToppings(isNew: Bool) {
         let live = Set(game.toppings.map(\.id))
+        var gone: [SKNode] = []
         for (id, node) in toppingNodes where !live.contains(id) {
             toppingNodes[id] = nil
-            node.removeFromParent()
+            gone.append(node)
         }
         for topping in game.toppings where toppingNodes[topping.id] == nil {
             let node = Art.topping(topping.kind)
@@ -839,21 +843,25 @@ final class GameScene: SKScene {
                 node.run(.repeatForever(.sequence([.rotate(toAngle: 0.25, duration: 0.3), .rotate(toAngle: -0.25, duration: 0.3)])))
             }
         }
-        syncPieces(isNew: isNew)
+        syncPieces(isNew: isNew, cut: gone)
     }
 
-    /// `plate`: the slices of fish that are gone went there.
-    private func syncPieces(isNew: Bool, plate: Feast.Plate? = nil) {
+    /// `plate`: the slices of fish that are gone went there. `cut`: what is gone
+    /// from the board, and stays in sight until its parts are drawn.
+    private func syncPieces(isNew: Bool, plate: Feast.Plate? = nil, cut: [SKNode] = []) {
         let left = Set(game.pieces.map(\.id))
-        var cut: [PieceNode] = []
+        var cut = cut
         for (id, node) in pieceNodes where !left.contains(id) {
             pieceNodes[id] = nil
             if let plate { node.leave(isServed: !plate.isSpoiled, calm: calm) } else { cut.append(node) }
         }
         var fresh: [PieceNode] = []
         for piece in game.pieces where pieceNodes[piece.id] == nil {
-            if let id = piece.stuff.fish, wholes[id] == nil { wholes[id] = fishNodes[id]?.whole }
-            let node = PieceNode(piece, whole: piece.stuff.fish.flatMap { wholes[$0] }, isNow: cut.isEmpty)
+            if let id = piece.stuff.fish, wholes[id] == nil, let fish = fishNodes[id] {
+                wholes[id] = fish.whole
+                cut.append(fish)
+            }
+            let node = PieceNode(piece, whole: piece.stuff.fish.flatMap { wholes[$0] })
             // Slices of fish lie on top of the vegetables.
             node.zPosition = (piece.stuff.fish == nil ? 7 : 8.6) + CGFloat(piece.id % 90) * 0.01
             world.addChild(node)
@@ -861,7 +869,6 @@ final class GameScene: SKScene {
             if isNew, !calm { node.hop(piece.share) }
             fresh.append(node)
         }
-        // A piece that was cut stays until all its parts are drawn.
         var missing = fresh.count
         if fresh.isEmpty { cut.forEach { $0.removeFromParent() } }
         guard !cut.isEmpty else { return forget() }
@@ -886,14 +893,18 @@ final class GameScene: SKScene {
     func say(_ text: String, _ id: Int) -> Bool {
         let words = Art.bubble(text)
         let size = Vec(words.size.width, words.size.height)
+        let covered = self.words.filter { $0.until > clock }.map(\.box)
         guard let fish = game.fish.first(where: { $0.id == id }),
-            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint, wish: hasWish)
+            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint, wish: hasWish, words: covered)
         else { return false }
         bubble?.node.removeFromParent()
         let node = SKNode()
         node.position = CGPoint(x: box.centre.x, y: box.centre.y)
         node.zPosition = 45
-        node.addChild(words)
+        node.isHidden = true
+        let sprite = SKSpriteNode()
+        sprite.size = words.size
+        node.addChild(sprite)
         // The tip points at who speaks.
         let away = fish.position - box.centre
         let tip = Art.sprite("tip", width: 40, height: 36)
@@ -911,9 +922,14 @@ final class GameScene: SKScene {
         node.addChild(tip)
         world.addChild(node)
         #if DEBUG
-            if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, game.elapsed > 2 { freezeAt = clock + 0.45 }
+            if LaunchOptions.current.freeze == "taunt", freezeAt == .infinity, game.elapsed > 3, game.feasts.isEmpty, !fish.isCut {
+                freezeAt = clock + 0.45
+            }
         #endif
-        if !calm {
+        Painter.paint(words.draw) { [calm] texture in
+            sprite.texture = texture
+            node.isHidden = false
+            guard !calm else { return }
             node.setScale(0.4)
             node.run(.sequence([.scale(to: 1.1, duration: 0.09), .scale(to: 1, duration: 0.06)]))
         }
@@ -956,11 +972,30 @@ final class GameScene: SKScene {
             popupTurns[i] += 1
         }
         popups[index].name = name
+        // About as big as the words will be, with the way they jump.
+        var box = Box(place + Vec(0, 17), half: Vec(0.3 * Double(size) * Double(text.count), 0.6 * Double(size) + 17))
+        if let said = bubble?.box, said.touches(box) {
+            let over = said.centre.y + said.half.y + box.half.y
+            box.centre.y = over < Board.height ? over : said.centre.y - said.half.y - box.half.y
+        }
+        let spot = box.centre - Vec(0, 17)
+        words.removeAll { $0.until <= clock }
+        words.append((box, clock + 0.75))
         let turn = popupTurns[index]
         Painter.paint({ Art.label(text, size: size, color: color) }) { [weak self] texture in
             guard let self, popupTurns[index] == turn else { return }
-            jump(popups[index], texture, at: place)
+            jump(popups[index], texture, at: spot)
         }
+    }
+
+    /// Over the bar and the number of slices when it is for a fish on the board
+    /// that is being sliced, or under the fish when there is no room.
+    private func pointsHeight(at place: Vec) -> Double {
+        guard let feast = game.feasts.first, let fish = game.fish.first(where: { $0.id == feast.fish }),
+            (fish.position - place).length < fish.kind.halfLength
+        else { return 70 }
+        let over = fish.kind.halfHeight + 138
+        return place.y + over < Board.height ? over : -fish.kind.halfHeight - 50
     }
 
     private func jump(_ popup: SKSpriteNode, _ texture: SKTexture, at place: Vec) {
@@ -983,6 +1018,7 @@ final class GameScene: SKScene {
     /// Fish scales and stars fly out.
     private func splash(at point: CGPoint, count: Int) {
         guard !calm else { return }
+        let turn = Int.random(in: 0..<flights.count)
         for i in 0..<min(count, sparks.count) {
             let spark = sparks[i]
             spark.removeAllActions()
@@ -990,29 +1026,37 @@ final class GameScene: SKScene {
             spark.alpha = 1
             spark.zRotation = 0
             spark.isHidden = false
-            let angle = Double(i) * 2 * .pi / Double(count) + .random(in: -0.2...0.2)
-            let reach = Double.random(in: 110...230)
-            let fly = SKAction.moveBy(x: cos(angle) * reach, y: sin(angle) * reach * 0.75, duration: 0.5)
-            fly.timingMode = .easeOut
-            spark.run(
-                .sequence([
-                    .group([
-                        fly, .rotate(byAngle: .random(in: -5...5), duration: 0.5),
-                        .sequence([.wait(forDuration: 0.25), .fadeOut(withDuration: 0.25)]),
-                    ]), .hide(),
-                ]))
+            spark.run(flights[(i * flights.count / count + turn) % flights.count])
         }
+    }
+
+    /// The ways a spark can fly, all around. Making them takes longer than
+    /// starting them, and a chop needs many at once.
+    private let flights: [SKAction] = (0..<36).map { i in
+        let angle = Double(i) * 2 * .pi / 36 + .random(in: -0.08...0.08)
+        let reach = Double.random(in: 110...230)
+        let fly = SKAction.moveBy(x: cos(angle) * reach, y: sin(angle) * reach * 0.75, duration: 0.5)
+        fly.timingMode = .easeOut
+        return .sequence([
+            .group([
+                fly, .rotate(byAngle: .random(in: -5...5), duration: 0.5),
+                .sequence([.wait(forDuration: 0.25), .fadeOut(withDuration: 0.25)]),
+            ]), .hide(),
+        ])
     }
 
     private func shake(_ size: CGFloat) {
         guard !calm else { return }
         shaker.removeAllActions()
         shaker.position = .zero
-        shaker.run(
-            .sequence([
+        let shake =
+            shakes[size]
+            ?? .sequence([
                 .moveBy(x: 0, y: -size, duration: 0.03), .moveBy(x: size * 0.5, y: size * 1.6, duration: 0.04),
                 .moveBy(x: -size * 0.8, y: -size, duration: 0.04), .move(to: .zero, duration: 0.05),
-            ]))
+            ])
+        shakes[size] = shake
+        shaker.run(shake)
     }
 
     /// The fish that is left celebrates behind the card.

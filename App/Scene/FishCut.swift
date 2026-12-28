@@ -1,21 +1,34 @@
 import GameCore
 import SpriteKit
+import Synchronization
 
 /// Cuts the picture of a fish along the line where the blade went through.
 enum FishCut {
     /// A mark from an earlier chop, on the body.
-    struct Scar {
+    struct Scar: Sendable {
         var isDeep: Bool
         var place: CGPoint
         var size: CGSize
         var angle: CGFloat
     }
 
-    /// The uncut fish as one picture, with all its marks and shut eyes.
-    struct Whole: Sendable {
-        let picture: UIImage
+    /// The uncut fish as one picture, with all its marks and shut eyes. The
+    /// first slice that needs it draws it, away from the main thread.
+    final class Whole: Sendable {
         /// From the tip of the tail to the nose, in the body's units.
         let area: CGRect
+        private let draw: @Sendable () -> UIImage
+        private let drawn = Mutex<UIImage?>(nil)
+
+        init(area: CGRect, draw: @escaping @Sendable () -> UIImage) { (self.area, self.draw) = (area, draw) }
+
+        var picture: UIImage {
+            drawn.withLock { drawn in
+                let picture = drawn ?? draw()
+                drawn = picture
+                return picture
+            }
+        }
     }
 
     /// One blade that went through, and which side of it is left.
@@ -118,15 +131,17 @@ enum FishCut {
         let canvas = CGRect(x: -1.35 * length, y: -1.8 * high, width: 2.7 * length, height: 3.6 * high)
         let eye = CGPoint(x: 0.62 * length, y: 0.28 * high)
         let radius = kind.eyeShare * high
-        let image = render(area) { context in
-            context.draw(Art.picture("\(look)-tail"), in: canvas.offsetBy(dx: -0.62 * length, dy: 0))
-            context.draw(Art.picture("\(look)-body"), in: canvas)
-            for scar in scars {
+        let (tail, body) = (Art.picture("\(look)-tail"), Art.picture("\(look)-body"))
+        let marks = scars.map { (scar: $0, picture: Art.picture($0.isDeep ? "wound" : "graze")) }
+        return Whole(area: area) { render(area) { context in
+            context.draw(tail, in: canvas.offsetBy(dx: -0.62 * length, dy: 0))
+            context.draw(body, in: canvas)
+            for (scar, picture) in marks {
                 context.saveGState()
                 context.translateBy(x: scar.place.x, y: scar.place.y)
                 context.rotate(by: scar.angle)
                 context.draw(
-                    Art.picture(scar.isDeep ? "wound" : "graze"),
+                    picture,
                     in: CGRect(x: -scar.size.width / 2, y: -scar.size.height / 2, width: scar.size.width, height: scar.size.height))
                 context.restoreGState()
             }
@@ -136,8 +151,7 @@ enum FishCut {
             context.setLineCap(.round)
             context.addArc(center: CGPoint(x: eye.x, y: eye.y - radius * 0.25), radius: radius * 0.6, startAngle: 0.35, endAngle: .pi - 0.35, clockwise: false)
             context.strokePath()
-        }
-        return Whole(picture: image, area: area)
+        } }
     }
 
     /// Everything on the side of the blade's line that is left.
