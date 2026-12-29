@@ -1054,6 +1054,12 @@ final class GameScene: SKScene {
         if let text { say(text, fish.id) }
     }
 
+    /// Points or other short words lie where a call would be.
+    func hasWords(low: Bool) -> Bool {
+        let place = Box(Vec(Board.width / 2, low ? 48 : Bubble.hint.centre.y), half: Vec(190, 30))
+        return words.contains { $0.until > clock && $0.box.touches(place) }
+    }
+
     /// A fish is saying something.
     var isTalking: Bool { bubble != nil }
 

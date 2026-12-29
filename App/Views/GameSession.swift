@@ -289,6 +289,8 @@ final class GameSession {
 
     private func handle(_ event: GameEvent) {
         let feedback = model.feedback
+        // Points and a parry have their own words.
+        if call != nil, scene.hasWords(low: isCallLow) { dropCall() }
         switch event {
         case .chopStarted: feedback.play(.swing)
         case .dodged(_, let style): feedback.play(style.sound)
@@ -326,8 +328,12 @@ final class GameSession {
             explain(trick, about: id)
             // What it does, or what it shouts when no blade can be stopped.
             show(Call(text: trick.stopsBlades ? trick.name : tr("trick.\(trick.rawValue).call"), icon: "exclamationmark.bubble.fill"))
-        case .parried: feedback.play(.parry)
-        case .foiled(_, let trick, _): feedback.play(trick == .decoy ? .squeak : (trick == .thief ? .flutter : .clank))
+        case .parried:
+            dropCall()
+            feedback.play(.parry)
+        case .foiled(_, let trick, _):
+            dropCall()
+            feedback.play(trick == .decoy ? .squeak : (trick == .thief ? .flutter : .clank))
         case .caught: feedback.play(.squash, pitch: 1.4)
         case .clashed(_, _, let blow): feedback.play(.parry, pitch: Float(0.85 + 0.12 * Double(blow)))
         case .sneakedOff: feedback.play(.ring, pitch: 0.8)
@@ -449,7 +455,7 @@ final class GameSession {
         scene.hush()
         call = new
         // Not over the fish that is being sliced, and not over the big boss.
-        isCallLow = scene.game.fish.contains { fish in
+        isCallLow = scene.hasWords(low: false) || scene.game.fish.contains { fish in
             (fish.kind == .ho && !fish.isCut && fish.position.y > 260)
                 || (fish.position.y > 200 && scene.game.feasts.contains { $0.fish == fish.id })
         }
@@ -463,6 +469,12 @@ final class GameSession {
             markWords()
             speakUp()
         }
+    }
+
+    private func dropCall() {
+        callTask?.cancel()
+        call = nil
+        markWords()
     }
 
     // MARK: The end
