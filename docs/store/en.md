@@ -38,6 +38,7 @@ WHAT IS INSIDE
 • 20 levels: home, floating market, night stall, New Year kitchen and restaurant
 • A hard mode for those who want more
 • Knives to forge, skills to learn, dishes to collect
+• 5 tools: towel, bran ball, salt, tongs and pot lid
 • 25 secrets to find
 • 10 languages, and the fish is cheeky in all of them
 • For iPhone and iPad
@@ -46,3 +47,15 @@ WHAT IS NOT
 No ads. No in-app purchases. No account. No network needed.
 
 A cheerful cartoon without blood.
+
+## What's New in 1.1 (4000 at most)
+
+SIMPLER
+• Tap Play and start chopping. The screen is much calmer during a level
+• Knives, skills, fish book and practice are together in the Kitchen
+• The skills page suggests three to learn next
+
+MORE STUBBORN
+• 5 tools, and you take 2 of them into a level
+• Fish work as a team: a lookout, a coward, a bully and a nurse
+• The fish have many new surprise moves
