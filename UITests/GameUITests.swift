@@ -483,11 +483,13 @@ final class GameUITests: XCTestCase {
     func testStorePictures() {
         for (state, angle) in hinge == nil ? [("", flat)] : [("open-", flat), ("closed-", 0)] {
             open(angle)
+            // The big screen of the Duo lies the other way.
+            XCUIDevice.shared.orientation = state == "open-" ? .portrait : .landscapeLeft
             for code in ["vi", "en"] {
                 language = code
                 let name = "\(state)\(code)"
                 let scenes = [
-                    ("1-taunt", 3, "taunt", "--demo-auto"), ("2-slices", 10, "slices", "--demo-auto"),
+                    ("1-taunt", 2, "taunt", "--demo-lose"), ("2-slices", 10, "slices", "--demo-auto"),
                     ("3-parry", 8, "parry", "--demo-auto"), ("4-foods", 15, "foods", "--demo-auto"),
                     ("5-market", 7, "dodge", "--demo-auto"), ("8-hard", 20, "taunt", "--demo-hard"),
                 ]
