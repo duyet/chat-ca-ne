@@ -15,17 +15,20 @@ struct CookView: View {
             VStack(spacing: 10) {
                 level
                 if showsAll { tree } else { cards }
-                Button(tr(showsAll ? "skill.next" : "skill.all")) {
-                    suggested = suggestions
-                    showsAll.toggle()
-                    model.feedback.play(.tap)
-                }
-                .buttonStyle(ChunkyButton(color: .cream, ink: .ink))
-                .accessibilityIdentifier("all-skills")
-                .padding(.bottom, 5)
+                if room.isNarrow { toggle.padding(.bottom, 5) }
             }
         }
         .onAppear { suggested = suggestions }
+    }
+
+    private var toggle: some View {
+        Button(tr(showsAll ? "skill.next" : "skill.all")) {
+            suggested = suggestions
+            showsAll.toggle()
+            model.feedback.play(.tap)
+        }
+        .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
+        .accessibilityIdentifier("all-skills")
     }
 
     private var level: some View {
@@ -39,6 +42,7 @@ struct CookView: View {
             )
             .fixedSize()
             .accessibilityIdentifier("points")
+            if !room.isNarrow { toggle.fixedSize().padding(.bottom, 5) }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
@@ -59,7 +63,7 @@ struct CookView: View {
         Sides(alignment: .top, spacing: 12) {
             ForEach(suggested, id: \.self) { card($0) }
         }
-        .frame(maxHeight: room.isNarrow ? nil : 340)
+        .frame(maxHeight: room.isNarrow ? nil : 270)
         .scrolls(room.isShort)
     }
 
@@ -110,14 +114,14 @@ struct CookView: View {
     // MARK: All of them
 
     private var tree: some View {
-        VStack(spacing: 8) {
+        Sides(alignment: .top, spacing: 10) {
             VStack(spacing: 6) {
                 ForEach(SkillBranch.allCases, id: \.self) { branch($0) }
             }
             .padding(8)
             .scrolls(room.isShort)
             .card()
-            detail
+            detail.frame(maxWidth: room.isNarrow ? .infinity : 270)
         }
     }
 
@@ -138,12 +142,12 @@ struct CookView: View {
             chosen = skill
             model.feedback.play(.tap)
         } label: {
-            HStack(spacing: 6) {
+            VStack(spacing: 4) {
                 Image(systemName: skill.icon).font(.system(size: 18, weight: .heavy)).foregroundStyle(Color.chili)
                 dots(skill)
             }
             .padding(.horizontal, 4)
-            .frame(maxWidth: .infinity, minHeight: 46)
+            .frame(maxWidth: .infinity, minHeight: 50)
             .background(chosen == skill ? Color(UIColor(hex: 0xFFE27A)) : Color.white.opacity(0.55), in: .rect(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2))
         }
@@ -156,10 +160,10 @@ struct CookView: View {
 
     private var detail: some View {
         let cook = model.progress.cook
-        return Sides(spacing: 10) {
-            VStack(alignment: .leading, spacing: 0) {
+        return VStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(tr("skill.\(chosen.rawValue).name")).rounded(.headline, .black).foregroundStyle(Color.chili)
-                Text(tr("skill.\(chosen.rawValue).about")).rounded(.subheadline).lineLimit(2).minimumScaleFactor(0.8)
+                Text(tr("skill.\(chosen.rawValue).about")).rounded(.subheadline).lineLimit(3, reservesSpace: !room.isNarrow).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 10) {
@@ -173,7 +177,6 @@ struct CookView: View {
                 }
                 train(chosen, id: "train")
             }
-            .fixedSize(horizontal: !room.isNarrow, vertical: false)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)

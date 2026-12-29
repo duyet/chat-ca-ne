@@ -103,7 +103,7 @@ struct MenuView: View {
                 .shadow(color: .ink, radius: 0, x: 0, y: 4)
                 .accessibilityAddTraits(.isHeader)
             Button(tr("menu.play", next)) { model.start(Play(level: next)) }
-                .buttonStyle(ChunkyButton())
+                .buttonStyle(ChunkyButton(big: true))
                 .accessibilityIdentifier("play")
             if !model.isBeginner {
                 HStack(spacing: 8) {

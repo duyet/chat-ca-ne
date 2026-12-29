@@ -81,10 +81,13 @@ final class AppModel {
     /// Won just now. The next level begins with a look into the bag.
     @ObservationIgnored var newTool: Tool?
 
+    /// The packing page was there since the app started.
+    @ObservationIgnored var hasPacked = false
+
     /// At once, with the knife and the tools of the last time. Only the first
     /// tools and a new one are worth a stop.
     func start(_ play: Play) {
-        let isFirst = !progress.seenGuides.contains(.tools) && !progress.tools.isEmpty
+        let isFirst = !hasPacked && !progress.seenGuides.contains(.tools) && !progress.tools.isEmpty
         go(to: !play.isHard && (isFirst || newTool != nil) ? .prep(play) : .game(play))
     }
 

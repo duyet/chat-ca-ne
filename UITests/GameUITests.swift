@@ -366,7 +366,7 @@ final class GameUITests: XCTestCase {
     func testLanguageSwitch() {
         launch()
         openSettings()
-        choose("English")
+        choose("en")
         XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 5))
         pause(0.3)
         keep("04-settings-en")
@@ -380,7 +380,7 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["play"].label.hasPrefix("Play level"))
         openSettings()
-        choose("Tiếng Việt")
+        choose("vi")
         XCTAssertTrue(app.staticTexts["Cài đặt"].waitForExistence(timeout: 5))
         app.terminate()
         app.launch()
@@ -388,12 +388,13 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["play"].label.hasPrefix("Chơi màn"))
     }
 
-    /// The list with the languages opens over its row.
+    /// The list with the languages opens over the page.
     private func choose(_ language: String) {
         app.buttons["list-language"].tap()
-        let row = app.buttons[language]
-        XCTAssertTrue(row.waitForExistence(timeout: 5))
-        row.tap()
+        XCTAssertTrue(app.buttons["language-\(language)"].waitForExistence(timeout: 5))
+        pause(0.3)
+        keep("04-languages")
+        app.buttons["language-\(language)"].tap()
     }
 
     /// The main screens in all ten languages, and what iOS thinks is cut off.
@@ -671,6 +672,12 @@ final class GameUITests: XCTestCase {
             if page == "skills" {
                 app.buttons["all-skills"].tap()
                 try checkButtons("all skills")
+            }
+            if page == "settings" {
+                app.buttons["list-language"].tap()
+                XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 5))
+                try checkButtons("languages")
+                app.buttons["close"].tap()
             }
             back()
         }

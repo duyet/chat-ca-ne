@@ -7,16 +7,18 @@ struct ChunkyButton: ButtonStyle {
     var ink = Color.white
     /// Narrower, for a tight row.
     var slim = false
+    /// The one thing to do on the screen.
+    var big = false
 
     func makeBody(configuration: Configuration) -> some View {
         let down = configuration.isPressed ? 4.0 : 0
         configuration.label
-            .font(.system(.title3, design: .rounded, weight: .heavy))
+            .font(.system(big ? .title : .title3, design: .rounded, weight: .heavy))
             .foregroundStyle(ink)
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .padding(.horizontal, slim ? 13 : 22)
-            .frame(minHeight: 48)
+            .padding(.horizontal, slim ? 13 : big ? 30 : 22)
+            .frame(minHeight: big ? 62 : 48)
             .background(color, in: .capsule)
             .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
             .offset(y: down)

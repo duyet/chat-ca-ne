@@ -28,6 +28,7 @@ struct PrepView: View {
             }
         }
         .onAppear {
+            model.hasPacked = true
             // The new one lies ready, in the place of the older one.
             guard let tool = model.newTool else { return }
             model.newTool = nil
