@@ -12,7 +12,9 @@ struct GameView: View {
     var body: some View {
         GeometryReader { space in
             let (size, edges) = space.window
-            let bench = Bench.play(size: size, edges: edges)
+            // Fixed for one try: a tool that is won comes along the next time.
+            let tools = session?.tools ?? model.tools(for: play)
+            let bench = Bench.play(size: size, edges: edges, hasTools: !tools.isEmpty)
             ZStack {
                 Color(Palette.tile).ignoresSafeArea()
                 if let session {
@@ -27,6 +29,10 @@ struct GameView: View {
                     .accessibilityIdentifier("board")
                     .accessibilityAddTraits(.allowsDirectInteraction)
                     GameHud(session: session, top: size.y - edges.top - bench.top, middle: bench.screen(Board.centre).x - edges.left, scale: bench.scale)
+                    if let rail = bench.rail {
+                        HudTools(session: session, isColumn: rail.isColumn)
+                            .position(x: rail.centre.x - edges.left, y: size.y - edges.top - rail.centre.y)
+                    }
                     GameCards(session: session) { newSession(edges, bench, isAssisted: $0) }
                 }
             }
@@ -93,7 +99,7 @@ private struct GameHud: View {
             .position(x: middle, y: session.isHintLow ? top + (Board.height - 48) * scale : upper)
         HudCall(session: session)
             .frame(maxWidth: Board.width * scale)
-            .position(x: middle, y: upper)
+            .position(x: middle, y: session.isCallLow ? top + (Board.height - 48) * scale : upper)
         if session.play.practice == nil {
             HudWish(session: session)
                 .frame(maxWidth: Board.width * scale)
@@ -130,6 +136,40 @@ private struct GameHud: View {
         HudClock(session: session)
         HudChops(session: session)
         HudMisses(session: session)
+    }
+}
+
+/// The tools beside the board. A tap takes one in the hand, and the next tap on
+/// the board puts it there.
+private struct HudTools: View {
+    let session: GameSession
+    let isColumn: Bool
+
+    var body: some View {
+        let layout = isColumn ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+        layout {
+            ForEach(session.tools, id: \.self) { button($0) }
+        }
+    }
+
+    private func button(_ tool: Tool) -> some View {
+        let left = session.toolsLeft[tool, default: 0]
+        let isArmed = session.armed == tool
+        return Button { session.arm(tool) } label: {
+            Art.image(tool.picture).resizable().scaledToFit().padding(8)
+                .opacity(left > 0 ? 1 : 0.35)
+                .frame(width: 52, height: 52)
+                .background(isArmed ? Color(UIColor(hex: 0xFFE27A)) : .cream, in: .circle)
+                .overlay(Circle().strokeBorder(isArmed ? Color.chili : .ink, lineWidth: isArmed ? 5 : 3))
+                .overlay(alignment: .bottomTrailing) {
+                    Text(verbatim: "\(left)").rounded(.caption, .black).foregroundStyle(.white)
+                        .frame(width: 20, height: 20).background(left > 0 ? Color.chili : .ink, in: .circle)
+                }
+        }
+        .disabled(left == 0)
+        .accessibilityLabel("\(tool.name), \(tr("tools.left", left))")
+        .accessibilityAddTraits(isArmed ? .isSelected : [])
+        .accessibilityIdentifier("tool-\(tool.rawValue)")
     }
 }
 

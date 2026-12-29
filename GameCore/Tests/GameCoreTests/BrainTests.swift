@@ -238,6 +238,21 @@ import Testing
         while !lazy.isOver, lazy.elapsed < 50 {
             for event in lazy.step(tick) { if case .teased(_, let cause, _, _) = event { seen.insert(cause) } }
         }
+        // Somebody who rushes at the fish again and again, and never chops.
+        var bluffer = Game(level: Level.all[4], seed: 1)
+        bluffer.touch(at: Vec(20, 20))
+        for _ in 0..<4000 where !bluffer.isOver {
+            guard let calm = bluffer.fish.first(where: { $0.phase == .alert && $0.calmFor > 0.3 }) else {
+                _ = bluffer.step(tick)
+                continue
+            }
+            let side = calm.position.x > 500 ? -400.0 : 400
+            bluffer.touch(at: calm.position + Vec(side, 0))
+            for i in 0..<10 {
+                bluffer.moveKnife(to: calm.position + Vec(side * (1 - Double(i + 1) / 10), 0))
+                for event in bluffer.step(tick) { if case .teased(_, let cause, _, _) = event { seen.insert(cause) } }
+            }
+        }
         // The app says these itself, or they need a special player.
         let outside: Set<TauntCause> = [.retry, .back, .help, .spared, .bowl, .spill]
         let missing = Set(TauntCause.allCases).subtracting(seen).subtracting(outside)
@@ -270,9 +285,9 @@ import Testing
             }
         }
         let seed = AutoPlayer.demoSeed(winning: true, isClumsy: !isBeaten, showing: { event, _ in isWanted(event) }) {
-            Game(level: Level.all[id - 1], seed: $0)
+            Game(level: Level.all[id - 1], seed: $0, seenTricks: Set(Trick.allCases))
         }
-        var game = Game(level: Level.all[id - 1], seed: seed)
+        var game = Game(level: Level.all[id - 1], seed: seed, seenTricks: Set(Trick.allCases))
         var player = AutoPlayer.demo(winning: true, isClumsy: !isBeaten)
         var isShown = false
         while !game.isOver, game.elapsed < 120 {

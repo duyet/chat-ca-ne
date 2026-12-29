@@ -14,7 +14,7 @@ struct LaunchOptions {
     /// Slows the game down so a screenshot can catch a moment.
     var timeScale = 1.0
     /// Stops the game a moment after this happened: "parry", "beaten", "slices",
-    /// "taunt", "dodge", "foods".
+    /// "taunt", "dodge", "foods", "trick", "tool", "adapt".
     var freeze: String?
     /// The lessons come also while the simulated player plays.
     var guides = true
@@ -36,6 +36,10 @@ struct LaunchOptions {
     var secrets = 0
     /// Starts with this many losses in a row on the opened level.
     var losses = 0
+    /// The only trick that may come, and it comes for sure.
+    var trick: Trick?
+    /// Takes these tools along, owned or not.
+    var tools: [Tool] = []
 
     /// Lays the game out in a window of this size, and later in the next one.
     var sizes: [Vec] = []
@@ -56,8 +60,9 @@ struct LaunchOptions {
         case ("slices", .pieceGone(let piece, let parts)): parts.count > 1 && isNeat(piece, in: game)
         case ("taunt", .teased(let id, _, _, _)):
             game.elapsed > 3 && game.feasts.isEmpty && !game.isOver && game.fish.contains { $0.id == id && !$0.isCut }
-        case ("parry", .parried), ("beaten", .trickBeaten): true
-        case ("parry", _), ("beaten", _), ("dodge", _), ("foods", _), ("slices", _), ("taunt", _): false
+        case ("parry", .parried), ("beaten", .trickBeaten), ("trick", .trickBegan), ("adapt", .adapted(_, .some)): true
+        case ("tool", .toolPlaced(let tool, _)): tool.lasts > 0
+        case ("trick", _), ("tool", _), ("adapt", _), ("parry", _), ("beaten", _), ("dodge", _), ("foods", _), ("slices", _), ("taunt", _): false
         default: true
         }
     }
@@ -85,6 +90,8 @@ struct LaunchOptions {
             options.knife = defaults.string(forKey: "demoKnife").flatMap(KnifeStyle.init)
             options.chops = defaults.integer(forKey: "demoChops")
             options.losses = defaults.integer(forKey: "demoLosses")
+            options.trick = defaults.string(forKey: "demoTrick").flatMap(Trick.init)
+            options.tools = (defaults.string(forKey: "demoTools") ?? "").split(separator: ",").compactMap { Tool(rawValue: String($0)) }
             options.sizes = (defaults.string(forKey: "demoSizes") ?? "").split(separator: ",").compactMap {
                 let sides = $0.split(separator: "x").compactMap { Double($0) }
                 return sides.count == 2 ? Vec(sides[0], sides[1]) : nil

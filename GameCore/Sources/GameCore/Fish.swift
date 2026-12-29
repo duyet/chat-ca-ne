@@ -121,12 +121,18 @@ public struct Fish: Identifiable, Sendable {
     static let woundGap = 0.3
     /// Seconds a dizzy fish needs to come round after a blow beside it.
     static let wakeTime = 0.12
+    /// No helper and no plan makes a fish get up sooner than this.
+    static let leastWindow = 0.36
 
     public let id: Int
     public let kind: FishKind
     public let hits: Int
     /// A secret guest.
     public internal(set) var guise: Guise?
+    /// What it does for the others.
+    public internal(set) var role: Role?
+    /// Only the boss: the way of hitting it is ready for.
+    public internal(set) var counter: Technique?
     public internal(set) var position: Vec
     /// Height above the board during a jump.
     public internal(set) var height = 0.0
@@ -176,6 +182,13 @@ public struct Fish: Identifiable, Sendable {
     var openSpot = Vec.zero
     var openAngle = 0.0
     var hasTricked = false
+    var hasBitten = false
+    /// The blade sits between its fins, and how far it was shaken.
+    public internal(set) var shaken: Double?
+    /// Blows answered in the duel.
+    public internal(set) var blows = 0
+    /// Where its rubber fish lies.
+    public internal(set) var decoy: Vec?
     /// The player beat its trick, and it still stares at its empty fins.
     public internal(set) var isStumped = false
     /// Where the chops of this pin went in.
@@ -184,6 +197,8 @@ public struct Fish: Identifiable, Sendable {
     public var isCut: Bool { phase == .cut }
     public var hitsTaken: Int { hits - hitsLeft }
     public var isTired: Bool { mood == .tired }
+    /// How much breath it has left, from 0 to 1.
+    public var breath: Double { (0...1).clamp(stamina / Fish.stamina) }
 
     /// The boss has three phases, two hits each: 0, 1 and 2.
     public var bossPhase: Int { kind == .ho ? min(2, hitsTaken * 3 / max(hits, 1)) : 0 }
@@ -290,6 +305,14 @@ public struct Fish: Identifiable, Sendable {
 
     // MARK: Being hit
 
+    /// Whatever it held for a trick is gone.
+    mutating func dropProps() {
+        height = 0
+        decoy = nil
+        shaken = nil
+        blows = 0
+    }
+
     enum Contact: Equatable {
         case none
         /// Touched the body, `past` units outside the middle line.
@@ -297,6 +320,14 @@ public struct Fish: Identifiable, Sendable {
         /// `offset` is where the blade crossed the body: -1 is the tail and 1
         /// the nose. `lean` is the blade's lean seen from the body.
         case hit(offset: Double, lean: Double, isMatched: Bool)
+
+        /// Nil when it did not touch the body.
+        var offset: Double? {
+            switch self {
+            case .none: nil
+            case .graze(let offset, _, _), .hit(let offset, _, _): offset
+            }
+        }
     }
 
     /// How a chop meets the body when it lies at `spot`.

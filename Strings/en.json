@@ -432,7 +432,76 @@
     "dish.chep-crisp": "Carp and lotus root salad",
     "dish.tre-noodle": "Catfish noodle soup",
     "dish.chep-noodle": "Carp noodles with dill",
-    "dish.ho-noodle": "Giant carp noodle feast"
+    "dish.ho-noodle": "Giant carp noodle feast",
+    "won.newTool": "New tool: %@",
+    "prep.start": "Let's chop!",
+    "prep.tools": "Tools",
+    "prep.choose": "Take 2 tools along. Each works only a few times!",
+    "prep.locked": "Win level %d to get it",
+    "prep.hard": "Tough mode: no tools allowed!",
+    "tools.left": "uses left: %d",
+    "guide.tools": "Tap a tool, then tap the board to put it there!",
+    "guide.tired": "Wild chopping tires your hand. Rest a moment to be fast again!",
+    "call.sneaked": "It sneaked off!",
+    "call.stolen": "Tool stolen!",
+    "call.nibbled": "Took the bait!",
+    "call.stopped": "Stopped short!",
+    "call.gripped": "Got its tail!",
+    "call.healed": "The nurse helped!",
+    "call.warned": "The lookout saw it!",
+    "call.adapted": "The boss expects: %@",
+    "tool.towel.name": "Towel",
+    "tool.towel.about": "Dries board and hand. Fish stop sliding and stay dizzy longer.",
+    "tool.bait.name": "Bran ball",
+    "tool.bait.about": "Lures one calm fish. Nobody bites while a lookout is awake.",
+    "tool.salt.name": "Salt",
+    "tool.salt.about": "No fish can land in the ring. Whoever hits it stays dizzy longer.",
+    "tool.tongs.name": "Tongs",
+    "tool.tongs.about": "Take them, then tap a dizzy fish to hold it. They slip on a wet board.",
+    "tool.lid.name": "Pot lid",
+    "tool.lid.about": "Stands up as a wall. A fish that runs into it is trapped.",
+    "role.lookout.name": "Lookout",
+    "role.lookout.about": "While it is awake, nobody falls for a feint.",
+    "role.coward.name": "Coward",
+    "role.coward.about": "Hides behind the others. Alone it stays dizzy for long.",
+    "role.bully.name": "Bully",
+    "role.bully.about": "Steals your tools and the food on the board.",
+    "role.healer.name": "Nurse",
+    "role.healer.about": "Gets friends up early. Catch it first!",
+    "trick.umbrella.name": "Umbrella",
+    "trick.umbrella.how": "It floats on its umbrella. Wait until it lands, then chop!",
+    "trick.umbrella.call": "Up, up and away!",
+    "trick.lid.name": "Under the lid",
+    "trick.lid.how": "Chop at the rim to flip the lid off!",
+    "trick.lid.call": "Bong! Only the lid!",
+    "trick.decoy.name": "Rubber fish",
+    "trick.decoy.how": "The one with X eyes is a toy. Chop the fish beside it!",
+    "trick.decoy.call": "Squeak! A rubber fish!",
+    "trick.boat.name": "Rowing away",
+    "trick.boat.how": "It rows across the board. Chop ahead of it!",
+    "trick.boat.call": "Row, row, row!",
+    "trick.clamp.name": "Fins of steel",
+    "trick.clamp.how": "The knife is caught! Shake your finger to pull it free!",
+    "trick.clamp.call": "Stuck! Shake it!",
+    "trick.thief.name": "Towel thief",
+    "trick.thief.how": "It hides its face behind your towel. Chop at the towel!",
+    "trick.thief.call": "Whoosh! Just air!",
+    "trick.rope.name": "Jump rope",
+    "trick.rope.how": "Chop when it touches the board, between two jumps!",
+    "trick.rope.call": "Skip, skip, skip!",
+    "trick.phone.name": "Phone call",
+    "trick.phone.how": "Don't wait! Chop before it hangs up!",
+    "trick.phone.call": "Hello? One moment!",
+    "trick.whistle.name": "Yellow card",
+    "trick.whistle.how": "Never mind the card. Just chop!",
+    "trick.whistle.call": "Tweet! Yellow card!",
+    "trick.banner.name": "The end?",
+    "trick.banner.how": "It is not over! Chop while it celebrates!",
+    "trick.banner.call": "That's all, folks!",
+    "trick.banner.sign": "THE END",
+    "trick.duel.name": "Ladle duel",
+    "trick.duel.how": "Chop when the ladle flashes. Three times and you win!",
+    "trick.duel.call": "Clang! Too early!"
   },
   "taunts": {
     "ro.near": [
@@ -1042,6 +1111,49 @@
     "bold.disarmed": [
       "Cheap knife! I want my money back!",
       "Pure luck! Give me my knife!"
+    ],
+    "soft.trick": [
+      "Watch my little show!"
+    ],
+    "any.trick": [
+      "Nobody has seen this one yet!",
+      "Time for something new!"
+    ],
+    "bold.trick": [
+      "Open your eyes and learn!",
+      "I trained three years for this!"
+    ],
+    "soft.foiled": [
+      "Missed me, sorry about that!"
+    ],
+    "any.foiled": [
+      "Did you really aim at that?",
+      "Wrong spot, try again!"
+    ],
+    "bold.foiled": [
+      "Even the board feels sorry for you!",
+      "Great hit! On thin air!"
+    ],
+    "soft.outwitted": [
+      "Nice, you got my trick!"
+    ],
+    "any.outwitted": [
+      "Wait, how did you know?",
+      "Oh no, my secret is out!"
+    ],
+    "bold.outwitted": [
+      "Luck! Don't celebrate yet!",
+      "That one didn't count! Again!"
+    ],
+    "soft.adapt": [
+      "I remember your move now!"
+    ],
+    "any.adapt": [
+      "Everybody knows that move by now!",
+      "I have learned your lesson!"
+    ],
+    "bold.adapt": [
+      "Is that the only move you have?"
     ]
   }
 }

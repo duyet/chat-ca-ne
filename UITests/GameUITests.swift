@@ -228,6 +228,35 @@ final class GameUITests: XCTestCase {
         XCTAssertFalse(element("guide-feast").waitForExistence(timeout: 20))
     }
 
+    /// Before a level: pick a tool, then use it on the board.
+    func testPackingForALevel() {
+        launch("-demoLevelsDone", "10")
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        app.buttons["play"].tap()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
+        for tool in ["towel", "bait", "salt", "tongs", "lid"] where app.buttons["tool-\(tool)"].isSelected {
+            app.buttons["tool-\(tool)"].tap()
+        }
+        app.buttons["tool-towel"].tap()
+        app.buttons["tool-salt"].tap()
+        XCTAssertTrue(app.buttons["tool-towel"].isSelected)
+        XCTAssertTrue(app.buttons["tool-salt"].isSelected)
+        keep("17-prep")
+        app.buttons["start"].tap()
+        let salt = app.buttons["tool-salt"]
+        XCTAssertTrue(salt.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["tool-bait"].exists)
+        let full = salt.label
+        salt.tap()
+        XCTAssertTrue(salt.isSelected)
+        element("board").coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
+        let used = expectation(for: NSPredicate(format: "label != %@", full), evaluatedWith: salt)
+        XCTAssertEqual(XCTWaiter().wait(for: [used], timeout: 10), .completed, "one salt less")
+        XCTAssertFalse(salt.isSelected)
+        XCTAssertTrue(element("misses").label.hasPrefix("0 "), "salting is no miss")
+        keep("17-salt")
+    }
+
     /// Poking the duck three times is a secret, and it is told once.
     func testFindingASecret() {
         launch("-demoLevelsDone", "4")
@@ -334,6 +363,14 @@ final class GameUITests: XCTestCase {
                 }
                 back()
             }
+            app.buttons["play"].tap()
+            XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
+            pause(0.5)
+            keep("50-\(code)-2-prep")
+            try app.performAccessibilityAudit(for: .textClipped) { issue in
+                clipped.append("prep: \(issue.element?.label ?? issue.compactDescription)")
+                return true
+            }
             launch("-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3")
             XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 20))
             pause(4)
@@ -364,9 +401,22 @@ final class GameUITests: XCTestCase {
     /// Stops right when it happens, so the picture shows it every time.
     func testLittleKnifeAndManySlices() {
         for (level, moment) in [(5, "parry"), (8, "parry"), (5, "beaten"), (3, "slices"), (13, "slices"), (20, "slices")] {
-            launch("-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment)
+            let trick = moment == "slices" ? [] : ["-demoTrick", "parry"]
+            launch(["-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment] + trick)
             XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(moment) never came on level \(level)")
             keep(String(format: "21-%@-%02d", moment, level))
+        }
+    }
+
+    /// Every trick, a tool on the board and the shield of the boss.
+    func testTricksAndTools() {
+        let tricks = ["umbrella", "lid", "decoy", "boat", "clamp", "thief", "rope", "phone", "whistle", "banner", "duel"]
+        var scenes = tricks.map { ("trick-\($0)", $0 == "duel" ? 20 : 15, "trick", ["-demoTrick", $0]) }
+        scenes += [("salt", 12, "tool", ["-demoTools", "salt,towel"]), ("lid", 13, "tool", ["-demoTools", "lid"]), ("adapt", 20, "adapt", [])]
+        for (name, level, moment, more) in scenes {
+            launch(["-demoLevel", "\(level)", "--demo-auto", "--demo-hide-result", "-demoFreeze", moment] + more)
+            XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(name) never came on level \(level)")
+            keep("22-\(name)")
         }
     }
 
@@ -386,7 +436,7 @@ final class GameUITests: XCTestCase {
                 for (scene, level, moment, how) in scenes {
                     launch(
                         "-demoLevel", "\(level)", "-demoLevelsDone", "\(level - 1)", how, how == "--demo-hard" ? "--demo-lose" : how,
-                        "--demo-hide-result", "-demoFreeze", moment)
+                        "--demo-hide-result", "-demoFreeze", moment, "-demoTrick", moment == "parry" ? moment : "")
                     XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(scene) never came")
                     keep("store-\(name)-\(scene)")
                 }
@@ -567,6 +617,9 @@ final class GameUITests: XCTestCase {
             XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
         }
         app.buttons["play"].tap()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
+        try checkButtons("prep")
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 5))
         try checkButtons("game")
         app.buttons["pause"].tap()
@@ -623,6 +676,11 @@ final class GameUITests: XCTestCase {
                 checkFrames("\(name) \(page)", in: window)
                 back()
             }
+            app.buttons["play"].tap()
+            XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
+            pause(0.6)
+            keep("\(name)-prep")
+            checkFrames("\(name) prep", in: window)
             launch(["-demoLevel", "8", "-demoLevelsDone", "7", "--demo-auto", "-demoTimeScale", "0.3"] + size)
             // Too narrow for a fair board: it says so and plays nothing.
             if width < 520 {

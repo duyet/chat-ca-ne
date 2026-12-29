@@ -396,7 +396,76 @@
     "dish.chep-crisp": "コイとれんこんのサラダ",
     "dish.tre-noodle": "ナマズの米麺スープ",
     "dish.chep-noodle": "コイとディルの米麺",
-    "dish.ho-noodle": "大親分の米麺づくし"
+    "dish.ho-noodle": "大親分の米麺づくし",
+    "won.newTool": "新しい道具：%@",
+    "prep.start": "いざ勝負！",
+    "prep.tools": "道具",
+    "prep.choose": "道具を2つ選ぼう。使えるのは数回だけ！",
+    "prep.locked": "レベル%dをクリアで入手",
+    "prep.hard": "ハードモードは道具なし！",
+    "tools.left": "あと%d回",
+    "guide.tools": "道具をタップして、まな板に置こう！",
+    "guide.tired": "むやみに切ると手が疲れる。少し休めば速さが戻る！",
+    "call.sneaked": "逃げられた！",
+    "call.stolen": "道具を盗まれた！",
+    "call.nibbled": "エサに食いついた！",
+    "call.stopped": "止まった！",
+    "call.gripped": "つかんだ！",
+    "call.healed": "看護師が起こした！",
+    "call.warned": "見張りに見られた！",
+    "call.adapted": "ボスが警戒：%@",
+    "tool.towel.name": "ふきん",
+    "tool.towel.about": "まな板と手を乾かす。魚がすべらず、長く目を回す。",
+    "tool.bait.name": "ぬか団子",
+    "tool.bait.about": "起きている魚を1匹おびき寄せる。見張りがいると無効。",
+    "tool.salt.name": "塩",
+    "tool.salt.about": "魚は塩の輪に下りられない。当たると長く目を回す。",
+    "tool.tongs.name": "トング",
+    "tool.tongs.about": "持ってから、目を回した魚をタップ。ぬれた板では滑る。",
+    "tool.lid.name": "なべのふた",
+    "tool.lid.about": "壁になる。ぶつかった魚は逃げ場がない。",
+    "role.lookout.name": "見張り",
+    "role.lookout.about": "起きている間は、だれもフェイントにかからない。",
+    "role.coward.name": "こわがり",
+    "role.coward.about": "仲間の後ろに隠れる。1匹になると長く目を回す。",
+    "role.bully.name": "いじめっ子",
+    "role.bully.about": "道具とまな板の食べ物を盗む。",
+    "role.healer.name": "看護師",
+    "role.healer.about": "仲間を早く起こす。先につかまえよう！",
+    "trick.umbrella.name": "かさ",
+    "trick.umbrella.how": "かさで飛んでいる。下りてから切ろう！",
+    "trick.umbrella.call": "ふわふわ〜！",
+    "trick.lid.name": "ふたの中",
+    "trick.lid.how": "ふたの端を切って、はじき飛ばそう！",
+    "trick.lid.call": "ゴン！ふただった！",
+    "trick.decoy.name": "ゴムの魚",
+    "trick.decoy.how": "目がバツなのはおもちゃ。となりの魚を切ろう！",
+    "trick.decoy.call": "ピュー！ゴムだった！",
+    "trick.boat.name": "ボートこぎ",
+    "trick.boat.how": "ボートで横切る。少し前をねらって切ろう！",
+    "trick.boat.call": "えっさ、ほいさ！",
+    "trick.clamp.name": "ひれで白刃取り",
+    "trick.clamp.how": "包丁がはさまれた！指を左右に振って外そう！",
+    "trick.clamp.call": "取れない！振って！",
+    "trick.thief.name": "ふきん泥棒",
+    "trick.thief.how": "ふきんで顔を隠す。そのふきんを切ろう！",
+    "trick.thief.call": "スカッ！空振り！",
+    "trick.rope.name": "なわとび",
+    "trick.rope.how": "ジャンプの合間、板に着いたときに切ろう！",
+    "trick.rope.call": "ぴょん、ぴょん！",
+    "trick.phone.name": "電話中",
+    "trick.phone.how": "待たないで！切られる前に切ろう！",
+    "trick.phone.call": "もしもし、少々お待ちを！",
+    "trick.whistle.name": "イエローカード",
+    "trick.whistle.how": "カードは気にせず、切ってしまおう！",
+    "trick.whistle.call": "ピーッ！警告！",
+    "trick.banner.name": "おわりの幕",
+    "trick.banner.how": "まだ終わりじゃない！喜んでいるすきに切ろう！",
+    "trick.banner.call": "これでおしまい！",
+    "trick.banner.sign": "おわり",
+    "trick.duel.name": "おたま対決",
+    "trick.duel.how": "おたまが光ったら切ろう。3回で勝ち！",
+    "trick.duel.call": "キン！早すぎ！"
   },
   "taunts": {
     "ro.near": [
@@ -1006,6 +1075,49 @@
     "bold.disarmed": [
       "安物の包丁め！返金してくれ！",
       "ただのまぐれだ！包丁返せ！"
+    ],
+    "soft.trick": [
+      "ちょっと芸を見てね！"
+    ],
+    "any.trick": [
+      "この技は初公開だよ！",
+      "気分を変えてみよう！"
+    ],
+    "bold.trick": [
+      "よーく見ておけよ！",
+      "三年かけて練習した技だ！"
+    ],
+    "soft.foiled": [
+      "外れちゃった、ごめんね！"
+    ],
+    "any.foiled": [
+      "どこをねらったの？",
+      "そこじゃないよ！"
+    ],
+    "bold.foiled": [
+      "まな板も泣いてるぞ！",
+      "お見事！空気に命中！"
+    ],
+    "soft.outwitted": [
+      "すごい、見破られた！"
+    ],
+    "any.outwitted": [
+      "あれ、なんで分かった？",
+      "しまった、ばれた！"
+    ],
+    "bold.outwitted": [
+      "まぐれだろ、喜ぶな！",
+      "今のはなし！もう一回！"
+    ],
+    "soft.adapt": [
+      "その手はもう覚えたよ！"
+    ],
+    "any.adapt": [
+      "その手はみんな知ってるよ！",
+      "おまえの手は全部読めた！"
+    ],
+    "bold.adapt": [
+      "技はそれしかないのか？"
     ]
   }
 }

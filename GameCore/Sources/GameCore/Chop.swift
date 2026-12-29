@@ -96,6 +96,15 @@ public struct Knife: Sendable {
     /// How fast the finger drags it, in board units per second.
     var speed = 0.0
     var dragged = 0.0
+    /// How tired the hand is, from 0 to 1. Every chop counts, and a pause helps.
+    var fatigue = 0.0
+    /// What the player sees and feels of it, from 0 to 1: the first chops are free.
+    public var tiredness: Double { max(0, (fatigue - 0.4) / 0.6) }
+
+    /// A tired hand is this much slower at most, coming down and going up.
+    static let slowest = (fall: 0.2, recover: 0.35)
+    /// Seconds from quite tired to quite fresh.
+    static let restTime = 3.0
 
     public var isFalling: Bool { if case .falling = state { true } else { false } }
 }
@@ -142,6 +151,15 @@ public struct Kit: Equatable, Sendable {
         case .angled: fallTime
         case .slice: fallTime + 0.05
         case .heavy: fallTime + 0.08 / strength
+        }
+    }
+
+    /// How much one chop tires the hand.
+    static func effort(_ force: Chop.Force) -> Double {
+        switch force {
+        case .plain, .angled: 0.17
+        case .slice: 0.21
+        case .heavy: 0.25
         }
     }
 

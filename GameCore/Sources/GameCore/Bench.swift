@@ -21,6 +21,14 @@ public struct Bench: Equatable, Sendable {
     public let scale: Double
     /// The lower left corner of the board, with y going up.
     public let origin: Vec
+    /// Where the buttons of the tools are, when there are any.
+    public private(set) var rail: Rail?
+
+    /// The middle of the buttons, with y going up, and which way they stand.
+    public struct Rail: Equatable, Sendable {
+        public var centre: Vec
+        public var isColumn: Bool
+    }
 
     /// With a smaller board a finger covers the fish, and that is not fair.
     public static let least = 0.45
@@ -43,12 +51,31 @@ public struct Bench: Equatable, Sendable {
 
     public static func stripHeight(width: Double) -> Double { width < narrow ? strip + 46 : strip }
 
+    /// How wide the place for the buttons of the tools is.
+    public static let railWidth = 64.0
+
     /// `size` is the whole window, and `edges` what the device or a fold takes.
-    public static func play(size: Vec, edges: Edges) -> Bench {
+    /// The tools stand beside the board or below it, where the board stays bigger.
+    public static func play(size: Vec, edges: Edges, hasTools: Bool = false) -> Bench {
+        let plain = play(size, edges, left: 0, bottom: 0)
+        guard hasTools else { return plain }
+        var column = play(size, edges, left: railWidth, bottom: 0)
+        var row = play(size, edges, left: 0, bottom: railWidth)
+        column.rail = Rail(centre: Vec(column.origin.x - 36, column.screen(Board.centre).y), isColumn: true)
+        row.rail = Rail(centre: Vec(row.screen(Board.centre).x, row.origin.y - 36), isColumn: false)
+        let best = row.scale > column.scale + 0.001 ? row : column
+        guard !best.isFair, plain.isFair else { return best }
+        // Hardly any room: over the edge of the board then.
+        var tight = plain
+        tight.rail = Rail(centre: Vec(edges.left + 30, plain.screen(Board.centre).y), isColumn: true)
+        return tight
+    }
+
+    private static func play(_ size: Vec, _ edges: Edges, left railLeft: Double, bottom railBottom: Double) -> Bench {
         let least = min(30, size.x * 0.045)
-        let left = max(edges.left, least) + 12
+        let left = max(max(edges.left, least) + 12, edges.left + railLeft)
         let right = max(edges.right, least) + 12
-        let bottom = max(edges.bottom, 10) + 12
+        let bottom = max(max(edges.bottom, 10) + 12, edges.bottom + railBottom)
         let top = edges.top + stripHeight(width: size.x - edges.left - edges.right)
         return fit(x: left, y: bottom, width: size.x - left - right, height: size.y - top - bottom)
     }

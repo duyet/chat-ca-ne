@@ -396,7 +396,76 @@
     "dish.chep-crisp": "Gỏi cá chép củ sen",
     "dish.tre-noodle": "Bún cá trê",
     "dish.chep-noodle": "Bún cá chép thì là",
-    "dish.ho-noodle": "Bún cá hô ba tầng"
+    "dish.ho-noodle": "Bún cá hô ba tầng",
+    "won.newTool": "Đồ nghề mới: %@",
+    "prep.start": "Vô trận!",
+    "prep.tools": "Đồ nghề",
+    "prep.choose": "Chọn 2 món mang theo. Mỗi món chỉ dùng được vài lần!",
+    "prep.locked": "Mở khi thắng màn %d",
+    "prep.hard": "Chế độ Lì Đòn: không mang đồ nghề!",
+    "tools.left": "còn %d lần",
+    "guide.tools": "Bấm đồ nghề, rồi chạm vào thớt để đặt!",
+    "guide.tired": "Chặt loạn quá mỏi tay rồi. Nghỉ một chút cho dao nhanh lại!",
+    "call.sneaked": "Nó chuồn mất!",
+    "call.stolen": "Bị cuỗm đồ!",
+    "call.nibbled": "Dính mồi!",
+    "call.stopped": "Khựng lại!",
+    "call.gripped": "Kẹp chặt!",
+    "call.healed": "Có y tá đỡ dậy!",
+    "call.warned": "Có đứa canh gác!",
+    "call.adapted": "Trùm đã phòng: %@",
+    "tool.towel.name": "Khăn lau",
+    "tool.towel.about": "Lau khô thớt và tay. Cá hết trượt, nằm choáng lâu hơn.",
+    "tool.bait.name": "Viên cám",
+    "tool.bait.about": "Dụ một con đang tỉnh tới ăn. Có đứa canh gác thì không ăn.",
+    "tool.salt.name": "Rắc muối",
+    "tool.salt.about": "Cá không đáp được vào vòng muối. Đụng trúng là choáng lâu hơn.",
+    "tool.tongs.name": "Kẹp gắp",
+    "tool.tongs.about": "Bấm kẹp rồi chạm con cá đang choáng để giữ nó. Thớt ướt là tuột.",
+    "tool.lid.name": "Nắp nồi",
+    "tool.lid.about": "Dựng tường giữa thớt. Cá đụng vô là hết đường chạy.",
+    "role.lookout.name": "Canh gác",
+    "role.lookout.about": "Còn nó thức thì nhá dao không ai mắc lừa.",
+    "role.coward.name": "Nhát gan",
+    "role.coward.about": "Núp sau lưng con khác. Còn một mình thì choáng rất lâu.",
+    "role.bully.name": "Đầu gấu",
+    "role.bully.about": "Cuỗm đồ nghề và đồ ăn trên thớt.",
+    "role.healer.name": "Y tá",
+    "role.healer.about": "Đỡ bạn dậy sớm. Hạ nó trước!",
+    "trick.umbrella.name": "Bung dù",
+    "trick.umbrella.how": "Nó bung dù bay. Chờ nó đáp xuống rồi hẵng chặt!",
+    "trick.umbrella.call": "Bay lên nào!",
+    "trick.lid.name": "Trốn trong nắp nồi",
+    "trick.lid.how": "Chặt vào mép nắp cho nó văng ra!",
+    "trick.lid.call": "Boong! Trúng nắp nồi!",
+    "trick.decoy.name": "Cá cao su",
+    "trick.decoy.how": "Con có mắt chữ X là đồ giả. Chặt con nằm kế bên!",
+    "trick.decoy.call": "Chít! Cá cao su mà!",
+    "trick.boat.name": "Chèo thuyền",
+    "trick.boat.how": "Nó chèo thuyền qua thớt. Chặt đón đầu!",
+    "trick.boat.call": "Dô ta, dô ta!",
+    "trick.clamp.name": "Kẹp dao bằng vây",
+    "trick.clamp.how": "Dao bị kẹp! Lắc tay qua lại thật nhanh cho sút ra!",
+    "trick.clamp.call": "Dính cứng! Lắc mau!",
+    "trick.thief.name": "Cướp khăn",
+    "trick.thief.how": "Nó phất khăn che mặt. Chặt ngay cái khăn!",
+    "trick.thief.call": "Hụt! Chỉ trúng gió!",
+    "trick.rope.name": "Nhảy dây",
+    "trick.rope.how": "Chặt lúc nó chạm thớt, giữa hai lần nhảy!",
+    "trick.rope.call": "Nhảy dây nè!",
+    "trick.phone.name": "Nghe điện thoại",
+    "trick.phone.how": "Đừng chờ! Chặt trước khi nó cúp máy!",
+    "trick.phone.call": "Alo, chờ chút nha!",
+    "trick.whistle.name": "Thổi còi phạt",
+    "trick.whistle.how": "Kệ cái thẻ vàng, cứ chặt đi!",
+    "trick.whistle.call": "Tuýt! Thẻ vàng!",
+    "trick.banner.name": "Treo băng rôn",
+    "trick.banner.how": "Chưa hết đâu! Chặt lúc nó đang ăn mừng!",
+    "trick.banner.call": "Hết phim rồi!",
+    "trick.banner.sign": "HẾT PHIM",
+    "trick.duel.name": "Đấu vá với trùm",
+    "trick.duel.how": "Cái vá loé sáng thì chặt. Đủ ba lần là thắng!",
+    "trick.duel.call": "Keng! Sớm quá!"
   },
   "taunts": {
     "ro.near": [
@@ -1006,6 +1075,49 @@
     "bold.disarmed": [
       "Dao dỏm! Tui đòi trả hàng!",
       "Ăn may thôi! Trả dao đây!"
+    ],
+    "soft.trick": [
+      "Coi tui diễn chút nha!"
+    ],
+    "any.trick": [
+      "Chiêu này chưa ai thấy đâu!",
+      "Để tui đổi gió chút!"
+    ],
+    "bold.trick": [
+      "Mở to mắt ra mà coi nè!",
+      "Chiêu này tập ba năm lận đó!"
+    ],
+    "soft.foiled": [
+      "Hụt rồi, tui xin lỗi nha!"
+    ],
+    "any.foiled": [
+      "Vậy mà cũng trúng được hả?",
+      "Chặt gì đâu không à!"
+    ],
+    "bold.foiled": [
+      "Chặt vậy cá còn thấy tội!",
+      "Trúng rồi đó, trúng không khí!"
+    ],
+    "soft.outwitted": [
+      "Hay quá, bạn thắng chiêu này!"
+    ],
+    "any.outwitted": [
+      "Ủa, sao biết hay vậy?",
+      "Thôi chết, lộ chiêu rồi!"
+    ],
+    "bold.outwitted": [
+      "Ăn may thôi, đừng có mừng!",
+      "Khoan, chưa tính, làm lại đi!"
+    ],
+    "soft.adapt": [
+      "Tui nhớ chiêu của bạn rồi nha!"
+    ],
+    "any.adapt": [
+      "Chiêu đó xài hoài ai chẳng biết!",
+      "Ta học xong bài của ngươi rồi!"
+    ],
+    "bold.adapt": [
+      "Có mỗi chiêu đó mà xài hoài!"
     ]
   }
 }

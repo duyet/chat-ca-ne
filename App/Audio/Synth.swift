@@ -14,6 +14,8 @@ enum Sound: Hashable, Sendable {
     case slice, bone, stuck, squash, served, spoiled
     /// The little knife comes out, and steel meets steel.
     case draw, parry
+    /// The other tricks: a referee, a telephone, cloth in the wind, oars, a bath toy.
+    case whistle, ring, flutter, splash, squeak
     case orderMet, orderBroken
     case combo, comboLost, win, record, lose, levelUp, upgrade, secret
     case technique(Technique)
@@ -23,7 +25,7 @@ enum Sound: Hashable, Sendable {
         [
             .tap, .swing, .chop, .cut, .bossHit, .hop, .slide, .doubleHop, .leap, .spin, .boing, .dizzy, .scratch, .near, .snap,
             .veg, .crunch, .crisp, .smash, .clank, .shine, .sneeze, .munch, .charge, .quake, .stopped, .charged, .slice, .bone, .stuck, .squash,
-            .served, .spoiled, .draw, .parry, .orderMet, .orderBroken, .combo, .comboLost,
+            .served, .spoiled, .draw, .parry, .whistle, .ring, .flutter, .splash, .squeak, .orderMet, .orderBroken, .combo, .comboLost,
             .win, .record, .lose, .levelUp, .upgrade, .secret,
         ] + Technique.allCases.map(Sound.technique)
         + FishKind.allCases.flatMap { kind in Tone.allCases.map { .voice(kind, $0) } }
@@ -188,6 +190,30 @@ enum Synth {
             render(0.95) { t in
                 (sin(turn(2217, t)) + 0.8 * sin(turn(2239, t)) + 0.6 * sin(turn(3520, t)) + 0.4 * sin(turn(5274, t)) * exp(-t * 12))
                     * exp(-t * 5.5) * 0.15 + noise() * exp(-t * 300) * 0.45
+            }
+        case .whistle:
+            // A pea dances in it.
+            render(0.5) { t in
+                (sin(turn(2350, t) + 2.2 * sin(turn(34, t))) + 0.4 * sin(turn(2790, t) + 2 * sin(turn(34, t)))) * swell(t, 0.5) * 0.18
+            }
+        case .ring:
+            // Two bells, twice.
+            render(0.8) { t in
+                let local = t.truncatingRemainder(dividingBy: 0.42)
+                return (sin(turn(1480, t)) + sin(turn(1865, t))) * (0.5 + 0.5 * sin(turn(21, t))) * min(1, local * 120) * (local < 0.28 ? 1 : 0) * 0.13
+            }
+        case .flutter:
+            smooth(render(0.42) { t in noise() * swell(t, 0.42) * (0.45 + 0.55 * sin(turn(19, t))) * 0.8 }, by: 6)
+        case .splash:
+            zip(
+                smooth(render(0.5) { t in noise() * (exp(-t * 16) + 0.7 * bump(t, at: 0.16, 14)) * 0.7 }, by: 5),
+                render(0.5) { t in glide(from: 260, to: 620, over: 0.2, t) * swell(t, 0.2) * 0.2 }
+            ).map { $0 + $1 }
+        case .squeak:
+            render(0.3) { t in
+                let isSecond = t >= 0.15
+                let local = isSecond ? t - 0.15 : t
+                return glide(from: isSecond ? 1300 : 900, to: isSecond ? 850 : 1500, over: 0.14, local) * swell(local, 0.14) * 0.3
             }
         case .orderMet:
             render(0.8) { t in notes([784, 988, 1319], gap: 0.09, decay: 7, t) * 0.3 }

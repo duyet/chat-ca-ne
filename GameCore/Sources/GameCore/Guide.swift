@@ -7,4 +7,8 @@ public enum Guide: String, CaseIterable, Codable, Sendable {
     case order
     /// The little knife covers the head.
     case parry
+    /// Tap a tool, then the board.
+    case tools
+    /// The hand gets tired of wild chopping.
+    case tired
 }

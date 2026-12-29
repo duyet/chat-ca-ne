@@ -26,7 +26,9 @@ export function map(assets, islands = ISLANDS, width = 1600, height = 738) {
   let s = `<defs><filter id="b"><feGaussianBlur stdDeviation="9"/></filter></defs>`;
   for (let i = 0; i < 90; i++) {
     const x = rand() * width, y = rand() * height, w = 36 + rand() * 60;
-    s += `<path d="M${x} ${y}q${w / 4} -9 ${w / 2} 0t${w / 2} 0" fill="none" stroke="#D6F6F2" stroke-width="4" stroke-linecap="round" opacity="${0.2 + rand() * 0.3}"/>`;
+    // Waves fade out before the edge, because the screen goes on beyond it.
+    const edge = Math.max(0, Math.min(1, (Math.min(x, y, width - x - w, height - y) - 12) / 90));
+    s += `<path d="M${x} ${y}q${w / 4} -9 ${w / 2} 0t${w / 2} 0" fill="none" stroke="#D6F6F2" stroke-width="4" stroke-linecap="round" opacity="${(0.2 + rand() * 0.3) * edge}"/>`;
   }
   // Stepping stones from one island to the next.
   for (let i = 0; i < 4; i++) {

@@ -55,6 +55,30 @@ public enum GameEvent: Equatable, Sendable {
     case trickBegan(fish: Int, Trick)
     case parried(fish: Int, at: Vec)
     case trickBeaten(fish: Int, Trick)
+    /// The blade was stopped by another trick than the little knife, or hit the
+    /// rubber fish.
+    case foiled(fish: Int, Trick, at: Vec)
+    /// The blade sits between the fins until it is shaken free.
+    case caught(fish: Int)
+    /// A blow of the duel that was answered in time, 1 to 3.
+    case clashed(fish: Int, at: Vec, blow: Int)
+    /// It hung up and is gone.
+    case sneakedOff(fish: Int)
+    case toolPlaced(Tool, at: Vec)
+    case toolGone(Prop)
+    case toolStolen(Prop, by: Int)
+    /// It cannot resist the bait.
+    case nibbled(fish: Int, Prop)
+    /// The salt or the lid cut its jump short, and it needs a moment longer.
+    case stopped(fish: Int, Tool)
+    /// The tongs hold it.
+    case gripped(fish: Int)
+    /// Somebody got it back on its feet.
+    case healed(fish: Int, by: Int)
+    /// Somebody saw the feint coming and told the others.
+    case warned(fish: Int, by: Int)
+    /// The boss is ready for this way of hitting now.
+    case adapted(fish: Int, Technique?)
     /// The order of the customer was met, or can no longer be.
     case orderMet
     case orderBroken
@@ -125,6 +149,13 @@ public struct Game: Sendable {
     public internal(set) var pieces: [Piece] = []
     public internal(set) var effects = Effects()
     public internal(set) var knife = Knife(position: Board.centre)
+    /// How often each tool can still be used.
+    public internal(set) var tools: [Tool: Int] = [:]
+    /// The tools that lie on the board.
+    public internal(set) var props: [Prop] = []
+    /// Put down with the next step.
+    var placing: [(tool: Tool, place: Vec)] = []
+    var propCount = 0
     /// Seconds since the first touch.
     public private(set) var elapsed = 0.0
     public private(set) var hasStarted = false
@@ -202,7 +233,7 @@ public struct Game: Sendable {
 
     public init(
         level: Level, seed: UInt64, kit: Kit = Kit(), hard: Bool = false, assisted: Bool = false, losses: Int = 0,
-        guest: Guise? = nil, lastTrick: Trick? = nil, seenTricks: Set<Trick> = [], isFirstFeast: Bool = false
+        guest: Guise? = nil, lastTrick: Trick? = nil, seenTricks: Set<Trick> = [], isFirstFeast: Bool = false, tools: [Tool] = []
     ) {
         var level = level
         if hard {
@@ -224,6 +255,8 @@ public struct Game: Sendable {
         // Its own dice, so the rest of a game is the same with and without one.
         var dice = SeededRandom(seed: seed ^ 0x5EED)
         trickPlan = TrickPlan.draw(for: level, last: lastTrick, seen: seenTricks, rng: &dice)
+        // Hard mode is without any help.
+        if !hard { for tool in Set(tools).sorted(by: { $0.rawValue < $1.rawValue }).prefix(Tool.most) { self.tools[tool] = tool.uses } }
         for index in 0..<min(level.atOnce, level.fish.count) {
             let share = (Double(index) + 0.5) / Double(level.atOnce)
             var fish = makeFish(at: Vec(Board.width * share, index % 2 == 0 ? 210 : 290))
@@ -244,10 +277,13 @@ public struct Game: Sendable {
         if let guest, guest.kind == spawn.kind, level.fish.lastIndex(where: { $0.kind == spawn.kind }) == fish.count {
             new.guise = guest
         }
+        new.role = level.roles[fish.count]
         return new
     }
 
     // MARK: The finger
+
+    mutating func begin() { hasStarted = true }
 
     /// The finger came down there.
     public mutating func touch(at point: Vec) {
@@ -296,6 +332,7 @@ public struct Game: Sendable {
         effects.pass(dt)
         moveFish(dt, &events)
         moveToppings(dt, &events)
+        moveTools(dt, &events)
         movePieces(dt)
         passFeasts(dt, &events)
         guard !isOver else { return events }
@@ -303,7 +340,9 @@ public struct Game: Sendable {
             knife.state = remaining > dt ? .recovering(remaining: remaining - dt, total: total) : .ready
         }
         knife.speed = 0.5 * knife.speed + 0.5 * knife.dragged / max(dt, 1e-6)
+        shakeFree(&events)
         knife.dragged = 0
+        if !knife.isFalling { knife.fatigue = max(0, knife.fatigue - dt / Knife.restTime) }
         var fallen = false
         if case .falling(let remaining, let total) = knife.state {
             knife.state = .falling(remaining: remaining - dt, total: total)
@@ -324,7 +363,10 @@ public struct Game: Sendable {
         knife.chop = chop
         knife.chop?.half = kit.blade + (chop.force == .heavy ? 15 : 0)
         knife.scared = false
-        let time = kit.fall(chop.force) * (feast(near: chop) != nil ? Feast.haste.fall : 1)
+        let isSlicing = feast(near: chop) != nil
+        // Slicing is no work. Wild chopping is.
+        if !isSlicing { knife.fatigue = min(1, knife.fatigue + Kit.effort(chop.force)) }
+        let time = kit.fall(chop.force) * (isSlicing ? Feast.haste.fall : 1 + Knife.slowest.fall * knife.tiredness)
         knife.state = .falling(remaining: time, total: time)
         chops += 1
         spent += 1
@@ -392,7 +434,7 @@ public struct Game: Sendable {
 
     private func surroundings(for index: Int) -> Surroundings {
         var world = Surroundings(
-            knife: knife.position, isOily: level.oily || effects.isSlippery, speed: level.speed * effects.speed)
+            knife: knife.position, isOily: isSlippery, speed: level.speed * effects.speed)
         let me = fish[index].position
         for topping in toppings {
             if topping.kind == .garlic { world.smells.append(topping.position) }
@@ -403,6 +445,14 @@ public struct Game: Sendable {
             {
                 world.loot = topping.position
             }
+        }
+        for prop in props {
+            if prop.tool == .salt { world.salts.append(prop.position) }
+            if prop.tool == .lid { world.walls.append(prop.position) }
+        }
+        if fish[index].role == .coward {
+            let friends = fish.indices.filter { $0 != index && !fish[$0].isCut }.map { fish[$0].position }
+            world.shelter = friends.min { ($0 - me).length < ($1 - me).length }
         }
         for (i, other) in fish.enumerated() where i != index {
             switch other.phase {
@@ -454,7 +504,11 @@ public struct Game: Sendable {
         for i in fish.indices where fish[i].phase == .alert && fish[i].isNear(knife.position) && fish[i].calmFor > 0.25 {
             fish[i].feintsSeen += 1
             fish[i].calmFor = 0
-            guard fish[i].feintsSeen <= kit.feints || level.smart < 0.3 else {
+            if let guardian = helper(.lookout, for: i) {
+                events.append(.warned(fish: fish[i].id, by: fish[guardian].id))
+                continue
+            }
+            guard fish[i].feintsSeen <= kit.feints || level.smart < 0.3, fish[i].counter != .feint else {
                 tease(i, .feint, .mimic, &events)
                 continue
             }
@@ -507,11 +561,7 @@ public struct Game: Sendable {
             case .stunned(let remaining):
                 if remaining > dt { fish[i].phase = .stunned(remaining: remaining - dt) } else { alert(i) }
             case .tricking(let trick, let elapsed):
-                if elapsed + dt < Trick.tell + Trick.hold {
-                    fish[i].phase = .tricking(trick, elapsed: elapsed + dt)
-                } else {
-                    alert(i)
-                }
+                play(i, trick, elapsed, dt, &events)
             case .charging(let remaining, let total):
                 if remaining > dt {
                     fish[i].phase = .charging(remaining: remaining - dt, total: total)
@@ -570,10 +620,11 @@ public struct Game: Sendable {
             fish[i].phase = .tricking(trickPlan!.trick, elapsed: 0)
             fish[i].fake = nil
             events.append(.trickBegan(fish: fish[i].id, trickPlan!.trick))
-            tease(i, .parry, nil, &events)
+            tease(i, trick == .parry ? .parry : .trick, nil, &events)
             return
         }
         if fish[i].calmFor > 1.4, fish[i].calmFor - dt <= 1.4 { eat(i, &events) }
+        if fish[i].role == .bully, fish[i].calmFor > 1, fish[i].calmFor - dt <= 1, snatch(i, &events) { tease(i, .steal, nil, &events) }
         if fish[i].bossPhase == 2 {
             fish[i].chargeIn -= dt
             if fish[i].chargeIn <= 0 {
@@ -597,38 +648,102 @@ public struct Game: Sendable {
 
     /// A calm moment, enough chops left to answer, and no other excitement.
     private func begins(_ i: Int) -> Bool {
-        guard let plan = trickPlan, !plan.isDone, fish[i].calmFor > 0.3, chopsLeft ?? 9 > 1, !knife.isFalling, knife.queued == nil,
-            fish[i].kind != .ho, !fish[i].isTired, feasts.isEmpty
+        guard let plan = trickPlan, !plan.isDone, fish[i].calmFor > 0.3, chopsLeft ?? 9 > (plan.trick.isBoss ? Trick.blows : 1), !knife.isFalling, knife.queued == nil,
+            (fish[i].kind == .ho) == plan.trick.isBoss, !fish[i].isTired, feasts.isEmpty
         else { return false }
         return level.totalHits - hitsMissing >= plan.after
     }
 
     private mutating func beat(_ i: Int, _ trick: Trick, _ events: inout [GameEvent]) {
         beaten = trick
+        fish[i].dropProps()
         fish[i].isStumped = true
-        fish[i].phase = .dizzy(remaining: Trick.opening, total: Trick.opening)
+        let opening = trick == .duel ? 1.6 : Trick.opening
+        fish[i].phase = .dizzy(remaining: opening, total: opening)
         events.append(.trickBeaten(fish: fish[i].id, trick))
         award(Trick.points, at: fish[i].position, &events)
-        tease(i, .disarmed, nil, &events)
+        tease(i, trick == .parry ? .disarmed : .outwitted, nil, &events)
     }
 
-    /// How a blade meets the little knife. True when it is dealt with.
-    private mutating func parry(_ i: Int, _ chop: Chop, _ events: inout [GameEvent]) -> Bool {
-        let tolerance = level.tolerance(for: fish[i].kind) * kit.aim
-        switch fish[i].contact(with: chop, tolerance: tolerance) {
-        case .none: return false
-        case .graze(let offset, _, _), .hit(let offset, _, _):
-            if chop.force == .heavy {
-                beat(i, .parry, &events)
-            } else if offset < Trick.bare {
-                // Behind its back: the blade goes on to the fish.
-                return false
-            } else {
-                events.append(.parried(fish: fish[i].id, at: chop.point))
-                tease(i, .parried, nil, &events)
+    /// One step of a trick, up to its end.
+    private mutating func play(_ i: Int, _ trick: Trick, _ before: Double, _ dt: Double, _ events: inout [GameEvent]) {
+        let since = before + dt - Trick.tell
+        fish[i].phase = .tricking(trick, elapsed: before + dt)
+        guard since >= 0 else { return }
+        fish[i].height = trick.height(since)
+        let xs = Board.xRange(for: fish[i].kind)
+        if since < dt {
+            // The props come out.
+            let side = fish[i].position.x < Board.width / 2 ? 1.0 : -1.0
+            if trick == .boat { fish[i].heading = side }
+            if trick == .decoy {
+                fish[i].decoy = fish[i].position
+                fish[i].position.x = xs.clamp(fish[i].position.x + side * (fish[i].kind.halfLength * 2 + 70))
             }
+        }
+        if trick == .boat {
+            fish[i].position.x = xs.clamp(fish[i].position.x + fish[i].heading * 230 * dt)
+            if fish[i].position.x == xs.lowerBound || fish[i].position.x == xs.upperBound { fish[i].heading *= -1 }
+        }
+        guard since >= trick.hold else { return }
+        switch trick {
+        case .umbrella where !fish[i].isWarned:
+            // Whoever waited finds it wrapped up in its umbrella.
+            beat(i, trick, &events)
+        case .phone:
+            alert(i)
+            fish[i].stamina = Fish.stamina
+            let (plan, heading) = fish[i].plan(fish[i].kind.signature, surroundings(for: i))
+            (fish[i].plan, fish[i].heading) = (plan, heading)
+            fish[i].startDodge()
+            loseCombo(&events)
+            events += [.sneakedOff(fish: fish[i].id), .dodged(fish: fish[i].id, plan.style)]
+        case .thief:
+            loseCombo(&events)
+            alert(i)
+        default: alert(i)
+        }
+    }
+
+    /// The finger pulls at a blade that sits between two fins.
+    private mutating func shakeFree(_ events: inout [GameEvent]) {
+        for i in fish.indices {
+            guard let shaken = fish[i].shaken, case .tricking(.clamp, _) = fish[i].phase else { continue }
+            fish[i].shaken = shaken + knife.dragged
+            if shaken + knife.dragged >= Trick.shake { beat(i, .clamp, &events) }
+        }
+    }
+
+    /// How a blade meets a trick. True when it is dealt with.
+    private mutating func meet(_ i: Int, _ trick: Trick, _ since: Double, _ chop: Chop, _ events: inout [GameEvent]) -> Bool {
+        let tolerance = level.tolerance(for: fish[i].kind) * kit.aim
+        let id = fish[i].id
+        guard let offset = fish[i].contact(with: chop, tolerance: tolerance).offset else {
+            guard let decoy = fish[i].decoy, fish[i].contact(with: chop, tolerance: tolerance, at: decoy).offset != nil else { return false }
+            events.append(.foiled(fish: id, trick, at: chop.point))
+            tease(i, .foiled, nil, &events)
             return true
         }
+        switch trick.answer(to: chop.force, at: offset, since: since) {
+        case .open, .away: return false
+        case .beaten: beat(i, trick, &events)
+        case .stopped where trick == .parry:
+            events.append(.parried(fish: id, at: chop.point))
+            tease(i, .parried, nil, &events)
+        case .stopped where trick == .clamp:
+            // Once caught, the blade only wants to be shaken: more chops are free.
+            if fish[i].shaken != nil { spent -= 1 } else { events.append(.caught(fish: id)) }
+            fish[i].shaken = fish[i].shaken ?? 0
+        case .stopped where trick == .duel && Trick.isGlint(since):
+            fish[i].blows += 1
+            spent -= 1
+            events.append(.clashed(fish: id, at: chop.point, blow: fish[i].blows))
+            if fish[i].blows >= Trick.blows { beat(i, trick, &events) }
+        case .stopped:
+            events.append(.foiled(fish: id, trick, at: chop.point))
+            tease(i, .foiled, nil, &events)
+        }
+        return true
     }
 
     // MARK: The order
@@ -660,12 +775,20 @@ public struct Game: Sendable {
         if level.smart >= 0.5, memory.isStuck { window *= 0.85 }
         events.append(.landed(fish: id))
         let xs = Board.xRange(for: fish[i].kind, angle: plan.angle)
-        if fish[i].position.x <= xs.lowerBound + 1 || fish[i].position.x >= xs.upperBound - 1 {
+        if fish[i].counter != .corner, fish[i].position.x <= xs.lowerBound + 1 || fish[i].position.x >= xs.upperBound - 1 || isAtLid(fish[i]) {
             fish[i].isCornered = true
             window += 0.12 + kit.stagger
             events.append(.cornered(fish: id))
         }
         if effects.slime > 0 { window += 0.08 }
+        // Salt in the eyes, or a bump on the head.
+        if let tool = plan.stopper {
+            window += tool.stop
+            fish[i].stamina -= 1
+            events.append(.stopped(fish: id, tool))
+        }
+        // Nothing to push off from on a dry board, least of all for one that slides.
+        if effects.dry > 0 { window += level.oily || fish[i].kind == .loc ? Tool.dry * 2 : Tool.dry }
         if let t = toppings.firstIndex(where: { $0.kind == .noodles && isUnder(fish[i], $0) }) {
             window += 0.3 + kit.stagger
             events.append(.tangled(fish: id, toppings.remove(at: t)))
@@ -675,8 +798,20 @@ public struct Game: Sendable {
             window += 0.25 + kit.stagger
             events.append(.sneezed(fish: id))
         }
+        window = teamWindow(i, window, &events)
+        // Ready for slow and for long blows: up again as soon as is fair.
+        if fish[i].counter == .heavy || fish[i].counter == .slice { window = max(Fish.leastWindow, window * 0.87) }
         fish[i].phase = .dizzy(remaining: window, total: window)
     }
+
+    private func isAtLid(_ one: Fish) -> Bool {
+        props.contains {
+            $0.tool == .lid && abs($0.position.x - one.position.x) <= one.kind.halfLength + 41
+                && abs($0.position.y - one.position.y) < Tool.lid.reach
+        }
+    }
+
+    var isSlippery: Bool { (level.oily || effects.isSlippery) && effects.dry == 0 }
 
     private func isUnder(_ fish: Fish, _ topping: Topping) -> Bool {
         let away = topping.position - fish.position
@@ -857,7 +992,7 @@ public struct Game: Sendable {
     private mutating func movePieces(_ dt: Double) {
         guard pieces.contains(where: \.isMoving) else { return }
         let walls = toppings.filter(\.kind.isSolid).map(Wall.init)
-        Physics.step(&pieces, dt, slip: level.oily || effects.isSlippery ? 0.45 : 1, walls: walls)
+        Physics.step(&pieces, dt, slip: isSlippery ? 0.45 : 1, walls: walls)
     }
 
     /// After the end nothing is decided any more, but the slices still come to rest.
@@ -931,6 +1066,7 @@ public struct Game: Sendable {
             if fish[i].bossPhase != phase {
                 events.append(.bossPhase(fish: fish[i].id, fish[i].bossPhase))
                 sweepToppings(&events)
+                adapt(i, &events)
             }
         }
         events.append(.hit(fish: fish[i].id, hitsLeft: fish[i].hitsLeft, cut))
@@ -1004,7 +1140,7 @@ public struct Game: Sendable {
         var isStuck = false
         defer {
             // Quick when a feast goes on, or has just begun.
-            let rest = kit.recover(chop.force) * (self.feast(near: chop) == nil ? 1 : Feast.haste.recover)
+            let rest = kit.recover(chop.force) * (self.feast(near: chop) == nil ? 1 + Knife.slowest.recover * knife.tiredness : Feast.haste.recover)
             knife.state = .recovering(remaining: rest + (isStuck ? 0.14 : 0), total: rest)
             shy(from: chop)
         }
@@ -1056,7 +1192,7 @@ public struct Game: Sendable {
         var pinned = false
         var clashed = false
         for i in fish.indices {
-            if case .tricking(.parry, let elapsed) = fish[i].phase, elapsed >= Trick.tell, parry(i, chop, &events) {
+            if case .tricking(let trick, let elapsed) = fish[i].phase, elapsed >= Trick.tell, meet(i, trick, elapsed - Trick.tell, chop, &events) {
                 // It costs this chop and nothing else.
                 clashed = true
                 continue
@@ -1117,8 +1253,9 @@ public struct Game: Sendable {
         case .showingOff:
             contact = fish[i].contact(with: chop, tolerance: tolerance)
             isShow = true
-        case .tricking(let trick, let elapsed) where elapsed >= Trick.tell:
-            // Past the little knife, at the bare tail.
+        case .tricking(let trick, let elapsed)
+        where elapsed >= Trick.tell && trick.answer(to: chop.force, at: -1, since: elapsed - Trick.tell) != .away:
+            // Past the little knife, at the bare tail, or nothing was in the way.
             contact = fish[i].contact(with: chop, tolerance: tolerance)
             if case .hit = contact {
                 beaten = trick
@@ -1171,6 +1308,7 @@ public struct Game: Sendable {
     ) {
         var used: [Technique] = []
         fish[i].isStumped = false
+        fish[i].dropProps()
         if let how { used.append(how) }
         if isMatched { used.append(.angled) }
         if chop.force == .heavy { used.append(.heavy) }
@@ -1227,6 +1365,8 @@ public struct Game: Sendable {
                 events.append(.bossPhase(fish: fish[i].id, fish[i].bossPhase))
                 // Its own trick: the tail clears the board.
                 sweepToppings(&events)
+                adapt(i, &events)
+                if let counter = fish[i].counter { tease(i, .adapt, nil, &events, number: counter == .perfect ? 0 : 1) }
             }
         }
     }
@@ -1249,7 +1389,7 @@ public struct Game: Sendable {
             // Whoever hammers the board wakes the fish up, in the air or not.
             for i in fish.indices {
                 switch fish[i].phase {
-                case .dodging: fish[i].isWarned = true
+                case .dodging, .tricking(.umbrella, _): fish[i].isWarned = true
                 case .dizzy(let remaining, let total):
                     fish[i].phase = .dizzy(remaining: min(remaining, Fish.wakeTime), total: total)
                 default: break
