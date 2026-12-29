@@ -54,8 +54,6 @@ final class GameSession {
     /// Tenths of a second, so the clock redraws ten times a second and no more.
     private(set) var tenths = 0
     private(set) var misses = 0
-    private(set) var score = 0
-    private(set) var combo = 0
     private(set) var chopsLeft: Int?
     /// How often the technique of the practice board worked.
     private(set) var practised = 0
@@ -85,6 +83,8 @@ final class GameSession {
     @ObservationIgnored private var lastWords: String?
     @ObservationIgnored private var wasTired = false
     @ObservationIgnored private var lastSaid = -9.0
+    /// What a fish wants to say once the other words are gone, and since when.
+    @ObservationIgnored private var waiting: (fish: Int, cause: TauntCause, number: Int, since: Double)?
 
     init(_ play: Play, model: AppModel, calm: Bool, isAssisted: Bool = false) {
         self.play = play
@@ -136,7 +136,6 @@ final class GameSession {
         // The hand shows how, until the level has been won once.
         scene.showsHand = play.practice != nil || (isNew && (play.level == 1 || (level.teaches != nil && losses != 1)))
         scene.hasHint = true
-        scene.hasWish = play.practice == nil
         // The first level that has nothing else to say.
         if teaches, level.teaches == nil, model.progress.levelsDone > 0, !model.progress.seenGuides.contains(.order) {
             guide = .order
@@ -144,6 +143,8 @@ final class GameSession {
         } else if teaches, !tools.isEmpty, !model.progress.seenGuides.contains(.tools) {
             guide = .tools
             hint = tr("guide.tools")
+        } else if teaches, isNew, losses == 0, let role = level.newRole {
+            hint = tr("role.\(role.rawValue).about")
         }
         scene.onEvent = { [weak self] in self?.handle($0) }
         scene.onTick = { [weak self] in self?.tick($0) }
@@ -151,9 +152,6 @@ final class GameSession {
         scene.onCharged = { [weak self] in self?.model.feedback.play(.charged) }
         scene.onMeasured = { [weak self] in self?.measured = $0 }
     }
-
-    /// The wish of the customer comes with the first hint.
-    var showsWish: Bool { showsHint && (guide == nil || guide == .order || guide == .tools) }
 
     /// Takes the tool in the hand, or puts it back.
     func arm(_ tool: Tool) {
@@ -227,8 +225,6 @@ final class GameSession {
         let now = Int(game.elapsed * 10)
         if now != tenths { tenths = now }
         if game.misses != misses { misses = game.misses }
-        if game.score != score { score = game.score }
-        if game.combo != combo { combo = game.combo }
         if game.chopsLeft != chopsLeft { chopsLeft = game.chopsLeft }
         let state = game.orderState
         if state != order { order = state }
@@ -248,6 +244,7 @@ final class GameSession {
             guide = nil
             scene.teachesSlicing = false
             markWords()
+            speakUp()
         }
     }
 
@@ -255,8 +252,7 @@ final class GameSession {
     private func markWords() {
         let (hasCall, hasHint) = (call != nil && !showsHint, showsHint)
         scene.hasHint = (hasCall && !isCallLow) || (hasHint && !isHintLow)
-        // A lesson lies where the wish was.
-        scene.hasWish = (hasCall && isCallLow) || (hasHint && isHintLow) || (showsWish && play.practice == nil)
+        scene.hasLowHint = (hasCall && isCallLow) || (hasHint && isHintLow)
     }
 
     /// Says something once in the life of the player, and the game goes on.
@@ -284,6 +280,7 @@ final class GameSession {
         isHintLow = scene.game.fish.contains { $0.id == id && $0.position.y > 200 }
         markWords()
         scene.teachesSlicing = new == .feast
+        scene.hush()
         AccessibilityNotification.Announcement(hint).post()
         hideHint(after: 3.4)
     }
@@ -365,6 +362,7 @@ final class GameSession {
             isHintLow = false
             scene.showsHand = true
             showsHint = true
+            scene.hush()
             markWords()
             hideHint(after: 3.5)
         case .won: finish()
@@ -403,6 +401,13 @@ final class GameSession {
         // Not on top of the line before, unless something really happened.
         let isSmall = [.near, .miss, .bored, .salad, .woke, .feint].contains(cause)
         guard !isSmall || scene.game.elapsed - lastSaid > 1.3 else { return }
+        // One text at a time: it waits for a lesson or a call, if it is worth it.
+        if !isEnd, showsHint || (call != nil && LaunchOptions.current.freeze != "taunt") {
+            if !isSmall { waiting = (id, cause, number, scene.game.elapsed) }
+            return
+        }
+        // Only in a test that wants the picture of a taunt.
+        if !isEnd, call != nil { call = nil }
         guard let text = model.taunt(fish.kind, cause, number: number, isLate: isLate) else { return }
         if isEnd {
             lastWords = text
@@ -411,6 +416,14 @@ final class GameSession {
             lastSaid = scene.game.elapsed
         }
         model.feedback.speak(fish.kind, cause.tone)
+    }
+
+    /// What had to wait, while it still makes sense.
+    private func speakUp() {
+        guard let (fish, cause, number, since) = waiting, !showsHint, call == nil else { return }
+        waiting = nil
+        guard stage == .playing, scene.game.elapsed - since < 2.8, scene.game.fish.contains(where: { $0.id == fish && !$0.isCut }) else { return }
+        say(fish, cause, number: number)
     }
 
     /// Says the name of a food that lies on a board for the first time.
@@ -425,11 +438,15 @@ final class GameSession {
 
     private func praise(_ technique: Technique) {
         if technique == play.practice { practised += 1 }
-        show(Call(text: tr("technique.\(technique.rawValue).call"), icon: technique.icon), with: .technique(technique))
+        model.feedback.play(.technique(technique))
+        // Praise alone does not cut a fish short.
+        guard play.practice != nil || !scene.isTalking else { return }
+        show(Call(text: tr("technique.\(technique.rawValue).call"), icon: technique.icon))
     }
 
     private func show(_ new: Call, with sound: Sound? = nil) {
         if let sound { model.feedback.play(sound) }
+        scene.hush()
         call = new
         // Not over the fish that is being sliced, and not over the big boss.
         isCallLow = scene.game.fish.contains { fish in
@@ -444,6 +461,7 @@ final class GameSession {
             guard !Task.isCancelled, measured == nil else { return }
             call = nil
             markWords()
+            speakUp()
         }
     }
 
@@ -457,9 +475,11 @@ final class GameSession {
         showsHint = false
         armed = nil
         scene.showsHand = false
+        waiting = nil
         var reward = Reward()
         let outcome = Outcome(scene.game, run: .random(in: 1...UInt64.max))
         model.update { reward = $0.finish(outcome) }
+        if let tool = reward.newTool { model.newTool = tool }
         if !reward.secrets.isEmpty {
             let secrets = reward.secrets
             Task {

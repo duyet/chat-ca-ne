@@ -5,7 +5,7 @@ import SwiftUI
 struct ChunkyButton: ButtonStyle {
     var color = Color.chili
     var ink = Color.white
-    /// Narrower, for three buttons in a row.
+    /// Narrower, for a tight row.
     var slim = false
 
     func makeBody(configuration: Configuration) -> some View {
@@ -58,7 +58,9 @@ struct Scenery: View {
 /// A menu page: a back button, a title and the content.
 struct Page<Content: View>: View {
     @Environment(AppModel.self) private var model
-    let title: String
+    var title = ""
+    /// A page of the kitchen has its tabs in the place of a title.
+    var kitchen: KitchenTab?
     let setting: Setting
     /// Shows the scales in the corner.
     var showsScales = false
@@ -73,7 +75,7 @@ struct Page<Content: View>: View {
                 HStack {
                     RoundIcon(name: "chevron.left", label: tr("back"), id: "back") { model.go(to: parent) }
                     Spacer()
-                    PageTitle(title)
+                    if let kitchen { KitchenTabs(tab: kitchen) } else { PageTitle(title) }
                     Spacer()
                     if showsScales {
                         ScaleCount(count: model.progress.cook.scales)
@@ -114,7 +116,15 @@ struct RoundIcon: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button(action: action) { Face(name: name) }
+            .accessibilityLabel(label)
+            .accessibilityIdentifier(id)
+    }
+
+    struct Face: View {
+        let name: String
+
+        var body: some View {
             Image(systemName: name)
                 .font(.system(size: 20, weight: .heavy))
                 .foregroundStyle(Color.ink)
@@ -122,8 +132,6 @@ struct RoundIcon: View {
                 .background(Color.cream, in: .circle)
                 .overlay(Circle().strokeBorder(Color.ink, lineWidth: 3))
         }
-        .accessibilityLabel(label)
-        .accessibilityIdentifier(id)
     }
 }
 
@@ -138,7 +146,7 @@ struct Chip: View {
             if let icon { Image(systemName: icon) }
             Text(text).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
         }
-        .rounded(.footnote, .heavy)
+        .rounded(.subheadline, .heavy)
         .foregroundStyle(Color.ink)
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
@@ -239,6 +247,12 @@ extension Technique {
 
 extension Level {
     @MainActor var title: String { tr("level.\(id).title") }
+    /// The part that some fish plays here for the first time.
+    var newRole: Role? {
+        let known = Level.all.prefix(max(0, id - 1)).flatMap(\.roles.values)
+        return roles.sorted { $0.key < $1.key }.map(\.value).first { !known.contains($0) }
+    }
+
     /// "Level 5", or the name of a hidden one.
     @MainActor var label: String { secret == nil ? tr("level.number", id) : title }
 }

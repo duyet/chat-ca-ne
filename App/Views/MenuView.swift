@@ -93,56 +93,34 @@ struct MenuView: View {
     private var controls: some View {
         let next = model.progress.nextLevel
         let height = room.isTall ? room.width : room.height
-        return VStack(alignment: .leading, spacing: height < 400 ? 7 : 9) {
+        return VStack(alignment: .leading, spacing: height < 400 ? 12 : 16) {
             // "Cá Lóc" and "Lì Đòn" each stay whole when the name takes two lines.
             Text(AppModel.name.replacing("Cá ", with: "Cá\u{A0}").replacing("Lì ", with: "Lì\u{A0}"))
-                .font(.system(size: min(50, height * 0.105), weight: .black, design: .rounded))
+                .font(.system(size: min(56, height * 0.125), weight: .black, design: .rounded))
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
                 .foregroundStyle(Color(UIColor(hex: 0xFFD94A)))
                 .shadow(color: .ink, radius: 0, x: 0, y: 4)
                 .accessibilityAddTraits(.isHeader)
-            Text(tr("menu.subtitle"))
-                .rounded(.subheadline, .heavy)
-                .foregroundStyle(.white)
-                .shadow(color: .ink, radius: 0, x: 0, y: 2)
-            cookButton
             Button(tr("menu.play", next)) { model.start(Play(level: next)) }
                 .buttonStyle(ChunkyButton())
                 .accessibilityIdentifier("play")
-            HStack(spacing: 8) {
-                Button(tr("menu.levels")) { model.go(to: .levels) }.accessibilityIdentifier("levels")
-                Button(tr("menu.practice")) { model.go(to: .practice) }.accessibilityIdentifier("practice")
+            if !model.isBeginner {
+                HStack(spacing: 8) {
+                    Button(tr("menu.levels")) { model.go(to: .levels) }.accessibilityIdentifier("levels")
+                    Button(tr("menu.kitchen")) { model.go(to: .kitchen(model.progress.cook.pointsLeft > 0 ? .skills : .knives)) }
+                        .accessibilityValue(model.hasNews ? tr("menu.news") : "")
+                        .accessibilityIdentifier("kitchen")
+                        .overlay(alignment: .topTrailing) { if model.hasNews { dot } }
+                }
+                .buttonStyle(ChunkyButton(color: .cream, ink: .ink))
             }
-            .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
-            HStack(spacing: 8) {
-                Button(tr("menu.knives")) { model.go(to: .knives) }.accessibilityIdentifier("knives")
-                Button(tr("menu.book")) { model.go(to: .book) }.accessibilityIdentifier("book")
-            }
-            .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
         }
     }
 
-    /// The cook's level, with a mark when a skill point waits.
-    private var cookButton: some View {
-        let cook = model.progress.cook
-        return Button { model.go(to: .cook) } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "flame.fill").foregroundStyle(Color.chili)
-                Text(tr("cook.level", cook.level, cook.title)).lineLimit(2).minimumScaleFactor(0.7)
-                    .multilineTextAlignment(.leading)
-                if cook.pointsLeft > 0 {
-                    Text("+\(cook.pointsLeft)").foregroundStyle(.white).padding(.horizontal, 7)
-                        .background(Color.chili, in: .capsule)
-                }
-            }
-            .rounded(.subheadline, .heavy)
-            .foregroundStyle(Color.ink)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 45)
-            .background(Color.cream, in: .capsule)
-            .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 2.5))
-        }
-        .accessibilityIdentifier("cook")
+    private var dot: some View {
+        Circle().fill(Color.chili).overlay(Circle().strokeBorder(Color.ink, lineWidth: 2.5)).frame(width: 18, height: 18)
+            .offset(x: 2, y: -4)
+            .accessibilityHidden(true)
     }
 }

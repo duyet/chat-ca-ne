@@ -55,7 +55,8 @@ struct GameView: View {
     }
 }
 
-/// The strip above the board. Its parts redraw on their own.
+/// The strip above the board: pause, the wish of the customer and the chops
+/// that are left. Its parts redraw on their own.
 private struct GameHud: View {
     @Environment(\.room) private var room
     let session: GameSession
@@ -65,28 +66,29 @@ private struct GameHud: View {
     let scale: Double
 
     var body: some View {
-        let isNarrow = room.width < Bench.narrow
         // Beside the board, not far away at the edge of a big screen.
         let above = max(0, top - Bench.stripHeight(width: room.width) - 14)
+        let isPractice = session.play.practice != nil
         VStack(spacing: 6) {
-            if isNarrow {
-                HStack(spacing: 8) {
-                    name(session.level.label)
-                    if session.play.practice == nil { HudOrder(session: session) }
-                }
-                HStack(spacing: 8) { if session.play.practice == nil { numbers } }
-            } else {
-                // Long names give way to a number before a pill runs off the edge.
-                ViewThatFits(in: .horizontal) {
-                    row(session.level.label)
-                    row("\(session.level.id)")
+            HStack(spacing: 8) {
+                RoundIcon(name: "pause.fill", label: tr("pause.title"), id: "pause") { session.pause() }
+                if let technique = session.play.practice {
+                    Pill(icon: technique.icon, text: technique.name, label: technique.name, id: "technique")
+                    Spacer()
+                    HudPractice(session: session)
+                } else {
+                    Spacer(minLength: 0)
+                    if !room.isNarrow {
+                        HudOrder(session: session)
+                        Spacer(minLength: 0)
+                    }
+                    HudChops(session: session)
                 }
             }
+            if room.isNarrow, !isPractice { HudOrder(session: session) }
             Spacer()
             #if DEBUG
-                if let measured = session.measured {
-                    Text(measured).font(.caption2).opacity(measured == "frozen" ? 0.02 : 1).accessibilityIdentifier("measured")
-                }
+                HudNumbers(session: session)
             #endif
         }
         .frame(maxWidth: above > 30 ? Board.width * scale + 30 : .infinity)
@@ -100,44 +102,29 @@ private struct GameHud: View {
         HudCall(session: session)
             .frame(maxWidth: Board.width * scale)
             .position(x: middle, y: session.isCallLow ? top + (Board.height - 48) * scale : upper)
-        if session.play.practice == nil {
-            HudWish(session: session)
-                .frame(maxWidth: Board.width * scale)
-                .position(x: middle, y: top + (Board.height - 48) * scale)
-        }
-    }
-
-    private func row(_ title: String) -> some View {
-        HStack(spacing: 8) {
-            name(title)
-            if session.play.practice == nil {
-                HudOrder(session: session)
-                numbers
-            }
-        }
-    }
-
-    @ViewBuilder private func name(_ title: String) -> some View {
-        RoundIcon(name: "pause.fill", label: tr("pause.title"), id: "pause") { session.pause() }
-        if let technique = session.play.practice {
-            Pill(icon: technique.icon, text: technique.name, label: technique.name, id: "technique")
-            Spacer()
-            HudPractice(session: session)
-        } else {
-            Pill(
-                icon: session.play.isHard ? "flame.fill" : nil, text: title,
-                label: session.level.label, id: "level")
-            Spacer()
-        }
-    }
-
-    @ViewBuilder private var numbers: some View {
-        HudScore(session: session)
-        HudClock(session: session)
-        HudChops(session: session)
-        HudMisses(session: session)
     }
 }
+
+#if DEBUG
+    /// What the player does not need to see, for the UI tests.
+    private struct HudNumbers: View {
+        let session: GameSession
+
+        var body: some View {
+            let time = (Double(session.tenths) / 10).tenths
+            HStack {
+                Text(verbatim: "\(session.misses)").opacity(0.02)
+                    .accessibilityLabel(tr("misses.count", session.misses)).accessibilityIdentifier("misses")
+                Text(verbatim: time).opacity(0.02).accessibilityLabel(tr("seconds", time)).accessibilityIdentifier("time")
+                if let measured = session.measured {
+                    Text(measured).opacity(measured == "frozen" ? 0.02 : 1).accessibilityIdentifier("measured")
+                }
+            }
+            .font(.caption2)
+            .allowsHitTesting(false)
+        }
+    }
+#endif
 
 /// The tools beside the board. A tap takes one in the hand, and the next tap on
 /// the board puts it there.
@@ -173,23 +160,6 @@ private struct HudTools: View {
     }
 }
 
-private struct HudClock: View {
-    let session: GameSession
-
-    var body: some View {
-        let time = (Double(session.tenths) / 10).tenths
-        Pill(icon: "clock.fill", text: time, label: tr("seconds", time), id: "time")
-    }
-}
-
-private struct HudMisses: View {
-    let session: GameSession
-
-    var body: some View {
-        Pill(icon: "xmark", text: "\(session.misses)", label: tr("misses.count", session.misses), id: "misses")
-    }
-}
-
 /// The chops that are left. Red when they run out.
 private struct HudChops: View {
     let session: GameSession
@@ -203,37 +173,48 @@ private struct HudChops: View {
     }
 }
 
-/// What the customer wants: how far it is, green once it is met.
+/// What the customer wants, in words where there is room, and how far it is.
+/// Green once it is met.
 private struct HudOrder: View {
     let session: GameSession
 
     var body: some View {
         let state = session.order
+        ViewThatFits(in: .horizontal) {
+            pill(state, hasWords: true)
+            pill(state, hasWords: false)
+        }
+        .accessibilityElement()
+        .accessibilityLabel("\(tr("order.title")): \(session.level.order.text). \(state.done)/\(state.goal)")
+        .accessibilityAddTraits(.isStaticText)
+        .accessibilityIdentifier("order")
+    }
+
+    private func pill(_ state: Order.State, hasWords: Bool) -> some View {
         let isMet = !state.isLimit && state.isMet
-        HStack(spacing: 5) {
+        return HStack(spacing: 6) {
             OrderIcon(order: session.level.order).frame(width: 24, height: 24)
+            if hasWords { Text(session.level.order.text) }
             if isMet || state.isBroken {
                 Image(systemName: isMet ? "checkmark" : "xmark").imageScale(.small)
             } else if state.goal > 0 {
-                Text(verbatim: "\(state.done)/\(state.goal)").monospacedDigit().lineLimit(1)
+                Text(verbatim: "\(state.done)/\(state.goal)").monospacedDigit().foregroundStyle(Color.chili)
             }
         }
+        .lineLimit(1)
         .rounded(.headline, .heavy)
         .foregroundStyle(Color.ink)
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 12)
         .frame(height: 40)
         .background(color(isMet: isMet, isBroken: state.isBroken), in: .capsule)
         .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
         .fixedSize()
-        .accessibilityElement()
-        .accessibilityLabel("\(session.level.order.text). \(state.done)/\(state.goal)")
-        .accessibilityIdentifier("order")
     }
 
     private func color(isMet: Bool, isBroken: Bool) -> Color {
         if isMet { return Color(UIColor(hex: 0xC5E88A)) }
         if isBroken { return Color(UIColor(hex: 0xFFB3A1)) }
-        // The same yellow as the wish, while a lesson speaks of it.
+        // Yellow while the lesson speaks of it.
         return session.guide == .order ? Color(UIColor(hex: 0xFFE27A)) : .cream
     }
 }
@@ -282,18 +263,6 @@ extension Order {
     }
 }
 
-private struct HudScore: View {
-    let session: GameSession
-
-    var body: some View {
-        let combo = session.combo
-        Pill(
-            icon: "star.fill", text: combo > 1 ? "\(session.score) ×\(combo)" : "\(session.score)",
-            label: tr("points.count", session.score), id: "score",
-            color: combo > 1 ? Color(UIColor(hex: 0xFFE27A)) : .cream)
-    }
-}
-
 private struct HudPractice: View {
     let session: GameSession
 
@@ -322,35 +291,6 @@ private struct HudHint: View {
             .allowsHitTesting(false)
             .accessibilityHidden(!session.showsHint)
             .accessibilityIdentifier(session.guide.map { "guide-\($0.rawValue)" } ?? "hint")
-    }
-}
-
-/// The customer says it once, in words, before the first touch.
-private struct HudWish: View {
-    @Environment(\.accessibilityReduceMotion) private var calm
-    let session: GameSession
-
-    var body: some View {
-        HStack(spacing: 8) {
-            OrderIcon(order: session.level.order).frame(width: 26, height: 26)
-            Text(tr("order.title") + ": ").foregroundStyle(Color.chili) + Text(session.level.order.text)
-        }
-        .rounded(.subheadline, .heavy)
-        .lineLimit(1)
-        .minimumScaleFactor(0.6)
-        .foregroundStyle(Color.ink)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 6)
-        .background(Color(UIColor(hex: 0xFFE9A8)), in: .capsule)
-        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
-        .opacity(session.showsWish ? 1 : 0)
-        .animation(calm ? nil : .easeOut(duration: 0.2), value: session.showsWish)
-        .allowsHitTesting(false)
-        .accessibilityElement()
-        .accessibilityLabel(tr("order.title") + ": " + session.level.order.text)
-        .accessibilityAddTraits(.isStaticText)
-        .accessibilityHidden(!session.showsWish)
-        .accessibilityIdentifier("wish")
     }
 }
 

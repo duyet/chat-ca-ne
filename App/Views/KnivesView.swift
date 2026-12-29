@@ -13,7 +13,7 @@ struct KnivesView: View {
     private var knife: KnifeStyle { shown ?? model.progress.knife }
 
     var body: some View {
-        Page(title: tr("knives.title"), setting: .stall, showsScales: true) {
+        Page(kitchen: .knives, setting: .stall, showsScales: true) {
             Sides(spacing: 14) {
                 tabs {
                     // The secret one shows only when it is there.
@@ -107,7 +107,7 @@ struct KnivesView: View {
     private func bar(_ bar: KnifeBar, _ count: Int) -> some View {
         let next = count < KnifeStyle.mostUpgrades ? bar.share(knife.kit(upgrades: count + 1)) : nil
         return HStack(spacing: 10) {
-            Text(tr("knives.\(bar.rawValue)")).rounded(.footnote, .heavy).lineLimit(1).frame(width: 96, alignment: .leading)
+            Text(tr("knives.\(bar.rawValue)")).rounded(.subheadline, .heavy).lineLimit(1).frame(width: 96, alignment: .leading)
             Bar(share: bar.share(knife.kit(upgrades: count)), next: next)
         }
         .accessibilityElement(children: .combine)
