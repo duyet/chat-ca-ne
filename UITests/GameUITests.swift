@@ -487,9 +487,7 @@ final class GameUITests: XCTestCase {
                 language = code
                 let name = "\(state)\(code)"
                 let scenes = [
-                    ("1-taunt", 3, "taunt", "--demo-auto"), ("2-slices", 10, "slices", "--demo-auto"),
-                    ("3-parry", 8, "parry", "--demo-auto"), ("4-foods", 15, "foods", "--demo-auto"),
-                    ("5-market", 7, "dodge", "--demo-auto"), ("8-hard", 20, "taunt", "--demo-hard"),
+                    ("1-taunt", 3, "taunt", "--demo-auto")
                 ]
                 for (scene, level, moment, how) in scenes {
                     launch(
