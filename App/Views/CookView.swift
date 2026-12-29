@@ -35,7 +35,7 @@ struct CookView: View {
         let cook = model.progress.cook
         return HStack(spacing: 12) {
             Text(tr("cook.level", cook.level, cook.title)).rounded(.headline, .black).lineLimit(1).minimumScaleFactor(0.6)
-            if !room.isNarrow { Bar(share: cook.towardsNext).frame(minWidth: 50) } else { Spacer(minLength: 0) }
+            if room.width > 620 { Bar(share: cook.towardsNext).frame(minWidth: 50) } else { Spacer(minLength: 0) }
             Chip(
                 icon: "sparkles", text: tr("skill.points", cook.pointsLeft),
                 color: cook.pointsLeft > 0 ? Color(UIColor(hex: 0xFFE27A)) : .cream
