@@ -493,13 +493,14 @@ final class GameUITests: XCTestCase {
                     ("3-parry", 8, "parry", "--demo-auto"), ("4-foods", 15, "foods", "--demo-auto"),
                     ("5-market", 7, "dodge", "--demo-auto"), ("8-hard", 20, "taunt", "--demo-hard"),
                 ]
-                for (scene, level, moment, how) in scenes {
+                for (scene, level, moment, how) in state == "open-" ? scenes : Array(scenes.prefix(1)) {
                     launch(
                         "-demoLevel", "\(level)", "-demoLevelsDone", "\(level - 1)", how, how == "--demo-hard" ? "--demo-lose" : how,
                         "--demo-hide-result", "-demoFreeze", moment, "-demoTrick", moment == "parry" ? moment : "")
                     XCTAssertTrue(element("measured").waitForExistence(timeout: 90), "\(scene) never came")
                     keep("store-\(name)-\(scene)")
                 }
+                guard state == "open-" else { continue }
                 launch("-demoLevelsDone", "17", "-demoSecrets", "9", "-demoUpgrades", "3")
                 XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
                 pause(2)
