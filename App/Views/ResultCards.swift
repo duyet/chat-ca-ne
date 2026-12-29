@@ -41,7 +41,6 @@ struct WaitCard: View {
 }
 
 struct PauseCard: View {
-    @Environment(AppModel.self) private var model
     let session: GameSession
     let retry: () -> Void
 
@@ -49,7 +48,7 @@ struct PauseCard: View {
         ZStack {
             Color.black.opacity(0.4).ignoresSafeArea()
             VStack(spacing: 14) {
-                Text(tr("pause.title")).rounded(.largeTitle, .black).accessibilityAddTraits(.isHeader)
+                Text(session.play.practice?.name ?? session.level.label).rounded(.largeTitle, .black).accessibilityAddTraits(.isHeader)
                 Text(session.hint).rounded(.headline).multilineTextAlignment(.center)
                 if session.play.practice == nil {
                     Label {
@@ -57,22 +56,19 @@ struct PauseCard: View {
                     } icon: {
                         OrderIcon(order: session.level.order).frame(width: 26, height: 26)
                     }
-                    .rounded(.subheadline, .heavy).multilineTextAlignment(.center)
+                    .rounded(.headline, .heavy).multilineTextAlignment(.center)
                     .accessibilityElement(children: .combine)
                 }
-                if session.level.id <= 6 { Text(tr("feast.hint")).rounded(.footnote).multilineTextAlignment(.center) }
-                Sides {
-                    Button(tr("button.resume")) { session.resume() }
-                        .buttonStyle(ChunkyButton()).accessibilityIdentifier("resume")
-                    Button(tr("button.retry"), action: retry)
-                        .buttonStyle(ChunkyButton(color: .cream, ink: .ink)).accessibilityIdentifier("retry")
-                    Button(tr("button.menu")) { model.go(to: .menu) }
-                        .buttonStyle(ChunkyButton(color: .cream, ink: .ink)).accessibilityIdentifier("menu")
+                Button(tr("button.resume")) { session.resume() }
+                    .buttonStyle(ChunkyButton()).accessibilityIdentifier("resume")
+                HStack(spacing: 14) {
+                    RoundIcon(name: "arrow.counterclockwise", label: tr("button.retry"), id: "retry", action: retry)
+                    LeaveButton(play: session.play)
                 }
             }
             .padding(.horizontal, 28)
             .padding(.vertical, 18)
-            .frame(maxWidth: 620)
+            .frame(maxWidth: 520)
             .fixedSize(horizontal: false, vertical: true)
             .card()
             .padding(.horizontal, 12)
@@ -80,8 +76,22 @@ struct PauseCard: View {
     }
 }
 
+/// Back to the map, or to the menu while there is nothing on the map yet.
+private struct LeaveButton: View {
+    @Environment(AppModel.self) private var model
+    let play: Play
+
+    var body: some View {
+        let toMap = play.practice == nil && !model.isBeginner
+        RoundIcon(name: toMap ? "map.fill" : "house.fill", label: tr(toMap ? "levels.title" : "button.menu"), id: "leave") {
+            model.leave(play)
+        }
+    }
+}
+
 // MARK: Won
 
+/// The stars, the dish and one big button. Everything else is one tap further.
 struct WonCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var calm
@@ -90,27 +100,53 @@ struct WonCard: View {
     let record: Record
     let reward: Reward
     let retry: () -> Void
+    @State private var news: [News] = []
+    @State private var showsDetails = false
+
+    /// Something new, the most important first. Each shows for a moment.
+    private enum News: Hashable {
+        case tool(Tool), level(Int), trick(Trick), dish(Dish)
+    }
 
     private var isLast: Bool { session.level.id == Level.all.count }
+    private var hasNext: Bool { !isLast && !session.play.isHard && session.level.secret == nil }
 
     var body: some View {
         ZStack {
             Color.black.opacity(0.4).ignoresSafeArea()
-            VStack(spacing: 9) {
-                Sides(alignment: .top, spacing: room.isNarrow ? 8 : 18) {
-                    left.frame(width: 210)
-                    right
+            VStack(spacing: 10) {
+                Text(title)
+                    .rounded(.title, .black)
+                    .foregroundStyle(reward.isBest && !reward.isFirstWin ? Color.chili : Color.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .accessibilityAddTraits(.isHeader)
+                Sides(spacing: room.isNarrow ? 8 : 20) {
+                    StarRow(earned: reward.stars)
+                    middle.frame(minWidth: 170, maxWidth: 250).frame(height: room.isNarrow ? 124 : 112)
                 }
-                buttons
+                mainButton
+                earned
+                HStack(spacing: 14) {
+                    if hasNext { RoundIcon(name: "arrow.counterclockwise", label: tr("button.retry"), id: "retry", action: retry) }
+                    if hasNext { LeaveButton(play: session.play) }
+                    share
+                    RoundIcon(name: "list.bullet", label: tr("won.details"), id: "details") {
+                        showsDetails = true
+                        model.feedback.play(.tap)
+                    }
+                }
             }
-            .padding(.horizontal, 22)
+            .padding(.horizontal, 24)
             .padding(.vertical, 14)
             .fixedSize(horizontal: false, vertical: true)
             .card()
             .background { if (reward.isBest || reward.levelsUp > 0), !calm { StarBurst() } }
             // Long words shrink rather than push the card off the screen.
             .padding(.horizontal, 12)
+            if showsDetails { WonDetails(session: session, record: record, reward: reward) { showsDetails = false } }
         }
+        .task { await tellNews() }
     }
 
     private var title: String {
@@ -120,145 +156,183 @@ struct WonCard: View {
         return tr("won.title")
     }
 
-    private var left: some View {
-        VStack(spacing: 5) {
-            Text(title)
-                .rounded(.title2, .black)
-                .foregroundStyle(reward.isBest && !reward.isFirstWin ? Color.chili : Color.ink)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            if let dish = reward.dish {
-                DishPicture(dish: dish).frame(width: 132, height: 88)
-            } else {
-                Image("\((session.level.fish.last?.kind ?? .ro).rawValue)-whole")
-                    .resizable().scaledToFit().frame(width: 130, height: 74)
-                    .accessibilityHidden(true)
-            }
-            if let dish = reward.dish {
-                Text(dish.name).rounded(.subheadline, .heavy).multilineTextAlignment(.center).lineLimit(2)
-                    .minimumScaleFactor(0.8)
-                    .accessibilityIdentifier("dish")
-                if reward.isNewDish { Chip(icon: "fork.knife", text: tr("won.newDish"), color: Color(UIColor(hex: 0xFFE27A))) }
-            }
+    private func tellNews() async {
+        var all: [News] = []
+        if let tool = reward.newTool { all.append(.tool(tool)) }
+        if reward.levelsUp > 0 { all.append(.level(reward.cookLevel)) }
+        if let trick = reward.newTrick { all.append(.trick(trick)) }
+        if reward.isNewDish, let dish = reward.dish { all.append(.dish(dish)) }
+        news = all
+        while !news.isEmpty {
+            try? await Task.sleep(for: .seconds(2.4))
+            guard !Task.isCancelled else { return }
+            news.removeFirst()
         }
     }
 
-    private var right: some View {
-        VStack(spacing: 8) {
-            StarRow(level: session.level, record: record, isServed: session.order.isMet)
-            HStack(spacing: 8) {
-                Chip(icon: "star.fill", text: tr("points.count", record.score))
-                Chip(icon: "clock.fill", text: tr("seconds", record.time.tenths))
-                Chip(icon: "xmark", text: tr("misses.count", record.misses))
-            }
-            techniques
-            HStack(spacing: 8) {
-                Text(tr("cook.level", reward.cookLevel, model.progress.cook.title)).rounded(.footnote, .heavy).lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .layoutPriority(1)
-                Bar(share: model.progress.cook.towardsNext).frame(minWidth: 40, maxWidth: 90)
-                Text("+\(reward.xp.grouped) XP").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
-                HStack(spacing: 2) {
-                    Text("+\(reward.scales)").rounded(.footnote, .heavy).lineLimit(1).fixedSize()
-                    Art.image("scale").resizable().scaledToFit().frame(width: 17)
+    /// What is new, one after the other, and then what was cooked.
+    private var middle: some View {
+        ZStack {
+            switch news.first {
+            case .tool(let tool): one(tr("won.newTool", tool.name), id: "new-tool") { Art.image(tool.picture).resizable().scaledToFit() }
+            case .level(let level):
+                one(tr("won.levelUp", level), id: "level-up") {
+                    Image(systemName: "sparkles").resizable().scaledToFit().foregroundStyle(Color.chili).padding(6)
                 }
-                .accessibilityElement()
-                .accessibilityLabel(tr("scales.count", reward.scales))
-                .accessibilityAddTraits(.isStaticText)
-            }
-            if reward.newTool != nil || reward.newTrick != nil {
-                HStack(spacing: 6) {
-                    if let tool = reward.newTool {
-                        Chip(icon: "bag.fill", text: tr("won.newTool", tool.name), color: Color(UIColor(hex: 0xFFE27A)))
-                            .accessibilityIdentifier("new-tool")
-                    }
-                    if let trick = reward.newTrick { Chip(icon: "book.fill", text: trick.name, color: Color(UIColor(hex: 0xD8EFB4))) }
-                }
-            }
-            if reward.levelsUp > 0 {
-                Chip(icon: "flame.fill", text: tr("won.levelUp", reward.cookLevel), color: Color(UIColor(hex: 0xFFE27A)))
-            }
-        }
-    }
-
-    /// The techniques of this run, the rarest ones included.
-    @ViewBuilder private var techniques: some View {
-        let used = session.scene.game.techniques
-        if !used.isEmpty {
-            let shown = Array(Technique.allCases.filter { used[$0] != nil }.prefix(4))
-            // Long names take two rows rather than lose their ends.
-            ViewThatFits(in: .horizontal) {
-                chips(shown, used)
-                VStack(spacing: 6) {
-                    chips(Array(shown.prefix(2)), used)
-                    chips(Array(shown.dropFirst(2)), used)
+            case .trick(let trick): one(tr("won.newTrick", trick.name), id: "new-trick") { Art.image(trick.picture).resizable().scaledToFit() }
+            case .dish(let dish): one("\(tr("won.newDish")): \(dish.name)", id: "dish") { DishPicture(dish: dish) }
+            case nil:
+                if let dish = reward.dish {
+                    one(dish.name, id: "dish") { DishPicture(dish: dish) }
+                } else {
+                    Image("\((session.level.fish.last?.kind ?? .ro).rawValue)-whole").resizable().scaledToFit().padding(.vertical, 16)
+                        .accessibilityHidden(true)
                 }
             }
         }
+        .animation(calm ? nil : .spring(duration: 0.3, bounce: 0.4), value: news)
     }
 
-    private func chips(_ techniques: [Technique], _ used: [Technique: Int]) -> some View {
-        HStack(spacing: 6) {
-            ForEach(techniques, id: \.self) { technique in
-                Chip(
-                    icon: technique.icon, text: "\(technique.name) ×\(used[technique] ?? 0)",
-                    color: Color(UIColor(hex: 0xD8EFB4)))
+    private func one(_ text: String, id: String, @ViewBuilder picture: () -> some View) -> some View {
+        VStack(spacing: 4) {
+            picture().frame(maxHeight: .infinity)
+            Text(text).rounded(.headline, .heavy).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        // One element, so a picture on its way out still has a name.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(.isStaticText)
+        .accessibilityIdentifier(id)
+        .transition(calm ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
+        .id(text)
+    }
+
+    /// After the last level, a hard one and a hidden one nothing follows.
+    @ViewBuilder private var mainButton: some View {
+        if hasNext {
+            big(tr("button.next"), "arrow.right", id: "next") { model.start(Play(level: session.level.id + 1)) }
+        } else {
+            HStack(spacing: 12) {
+                RoundIcon(name: "arrow.counterclockwise", label: tr("button.retry"), id: "retry", action: retry)
+                big(tr("levels.title"), "map.fill", id: "leave") { model.leave(session.play) }
             }
         }
     }
 
-    private var buttons: some View {
-        HStack(spacing: room.isNarrow ? 6 : 10) {
-            if !isLast, !session.play.isHard, session.level.secret == nil {
-                Button(tr("button.next")) { model.start(Play(level: session.level.id + 1)) }
-                    .buttonStyle(ChunkyButton())
-                    .accessibilityIdentifier("next")
-            }
-            Button(tr("button.retry"), action: retry).buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
-                .accessibilityIdentifier("retry")
-            Button(tr("button.menu")) { model.go(to: .menu) }
-                .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
-                .accessibilityIdentifier("menu")
-            ShareButton(
-                picture: ResultPicture(
-                    title: session.level.secret == nil ? tr("share.won", session.level.id, record.score) : session.level.title,
-                    detail: tr("share.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak),
-                    kind: session.level.fish.last?.kind ?? .ro, stars: reward.stars))
+    private func big(_ text: String, _ icon: String, id: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Label(text, systemImage: icon).padding(.horizontal, 24) }
+            .buttonStyle(ChunkyButton())
+            .accessibilityIdentifier(id)
+            .padding(.bottom, 5)
+    }
+
+    private var earned: some View {
+        HStack(spacing: 5) {
+            Text(verbatim: "+\(reward.xp.grouped) XP · +\(reward.scales)")
+            Art.image("scale").resizable().scaledToFit().frame(width: 20)
         }
+        .rounded(.headline, .heavy)
+        .accessibilityElement()
+        .accessibilityLabel("+\(reward.xp.grouped) XP, \(tr("scales.count", reward.scales))")
+        .accessibilityAddTraits(.isStaticText)
+    }
+
+    private var share: some View {
+        ShareButton(
+            picture: ResultPicture(
+                title: session.level.secret == nil ? tr("share.won", session.level.id, record.score) : session.level.title,
+                detail: tr("share.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak),
+                kind: session.level.fish.last?.kind ?? .ro, stars: reward.stars))
     }
 }
 
-/// Three stars that drop in one by one, each with what it takes.
+/// Three stars that drop in one by one.
 private struct StarRow: View {
     @Environment(\.accessibilityReduceMotion) private var calm
-    let level: Level
-    let record: Record
-    let isServed: Bool
+    let earned: Int
     @State private var isShown = false
 
     var body: some View {
-        let earned = level.stars(score: record.score, isServed: isServed)
-        let goals = [tr("goal.win"), level.order.text, tr("goal.score", level.scoreGoal)]
-        HStack(alignment: .top, spacing: 12) {
+        HStack(spacing: 8) {
             ForEach(0..<3, id: \.self) { i in
-                VStack(spacing: 2) {
-                    StarImage(isOn: earned[i])
-                        .frame(width: 40, height: 40)
-                        .scaleEffect(isShown ? 1 : 0.1)
-                        .rotationEffect(.degrees(isShown ? 0 : -120))
-                        .animation(calm ? nil : .spring(duration: 0.4, bounce: 0.5).delay(0.2 + Double(i) * 0.16), value: isShown)
-                    Text(goals[i]).rounded(.caption, .heavy).lineLimit(2, reservesSpace: true).multilineTextAlignment(.center)
-                        .minimumScaleFactor(0.7).frame(maxWidth: 128).opacity(earned[i] ? 1 : 0.6)
-                }
+                StarImage(isOn: i < earned)
+                    .frame(width: 66, height: 66)
+                    .offset(y: i == 1 ? -8 : 4)
+                    .scaleEffect(isShown ? 1 : 0.1)
+                    .rotationEffect(.degrees(isShown ? 0 : -120))
+                    .animation(calm ? nil : .spring(duration: 0.4, bounce: 0.5).delay(0.2 + Double(i) * 0.16), value: isShown)
             }
         }
         .onAppear { isShown = true }
         .accessibilityElement()
-        .accessibilityLabel(tr("stars.count", earned.count { $0 }, 3))
+        .accessibilityLabel(tr("stars.count", earned, 3))
         .accessibilityAddTraits(.isStaticText)
         .accessibilityIdentifier("stars")
+    }
+}
+
+/// What each star takes, and the numbers of this try.
+private struct WonDetails: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.room) private var room
+    let session: GameSession
+    let record: Record
+    let reward: Reward
+    let close: () -> Void
+
+    var body: some View {
+        let level = session.level
+        let earned = level.stars(score: record.score, isServed: session.order.isMet)
+        let goals = [tr("goal.win"), level.order.text, tr("goal.score", level.scoreGoal)]
+        let used = session.scene.game.techniques
+        ZStack {
+            Color.black.opacity(0.4).ignoresSafeArea().onTapGesture(perform: close)
+            VStack(spacing: 10) {
+                Sides(alignment: .top, spacing: room.isNarrow ? 10 : 24) {
+                    VStack(alignment: .leading, spacing: 7) {
+                        ForEach(0..<3, id: \.self) { i in
+                            line(goals[i]) { StarImage(isOn: earned[i]) }
+                        }
+                        line(tr("cook.level", reward.cookLevel, model.progress.cook.title)) { Image(systemName: "fork.knife") }
+                    }
+                    VStack(alignment: .leading, spacing: 7) {
+                        line(tr("points.count", record.score)) { Image(systemName: "star.fill") }
+                        line(tr("seconds", record.time.tenths)) { Image(systemName: "clock.fill") }
+                        line(tr("misses.count", record.misses)) { Image(systemName: "xmark") }
+                        ForEach(Technique.allCases.filter { used[$0] != nil }, id: \.self) { technique in
+                            line("\(technique.name) ×\(used[technique] ?? 0)") { Image(systemName: technique.icon) }
+                        }
+                    }
+                }
+                .scrollsIfNeeded()
+                RoundIcon(name: "xmark", label: tr("back"), id: "close", action: close)
+            }
+            .padding(18)
+            .frame(maxWidth: 620)
+            .fixedSize(horizontal: true, vertical: false)
+            .card()
+            .padding(12)
+        }
+        .accessibilityAddTraits(.isModal)
+    }
+
+    private func line(_ text: String, @ViewBuilder icon: () -> some View) -> some View {
+        HStack(spacing: 8) {
+            icon().frame(width: 26, height: 26).accessibilityHidden(true)
+            Text(text).rounded(.headline).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+extension View {
+    /// Scrolls only where the words do not fit.
+    fileprivate func scrollsIfNeeded() -> some View {
+        ViewThatFits(in: .vertical) {
+            self
+            ScrollView { self }
+        }
     }
 }
 
@@ -285,16 +359,19 @@ struct LostCard: View {
         }
     }
 
+    private var title: String { loss.missing == 1 ? tr("lost.close") : tr("lost.missing", loss.missing) }
+
     private var card: some View {
-        VStack(spacing: 8) {
-            Text(loss.missing == 1 ? tr("lost.close") : tr("lost.missing", loss.missing))
+        VStack(spacing: 11) {
+            Text(title)
                 .rounded(.title, .black)
                 .foregroundStyle(Color.chili)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
+                .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lost")
-            if let line = loss.line {
+            if let line = loss.offer ?? loss.line {
                 HStack(spacing: 8) {
                     Image("\(loss.kind.rawValue)-whole").resizable().scaledToFit().frame(width: 74)
                         .accessibilityHidden(true)
@@ -306,29 +383,26 @@ struct LostCard: View {
             }
             .buttonStyle(ChunkyButton())
             .accessibilityIdentifier("retry")
-            HStack(spacing: 10) {
-                Button(tr("button.menu")) { model.go(to: .menu) }
-                    .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
-                    .accessibilityIdentifier("menu")
-                if loss.offer != nil {
-                    Button(tr("button.help")) { retry(true) }
-                        .buttonStyle(ChunkyButton(color: .lime, ink: .ink, slim: true))
-                        .accessibilityIdentifier("help")
+            if loss.offer != nil {
+                Button { retry(true) } label: { Text(tr("button.help")).frame(maxWidth: .infinity) }
+                    .buttonStyle(ChunkyButton(color: .cream, ink: .ink))
+                    .accessibilityIdentifier("help")
+            }
+            HStack(spacing: 14) {
+                LeaveButton(play: session.play)
+                if model.hasTools, !session.play.isHard {
+                    RoundIcon(name: "bag.fill", label: tr("prep.tools"), id: "pack") { model.go(to: .prep(session.play)) }
                 }
                 ShareButton(
                     picture: ResultPicture(
-                        title: loss.missing == 1 ? tr("lost.close") : tr("lost.missing", loss.missing),
-                        detail: tr("share.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak),
+                        title: title, detail: tr("share.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak),
                         kind: loss.kind, stars: 0))
             }
-            Text(loss.offer ?? tr("lost.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak))
-                .rounded(.caption)
-                .multilineTextAlignment(.center)
+            .padding(.top, 5)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
-        // The offer of a slower fish needs room for its button.
-        .frame(width: min(loss.offer == nil ? 330 : 390, room.width - 20))
+        .frame(width: min(340, room.width - 20))
         .card()
     }
 }
@@ -341,9 +415,8 @@ private struct ShareButton: View {
 
     var body: some View {
         ShareLink(item: picture, preview: SharePreview(picture.title, image: Image("\(picture.kind.rawValue)-whole"))) {
-            Image(systemName: "square.and.arrow.up")
+            RoundIcon.Face(name: "square.and.arrow.up")
         }
-        .buttonStyle(ChunkyButton(color: .cream, ink: .ink, slim: true))
         .accessibilityLabel(tr("button.share"))
         .accessibilityIdentifier("share")
     }

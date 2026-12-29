@@ -1,8 +1,8 @@
 import GameCore
 import SwiftUI
 
-/// Before a level: who waits there, what lies there, what the customer wants,
-/// and what the cook takes along.
+/// What the cook takes along: a knife and two tools. It comes with a new tool,
+/// or when the player asks for it.
 struct PrepView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.room) private var room
@@ -27,6 +27,14 @@ struct PrepView: View {
                     .padding(.bottom, 5)
             }
         }
+        .onAppear {
+            model.hasPacked = true
+            // The new one lies ready, in the place of the older one.
+            guard let tool = model.newTool else { return }
+            model.newTool = nil
+            shown = tool
+            if !model.progress.tools.contains(tool) { model.update { $0.take(tool) } }
+        }
     }
 
     // MARK: The level
@@ -45,45 +53,20 @@ struct PrepView: View {
                     .accessibilityLabel("\(kind.name) ×\(count)")
                 }
             }
-            ForEach(roles, id: \.self) { role in
-                line(Art.image(role.picture), Text(role.name + ": ").foregroundStyle(Color.chili) + Text(tr("role.\(role.rawValue).about")))
-            }
-            let foods = play.isHard ? level.toppings + level.hardToppings : level.toppings
-            if !foods.isEmpty {
-                HStack(spacing: 5) {
-                    ForEach(unique(foods), id: \.self) { Art.image("top-\($0.rawValue)").resizable().scaledToFit().frame(maxWidth: 34, maxHeight: 30) }
-                }
-                .accessibilityElement()
-                .accessibilityLabel(unique(foods).map(\.name).joined(separator: ", "))
-            }
             HStack(spacing: 8) {
                 OrderIcon(order: level.order).frame(width: 26, height: 26)
                 (Text(tr("order.title") + ": ").foregroundStyle(Color.chili) + Text(level.order.text)).rounded(.subheadline, .heavy)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
-            line(Image(systemName: "lightbulb.fill"), Text(rule))
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func line(_ picture: Image, _ text: Text) -> some View {
-        HStack(spacing: 8) {
-            picture.resizable().scaledToFit().frame(width: 26, height: 26).accessibilityHidden(true)
-            text.rounded(.footnote, .heavy).fixedSize(horizontal: false, vertical: true)
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    /// The one thing to know, the same as the first hint in the game.
-    private var rule: String { tr(level.teaches.map { "technique.\($0.rawValue).how" } ?? "level.\(level.id).hint") }
-
     private var kinds: [(kind: FishKind, count: Int)] {
         unique(level.fish.map(\.kind)).map { kind in (kind, level.fish.count { $0.kind == kind }) }
     }
-
-    private var roles: [Role] { Role.allCases.filter(Set(level.roles.values).contains) }
 
     private func unique<One: Hashable>(_ all: [One]) -> [One] {
         var seen: Set<One> = []
@@ -103,25 +86,21 @@ struct PrepView: View {
                     ) { model.update { $0.choose(knife) } }
                 }
             }
-            if play.isHard {
-                Text(tr("prep.hard")).rounded(.footnote, .heavy).fixedSize(horizontal: false, vertical: true)
-            } else {
-                let taken = model.progress.tools
-                title(tr("prep.tools"), Text(verbatim: "\(taken.count)/\(Tool.most)"))
-                HStack(spacing: 8) {
-                    ForEach(Tool.allCases, id: \.self) { tool in
-                        let isOwned = model.progress.owns(tool)
-                        slot(
-                            Art.image(tool.picture), isOn: taken.contains(tool), lock: isOwned ? nil : tool.level,
-                            label: isOwned ? tool.name : "\(tool.name), \(tr("prep.locked", tool.level))", id: "tool-\(tool.rawValue)"
-                        ) {
-                            shown = tool
-                            model.update { $0.take(tool) }
-                        }
+            let taken = model.progress.tools
+            title(tr("prep.tools"), Text(verbatim: "\(taken.count)/\(Tool.most)"))
+            HStack(spacing: 8) {
+                ForEach(Tool.allCases, id: \.self) { tool in
+                    let isOwned = model.progress.owns(tool)
+                    slot(
+                        Art.image(tool.picture), isOn: taken.contains(tool), lock: isOwned ? nil : tool.level,
+                        label: isOwned ? tool.name : "\(tool.name), \(tr("prep.locked", tool.level))", id: "tool-\(tool.rawValue)"
+                    ) {
+                        shown = tool
+                        model.update { $0.take(tool) }
                     }
                 }
-                about
             }
+            about
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -141,7 +120,7 @@ struct PrepView: View {
 
     /// What the tool does, or that two of them may come along.
     private var about: some View {
-        words(for: shown ?? model.progress.tools.last).rounded(.footnote, .heavy).lineLimit(3, reservesSpace: true).minimumScaleFactor(0.8)
+        words(for: shown ?? model.progress.tools.last).rounded(.subheadline, .heavy).lineLimit(3, reservesSpace: true).minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("tool-about")
     }
@@ -169,7 +148,7 @@ struct PrepView: View {
                             Image(systemName: "lock.fill")
                             Text("\(lock)")
                         }
-                        .rounded(.caption, .black)
+                        .rounded(.subheadline, .black)
                     }
                 }
                 .foregroundStyle(Color.ink)

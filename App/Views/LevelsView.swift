@@ -52,7 +52,7 @@ struct LevelsView: View {
             GeometryReader { space in
                 let chart = room.isTall ? Chart.tall : .wide
                 // The tall map needs its upper edge, so it begins below the title.
-                let title = room.isTall ? (room.isNarrow ? 116.0 : 66) : 0
+                let title = room.isTall ? (room.isNarrow && (hasHard || model.hasTools) ? 116.0 : 66) : 0
                 let height = space.size.height - title
                 let fit = min(space.size.width / chart.size.x, height / chart.size.y)
                 let scale = max(fit, Chart.least)
@@ -74,7 +74,7 @@ struct LevelsView: View {
                     Spacer()
                     PageTitle(tr(isHard ? "hard.about" : "levels.title"))
                     Spacer()
-                    if !room.isNarrow { switches }
+                    if !room.isNarrow, hasHard || model.hasTools { switches } else { Color.clear.frame(width: 48, height: 48) }
                 }
                 if room.isNarrow { HStack { switches } }
                 Spacer()
@@ -88,24 +88,14 @@ struct LevelsView: View {
         }
     }
 
-    @ViewBuilder private var switches: some View {
-        if model.progress.levelsDone > 0 { hardSwitch }
-        starCount
-    }
+    /// Once the first place is done.
+    private var hasHard: Bool { Level.all.filter { $0.setting == .home }.allSatisfy { model.progress.best[$0.id] != nil } }
 
-    private var starCount: some View {
-        let count = model.progress.starCount
-        return HStack(spacing: 4) {
-            Art.image("starYellow").resizable().scaledToFit().frame(width: 24)
-            Text("\(count)/\(Level.all.count * 3)").rounded(.headline, .heavy).monospacedDigit()
+    @ViewBuilder private var switches: some View {
+        if hasHard { hardSwitch }
+        if model.hasTools, !isHard {
+            RoundIcon(name: "bag.fill", label: tr("prep.tools"), id: "pack") { model.go(to: .prep(Play(level: model.progress.nextLevel))) }
         }
-        .padding(.horizontal, 12)
-        .frame(height: 40)
-        .foregroundStyle(Color.ink)
-        .background(Color.cream, in: .capsule)
-        .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 3))
-        .accessibilityElement()
-        .accessibilityLabel(tr("stars.count", count, Level.all.count * 3))
     }
 
     /// Lì Đòn: the levels that were won, once more and much nastier.
@@ -132,17 +122,6 @@ struct LevelsView: View {
             ForEach(chart.islands, id: \.setting) { island in
                 let levels = Level.all.filter { $0.setting == island.setting }
                 fish(levels, scale).position(x: island.x * scale, y: (island.y - 100) * scale)
-                Text(tr("setting.\(island.setting.rawValue)"))
-                    .rounded(.caption, .heavy)
-                    .lineLimit(1)
-                    .foregroundStyle(Color.ink)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 3)
-                    .background(Color.cream, in: .capsule)
-                    .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 2))
-                    .fixedSize()
-                    .position(x: island.x * scale, y: (island.y + 222) * scale)
-                    .accessibilityHidden(true)
                 ForEach(Array(levels.enumerated()), id: \.element.id) { i, level in
                     // Two and two, from the front to the back.
                     stop(level, scale)

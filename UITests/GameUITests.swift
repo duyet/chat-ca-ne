@@ -83,18 +83,17 @@ final class GameUITests: XCTestCase {
         pause(0.3)
         keep("02-levels-hard")
         back()
-        app.buttons["practice"].tap()
+        open("practice")
         XCTAssertTrue(app.buttons["practice-feint"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["practice-slice"].isEnabled)
         pause(0.4)
         keep("03-practice")
-        back()
-        app.buttons["knives"].tap()
+        // The tabs lead from page to page without the menu.
+        app.buttons["tab-knives"].tap()
         XCTAssertTrue(app.buttons["knife-tre"].waitForExistence(timeout: 5))
         pause(0.5)
         keep("03-knives")
-        back()
-        app.buttons["book"].tap()
+        app.buttons["tab-book"].tap()
         XCTAssertTrue(app.buttons["fish-ho"].waitForExistence(timeout: 5))
         app.buttons["fish-loc"].tap()
         pause(0.6)
@@ -115,15 +114,33 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(element("secrets").label.contains("9"))
         pause(0.4)
         keep("03-book-secrets")
-        back()
-        app.buttons["cook"].tap()
+        app.buttons["tab-skills"].tap()
+        XCTAssertTrue(app.buttons["all-skills"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["skill-focus"].exists, "all of them only when asked for")
+        pause(0.4)
+        keep("03-skills")
+        app.buttons["all-skills"].tap()
         XCTAssertTrue(app.buttons["skill-focus"].waitForExistence(timeout: 5))
         pause(0.4)
-        keep("03-cook")
+        keep("03-skills-all")
         back()
         openSettings()
         pause(0.4)
         keep("04-settings")
+    }
+
+    /// Every page, and the way there from the menu.
+    private let pages = ["levels", "practice", "knives", "skills", "book", "settings"]
+
+    private func open(_ page: String) {
+        if ["levels", "settings"].contains(page) {
+            app.buttons[page].tap()
+        } else {
+            app.buttons["kitchen"].tap()
+            XCTAssertTrue(app.buttons["tab-\(page)"].waitForExistence(timeout: 5), page)
+            app.buttons["tab-\(page)"].tap()
+        }
+        XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5), page)
     }
 
     private func back() {
@@ -135,6 +152,11 @@ final class GameUITests: XCTestCase {
     func testChoppingByHand() {
         launch()
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
+        // A new player sees only what there is to do now.
+        XCTAssertTrue(app.buttons["settings"].exists)
+        XCTAssertFalse(app.buttons["levels"].exists)
+        XCTAssertFalse(app.buttons["kitchen"].exists)
+        keep("01-menu-new")
         app.buttons["play"].tap()
         let board = element("board")
         XCTAssertTrue(board.waitForExistence(timeout: 5))
@@ -159,6 +181,12 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 60))
         pause(0.6)
         keep("08-result")
+        app.buttons["details"].tap()
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 5))
+        pause(0.4)
+        keep("08-details")
+        app.buttons["close"].tap()
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
         // Saved at once: a new launch without demo data continues.
         relaunch()
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
@@ -171,6 +199,7 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(element("lost").waitForExistence(timeout: 90))
         XCTAssertTrue(app.buttons["help"].exists, "no help after many losses")
         XCTAssertFalse(app.buttons["next"].exists)
+        XCTAssertTrue(app.buttons["pack"].exists, "the way to the tools")
         pause(0.5)
         keep("08-lost")
         let began = Date()
@@ -184,8 +213,8 @@ final class GameUITests: XCTestCase {
     /// Scales make the knife better, and points teach a skill. Both stay.
     func testUpgradingAndLearning() {
         launch("-demoLevelsDone", "6")
-        XCTAssertTrue(app.buttons["knives"].waitForExistence(timeout: 20))
-        app.buttons["knives"].tap()
+        XCTAssertTrue(app.buttons["kitchen"].waitForExistence(timeout: 20))
+        open("knives")
         XCTAssertTrue(element("scales").waitForExistence(timeout: 5))
         let before = element("scales").label
         app.buttons["upgrade"].tap()
@@ -193,17 +222,23 @@ final class GameUITests: XCTestCase {
         XCTAssertNotEqual(element("scales").label, before)
         keep("12-upgraded")
         let after = element("scales").label
-        back()
-        app.buttons["cook"].tap()
+        app.buttons["tab-skills"].tap()
         XCTAssertTrue(element("points").waitForExistence(timeout: 5))
         let points = element("points").label
+        // One of the three that are suggested.
+        app.buttons["train-quick"].tap()
+        XCTAssertNotEqual(element("points").label, points)
+        let left = element("points").label
+        // And one out of all of them.
+        app.buttons["all-skills"].tap()
+        XCTAssertTrue(app.buttons["skill-steady"].waitForExistence(timeout: 5))
         app.buttons["skill-steady"].tap()
         app.buttons["train"].tap()
-        XCTAssertNotEqual(element("points").label, points)
+        XCTAssertNotEqual(element("points").label, left)
         keep("12-learned")
         relaunch()
-        XCTAssertTrue(app.buttons["knives"].waitForExistence(timeout: 20))
-        app.buttons["knives"].tap()
+        XCTAssertTrue(app.buttons["kitchen"].waitForExistence(timeout: 20))
+        open("knives")
         XCTAssertTrue(element("scales").waitForExistence(timeout: 5))
         XCTAssertEqual(element("scales").label, after)
     }
@@ -228,7 +263,8 @@ final class GameUITests: XCTestCase {
         XCTAssertFalse(element("guide-feast").waitForExistence(timeout: 20))
     }
 
-    /// Before a level: pick a tool, then use it on the board.
+    /// The first time there are tools: pick some, then use one on the board. After
+    /// that a level starts at once, and the way to the tools is on the map.
     func testPackingForALevel() {
         launch("-demoLevelsDone", "10")
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
@@ -255,6 +291,20 @@ final class GameUITests: XCTestCase {
         XCTAssertFalse(salt.isSelected)
         XCTAssertTrue(element("misses").label.hasPrefix("0 "), "salting is no miss")
         keep("17-salt")
+        app.buttons["pause"].tap()
+        XCTAssertTrue(app.buttons["leave"].waitForExistence(timeout: 5))
+        app.buttons["leave"].tap()
+        XCTAssertTrue(app.buttons["level-11"].waitForExistence(timeout: 5), "back on the map")
+        app.buttons["level-11"].tap()
+        XCTAssertTrue(app.buttons["pause"].waitForExistence(timeout: 5), "at once this time")
+        XCTAssertFalse(app.buttons["start"].exists)
+        XCTAssertTrue(app.buttons["tool-salt"].exists, "with the tools of the last time")
+        app.buttons["pause"].tap()
+        XCTAssertTrue(app.buttons["leave"].waitForExistence(timeout: 5))
+        app.buttons["leave"].tap()
+        XCTAssertTrue(app.buttons["pack"].waitForExistence(timeout: 5))
+        app.buttons["pack"].tap()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
     }
 
     /// Poking the duck three times is a secret, and it is told once.
@@ -270,7 +320,7 @@ final class GameUITests: XCTestCase {
         app.buttons["duck"].tap()
         XCTAssertFalse(element("secret").waitForExistence(timeout: 1))
         back()
-        app.buttons["book"].tap()
+        open("book")
         app.buttons["book-secrets"].tap()
         XCTAssertTrue(element("secrets").waitForExistence(timeout: 5))
         XCTAssertTrue(element("secrets").label.contains("1"))
@@ -316,7 +366,7 @@ final class GameUITests: XCTestCase {
     func testLanguageSwitch() {
         launch()
         openSettings()
-        app.buttons["language-en"].tap()
+        choose("en")
         XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 5))
         pause(0.3)
         keep("04-settings-en")
@@ -330,12 +380,21 @@ final class GameUITests: XCTestCase {
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["play"].label.hasPrefix("Play level"))
         openSettings()
-        app.buttons["language-vi"].tap()
+        choose("vi")
         XCTAssertTrue(app.staticTexts["Cài đặt"].waitForExistence(timeout: 5))
         app.terminate()
         app.launch()
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["play"].label.hasPrefix("Chơi màn"))
+    }
+
+    /// The list with the languages opens over the page.
+    private func choose(_ language: String) {
+        app.buttons["list-language"].tap()
+        XCTAssertTrue(app.buttons["language-\(language)"].waitForExistence(timeout: 5))
+        pause(0.3)
+        keep("04-languages")
+        app.buttons["language-\(language)"].tap()
     }
 
     /// The main screens in all ten languages, and what iOS thinks is cut off.
@@ -347,9 +406,8 @@ final class GameUITests: XCTestCase {
             XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
             pause(0.8)
             keep("50-\(code)-1-menu")
-            for page in ["practice", "knives", "cook", "book", "settings"] {
-                app.buttons[page].tap()
-                XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+            for page in pages where page != "levels" {
+                open(page)
                 pause(0.5)
                 keep("50-\(code)-2-\(page)")
                 try app.performAccessibilityAudit(for: .textClipped) { issue in
@@ -444,9 +502,8 @@ final class GameUITests: XCTestCase {
                 XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
                 pause(2)
                 keep("store-\(name)-9-menu")
-                for (page, scene) in [("knives", "6-knives"), ("cook", "6-skills"), ("levels", "7-map")] {
-                    app.buttons[page].tap()
-                    XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+                for (page, scene) in [("knives", "6-knives"), ("skills", "6-skills"), ("levels", "7-map")] {
+                    open(page)
                     pause(1)
                     keep("store-\(name)-\(scene)")
                     back()
@@ -609,12 +666,20 @@ final class GameUITests: XCTestCase {
         launch("-demoLevelsDone", "10")
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 20))
         try checkButtons("menu")
-        for page in ["levels", "practice", "knives", "cook", "book", "settings"] {
-            app.buttons[page].tap()
-            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+        for page in pages {
+            open(page)
             try checkButtons(page)
-            app.buttons["back"].tap()
-            XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
+            if page == "skills" {
+                app.buttons["all-skills"].tap()
+                try checkButtons("all skills")
+            }
+            if page == "settings" {
+                app.buttons["list-language"].tap()
+                XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 5))
+                try checkButtons("languages")
+                app.buttons["close"].tap()
+            }
+            back()
         }
         app.buttons["play"].tap()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 5))
@@ -625,6 +690,15 @@ final class GameUITests: XCTestCase {
         app.buttons["pause"].tap()
         XCTAssertTrue(app.buttons["resume"].waitForExistence(timeout: 5))
         try checkButtons("pause")
+        launch("-demoLevel", "6", "-demoLevelsDone", "5", "--demo-auto")
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 90))
+        try checkButtons("won")
+        app.buttons["details"].tap()
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 5))
+        try checkButtons("details")
+        launch("-demoLevel", "9", "-demoLevelsDone", "8", "-demoLosses", "8", "--demo-lose")
+        XCTAssertTrue(app.buttons["help"].waitForExistence(timeout: 90))
+        try checkButtons("lost")
     }
 
     private func checkButtons(_ page: String) throws {
@@ -651,8 +725,6 @@ final class GameUITests: XCTestCase {
 
     // MARK: Sizes
 
-    private let pages = ["levels", "practice", "knives", "cook", "book", "settings"]
-
     /// Every page and the board in windows as other devices, Split View and a
     /// hand that pulls at the corner make them. Runs on a big iPad.
     func testEverySize() {
@@ -669,8 +741,7 @@ final class GameUITests: XCTestCase {
             keep("\(name)-menu")
             checkFrames("\(name) menu", in: window)
             for page in pages {
-                app.buttons[page].tap()
-                XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5), page)
+                open(page)
                 pause(0.6)
                 keep("\(name)-\(page)")
                 checkFrames("\(name) \(page)", in: window)
@@ -730,8 +801,7 @@ final class GameUITests: XCTestCase {
         pause(1)
         keep("62-portrait-menu")
         for page in pages {
-            app.buttons[page].tap()
-            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+            open(page)
             pause(0.6)
             keep("62-portrait-\(page)")
             checkFrames("portrait \(page)", in: app.windows.firstMatch.frame)
@@ -770,8 +840,7 @@ final class GameUITests: XCTestCase {
         pause(1)
         keep("63-closed-menu")
         for page in pages {
-            app.buttons[page].tap()
-            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+            open(page)
             pause(0.6)
             keep("63-closed-\(page)")
             checkFrames("closed \(page)", in: app.windows.firstMatch.frame)

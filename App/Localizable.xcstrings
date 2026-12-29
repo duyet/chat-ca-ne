@@ -716,6 +716,71 @@
     }
    }
   },
+  "book.roles": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fish with a job"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Peces con oficio"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poissons au travail"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ikan yang punya tugas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "役目のある魚"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "맡은 일이 있는 물고기"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Peixes com função"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ปลาที่มีหน้าที่"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vai trong đàn cá"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有差事的鱼"
+     }
+    }
+   }
+  },
   "book.secrets": {
    "extractionState": "manual",
    "localizations": {
@@ -911,71 +976,6 @@
     }
    }
   },
-  "book.title": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Fish book"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Libro de peces"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Livre des poissons"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Buku ikan"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "魚図鑑"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "물고기 도감"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Livro de peixes"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "สมุดปลา"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Sổ cá"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "鱼图鉴"
-     }
-    }
-   }
-  },
   "book.tricks": {
    "extractionState": "manual",
    "localizations": {
@@ -1102,201 +1102,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "还没抓到"
-     }
-    }
-   }
-  },
-  "branch.eyes": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Eyes"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ojos"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Yeux"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mata"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "目"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "눈"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Olhos"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ตา"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mắt"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "眼"
-     }
-    }
-   }
-  },
-  "branch.hands": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Hands"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Manos"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mains"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tangan"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "手"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "손"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mãos"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "มือ"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tay"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "手"
-     }
-    }
-   }
-  },
-  "branch.kitchen": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Kitchen"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cocina"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cuisine"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dapur"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "厨房"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "주방"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cozinha"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ครัว"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Bếp"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "厨房"
      }
     }
    }
@@ -2710,71 +2515,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "厨师 %d 级 · %@"
-     }
-    }
-   }
-  },
-  "cook.page": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cook"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cocina"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cuistot"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Koki"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "料理人"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "요리"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cozinha"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "เชฟ"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tay nghề"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "厨师"
      }
     }
    }
@@ -8872,71 +8612,6 @@
     }
    }
   },
-  "knives.title": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Knife workshop"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Taller de cuchillos"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Atelier des couteaux"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Bengkel pisau"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "包丁工房"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "칼 공방"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Oficina de facas"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "โรงตีมีด"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Lò rèn dao"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "刀坊"
-     }
-    }
-   }
-  },
   "knives.trick": {
    "extractionState": "manual",
    "localizations": {
@@ -11862,71 +11537,6 @@
     }
    }
   },
-  "lost.tally": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Misses so far: %d · Longest losing streak: %d"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Fallos hasta ahora: %d · Peor racha de derrotas: %d"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ratés : %d · Plus longue série de défaites : %d"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Total meleset: %d · Kalah beruntun terpanjang: %d"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ミス合計：%d · 最長連敗：%d"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "헛칼 합계: %d · 최장 연패: %d"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Erros até agora: %d · Maior sequência de derrotas: %d"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "พลาดสะสม: %d · แพ้ติดนานสุด: %d"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tổng số nhát hụt: %d · Thua liền nhiều nhất: %d"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "累计失手：%d · 最长连败：%d"
-     }
-    }
-   }
-  },
   "menu.book": {
    "extractionState": "manual",
    "localizations": {
@@ -11988,6 +11598,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "鱼图鉴"
+     }
+    }
+   }
+  },
+  "menu.kitchen": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kitchen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cocina"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuisine"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dapur"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "台所"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주방"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cozinha"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ครัว"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bếp"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "厨房"
      }
     }
    }
@@ -12122,6 +11797,71 @@
     }
    }
   },
+  "menu.news": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Something to upgrade"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hay algo que mejorar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il y a de quoi progresser"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ada yang bisa ditingkatkan"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "強化できるものがあります"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "강화할 것이 있어요"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Há algo para melhorar"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "มีของให้อัปเกรด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Có đồ mới để nâng cấp"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有东西可以升级"
+     }
+    }
+   }
+  },
   "menu.play": {
    "extractionState": "manual",
    "localizations": {
@@ -12252,67 +11992,67 @@
     }
    }
   },
-  "menu.subtitle": {
+  "menu.skills": {
    "extractionState": "manual",
    "localizations": {
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chop me if you can!"
+      "value": "Skills"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "¡Córtame si puedes!"
+      "value": "Habilidades"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tranche-moi si tu peux !"
+      "value": "Talents"
      }
     },
     "id": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tebas aku kalau bisa!"
+      "value": "Keahlian"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "切れるもんなら切ってみな！"
+      "value": "腕前"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "잡을 수 있으면 잡아봐!"
+      "value": "솜씨"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Me corte se puder!"
+      "value": "Talentos"
      }
     },
     "th": {
      "stringUnit": {
       "state": "translated",
-      "value": "สับให้ได้สิ ถ้าทำได้!"
+      "value": "ฝีมือ"
      }
     },
     "vi": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chặt được tui thì chặt!"
+      "value": "Tay nghề"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "有本事来砍我！"
+      "value": "手艺"
      }
     }
    }
@@ -14001,71 +13741,6 @@
     }
    }
   },
-  "practice.title": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Practice board"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tabla de práctica"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Planche d’essai"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Talenan latihan"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "練習まな板"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "연습 도마"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tábua de treino"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "เขียงซ้อมมือ"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Thớt tập"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "练习砧板"
-     }
-    }
-   }
-  },
   "prep.choose": {
    "extractionState": "manual",
    "localizations": {
@@ -14127,71 +13802,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "带上两件工具，每件只能用几次！"
-     }
-    }
-   }
-  },
-  "prep.hard": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tough mode: no tools allowed!"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Modo Duro: ¡sin utensilios!"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mode Coriace : sans ustensiles !"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mode Tangguh: tanpa alat!"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ハードモードは道具なし！"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "하드 모드: 도구 금지!"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Modo Difícil: sem utensílios!"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "โหมดโหด: ห้ามใช้อุปกรณ์!"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Chế độ Lì Đòn: không mang đồ nghề!"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "硬核模式：不能带工具！"
      }
     }
    }
@@ -14976,71 +14586,6 @@
     }
    }
   },
-  "sass.cheeky.about": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Fish that love to tease you."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Peces a los que les encanta chincharte."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Des poissons qui adorent te chambrer."
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ikan yang hobi meledekmu."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "からかい好きな魚たち。"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "놀리기 좋아하는 물고기."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Peixes que adoram te zoar."
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ปลาชอบแซวคุณ"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cá thích chọc quê bạn."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "爱逗你的鱼。"
-     }
-    }
-   }
-  },
   "sass.polite": {
    "extractionState": "manual",
    "localizations": {
@@ -15106,71 +14651,6 @@
     }
    }
   },
-  "sass.polite.about": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Well-behaved fish with kind words."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Peces bien portados con palabras amables."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Des poissons sages et gentils."
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ikan manis dengan kata-kata baik."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "いい子の魚。優しい言葉だけ。"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "예의 바른 물고기, 고운 말씨."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Peixes bem-comportados, só palavras gentis."
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ปลาเรียบร้อย พูดจาดี"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cá ngoan, chỉ nói lời hay."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "乖乖鱼，只说好话。"
-     }
-    }
-   }
-  },
   "sass.unbearable": {
    "extractionState": "manual",
    "localizations": {
@@ -15232,71 +14712,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "毒舌"
-     }
-    }
-   }
-  },
-  "sass.unbearable.about": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Don't say we didn't warn you."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Luego no digas que no avisamos."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "On t’aura prévenu."
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Jangan bilang kami tak memperingatkan."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "警告したからね。"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "경고 안 했다고 하지 마요."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Depois não diga que não avisamos."
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "เตือนแล้วนะ อย่าหาว่าไม่บอก"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Đừng nói là tui không cảnh báo."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "可别说我们没提醒你。"
      }
     }
    }
@@ -18859,331 +18274,6 @@
     }
    }
   },
-  "setting.home": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Home"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Casa"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Maison"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Rumah"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "おうち"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "우리 집"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Casa"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "บ้าน"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Bếp nhà"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "家里"
-     }
-    }
-   }
-  },
-  "setting.restaurant": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restaurant"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restaurante"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restaurant"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restoran"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "レストラン"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "식당"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restaurante"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ร้านอาหาร"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nhà hàng"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "餐馆"
-     }
-    }
-   }
-  },
-  "setting.river": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "River market"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mercado fluvial"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Marché flottant"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pasar sungai"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "川の市場"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "강가 시장"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mercado do rio"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ตลาดริมน้ำ"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Chợ nổi"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "河边菜市"
-     }
-    }
-   }
-  },
-  "setting.stall": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Night stall"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Puesto nocturno"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Stand de nuit"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Warung malam"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "夜の屋台"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "야시장 포차"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Barraca noturna"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "แผงกลางคืน"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Quán đêm"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "夜市摊"
-     }
-    }
-   }
-  },
-  "setting.tet": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tết kitchen"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cocina de Tết"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cuisine du Tết"
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dapur Tết"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tếtの台所"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tết 주방"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cozinha do Tết"
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ครัว Tết"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Bếp Tết"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tết 厨房"
-     }
-    }
-   }
-  },
   "settings.haptics": {
    "extractionState": "manual",
    "localizations": {
@@ -19375,71 +18465,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "音乐"
-     }
-    }
-   }
-  },
-  "settings.private": {
-   "extractionState": "manual",
-   "localizations": {
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Everything stays on this device. No network, no ads."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Todo se queda en este dispositivo. Sin red ni anuncios."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tout reste sur cet appareil. Pas de réseau, pas de pub."
-     }
-    },
-    "id": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Semua tersimpan di perangkat ini. Tanpa jaringan, tanpa iklan."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "すべてこの端末内。通信なし、広告なし。"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "모든 정보는 이 기기에만 있어요. 네트워크도, 광고도 없어요."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tudo fica neste aparelho. Sem rede, sem anúncios."
-     }
-    },
-    "th": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ทุกอย่างอยู่ในเครื่องนี้ ไม่ใช้เน็ต ไม่มีโฆษณา"
-     }
-    },
-    "vi": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mọi thứ chỉ lưu trên máy này. Không cần mạng, không quảng cáo."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "一切只存在本机。无网络，无广告。"
      }
     }
    }
@@ -19895,6 +18920,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "我通过了第 %d 关，得了 %d 分！"
+     }
+    }
+   }
+  },
+  "skill.all": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All skills"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todas las habilidades"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tous les talents"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semua keahlian"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべての腕前"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모든 솜씨"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todos os talentos"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ฝีมือทั้งหมด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tất cả tay nghề"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全部手艺"
      }
     }
    }
@@ -20610,6 +19700,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "走运"
+     }
+    }
+   }
+  },
+  "skill.next": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What to learn next"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qué aprender ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À apprendre ensuite"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pelajari berikutnya"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次のおすすめ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음에 배울 것"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que aprender agora"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "เรียนอะไรต่อดี"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nên học tiếp"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "接下来学什么"
      }
     }
    }
@@ -51323,6 +50478,71 @@
     }
    }
   },
+  "won.details": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Details"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detalles"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Détails"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rincian"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "くわしく"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자세히"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detalhes"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "รายละเอียด"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chi tiết"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "详情"
+     }
+    }
+   }
+  },
   "won.last": {
    "extractionState": "manual",
    "localizations": {
@@ -51644,6 +50864,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "新工具：%@"
+     }
+    }
+   }
+  },
+  "won.newTrick": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trick beaten: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Truco vencido: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tour déjoué : %@"
+     }
+    },
+    "id": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jurus terkalahkan: %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "破った技：%@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기술 격파: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Truque vencido: %@"
+     }
+    },
+    "th": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ชนะลูกเล่น: %@"
+     }
+    },
+    "vi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Đã phá chiêu: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "破招：%@"
      }
     }
    }

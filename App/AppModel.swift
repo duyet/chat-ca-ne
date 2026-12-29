@@ -14,7 +14,8 @@ struct Play: Hashable {
 @MainActor @Observable
 final class AppModel {
     enum Screen: Equatable {
-        case menu, levels, practice, knives, cook, book, settings
+        case menu, levels, settings
+        case kitchen(KitchenTab)
         case game(Play)
         /// What waits in the level, and what to take along.
         case prep(Play)
@@ -77,8 +78,31 @@ final class AppModel {
         playMusic()
     }
 
-    /// The first two levels begin at once. After them the cook packs first.
-    func start(_ play: Play) { go(to: play.practice == nil && play.level > 2 ? .prep(play) : .game(play)) }
+    /// Won just now. The next level begins with a look into the bag.
+    @ObservationIgnored var newTool: Tool?
+
+    /// The packing page was there since the app started.
+    @ObservationIgnored var hasPacked = false
+
+    /// At once, with the knife and the tools of the last time. Only the first
+    /// tools and a new one are worth a stop.
+    func start(_ play: Play) {
+        let isFirst = !hasPacked && !progress.seenGuides.contains(.tools) && !progress.tools.isEmpty
+        go(to: !play.isHard && (isFirst || newTool != nil) ? .prep(play) : .game(play))
+    }
+
+    /// Until level 2 is won there is only one thing to do: play.
+    var isBeginner: Bool { progress.levelsDone < 2 }
+
+    /// Where a player goes who leaves a game.
+    func leave(_ play: Play) { go(to: play.practice != nil ? .kitchen(.practice) : isBeginner ? .menu : .levels) }
+
+    var hasTools: Bool { Tool.allCases.contains(where: progress.owns) }
+
+    /// A skill or a better knife waits in the kitchen.
+    var hasNews: Bool {
+        Skill.allCases.contains(where: progress.cook.canTrain) || KnifeStyle.allCases.contains(where: progress.cook.canUpgrade)
+    }
 
     /// What the cook takes along. Hard mode and the practice board know no help.
     func tools(for play: Play) -> [Tool] {

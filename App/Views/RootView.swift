@@ -35,11 +35,8 @@ struct RootView: View {
         switch model.screen {
         case .menu: MenuView()
         case .levels: LevelsView()
-        case .knives: KnivesView()
-        case .cook: CookView()
-        case .book: BookView()
+        case .kitchen(let tab): KitchenView(tab: tab)
         case .settings: SettingsView()
-        case .practice: PracticeView()
         case .prep(let play): PrepView(play: play).id(play)
         case .game(let play): GameView(play: play).id(play)
         }
@@ -83,7 +80,7 @@ private struct SecretBanner: View {
             SecretPicture(secret: secret, isFound: true).frame(width: 52, height: 44)
             VStack(alignment: .leading, spacing: 1) {
                 Text(tr("secret.found", secret.name)).rounded(.headline, .black)
-                Text(tr("secret.reward", Secret.xp, Secret.scales)).rounded(.footnote, .heavy)
+                Text(tr("secret.reward", Secret.xp, Secret.scales)).rounded(.subheadline, .heavy)
             }
             .lineLimit(1)
         }

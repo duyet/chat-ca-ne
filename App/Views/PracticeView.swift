@@ -7,7 +7,7 @@ struct PracticeView: View {
     @Environment(\.room) private var room
 
     var body: some View {
-        Page(title: tr("practice.title"), setting: .home) {
+        Page(kitchen: .practice, setting: .home) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: room.isNarrow ? 2 : 4), spacing: 8) {
                 ForEach(Technique.allCases.sorted { $0.level < $1.level }, id: \.self) { tile($0) }
             }
@@ -29,7 +29,7 @@ struct PracticeView: View {
                     .frame(height: 30)
                 Text(technique.name).rounded(.headline, .black).lineLimit(1)
                 Text(isOpen ? tr("technique.\(technique.rawValue).how") : tr("practice.locked", technique.level))
-                    .rounded(.caption)
+                    .rounded(.subheadline)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
             }

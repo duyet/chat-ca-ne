@@ -11,6 +11,7 @@ struct DishAlbum: View {
         VStack(spacing: 6) {
             Text(tr("book.dishes.count", cooked.count, Dish.all.count)).rounded(.headline, .black)
                 .accessibilityIdentifier("dishes")
+            Text(tr("share.tally", model.progress.tally.misses, model.progress.tally.worstLosingStreak)).rounded(.subheadline).opacity(0.75)
             ScrollView {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: room.isNarrow ? 3 : 5), spacing: 10) {
                     ForEach(Dish.all, id: \.self) { dish in
@@ -18,7 +19,7 @@ struct DishAlbum: View {
                         VStack(spacing: 2) {
                             DishPicture(dish: dish, isCooked: isCooked).frame(height: 66)
                             Text(isCooked ? dish.name : "???")
-                                .rounded(.caption, .heavy)
+                                .rounded(.subheadline, .heavy)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(2, reservesSpace: true)
                                 .minimumScaleFactor(0.75)
@@ -120,6 +121,14 @@ struct FoodPage: View {
                     Art.image(tool.picture), isKnown: isKnown)
             }
             .padding(.horizontal, 14)
+            Text(tr("book.roles")).rounded(.headline, .black).padding(.top, 8).accessibilityAddTraits(.isHeader)
+            ForEach(Role.allCases, id: \.self) { role in
+                let isKnown = Level.all.contains { $0.roles.values.contains(role) && model.progress.isUnlocked(level: $0.id) }
+                row(
+                    isKnown ? role.name : "???", isKnown ? tr("role.\(role.rawValue).about") : tr("book.food.unknown"),
+                    Art.image(role.picture), isKnown: isKnown)
+            }
+            .padding(.horizontal, 14)
             Text(tr("book.tricks")).rounded(.headline, .black).padding(.top, 8).accessibilityAddTraits(.isHeader)
             ForEach(Trick.allCases, id: \.self) { trick in
                 let isKnown = model.progress.beatenTricks.contains(trick)
@@ -145,7 +154,7 @@ struct FoodPage: View {
                 Text(name).rounded(.subheadline, .black).foregroundStyle(isKnown ? Color.chili : Color.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                Text(about).rounded(.caption).fixedSize(horizontal: false, vertical: true)
+                Text(about).rounded(.subheadline).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
@@ -188,7 +197,7 @@ struct SecretsPage: View {
                     .foregroundStyle(isFound ? Color.chili : Color.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                Text(tr("secret.\(secret.rawValue).riddle")).rounded(.caption)
+                Text(tr("secret.\(secret.rawValue).riddle")).rounded(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)

@@ -45,8 +45,8 @@ final class GameScene: SKScene {
     var teachesSlicing = false
     /// The hint is on the screen, and bubbles must keep off it.
     var hasHint = false
-    /// The wish of the customer too.
-    var hasWish = false
+    /// The same over the lower edge.
+    var hasLowHint = false
     /// The next touch puts this tool on the board and does not chop.
     var armed: Tool?
     /// What the device takes of the window at each side.
@@ -1005,7 +1005,7 @@ final class GameScene: SKScene {
         let size = Vec(words.size.width, words.size.height)
         let covered = self.words.filter { $0.until > clock }.map(\.box)
         guard let fish = game.fish.first(where: { $0.id == id }),
-            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint, wish: hasWish, words: covered)
+            let box = Bubble.place(size: size, for: id, in: game, hint: hasHint, wish: hasLowHint, words: covered)
         else { return false }
         bubble?.node.removeFromParent()
         let node = SKNode()
@@ -1054,6 +1054,15 @@ final class GameScene: SKScene {
         if let text { say(text, fish.id) }
     }
 
+    /// Points or other short words lie where a call would be.
+    func hasWords(low: Bool) -> Bool {
+        let place = Box(Vec(Board.width / 2, low ? 48 : Bubble.hint.centre.y), half: Vec(190, 30))
+        return words.contains { $0.until > clock && $0.box.touches(place) }
+    }
+
+    /// A fish is saying something.
+    var isTalking: Bool { bubble != nil }
+
     func hush() {
         bubble?.node.removeFromParent()
         bubble = nil
@@ -1062,7 +1071,7 @@ final class GameScene: SKScene {
     /// A bubble goes when its time is up, or when a fish needs the place.
     private func watchBubble(_ passed: Double) {
         guard let (fish, node, box, left) = bubble else { return }
-        guard left > passed, Bubble.isClear(box, in: game, hint: hasHint, wish: hasWish) else {
+        guard left > passed, Bubble.isClear(box, in: game, hint: hasHint, wish: hasLowHint) else {
             node.run(.sequence([.fadeOut(withDuration: calm ? 0 : 0.07), .removeFromParent()]))
             bubble = nil
             return

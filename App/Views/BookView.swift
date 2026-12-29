@@ -24,7 +24,7 @@ struct BookView: View {
     @State private var knocks = 0
 
     var body: some View {
-        Page(title: tr("book.title"), setting: .river) {
+        Page(kitchen: .book, setting: .river) {
             Sides {
                 strip(10) {
                     ForEach(Section.allCases, id: \.self) { sectionButton($0) }
@@ -115,7 +115,7 @@ struct BookView: View {
                 } else {
                     Text(tr("book.locked")).rounded(.subheadline)
                 }
-                Text(tr("book.levels", levels.joined(separator: ", "))).rounded(.footnote).opacity(0.75)
+                Text(tr("book.levels", levels.joined(separator: ", "))).rounded(.subheadline).opacity(0.75)
             }
             .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -139,7 +139,7 @@ struct BookView: View {
 
     private func fact(_ name: String, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(name).rounded(.footnote, .black).foregroundStyle(Color.chili)
+            Text(name).rounded(.subheadline, .black).foregroundStyle(Color.chili)
             Text(text).rounded(.subheadline, .heavy).fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
