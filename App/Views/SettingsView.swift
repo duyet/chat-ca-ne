@@ -28,7 +28,6 @@ struct SettingsView: View {
             .scrolls(isLow)
             .card()
         }
-        .accessibilityHidden(opened != nil)
         .overlay { if let opened { choices(opened) } }
     }
 

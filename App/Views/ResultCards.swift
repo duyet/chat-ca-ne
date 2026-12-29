@@ -144,7 +144,6 @@ struct WonCard: View {
             .background { if (reward.isBest || reward.levelsUp > 0), !calm { StarBurst() } }
             // Long words shrink rather than push the card off the screen.
             .padding(.horizontal, 12)
-            .accessibilityHidden(showsDetails)
             if showsDetails { WonDetails(session: session, record: record, reward: reward) { showsDetails = false } }
         }
         .task { await tellNews() }
