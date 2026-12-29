@@ -452,6 +452,8 @@ final class GameSession {
 
     private func show(_ new: Call, with sound: Sound? = nil) {
         if let sound { model.feedback.play(sound) }
+        // Only in a test that wants the picture of a taunt.
+        if LaunchOptions.current.freeze == "taunt", scene.isTalking { return }
         scene.hush()
         call = new
         // Not over the fish that is being sliced, and not over the big boss.
