@@ -176,13 +176,18 @@ enum Art {
 
     /// Short words with a dark edge, such as points.
     nonisolated static func label(_ text: String, size: CGFloat, color: UIColor) -> UIImage {
-        let words = NSAttributedString(
+        let edge = NSAttributedString(
             string: text,
-            attributes: [.font: font(size), .foregroundColor: color, .strokeColor: Palette.ink, .strokeWidth: -7])
+            attributes: [.font: font(size), .foregroundColor: Palette.ink, .strokeColor: Palette.ink, .strokeWidth: -9])
+        let words = NSAttributedString(string: text, attributes: [.font: font(size), .foregroundColor: color])
         let box = words.size()
         return UIGraphicsImageRenderer(
             size: CGSize(width: ceil(box.width) + 8, height: ceil(box.height) + 4), format: .init(for: .init(displayScale: scale))
-        ).image { _ in words.draw(at: CGPoint(x: 4, y: 2)) }
+        ).image { _ in
+            // All the edges first: marks over a letter, as in Thai, lie on it.
+            edge.draw(at: CGPoint(x: 4, y: 2))
+            words.draw(at: CGPoint(x: 4, y: 2))
+        }
     }
 }
 

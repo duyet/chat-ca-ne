@@ -196,11 +196,15 @@ struct WonCard: View {
 
     private func one(_ text: String, id: String, @ViewBuilder picture: () -> some View) -> some View {
         VStack(spacing: 4) {
-            picture().frame(maxHeight: .infinity).accessibilityHidden(true)
+            picture().frame(maxHeight: .infinity)
             Text(text).rounded(.headline, .heavy).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier(id)
         }
+        // One element, so a picture on its way out still has a name.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(.isStaticText)
+        .accessibilityIdentifier(id)
         .transition(calm ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
         .id(text)
     }
