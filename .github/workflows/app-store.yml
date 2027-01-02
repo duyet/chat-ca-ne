@@ -1,0 +1,38 @@
+name: app store
+
+# Compares the texts in docs/store with App Store Connect, or writes the changed
+# ones. Only a person can start it, from the Actions page.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (read only) or apply (write changed fields)"
+        required: true
+        default: check
+        type: choice
+        options: [check, apply]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ inputs.mode }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check the limits
+        run: node docs/store/check.mjs
+
+      - name: Compare or apply
+        run: node docs/store/push.mjs "$MODE"

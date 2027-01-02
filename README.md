@@ -35,6 +35,7 @@ ads, accounts, purchases or network use.
 | `UITests/` | Runs the app on a simulator and keeps screenshots. |
 | `Config/App.xcconfig` | The app name and the bundle id. Change them only here. |
 | `scripts/` | Simulator, signing and TestFlight helpers, adapted from duyet/aidr. |
+| `docs/store/` | App Store texts and art; `check.mjs` checks limits, `push.mjs` compares or writes them. |
 
 ## Build
 
