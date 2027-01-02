@@ -2,11 +2,11 @@
 
 ## Name (30 at most)
 
-Cá Lóc Lì Đòn: Chop & Dodge
+Cá Lóc Lì Đòn: Funny Fish Chop
 
 ## Subtitle (30 at most)
 
-The fish that talks back
+A reflex knife game. It dodges
 
 ## Promotional text (170 at most)
 
@@ -14,7 +14,7 @@ This fish dodges, plays dead and makes fun of you. Sometimes it even pulls out a
 
 ## Keywords (100 at most, separated by commas)
 
-fish,reflex,timing,kitchen,cooking,knife,slice,funny,hard,rage,arcade,offline,vietnamese,chef,food
+slice,cut,cutting,kitchen,cooking,chef,food,arcade,timing,tap,hard,rage,cartoon,offline,vietnamese
 
 ## Description (4000 at most)
 

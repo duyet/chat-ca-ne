@@ -2,11 +2,11 @@
 
 ## Tên (tối đa 30)
 
-Cá Lóc Lì Đòn
+Cá Lóc Lì Đòn: Game Hài Hước
 
 ## Phụ đề (tối đa 30)
 
-Chặt được tui thì chặt!
+Phản xạ nhanh thì chém tui đi!
 
 ## Lời quảng bá (tối đa 170)
 
@@ -14,7 +14,7 @@ Con cá này biết né, biết giả bộ ngủ và rất biết cà khịa. Đ
 
 ## Từ khóa (tối đa 100, cách nhau bằng dấu phẩy)
 
-chặt cá,chém,né,phản xạ,nhanh tay,thớt,nhà bếp,đầu bếp,món việt,hài,cà khịa,ức chế,khó
+chặt,cắt,né dao,thớt,tay,nhà,đầu bếp,nấu ăn,vui nhộn,khó,cà khịa,việt nam,không cần mạng,offline
 
 ## Mô tả (tối đa 4000)
 
