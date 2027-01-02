@@ -2,11 +2,10 @@
 //   node docs/store/push.mjs            check: GET only, prints differing field names
 //   node docs/store/push.mjs apply      PATCH only changed fields on editable records
 // Env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the text of the .p8 key).
-import crypto from "node:crypto";
 import { pathToFileURL } from "node:url";
+import { ascClient, redact, signAppStoreJwt } from "../../scripts/asc-client.mjs";
 import { parseStoreFile } from "./check.mjs";
 
-const ASC = "https://api.appstoreconnect.apple.com";
 const BUNDLE_ID = "oneni.chatcane.app";
 const LOCALES = { en: "en-US", vi: "vi" };
 const INFO_FIELDS = new Set(["name", "subtitle"]);
@@ -29,15 +28,42 @@ export function localTexts() {
   );
 }
 
+/** Version in the What's New heading of en.md and vi.md, or null if they disagree. */
+export function whatsNewVersion() {
+  const versions = ["en", "vi"].map(
+    (language) => parseStoreFile(language).at(-1).title.match(/\d+(?:\.\d+)+/)?.[0] ?? null,
+  );
+  return versions[0] && versions[0] === versions[1] ? versions[0] : null;
+}
+
+const asc = ascClient(() =>
+  signAppStoreJwt(process.env.ASC_KEY_P8, {
+    keyId: process.env.ASC_KEY_ID,
+    issuer: process.env.ASC_ISSUER_ID,
+  }),
+);
+
 /**
  * Pure comparison. `local` and `remote` map locale -> field -> text.
  * `diffs` holds every differing field name; `patches` holds only what apply may
- * write: an editable iOS version is required for any write, and an editable app
- * info is required for name and subtitle.
+ * write: an editable iOS version is required for any write, an editable app
+ * info is required for name and subtitle, and What's New is written only when
+ * the version in its heading matches the editable version.
  */
-export function compare({ local, remote, appInfoState, versionState }) {
+export function compare({
+  local,
+  remote,
+  appInfoState,
+  versionState,
+  versionString,
+  whatsNewVersion: docsVersion,
+}) {
   const versionEditable = EDITABLE.has(versionState);
   const appInfoEditable = EDITABLE.has(appInfoState);
+  const whatsNewMatches = docsVersion != null && docsVersion === versionString;
+  const whatsNewReason = whatsNewMatches
+    ? null
+    : `What's New is for ${docsVersion ?? "an unknown version"}, but the editable iOS version is ${versionString ?? "missing"}`;
   const diffs = [];
   const patches = [];
   for (const [locale, fields] of Object.entries(local)) {
@@ -46,48 +72,18 @@ export function compare({ local, remote, appInfoState, versionState }) {
       diffs.push({ locale, field });
       if (!versionEditable) continue;
       if (INFO_FIELDS.has(field) && !appInfoEditable) continue;
+      if (field === "whatsNew" && !whatsNewMatches) continue;
       patches.push({ locale, field, value });
     }
   }
-  return { versionEditable, appInfoEditable, diffs, patches };
-}
-
-function jwt() {
-  const now = Math.floor(Date.now() / 1000);
-  const header = Buffer.from(
-    JSON.stringify({ alg: "ES256", kid: process.env.ASC_KEY_ID, typ: "JWT" }),
-  ).toString("base64url");
-  const payload = Buffer.from(
-    JSON.stringify({
-      iss: process.env.ASC_ISSUER_ID,
-      iat: now,
-      exp: now + 19 * 60,
-      aud: "appstoreconnect-v1",
-    }),
-  ).toString("base64url");
-  const data = `${header}.${payload}`;
-  const sig = crypto.sign("sha256", Buffer.from(data), {
-    key: crypto.createPrivateKey(process.env.ASC_KEY_P8),
-    dsaEncoding: "ieee-p1363",
-  });
-  return `${data}.${sig.toString("base64url")}`;
-}
-
-// Error messages carry only the method and path: never the key, token or texts.
-async function api(method, path, body) {
-  const response = await fetch(ASC + path, {
-    method,
-    headers: {
-      Authorization: `Bearer ${jwt()}`,
-      Accept: "application/json",
-      ...(body ? { "Content-Type": "application/json" } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) throw new Error(`${method} ${path} -> ${response.status}`);
-  const text = await response.text();
-  return text ? JSON.parse(text) : null;
+  return {
+    versionEditable,
+    appInfoEditable,
+    whatsNewMatches,
+    whatsNewReason,
+    diffs,
+    patches,
+  };
 }
 
 async function main(mode) {
@@ -95,14 +91,15 @@ async function main(mode) {
     if (!process.env[name]) throw new Error(`Missing ${name}`);
   }
   const local = localTexts();
+  const docsVersion = whatsNewVersion();
 
-  const apps = await api("GET", `/v1/apps?filter[bundleId]=${encodeURIComponent(BUNDLE_ID)}&limit=20`);
+  const apps = await asc("GET", `/v1/apps?filter[bundleId]=${encodeURIComponent(BUNDLE_ID)}&limit=20`);
   const app = apps.data.find((a) => a.attributes?.bundleId === BUNDLE_ID);
   if (!app) throw new Error(`No app with bundle id ${BUNDLE_ID} in App Store Connect.`);
 
   const [infos, versions] = await Promise.all([
-    api("GET", `/v1/apps/${app.id}/appInfos?limit=200`),
-    api("GET", `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=200`),
+    asc("GET", `/v1/apps/${app.id}/appInfos?limit=200`),
+    asc("GET", `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=200`),
   ]);
   const newest = (a, b) =>
     String(b.attributes.versionString).localeCompare(String(a.attributes.versionString), undefined, {
@@ -114,10 +111,10 @@ async function main(mode) {
 
   const [infoLocs, versionLocs] = await Promise.all([
     info
-      ? api("GET", `/v1/appInfoLocalizations?filter[appInfo]=${info.id}&limit=200`)
+      ? asc("GET", `/v1/appInfos/${info.id}/appInfoLocalizations?limit=200`)
       : Promise.resolve({ data: [] }),
     version
-      ? api("GET", `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=200`)
+      ? asc("GET", `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=200`)
       : Promise.resolve({ data: [] }),
   ]);
 
@@ -148,9 +145,15 @@ async function main(mode) {
     remote,
     appInfoState: info?.attributes?.appStoreState,
     versionState: version?.attributes?.appStoreState,
+    versionString: version?.attributes?.versionString,
+    whatsNewVersion: docsVersion,
   });
+  const whatsNewNote = result.whatsNewMatches
+    ? null
+    : `What's New was left alone: ${result.whatsNewReason}.`;
 
   if (mode === "check") {
+    if (whatsNewNote) console.log(whatsNewNote);
     for (const locale of Object.keys(local)) {
       const fields = result.diffs.filter((d) => d.locale === locale).map((d) => d.field);
       console.log(`${locale}: ${fields.length ? fields.join(", ") : "no differences"}`);
@@ -168,11 +171,12 @@ async function main(mode) {
   const infoById = byLocale(infoLocs.data);
   const versionById = byLocale(versionLocs.data);
   const bodies = new Map();
+  const missing = new Set();
   for (const patch of result.patches) {
     const isInfo = INFO_FIELDS.has(patch.field);
     const loc = (isInfo ? infoById : versionById).get(patch.locale);
     if (!loc) {
-      console.error(`No ${patch.locale} localization to update; not creating one.`);
+      missing.add(patch.locale);
       continue;
     }
     const type = isInfo ? "appInfoLocalizations" : "appStoreVersionLocalizations";
@@ -182,9 +186,14 @@ async function main(mode) {
     bodies.set(key, body);
   }
   for (const { type, id, attributes } of bodies.values()) {
-    await api("PATCH", `/v1/${type}/${id}`, { data: { type, id, attributes } });
+    await asc("PATCH", `/v1/${type}/${id}`, { data: { type, id, attributes } });
     console.log(`Updated ${type} ${id}: ${Object.keys(attributes).join(", ")}`);
   }
+  if (whatsNewNote) console.log(whatsNewNote);
+  for (const locale of missing) {
+    console.error(`No ${locale} localization in App Store Connect; not creating one.`);
+  }
+  if (!result.whatsNewMatches || missing.size) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -194,7 +203,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(2);
   }
   main(mode).catch((error) => {
-    console.error(error.message);
+    console.error(redact(error.message));
     process.exitCode = 1;
   });
 }

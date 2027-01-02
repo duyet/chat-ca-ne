@@ -113,7 +113,7 @@ export function ascClient(token, options = {}) {
     if (!response.ok) {
       const detail =
         json?.errors
-          ?.map((e) => e.detail || e.title)
+          ?.map((e) => [e.code, e.detail || e.title].filter(Boolean).join(": "))
           .filter(Boolean)
           .join("; ") || text.slice(0, 300);
       const error = new Error(
